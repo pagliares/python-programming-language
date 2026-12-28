@@ -1,0 +1,44 @@
+/* Style of the simulators. The dark mode follows the one of the website. */
+.sim {
+  --sim-back: #eef5f6; --sim-line: #bdd3d7; --sim-ink: #0f2b33; --sim-soft: #45636a;
+  --sim-paper: #ffffff; --sim-action: #0f5c6b; --sim-action-ink: #ffffff; --sim-mark: #ffe9b0;
+  container-type: inline-size;
+  margin: 1.5rem 0; padding: 1.1rem 1.2rem 1.2rem;
+  color: var(--sim-ink); background: var(--sim-back);
+  border: 1px solid var(--sim-line); border-radius: 10px;
+}
+body.quarto-dark .sim {
+  --sim-back: #16323a; --sim-line: #3a5c65; --sim-ink: #e8f2f3; --sim-soft: #a9c3c8;
+  --sim-paper: #0d2027; --sim-action: #f2c14e; --sim-action-ink: #0f2b33; --sim-mark: #5a4710;
+}
+.sim code { color: inherit; background: none; padding: 0; white-space: pre; }
+.sim :focus-visible { outline: 3px solid #d99a1c; outline-offset: 2px; }
+.sim-choose { display: block; margin-bottom: 1rem; color: var(--sim-soft); font-size: 0.9rem; }
+.sim-stage { display: grid; gap: 1rem 2rem; }
+@container (min-width: 560px) { .sim-stage { grid-template-columns: 1.25fr 1fr; } }
+.sim-code {
+  margin: 0; padding: 0.6rem 0.6rem 0.6rem 2.6rem; overflow-x: auto;
+  background: var(--sim-paper); border: 1px solid var(--sim-line); border-radius: 6px;
+}
+.sim-code li { padding: 0.12rem 0.5rem; border-radius: 4px; font-size: 0.95rem; }
+.sim-code li::marker { color: var(--sim-soft); font-size: 0.8rem; }
+.sim-code li.sim-now { background: var(--sim-mark); }
+.sim-code li.sim-now::marker { content: "→ "; color: var(--sim-ink); font-size: 1rem; }
+.sim-title { font-size: 0.85rem; font-weight: 600; color: var(--sim-soft); margin-bottom: 0.3rem; }
+.sim-names { border-collapse: collapse; min-width: 60%; font-size: 0.95rem; }
+.sim-names caption { caption-side: top; padding: 0; color: var(--sim-soft); }
+.sim-names th { font-family: var(--bs-font-monospace); font-weight: 400; }
+.sim-names :is(th, td) { padding: 0.2rem 0.9rem 0.2rem 0.5rem; border-bottom: 1px solid var(--sim-line); }
+.sim-names tr.sim-changed { background: var(--sim-mark); }
+.sim .sim-message { min-height: 3em; margin: 1rem 0 0.3rem; }
+.sim-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sim :is(input, select) {
+  height: 2.4rem; max-width: 100%; padding: 0 0.6rem; font: inherit;
+  color: var(--sim-ink); background: var(--sim-paper); border: 1px solid var(--sim-soft); border-radius: 6px;
+}
+.sim-controls input { width: 11rem; font-family: var(--bs-font-monospace); }
+.sim button {
+  min-height: 2.4rem; padding: 0.3rem 0.9rem; font: inherit; color: var(--sim-ink);
+  background: var(--sim-paper); border: 1px solid var(--sim-soft); border-radius: 6px; cursor: pointer;
+}
+.sim button.sim-main { color: var(--sim-action-ink); background: var(--sim-action); border-color: var(--sim-action); font-weight: 600; }

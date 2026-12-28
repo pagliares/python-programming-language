@@ -1,0 +1,157 @@
+---
+pagetitle: "Module 1 · Lesson 1.4 · Input, Conversion and f-Strings"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Input, Conversion<br>and f-Strings {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 1 · Lesson 1.4
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-4.pdf) · [Course website](../../index.html)
+:::
+
+## The program should ask
+
+<!-- check: input=Helena -->
+```python
+producer = input("Producer: ")
+print("Good morning,", producer)
+```
+
+```{.text .output}
+Producer: Helena
+Good morning, Helena
+```
+
+`input` shows a message, waits for **Enter**, and gives the typed text to the program.
+
+## Everything that arrives is text
+
+<!-- check: error input=750 -->
+```python
+weight_kg = input("Weight in kg: ")
+print(weight_kg / 60)
+```
+
+```{.text .output}
+Weight in kg: 750
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+```
+
+The name received `"750"`, and not `750`.
+
+## Convert at the entrance
+
+<!-- check: input=750 -->
+```python
+weight_kg = float(input("Weight in kg: "))
+print(weight_kg / 60)
+```
+
+```{.text .output}
+Weight in kg: 750
+12.5
+```
+
+::: {.warn}
+`int("12.5")` and `float("12,5")` cause a `ValueError`.
+:::
+
+## The path of the data
+
+![](../../book/figures/1-4-path.svg){.figure-wide alt="The text 750 becomes the number 750.0, the calculation gives 12.5, and the f-string produces a text."}
+
+Text, number, text: almost every program that talks to a person follows this path.
+
+## f-strings
+
+```python
+producer = "Helena"
+value = 30833.33333
+print(f"{producer} receives R$ {value:,.2f}")
+```
+
+```{.text .output}
+Helena receives R$ 30,833.33
+```
+
+| Format | Effect |
+|---|---|
+| `:.2f` | Two decimal places |
+| `:,.2f` | The same, with separated thousands |
+| `:>8` and `:<8` | Right or left, in 8 characters |
+
+## Predict before you run
+
+The user types `20`.
+
+<!-- check: input=20 prints=Number: 20\n2020 -->
+```python
+number = input("Number: ")
+print(number * 2)
+```
+
+::: {.note .fragment}
+`2020`. The text was repeated, **and there was no error**. This is the dangerous case.
+:::
+
+## The program still trusts the user
+
+:::: {.cards .two}
+::: {.card}
+### Weight: `abc`
+The program stops with a `ValueError`.
+:::
+
+::: {.card}
+### Weight: `-50`
+It calculates a negative value and does not complain.
+:::
+
+::: {.card .wide}
+### Module 2
+To refuse a wrong weight, the program has to make a **decision**.
+:::
+::::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 1.4](../../book/1-4-input-and-output.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Do the exercises of the module
+Short problems, guided exercise and quiz.
+:::
+::::

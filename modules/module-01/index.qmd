@@ -1,0 +1,61 @@
+---
+title: "Module 1 · Values, Names and Expressions"
+subtitle: "Part I · Python Foundations · Unit I · First Programs"
+---
+
+[In progress]{.status .status-draft} This module is complete and under review.
+
+## About this module
+
+You will write your first programs. By the end of the module, you will be able to:
+
+- explain what Python does with a program, from the first line to the last;
+- choose the right operation for a calculation, and predict the type of its result;
+- give names to values, and follow how they change;
+- ask the user for data, and show a well-presented result.
+
+**You need:** a browser and a Google account. No knowledge of programming is necessary. See the [setup](../../setup.qmd).
+
+## Lessons
+
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 1.1 | How Python Runs a Program | [Read](../../book/1-1-running-a-program.qmd) | [Slides](slides-1-1.qmd) · [PDF](slides-1-1.pdf){download="python-lesson-1-1-slides.pdf"} | Planned |
+| 1.2 | Numbers, Text and Types | [Read](../../book/1-2-numbers-text-types.qmd) | [Slides](slides-1-2.qmd) · [PDF](slides-1-2.pdf){download="python-lesson-1-2-slides.pdf"} | Planned |
+| 1.3 | Names and Assignment | [Read](../../book/1-3-names-and-assignment.qmd) | [Slides](slides-1-3.qmd) · [PDF](slides-1-3.pdf){download="python-lesson-1-3-slides.pdf"} | Planned |
+| 1.4 | Input, Conversion and f-Strings | [Read](../../book/1-4-input-and-output.qmd) | [Slides](slides-1-4.qmd) · [PDF](slides-1-4.pdf){download="python-lesson-1-4-slides.pdf"} | Planned |
+
+: {tbl-colwidths="[8,44,12,22,14]"}
+
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
+
+## Notebook
+
+The notebook has the programs of the book and the short problems, with automatic checks.
+
+[Open in Colab](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-01/notebook.ipynb){.btn .btn-primary .book-button} [See the file on GitHub](https://github.com/pagliares/python-programming-language/blob/main/modules/module-01/notebook.ipynb)
+
+## Exercises
+
+- [Short problems](../../exercises/module-01-problems.qmd): ten small tasks, with solutions.
+- [Guided exercise](../../exercises/module-01-guided.qmd): the cost of a road trip.
+- [Quiz 1](../../exercises/module-01-quiz.qmd): ten questions for a final review.
+
+## Serra Coffee
+
+At the end of this module, the cooperative has its first program. It asks for the data of a delivery, converts kilograms into bags of 60 kg, and shows a note with the value.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the four sections, and write your predictions | 1h20 |
+| Run the notebook, and compare | 40 min |
+| Solve the short problems | 1h00 |
+| Do the guided exercise | 45 min |
+| Answer the quiz | 15 min |
+| **Total** | **4h00** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.

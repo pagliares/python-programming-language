@@ -1,0 +1,20 @@
+---
+title: "Exercises"
+page-layout: full
+toc: false
+tbl-colwidths: [10, 26, 28, 18, 18]
+---
+
+Each module has three kinds of exercise. Do them in this order, after you read the chapter:
+
+1. **Short problems:** ten small tasks about the lessons. The notebook checks your answers.
+2. **Guided exercise:** one small program, built in timed steps, with a final checklist.
+3. **Quiz:** ten questions, without looking at the book.
+
+All of them have solutions on the page. They stay closed until you open them, so try first.
+
+| Module | Short problems | Guided exercise | Quiz | Status |
+|:-:|---|---|---|:-:|
+| 1 | [Ten short problems](module-01-problems.qmd) | [The cost of a road trip](module-01-guided.qmd) | [Quiz 1](module-01-quiz.qmd) | [In progress]{.status .status-draft} |
+
+The exercises of the other modules will appear here together with their chapters.

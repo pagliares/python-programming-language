@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 264" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="264" rx="8" fill="#fbfdfd"/>
+<rect x="24" y="40" width="150" height="70" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="99.0" y="80" text-anchor="middle" fill="#0f2b33" font-weight="600" >Your program</text>
+<path d="M174 75H238" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="240" y="40" width="210" height="70" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="345.0" y="70" text-anchor="middle" fill="#0f2b33" font-weight="600" >1. Check</text>
+<text x="345.0" y="92" text-anchor="middle" fill="#0f2b33" >Is it well written?</text>
+<path d="M450 75H554" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="502" y="64" text-anchor="middle" fill="#45636a" font-size="14">yes</text>
+<rect x="556" y="40" width="200" height="70" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="656.0" y="70" text-anchor="middle" fill="#0f2b33" font-weight="600" >2. Run</text>
+<text x="656.0" y="92" text-anchor="middle" fill="#0f2b33" >One line at a time</text>
+<path d="M345 110V168" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="364" y="144" text-anchor="middle" fill="#45636a" font-size="14">no</text>
+<rect x="240" y="170" width="210" height="70" rx="8" fill="#fbe0d8" stroke="#c0432f" stroke-width="1.5"/>
+<text x="345.0" y="200" text-anchor="middle" fill="#0f2b33" font-weight="600" >Syntax error</text>
+<text x="345.0" y="222" text-anchor="middle" fill="#0f2b33" >Nothing runs</text>
+<path d="M656 110V168" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="666" y="144" text-anchor="start" fill="#45636a" font-size="14">a line fails</text>
+<rect x="556" y="170" width="200" height="70" rx="8" fill="#fbe0d8" stroke="#c0432f" stroke-width="1.5"/>
+<text x="656.0" y="200" text-anchor="middle" fill="#0f2b33" font-weight="600" >Runtime error</text>
+<text x="656.0" y="222" text-anchor="middle" fill="#0f2b33" >Stops at that line</text>
+
+</svg>

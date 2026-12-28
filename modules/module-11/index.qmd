@@ -1,0 +1,22 @@
+---
+title: "Module 11 · Automated Testing"
+subtitle: "Part I · Python Foundations · Unit III · Reliable Code"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 11.1 | What a test proves |
+| 11.2 | pytest |
+| 11.3 | Boundary values and fixtures |
+| 11.4 | Test-driven repair of a bug |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **protect the pricing rules with tests**.

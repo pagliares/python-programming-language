@@ -1,0 +1,291 @@
+---
+title: "Short problems · Module 1"
+subtitle: "Module 1 · Values, Names and Expressions"
+---
+
+Ten small tasks about the four lessons of [Module 1](../modules/module-01/index.qmd). They are in order of difficulty.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-01/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the names with the exact spelling that the statement asks for. Try each problem for some minutes before you open its solution. If you open it, close it again and write the program without looking.
+
+## 1. Seats in a theater
+
+A theater has 22 rows, and each row has 34 seats. Calculate the total and give it the name `seats`.
+
+```python
+rows = 22
+seats_per_row = 34
+```
+
+Create: `seats`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+seats = rows * seats_per_row
+print("seats =", seats)
+```
+
+```{.text .output}
+seats = 748
+```
+
+The names say what each number means, so the formula almost reads as a sentence.
+:::
+
+## 2. The average of three marks
+
+A student had the marks 7.5, 8.0 and 6.1. Calculate the average.
+
+```python
+mark_1 = 7.5
+mark_2 = 8.0
+mark_3 = 6.1
+```
+
+Create: `average`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+average = (mark_1 + mark_2 + mark_3) / 3
+print("average =", average)
+```
+
+```{.text .output}
+average = 7.2
+```
+
+Without the parentheses, Python would divide only the last mark by 3.
+:::
+
+## 3. Boxes of eggs
+
+A farm collected 500 eggs. Each box takes 12. How many boxes are full, and how many eggs are left over?
+
+```python
+eggs = 500
+```
+
+Create: `full_boxes`, `loose_eggs`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+full_boxes = eggs // 12
+loose_eggs = eggs % 12
+print("full_boxes =", full_boxes)
+print("loose_eggs =", loose_eggs)
+```
+
+```{.text .output}
+full_boxes = 41
+loose_eggs = 8
+```
+
+To verify: 41 × 12 + 8 = 500.
+:::
+
+## 4. How long is the video?
+
+A video has 10000 seconds. Write its duration in hours, minutes and seconds.
+
+```python
+duration = 10000
+```
+
+Create: `hours`, `minutes`, `seconds`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+hours = duration // 3600
+remaining = duration % 3600
+minutes = remaining // 60
+seconds = remaining % 60
+print("hours =", hours)
+print("minutes =", minutes)
+print("seconds =", seconds)
+```
+
+```{.text .output}
+hours = 2
+minutes = 46
+seconds = 40
+```
+
+First we take out the full hours. The minutes are calculated only from what remains.
+:::
+
+## 5. The two halves of a year
+
+Separate the first two digits of the year from the last two. For 2026, they are 20 and 26. Use only arithmetic.
+
+```python
+year = 2026
+```
+
+Create: `first_part`, `last_part`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+first_part = year // 100
+last_part = year % 100
+print("first_part =", first_part)
+print("last_part =", last_part)
+```
+
+```{.text .output}
+first_part = 20
+last_part = 26
+```
+
+Dividing by 10 separates one digit. Dividing by 100 separates two.
+:::
+
+## 6. Fahrenheit to Celsius
+
+Convert 98.6 °F to degrees Celsius. Subtract 32, multiply by 5 and divide by 9.
+
+```python
+fahrenheit = 98.6
+```
+
+Create: `celsius`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+celsius = (fahrenheit - 32) * 5 / 9
+print("celsius =", celsius)
+```
+
+```{.text .output}
+celsius = 37.0
+```
+
+The result may show many decimal digits, because floats are approximations. The check accepts a very small difference.
+:::
+
+## 7. A discount
+
+A jacket costs 240, and the store gives a discount of 15%. Calculate the final price. Then create `label`, a text such as `Total: 204.00`, always with two decimal places.
+
+```python
+price = 240
+discount_percent = 15
+```
+
+Create: `final_price`, `label`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+final_price = price * (1 - discount_percent / 100)
+label = f"Total: {final_price:.2f}"
+print("final_price =", final_price)
+print("label =", label)
+```
+
+```{.text .output}
+final_price = 204.0
+label = Total: 204.00
+```
+
+The number stays in `final_price`, and only `label` has the two decimal places.
+:::
+
+## 8. Exchange the drinks
+
+The two orders were exchanged. Correct them without typing the texts `tea` and `juice` again. You will need another name.
+
+```python
+table_1 = "tea"
+table_2 = "juice"
+```
+
+Create: `table_1`, `table_2`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+saved = table_1
+table_1 = table_2
+table_2 = saved
+print("table_1 =", table_1)
+print("table_2 =", table_2)
+```
+
+```{.text .output}
+table_1 = juice
+table_2 = tea
+```
+
+Without `saved`, the text `tea` would be lost at the first assignment.
+:::
+
+## 9. Typed numbers
+
+The names below contain what two people typed, exactly as `input` gives it. Calculate the total as an integer.
+
+```python
+typed_1 = "15"
+typed_2 = "27"
+```
+
+Create: `total`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+total = int(typed_1) + int(typed_2)
+print("total =", total)
+```
+
+```{.text .output}
+total = 42
+```
+
+`typed_1 + typed_2` would be the text `1527`, without any error.
+:::
+
+## 10. A line of a receipt
+
+Create `line` with the product aligned to the left in 10 characters, followed by the price aligned to the right in 8 characters, with two decimal places.
+
+```python
+product = "Bread"
+price = 8.5
+```
+
+Create: `line`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+line = f"{product:<10}{price:>8.2f}"
+print("line =", line)
+```
+
+```{.text .output}
+line = Bread         8.50
+```
+
+The alignment and the decimal places go in the same format: first `>8`, and then `.2f`.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-01-guided.qmd). If not, the title of each problem tells you what to review: problems 1 to 6 practice [Section 1.2](../book/1-2-numbers-text-types.qmd), problem 8 practices [Section 1.3](../book/1-3-names-and-assignment.qmd), and problems 7, 9 and 10 practice [Section 1.4](../book/1-4-input-and-output.qmd).

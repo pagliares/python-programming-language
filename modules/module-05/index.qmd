@@ -1,0 +1,26 @@
+---
+title: "Module 5 · Functions"
+subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 5.1 | Parameters, defaults and return values |
+| 5.2 | Scope |
+| 5.3 | Decomposition, docstrings and type hints |
+| 5.4 | A first look at recursion |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **split the program into functions**.
+
+## Project
+
+This module closes [Milestone 1](../../project/index.qmd#milestones) of the project.

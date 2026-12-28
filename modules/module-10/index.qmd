@@ -1,0 +1,22 @@
+---
+title: "Module 10 · Files and Exceptions"
+subtitle: "Part I · Python Foundations · Unit III · Reliable Code"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 10.1 | Paths, text and binary files |
+| 10.2 | CSV and JSON |
+| 10.3 | Handling exceptions |
+| 10.4 | Raising your own exceptions |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **save and reload the records**.

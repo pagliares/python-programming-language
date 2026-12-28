@@ -1,0 +1,22 @@
+---
+title: "Module 18 · Responsible Web Scraping"
+subtitle: "Part II · Applied Python · Unit V · Outside Data"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 18.1 | How a page is structured |
+| 18.2 | Beautiful Soup |
+| 18.3 | Browser automation |
+| 18.4 | Law, terms of use and robots.txt |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **collect notices from a practice site hosted by the course**.

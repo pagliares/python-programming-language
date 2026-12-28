@@ -1,0 +1,158 @@
+---
+pagetitle: "Module 1 · Lesson 1.1 · How Python Runs a Program"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## How Python Runs a Program {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 1 · Lesson 1.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-1.pdf) · [Course website](../../index.html)
+:::
+
+## A question for each truck
+
+:::: {.cards .two}
+::: {.card}
+### The scale
+Shows the weight in kilograms.
+:::
+
+::: {.card}
+### The market
+Counts in bags of 60 kg.
+:::
+
+::: {.card .wide}
+### Forty trucks a day
+We explain the calculation once, and the computer repeats it. This explanation is a **program**.
+:::
+::::
+
+## The first program
+
+```python
+print("Serra Coffee")
+print(750 / 60)
+```
+
+```{.text .output}
+Serra Coffee
+12.5
+```
+
+- One instruction at a time, from top to bottom.
+- Between quotation marks: a **text**, shown as it is.
+- Without quotation marks: a **calculation**, and we see the result.
+
+## Two moments, two kinds of error
+
+![](../../book/figures/1-1-run.svg){.figure-wide alt="Python first checks the whole program, and only then runs it line by line."}
+
+::: {.note}
+Python reads the whole program **before** it executes the first line.
+:::
+
+## Syntax error: nothing runs
+
+<!-- check: error -->
+```python
+print("Serra Coffee")
+print("Bags:", 750 / 60
+```
+
+```{.text .output}
+SyntaxError: '(' was never closed
+```
+
+The first line is correct, but it did not run either.
+
+## Runtime error: stops in the middle
+
+<!-- check: error -->
+```python
+print("Serra Coffee")
+print("Bags:", 750 / 0)
+print("End")
+```
+
+```{.text .output}
+Serra Coffee
+ZeroDivisionError: division by zero
+```
+
+Read the **last line** of the message first.
+
+## Predict before you run
+
+What appears on the screen?
+
+<!-- check: error prints=start\nNameError: name 'finish' is not defined -->
+```python
+print("start")
+print(finish)
+print("end")
+```
+
+::: {.note .fragment}
+`start`, and then a `NameError`. Without quotation marks, `finish` is a name that nobody defined.
+:::
+
+## A program without errors can be wrong
+
+```python
+print("Bags:", 60 / 750)
+```
+
+```{.text .output}
+Bags: 0.08
+```
+
+Python does not know what a bag is. Test with cases whose answer you **already know**:
+
+| Weight | Expected |
+|---|---|
+| 60 kg | 1.0 |
+| 600 kg | 10.0 |
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 1.1](../../book/1-1-running-a-program.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Continue with Lesson 1.2
+How many **full** bags are there?
+:::
+::::

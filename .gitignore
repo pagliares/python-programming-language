@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Quarto
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Used to build the PDFs (installed by the publishing workflow)
+node_modules/
+package-lock.json
+.DS_Store
+
+# Site images. The "cover/" rule above is for coverage reports
+!/resources/cover/

@@ -1,0 +1,22 @@
+---
+title: "Module 2 · Decisions"
+subtitle: "Part I · Python Foundations · Unit I · First Programs"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 2.1 | Comparisons and Boolean logic |
+| 2.2 | `if`, `elif` and `else` |
+| 2.3 | Ordering conditions and `match` |
+| 2.4 | Writing a first function |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **classify a lot by its cupping score**.

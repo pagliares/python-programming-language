@@ -1,0 +1,40 @@
+---
+title: "Assessment"
+---
+
+There are no grades in self-study. The question here is a different one: **are you ready for the next module?**
+
+## How to know
+
+| Instrument | Where | What it shows |
+|---|---|---|
+| Predictions | In each book section | Whether you understand what the code does |
+| Short problems | [Exercises](exercises/index.qmd), with automatic checks in the notebook | Whether you can write the code |
+| Guided exercise | [Exercises](exercises/index.qmd) | Whether you can combine the ideas in a small program |
+| Quiz | At the end of each module | Whether you remember, without looking |
+| [Project](project/index.qmd) | Four milestones in each part | Whether you can build something of your own |
+
+: {tbl-colwidths="[22,42,36]"}
+
+## Before the next module
+
+Go on when you can answer "yes" to these questions:
+
+- Did you solve at least 8 of the 10 short problems without opening the solution?
+- Did you answer at least 8 of the 10 questions of the quiz correctly?
+- Can you explain, in your own words, each error that you made?
+
+If not, return to the section of the topic that failed. You do not need to repeat the whole module.
+
+## When the course is taught
+
+In a future offering with students, these weights will be the starting point for each part:
+
+| Component | When | Weight |
+|---|---|:-:|
+| Written Examination 1 | Week 9, covering the first 8 modules | 30% |
+| Written Examination 2 | Week 15, covering the next 6 modules | 30% |
+| Project | Milestones in weeks 5, 8, 12 and 15 | 30% |
+| Weekly exercises | Every week | 10% |
+
+: {tbl-colwidths="[32,50,18]"}
