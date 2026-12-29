@@ -1,0 +1,410 @@
+---
+title: "1.4 Input, Conversion and f-Strings"
+subtitle: "Chapter 1 · Values, Names and Expressions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+The delivery note works, but only for people who program. To register another truck, somebody has to open the code and change `weight_kg = 1000`. The person at the scale does not want to see any code. This person wants the program to **ask** for the weight.
+
+The output also needs care. `R$ 30833.33` is difficult to read. On paper, we would write `R$ 30,833.33`, with the columns aligned.
+
+This section completes the first version of the program, with data typed by the user and a presentable note.
+
+## 1. Concept
+
+### Reading from the keyboard
+
+The function `input` shows a message, waits for the person to type something and press **Enter**, and gives the typed text back to the program:
+
+<!-- check: input=Helena -->
+```python
+producer = input("Producer: ")
+print("Good morning,", producer)
+```
+
+```{.text .output}
+Producer: Helena
+Good morning, Helena
+```
+
+Here the user typed `Helena`. The program stops at `input` until there is an answer. When a notebook seems frozen, look for a field that is waiting for you.
+
+### Everything that arrives is text
+
+Let us ask for the weight:
+
+<!-- check: error input=750 -->
+```python
+weight_kg = input("Weight in kg: ")
+print(weight_kg / 60)
+```
+
+```{.text .output}
+Weight in kg: 750
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+```
+
+The user typed 750, and even so the division failed. The reason is in the types of [Section 1.2](1-2-numbers-text-types.qmd): `input` **always gives a string**. The name received `"750"`, and not `750`. Python does not know if those characters are a weight, a house number or a code. You know, so you must say it.
+
+### Converting between types
+
+The names of the types are also functions that convert values:
+
+| Function | Converts to | Example | Result |
+|---|---|---|:-:|
+| `int` | Integer | `int("750")` | `750` |
+| `float` | Floating point | `float("12.5")` | `12.5` |
+| `str` | Text | `str(16)` | `"16"` |
+
+: {tbl-colwidths="[18,28,32,22]"}
+
+With the conversion, the calculation works. The result of `input` goes directly into `float`:
+
+<!-- check: input=750 -->
+```python
+weight_kg = float(input("Weight in kg: "))
+print(weight_kg / 60)
+```
+
+```{.text .output}
+Weight in kg: 750
+12.5
+```
+
+Read it from the inside to the outside: `input` gives `"750"`, `float` transforms it into `750.0`, and the name receives this number.
+
+Not every text can be converted. The text must be written as a number of that type:
+
+<!-- check: error -->
+```python
+print(int("12.5"))
+```
+
+```{.text .output}
+ValueError: invalid literal for int() with base 10: '12.5'
+```
+
+<!-- check: error -->
+```python
+print(float("12,5"))
+```
+
+```{.text .output}
+ValueError: could not convert string to float: '12,5'
+```
+
+The second case is common in Brazil and in other countries that write decimals with a comma. For now, the user must type a point. In Module 10, we will handle these errors without stopping the program.
+
+There is one more detail. With a number, `int` does not round. It **discards** the decimal part:
+
+```python
+print(int(12.9))
+print(round(12.9))
+```
+
+```{.text .output}
+12
+13
+```
+
+### f-strings
+
+An **f-string** is a text with the letter `f` before the quotation marks. Inside it, everything between braces is calculated and placed in the text:
+
+```python
+producer = "Helena"
+bags = 12.5
+print(f"{producer} delivered {bags} bags.")
+print(f"This is {bags * 60} kg.")
+```
+
+```{.text .output}
+Helena delivered 12.5 bags.
+This is 750.0 kg.
+```
+
+The conversion to text is automatic, so there is no `TypeError`. Without the `f`, the braces have no effect and appear on the screen.
+
+After the expression, a colon introduces the **format**. These are the ones you will use most:
+
+| Format | Effect | Example | Result |
+|---|---|---|---|
+| `:.2f` | Two decimal places | `f"{16.6667:.2f}"` | `16.67` |
+| `:,.2f` | The same, with separated thousands | `f"{30833.33333:,.2f}"` | `30,833.33` |
+| `:>8` | Aligned to the right, in 8 characters | `f"{750:>8}"` | `     750` |
+| `:<8` | Aligned to the left, in 8 characters | `f"{'kg':<8}"` | `kg      ` |
+
+: {tbl-colwidths="[14,38,28,20]"}
+
+The format changes only what is shown. The value stays complete:
+
+```python
+bags = 1000 / 60
+print(f"{bags:.1f}")
+print(bags)
+```
+
+```{.text .output}
+16.7
+16.666666666666668
+```
+
+This is a good reason to prefer the format to `round` in the output. Calculate with all the digits, and format only at the end.
+
+## 2. Visualization
+
+Follow the value that the user types. At each step, look at the type:
+
+<!-- check: input=750 -->
+```python
+typed = input("Weight in kg: ")
+weight_kg = float(typed)
+bags = weight_kg / 60
+message = f"{bags:.1f} bags"
+print(message)
+```
+
+```{.text .output}
+Weight in kg: 750
+12.5 bags
+```
+
+| Line | Name | Value | Type |
+|:-:|---|:-:|:-:|
+| 1 | `typed` | `"750"` | `str` |
+| 2 | `weight_kg` | `750.0` | `float` |
+| 3 | `bags` | `12.5` | `float` |
+| 4 | `message` | `"12.5 bags"` | `str` |
+
+: {tbl-colwidths="[12,30,32,26]"}
+
+The data enters as text, becomes a number for the calculation, and leaves as text again. @fig-path shows this path, which is the same in almost every program that talks to a person.
+
+![The path of the data: text, number, text](figures/1-4-path.svg){#fig-path fig-alt="Four boxes in sequence: input gives the text 750, float converts it to the number 750.0, the calculation gives 12.5, and the f-string produces the text 12.5 bags."}
+
+## 3. Prediction
+
+In all the programs, the user types `20` at every question. Write the output that comes after the questions. For an error, write its type.
+
+#### Program A
+
+<!-- check: input=20 prints=Number: 20\n2020 -->
+```python
+number = input("Number: ")
+print(number * 2)
+```
+
+#### Program B
+
+<!-- check: input=20 prints=Number: 20\n40 -->
+```python
+number = int(input("Number: "))
+print(number * 2)
+```
+
+#### Program C
+
+<!-- check: input=20|20 prints=First: 20\nSecond: 20\n2020 -->
+```python
+first = input("First: ")
+second = input("Second: ")
+print(first + second)
+```
+
+#### Program D
+
+<!-- check: input=20 prints=Number: 20\n{number} is 20\n20 is 3.3 -->
+```python
+number = input("Number: ")
+print("{number} is", number)
+print(f"{number} is {10 / 3:.1f}")
+```
+
+#### Program E
+
+<!-- check: input=20 error prints=Number: 20\nTypeError: can only concatenate str (not "int") to str -->
+```python
+number = input("Number: ")
+print(number + 1)
+```
+
+## 4. Implementation
+
+### The complete delivery note
+
+We begin with the program of Section 1.3 and exchange its data for questions. The calculation does not change:
+
+<!-- check: input=Helena Prado|1000|1850 -->
+```python
+KG_PER_BAG = 60
+
+# Data of the delivery
+producer = input("Producer: ")
+weight_kg = float(input("Weight in kg: "))
+price_per_bag = float(input("Price per bag (R$): "))
+
+# Calculation
+full_bags = int(weight_kg // KG_PER_BAG)
+left_over_kg = weight_kg % KG_PER_BAG
+total_value = weight_kg / KG_PER_BAG * price_per_bag
+
+# Output
+print()
+print("SERRA COFFEE")
+print("-" * 32)
+print(f"{'Producer':<12}{producer:>20}")
+print(f"{'Weight (kg)':<12}{weight_kg:>20,.1f}")
+print(f"{'Full bags':<12}{full_bags:>20}")
+print(f"{'Left (kg)':<12}{left_over_kg:>20,.1f}")
+print("-" * 32)
+print(f"{'Value (R$)':<12}{total_value:>20,.2f}")
+```
+
+```{.text .output}
+Producer: Helena Prado
+Weight in kg: 1000
+Price per bag (R$): 1850
+
+SERRA COFFEE
+--------------------------------
+Producer            Helena Prado
+Weight (kg)              1,000.0
+Full bags                     16
+Left (kg)                   40.0
+--------------------------------
+Value (R$)             30,833.33
+```
+
+Each row of the note has 12 characters for the description and 20 for the value, and this is why the line of hyphens has 32.
+
+There is an `int` in the calculation of `full_bags`. The weight is now a `float`, so `//` would give `16.0`. A number of bags is a count, and `16` is the correct way to show it.
+
+### The program still trusts the user
+
+Run the note and type `abc` as the weight, or `-50`. In the first case, the program stops with a `ValueError`. In the second, it calculates a negative value and does not complain. To refuse a wrong weight, the program has to make a **decision**, and this is the subject of Module 2.
+
+## 5. Tests
+
+### Test the calculation and the format
+
+We already tested the calculation in the previous sections. Now there are more things that can go wrong: the conversion, and the presentation. Some useful cases:
+
+| Weight typed | What we want to see |
+|:-:|---|
+| `60` | Exactly 1 full bag, 0.0 kg left |
+| `59.5` | 0 full bags, 59.5 kg left: decimals are accepted |
+| `0` | Everything is zero, without errors |
+| `1000000` | The columns remain aligned |
+
+: {tbl-colwidths="[24,76]"}
+
+Run the four in the notebook. In the last one, the value has more digits, and the alignment to the right keeps the columns in place.
+
+### Seeing the type
+
+When a program shows a strange result, the cause is often a text where you expected a number. An f-string with `=` shows the name and the value together, and the quotation marks reveal a text:
+
+```python
+typed = "750"
+weight_kg = 750.0
+print(f"{typed=}")
+print(f"{weight_kg=}")
+```
+
+```{.text .output}
+typed='750'
+weight_kg=750.0
+```
+
+Python shows texts with single quotation marks, which mean the same as double ones.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `2020`. The name keeps a text, and `*` repeats it.
+
+**Program B:** `40`. With `int`, the multiplication is a multiplication of numbers.
+
+**Program C:** `2020`. Two texts are joined.
+
+**Program D:** `{number} is 20`, and then `20 is 3.3`. The first text has no `f`, so the braces are shown.
+
+**Program E:** a `TypeError`. A text and an integer cannot be added.
+:::
+
+A and C are the most dangerous, because they do not stop the program. A wrong answer without an error can go unnoticed for a long time.
+
+## 6. Practice and summary
+
+1. Write a program that asks for a distance in kilometers and shows it in miles, with one decimal place. Use 1 mile = 1.609 km.
+2. The program below should add the weights of two trucks. If the user types 500 and 250, it shows `500250`. Correct it.
+
+    <!-- check: input=500|250 prints=Truck 1: 500\nTruck 2: 250\nTotal: 500250 -->
+
+    ```python
+    truck_1 = input("Truck 1: ")
+    truck_2 = input("Truck 2: ")
+    print(f"Total: {truck_1 + truck_2}")
+    ```
+
+3. Show the value 1234.5 in three ways: `1234.50`, `1,234.50` and aligned to the right in 12 characters.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** For a distance of 100 km:
+
+<!-- check: input=100 -->
+```python
+distance_km = float(input("Distance in km: "))
+distance_miles = distance_km / 1.609
+print(f"{distance_km:.1f} km = {distance_miles:.1f} miles")
+```
+
+```{.text .output}
+Distance in km: 100
+100.0 km = 62.2 miles
+```
+
+**2.** Convert each text at the input, and the rest does not change:
+
+<!-- check: input=500|250 -->
+```python
+truck_1 = float(input("Truck 1: "))
+truck_2 = float(input("Truck 2: "))
+print(f"Total: {truck_1 + truck_2}")
+```
+
+```{.text .output}
+Truck 1: 500
+Truck 2: 250
+Total: 750.0
+```
+
+**3.**
+
+```python
+value = 1234.5
+print(f"{value:.2f}")
+print(f"{value:,.2f}")
+print(f"{value:>12}")
+```
+
+```{.text .output}
+1234.50
+1,234.50
+      1234.5
+```
+:::
+
+You have completed the first chapter. Now do the [short problems](../exercises/module-01-problems.qmd), then the [guided exercise](../exercises/module-01-guided.qmd), and finish with the [quiz](../exercises/module-01-quiz.qmd).
+
+::: {.callout-important}
+## Summary
+- `input` always gives a string. Convert it with `int` or `float` before you calculate.
+- A text that is not written as a number causes a `ValueError`.
+- In an f-string, what is between braces is calculated and placed in the text.
+- `:.2f`, `:,.2f`, `:>8` and `:<8` control the presentation, and not the value.
+- The usual path of the data is text, number, text.
+:::

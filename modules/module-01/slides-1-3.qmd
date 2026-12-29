@@ -1,0 +1,183 @@
+---
+pagetitle: "Module 1 · Lesson 1.3 · Names and Assignment"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Names and Assignment {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 1 · Lesson 1.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-3.pdf) · [Course website](../../index.html)
+:::
+
+## Two problems, one idea
+
+```python
+print("Full bags:", 1000 // 60)
+print("Left over:", 1000 % 60, "kg")
+print("Value:", round(1000 / 60 * 1850, 2))
+```
+
+```{.text .output}
+Full bags: 16
+Left over: 40 kg
+Value: 30833.33
+```
+
+:::: {.cards .two}
+::: {.card}
+### The weight is repeated
+Somebody will forget to change one of them.
+:::
+
+::: {.card}
+### What is 1850?
+Next month, nobody will remember.
+:::
+::::
+
+## Assignment
+
+```python
+weight_kg = 1000
+```
+
+:::: {.steps}
+::: {.item}
+### Calculate the right side
+:::
+
+::: {.item}
+### Associate the name on the left with the result
+:::
+::::
+
+::: {.note}
+Read: "`weight_kg` **receives** 1000". It is an action, and not an equation.
+:::
+
+## The same name, another value
+
+```python
+stock_kg = 5000
+stock_kg = stock_kg + 750
+print(stock_kg)
+```
+
+```{.text .output}
+5750
+```
+
+First, 5000 + 750 with the **current** value. Then the name receives 5750.
+
+The short form is `stock_kg += 750`.
+
+## A name keeps a value, not a formula {.compact}
+
+```python
+weight_kg = 600
+bags = weight_kg / 60
+weight_kg = 1200
+print(bags)
+```
+
+```{.text .output}
+10.0
+```
+
+![](../../book/figures/1-3-names.svg){.figure-wide style="width:70%;display:block;margin:0 auto" alt="After the change, weight_kg refers to 1200 and bags still refers to 10.0."}
+
+## Names for people
+
+:::: {.cards .two}
+::: {.card}
+### Accepted by Python
+`x`, `y`, `z`
+:::
+
+::: {.card}
+### Useful to a person
+`weight_kg`, `price_per_bag`, `bags`
+:::
+::::
+
+- Letters, digits and `_`, without a digit at the beginning.
+- `Weight` and `weight` are different names.
+- Include the unit when there is one.
+
+## Predict before you run
+
+<!-- check: fresh prints=7 3 -->
+```python
+a = 3
+b = 7
+a = b
+b = 3
+print(a, b)
+```
+
+::: {.note .fragment}
+`7 3`. The first value of `a` was lost when `a` received 7.
+:::
+
+## Data, calculation, output
+
+```python
+# Data
+weight_kg = 1000
+price_per_bag = 1850
+
+# Calculation
+total_value = weight_kg / 60 * price_per_bag
+
+# Output
+print("Value: R$", round(total_value, 2))
+```
+
+```{.text .output}
+Value: R$ 30833.33
+```
+
+For the next truck, only the data changes.
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 1.3](../../book/1-3-names-and-assignment.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 1.4.
+:::
+::::

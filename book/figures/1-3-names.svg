@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="206" rx="8" fill="#fbfdfd"/>
+<text x="195" y="36" text-anchor="middle" fill="#0f2b33" font-size="16">Before weight_kg = 1200</text>
+<rect x="30" y="60" width="130" height="46" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="95.0" y="88" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">weight_kg</text>
+<path d="M160 83H248" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="250" y="60" width="110" height="46" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="305.0" y="88" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">600</text>
+<rect x="30" y="130" width="130" height="46" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="95.0" y="158" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">bags</text>
+<path d="M160 153H248" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="250" y="130" width="110" height="46" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="305.0" y="158" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">10.0</text>
+<path d="M390 30V180" stroke="#bdd3d7" stroke-width="1.5"/><text x="585" y="36" text-anchor="middle" fill="#0f2b33" font-size="16">After weight_kg = 1200</text>
+<rect x="420" y="60" width="130" height="46" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="485.0" y="88" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">weight_kg</text>
+<path d="M550 83H638" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="640" y="60" width="110" height="46" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="695.0" y="88" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">1200</text>
+<rect x="420" y="130" width="130" height="46" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="485.0" y="158" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">bags</text>
+<path d="M550 153H638" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="640" y="130" width="110" height="46" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="695.0" y="158" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">10.0</text>
+
+</svg>

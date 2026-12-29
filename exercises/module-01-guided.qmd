@@ -1,0 +1,150 @@
+---
+title: "The Cost of a Road Trip"
+subtitle: "Module 1 · Guided exercise"
+---
+
+A group of friends will travel by car and wants to divide the cost. Write a program that asks for the data of the trip and shows how much each person pays. It must work for any trip, and not only for this one.
+
+**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 1](../modules/module-01/index.qmd).
+
+This is the trip that we will use as an example:
+
+| Data | Value |
+|---|:-:|
+| Distance, one way | 320 km |
+| Consumption of the car | 12.5 km per liter |
+| Price of the fuel | R$ 6.20 per liter |
+| Tolls, going and returning | R$ 48.40 |
+| People in the car | 4 |
+
+: {tbl-colwidths="[60,40]"}
+
+## Steps
+
+### 1. Solve it on paper (8 min)
+
+Do not write any code. With a calculator, find out how many liters the car uses to go **and return**, how much the fuel costs, the total with the tolls, and the part of each person.
+
+Write down the intermediate values. They are your first test.
+
+### 2. Write the program with fixed data (10 min)
+
+Create one name for each item of the table. Then write the calculation, one step for each line, and show the results with a simple `print`.
+
+Compare every value with your paper. Do not go on while they are different.
+
+### 3. Ask for the data (8 min)
+
+Exchange the fixed data for questions with `input`. Decide, for each one, whether you need `int` or `float`. Why is the number of people different from the others?
+
+Run the program and type the same data. The results must be the same as in step 2.
+
+### 4. Take care of the presentation (10 min)
+
+Show the results in two aligned columns, with two decimal places for the money and one for the liters. Your output should look like this:
+
+```{.text .output}
+ROAD TRIP
+----------------------------
+Distance (km)          640.0
+Fuel (liters)           51.2
+Fuel (R$)             317.44
+Tolls (R$)             48.40
+Total (R$)            365.84
+----------------------------
+Each person (R$)       91.46
+```
+
+### 5. Test other trips (9 min)
+
+Before you run each case, write what you expect:
+
+- a trip with only 1 person: what must be equal to what?
+- a trip without tolls;
+- a trip of 0 km;
+- 0 people: what happens, and why?
+
+## Before you finish
+
+- The intermediate values were calculated on paper before the code.
+- The names say what the values mean, with their units.
+- Each question converts the answer to the right type.
+- The numbers are rounded only in the output.
+- You know what the program does with 0 people, even if it does not solve the problem yet.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+<!-- check: input=320|12.5|6.20|48.40|4 -->
+```python
+# Data
+distance_km = float(input("Distance, one way (km): "))
+km_per_liter = float(input("Consumption (km per liter): "))
+fuel_price = float(input("Price of the fuel (R$ per liter): "))
+tolls = float(input("Tolls, both ways (R$): "))
+people = int(input("Number of people: "))
+
+# Calculation
+total_km = distance_km * 2
+liters = total_km / km_per_liter
+fuel_cost = liters * fuel_price
+total_cost = fuel_cost + tolls
+cost_per_person = total_cost / people
+
+# Output
+print()
+print("ROAD TRIP")
+print("-" * 28)
+print(f"{'Distance (km)':<18}{total_km:>10.1f}")
+print(f"{'Fuel (liters)':<18}{liters:>10.1f}")
+print(f"{'Fuel (R$)':<18}{fuel_cost:>10.2f}")
+print(f"{'Tolls (R$)':<18}{tolls:>10.2f}")
+print(f"{'Total (R$)':<18}{total_cost:>10.2f}")
+print("-" * 28)
+print(f"{'Each person (R$)':<18}{cost_per_person:>10.2f}")
+```
+
+```{.text .output}
+Distance, one way (km): 320
+Consumption (km per liter): 12.5
+Price of the fuel (R$ per liter): 6.20
+Tolls, both ways (R$): 48.40
+Number of people: 4
+
+ROAD TRIP
+----------------------------
+Distance (km)          640.0
+Fuel (liters)           51.2
+Fuel (R$)             317.44
+Tolls (R$)             48.40
+Total (R$)            365.84
+----------------------------
+Each person (R$)       91.46
+```
+
+**About the tests.** With one person, the part of each person is equal to the total. Without tolls, the total is equal to the fuel. With 0 km, only the tolls remain. With 0 people, the program stops with a `ZeroDivisionError`. In Module 2, you will learn how to refuse this value and explain the problem to the user.
+
+**About the names.** Yours may be different. Compare the steps, and not the words. If you forgot the return, the total was R$ 207.12, and the values on paper should have shown it.
+:::
+
+## If you want to go further
+
+The tank of the car takes 45 liters, and the trip begins with a full tank. Using only the operators of this module, how many full tanks does the trip use, and how many liters go beyond the last full tank?
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+```python
+liters = 51.2
+tank = 45
+print(int(liters // tank), "full tank")
+print(f"{liters % tank:.1f} liters more")
+```
+
+```{.text .output}
+1 full tank
+6.2 liters more
+```
+:::
+
+[Module 1](../modules/module-01/index.qmd) · [Short problems](module-01-problems.qmd) · [Quiz](module-01-quiz.qmd)

@@ -1,0 +1,420 @@
+---
+title: "1.2 Numbers, Text and Types"
+subtitle: "Chapter 1 · Values, Names and Expressions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+A truck arrives at Serra Coffee with 1000 kg. In the last section, we learned to calculate the bags:
+
+```python
+print(1000 / 60)
+```
+
+```{.text .output}
+16.666666666666668
+```
+
+The answer is correct, and it does not help the person who has to fill the bags. Nobody ties up 0.666666666666668 of a bag. The person wants to know two things: how many **full** bags there are, and how many kilograms are **left**.
+
+Python can answer both questions, but we need to choose the right operation. For that, we need to know what kinds of value exist and what we can do with each of them.
+
+## 1. Concept
+
+### Every value has a type
+
+A **value** is a piece of data, such as `750`, `12.5` or `"Helena"`. Each value has a **type**, which decides what we can do with it. In this chapter, we use three:
+
+| Type | Name in Python | Examples | Used for |
+|---|:-:|---|---|
+| Integer | `int` | `750`, `0`, `-3` | Counting: bags, trucks, days |
+| Floating point | `float` | `12.5`, `0.08`, `16.0` | Measuring: weights, prices, averages |
+| Text, or string | `str` | `"Helena"`, `"750"`, `""` | Names, codes, messages |
+
+: {tbl-colwidths="[24,18,28,30]"}
+
+The function `type` tells us the type of a value:
+
+```python
+print(type(750))
+print(type(750.0))
+print(type("750"))
+```
+
+```{.text .output}
+<class 'int'>
+<class 'float'>
+<class 'str'>
+```
+
+These three values look alike to us. For Python, they are different things. The first two are numbers, and the third is a text with three characters.
+
+In numbers, the decimal separator is a **point**, and never a comma. For large numbers, you may use `_` to separate the thousands. Python ignores it:
+
+```python
+print(1_000_000)
+```
+
+```{.text .output}
+1000000
+```
+
+### Arithmetic
+
+An **expression** is a combination of values and operators that produces a new value. These are the arithmetic operators:
+
+| Operator | Operation | Example | Result |
+|:-:|---|:-:|:-:|
+| `+` | Addition | `7 + 2` | `9` |
+| `-` | Subtraction | `7 - 2` | `5` |
+| `*` | Multiplication | `7 * 2` | `14` |
+| `/` | Division | `7 / 2` | `3.5` |
+| `//` | Integer division | `7 // 2` | `3` |
+| `%` | Remainder | `7 % 2` | `1` |
+| `**` | Power | `7 ** 2` | `49` |
+
+: {tbl-colwidths="[18,34,24,24]"}
+
+Two of them answer the question of the truck:
+
+```python
+print(1000 // 60)
+print(1000 % 60)
+```
+
+```{.text .output}
+16
+40
+```
+
+There are 16 full bags, and 40 kg are left. @fig-bags shows the relationship between the two operators.
+
+![Integer division counts the groups, and the remainder is what does not complete a group](figures/1-2-bags.svg){#fig-bags fig-alt="A bar of 1000 kilograms divided into 16 bags of 60 kilograms, which add up to 960, followed by a remainder of 40 kilograms."}
+
+`//` and `%` always go together. If you multiply the full bags by 60 and add the remainder, you return to the initial weight: 16 × 60 + 40 = 1000.
+
+### The type of the result
+
+The operator and the types decide the type of the result:
+
+- `/` always gives a `float`, even when the division is exact: `600 / 60` is `10.0`.
+- With the other operators, two integers give an integer.
+- If one of the two numbers is a `float`, the result is a `float`.
+
+```python
+print(10 * 2)
+print(10 * 2.0)
+print(1000.0 // 60)
+```
+
+```{.text .output}
+20
+20.0
+16.0
+```
+
+### The order of the operations
+
+Python follows the order that you learned in mathematics: first `**`, then `*`, `/`, `//` and `%`, and finally `+` and `-`. Operators of the same level are calculated from left to right. **Parentheses come before everything.**
+
+```python
+print(100 + 50 * 2)
+print((100 + 50) * 2)
+```
+
+```{.text .output}
+200
+300
+```
+
+When you have a doubt, use parentheses. They cost nothing, and the next reader will have no doubt.
+
+### Operations with text
+
+Two operators also work with strings. `+` joins them, and `*` repeats a string:
+
+```python
+print("Serra" + "Coffee")
+print("Serra" + " " + "Coffee")
+print("=" * 12)
+```
+
+```{.text .output}
+SerraCoffee
+Serra Coffee
+============
+```
+
+`+` does not add any space. If you want one, you must write it.
+
+Mixing the two worlds does not work:
+
+<!-- check: error -->
+```python
+print("Bags: " + 16)
+```
+
+```{.text .output}
+TypeError: can only concatenate str (not "int") to str
+```
+
+A `TypeError` says that the operation does not exist for these types. Should `"1" + 2` be `3` or `"12"`? Python prefers not to guess. It asks you to decide, and [Section 1.4](1-4-input-and-output.qmd) shows how.
+
+### Floats are approximations
+
+Try this:
+
+```python
+print(0.1 + 0.2)
+```
+
+```{.text .output}
+0.30000000000000004
+```
+
+This is not a defect of Python. The computer stores a `float` in binary, with a limited number of digits. In binary, 0.1 has infinite digits, just as 1/3 has in decimal. The computer keeps the closest value that fits, and sometimes the difference appears in the last digit.
+
+For weights and averages, this is harmless. To show the result with fewer digits, use `round`, which receives the number and how many decimal places you want:
+
+```python
+print(round(1000 / 60, 2))
+print(round(1000 / 60))
+```
+
+```{.text .output}
+16.67
+17
+```
+
+Be careful: 17 is the closest integer, but the truck does not fill 17 bags. **Rounding and counting full bags are different questions.**
+
+::: {.callout-note}
+## Round halves
+When a number is exactly in the middle, `round` chooses the even neighbor: `round(2.5)` is `2`, and `round(3.5)` is `4`. This avoids always pushing the halves in the same direction. For money, Python also has the type `Decimal`, with exact decimals. We do not need it yet.
+:::
+
+## 2. Visualization
+
+To evaluate an expression, Python replaces one operation at a time by its result, until only one value is left. Follow this one:
+
+```python
+print(1000 - 1000 // 60 * 60)
+```
+
+```{.text .output}
+40
+```
+
+| Step | Expression | What is calculated |
+|:-:|---|---|
+| 1 | `1000 - 1000 // 60 * 60` | `1000 // 60`: same level as `*`, and it comes first from the left |
+| 2 | `1000 - 16 * 60` | `16 * 60`: before the subtraction |
+| 3 | `1000 - 960` | `1000 - 960` |
+| 4 | `40` | Finished |
+
+: {tbl-colwidths="[10,42,48]"}
+
+The result is the remainder. This is another way to write `1000 % 60`.
+
+In mathematics, "divide by 60 and multiply by 60" changes nothing. Here it does, because `//` discards the part that does not complete a bag. The information was lost in step 1, and the multiplication does not bring it back.
+
+## 3. Prediction
+
+Write down the output of each program. Pay attention to the types: `8` and `8.0` are different answers. For an error, write its type.
+
+#### Program A
+
+<!-- check: prints=4\n4.0\n2 -->
+```python
+print(8 // 2)
+print(8 / 2)
+print(17 % 5)
+```
+
+#### Program B
+
+<!-- check: prints=14\n20\n16 -->
+```python
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(2 * 2 ** 3)
+```
+
+#### Program C
+
+<!-- check: prints=66\n12\n1212 -->
+```python
+print("6" + "6")
+print(6 + 6)
+print("12" * 2)
+```
+
+#### Program D
+
+<!-- check: prints=0\n45\n0.75 -->
+```python
+print(45 // 60)
+print(45 % 60)
+print(45 / 60)
+```
+
+#### Program E
+
+<!-- check: error prints=Lot 7\nTypeError: unsupported operand type(s) for -: 'str' and 'int' -->
+```python
+print("Lot " + "7")
+print("7" - 1)
+```
+
+## 4. Implementation
+
+### Full bags and the remainder
+
+Now we can improve the delivery note. For a truck with 1000 kg:
+
+```python
+print("Weight:", 1000, "kg")
+print("Full bags:", 1000 // 60)
+print("Left over:", 1000 % 60, "kg")
+```
+
+```{.text .output}
+Weight: 1000 kg
+Full bags: 16
+Left over: 40 kg
+```
+
+### The value of the delivery
+
+The buyer pays by weight, including the kilograms that did not fill a bag. Suppose that one bag costs R$ 1,850.00:
+
+```python
+print("Value:", 1000 / 60 * 1850)
+print("Value:", round(1000 / 60 * 1850, 2))
+```
+
+```{.text .output}
+Value: 30833.333333333336
+Value: 30833.33
+```
+
+Here we need `/`, and not `//`. If we used the full bags, the producer would lose the value of 40 kg:
+
+```python
+print("Paying only full bags:", 1000 // 60 * 1850)
+print("Difference:", round(1000 / 60 * 1850 - 1000 // 60 * 1850, 2))
+```
+
+```{.text .output}
+Paying only full bags: 29600
+Difference: 1233.33
+```
+
+Both programs run without errors. Only the person who understands the problem knows that one of them takes R$ 1,233.33 from a producer.
+
+### The same idea in other places
+
+Integer division and remainder appear whenever something is divided into groups. For example, to convert 200 minutes into hours and minutes:
+
+```python
+print(200 // 60, "h", 200 % 60, "min")
+```
+
+```{.text .output}
+3 h 20 min
+```
+
+They also separate the digits of a number. The remainder of a division by 10 is the last digit, and the integer division by 10 removes it:
+
+```python
+print(1847 % 10)
+print(1847 // 10)
+```
+
+```{.text .output}
+7
+184
+```
+
+## 5. Tests
+
+### Values at the limits
+
+For `//` and `%`, the interesting cases are near a full bag. This is where a mistake would appear:
+
+```python
+print(59 // 60, 59 % 60)
+print(60 // 60, 60 % 60)
+print(61 // 60, 61 % 60)
+print(0 // 60, 0 % 60)
+```
+
+```{.text .output}
+0 59
+1 0
+1 1
+0 0
+```
+
+With 59 kg there is no full bag, with 60 there is exactly one, and with 61 there is one with 1 kg left. An empty truck gives zero and zero. The four results agree with what we expect from the scale.
+
+There is also a test for any weight: the full bags and the remainder must rebuild it.
+
+```python
+print(1000 // 60 * 60 + 1000 % 60)
+```
+
+```{.text .output}
+1000
+```
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `4`, `4.0` and `2`. The second one is a `float`, because `/` always gives a `float`. In the third, 17 is 3 × 5 + 2.
+
+**Program B:** `14`, `20` and `16`. In the last one, the power comes first: 2 × 8.
+
+**Program C:** `66`, `12` and `1212`. Between quotation marks, `6` is a text, and `+` joins the two.
+
+**Program D:** `0`, `45` and `0.75`. There is no group of 60 in 45, so everything is left over.
+
+**Program E:** `Lot 7`, and then a `TypeError`. The first line joins two texts. The second tries to subtract an integer from a text, and this operation does not exist.
+:::
+
+## 6. Practice and summary
+
+1. A lot has 5000 kg, and a truck carries 1200 kg. How many trips with a **full** truck are necessary, and how much coffee goes in the last trip? Write the two expressions.
+2. Without running, say the type of the result: `10 / 5`, `10 // 5`, `10 // 5.0`, `"10" * 5`.
+3. Somebody wants the average of 80 and 90 and writes `80 + 90 / 2`. What does Python calculate? Correct the expression.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+print(5000 // 1200)
+print(5000 % 1200)
+```
+
+```{.text .output}
+4
+200
+```
+
+Four full trips, and 200 kg in the last one. In total, there are five trips.
+
+**2.** `float`, `int`, `float` and `str`.
+
+**3.** The division comes first, so the result is 80 + 45.0 = `125.0`. The average is `(80 + 90) / 2`, which is `85.0`. An average greater than both numbers is impossible, and this is a quick way to notice the error.
+:::
+
+::: {.callout-important}
+## Summary
+- Every value has a type. `750`, `750.0` and `"750"` are three different values.
+- `/` gives the exact quotient, `//` counts complete groups, and `%` gives what is left.
+- Parentheses come first, then powers, then multiplications and divisions, then additions and subtractions.
+- `+` joins texts, but it does not mix a text with a number.
+- Floats are approximations. Round only to show a result.
+:::

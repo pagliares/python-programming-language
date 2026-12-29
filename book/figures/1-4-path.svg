@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="768" height="160" rx="8" fill="#fbfdfd"/>
+<rect x="24" y="60" width="150" height="56" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="99.0" y="94" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">"750"</text>
+<text x="99" y="42" text-anchor="middle" fill="#0f2b33" font-size="16">input</text>
+<text x="99" y="140" text-anchor="middle" fill="#45636a" font-size="14">text</text>
+<path d="M174 88H212" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="214" y="60" width="150" height="56" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="289.0" y="94" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">750.0</text>
+<text x="289" y="42" text-anchor="middle" fill="#0f2b33" font-size="16">float( )</text>
+<text x="289" y="140" text-anchor="middle" fill="#45636a" font-size="14">number</text>
+<path d="M364 88H402" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="404" y="60" width="150" height="56" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="479.0" y="94" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">12.5</text>
+<text x="479" y="42" text-anchor="middle" fill="#0f2b33" font-size="16">/ 60</text>
+<text x="479" y="140" text-anchor="middle" fill="#45636a" font-size="14">number</text>
+<path d="M554 88H592" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="594" y="60" width="150" height="56" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="669.0" y="94" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">"12.5 bags"</text>
+<text x="669" y="42" text-anchor="middle" fill="#0f2b33" font-size="16">f-string</text>
+<text x="669" y="140" text-anchor="middle" fill="#45636a" font-size="14">text</text>
+
+</svg>

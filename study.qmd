@@ -1,0 +1,40 @@
+---
+title: "Weekly study"
+---
+
+Each module takes **about 4 hours**. You can study it in one week, or spread it over more days. Short sessions on several days work better than one long session.
+
+## The cycle of a module
+
+Every module follows the same five steps, in this order:
+
+| Step | What you do | Time |
+|:-:|---|:-:|
+| 1 | **Read** the book, one section at a time. Before you run a program, write down what you think it will print | 1h20 |
+| 2 | **Run** the notebook and compare the results with your predictions | 40 min |
+| 3 | **Solve** the short problems. The notebook checks your answers | 1h00 |
+| 4 | **Build** the guided exercise | 45 min |
+| 5 | **Review** with the quiz | 15 min |
+| | **Total** | **4h00** |
+
+: {tbl-colwidths="[10,72,18]"}
+
+The times are estimates. The slides summarize each lesson, and they are useful for a review some days later.
+
+## Studying alone
+
+- **Write your prediction before you run the code.** A wrong prediction shows you exactly what to study. A program that you only watched teaches much less.
+- **Type the code.** Copying hides the details that you still do not know.
+- **Try for 15 minutes before you open a solution.** Then close the solution and write the program again without it.
+- **Change the examples.** Ask "what if?" and run the answer.
+- **Keep a list of your errors.** Note the message and the cause. You will meet the same ones again.
+
+## About AI assistants
+
+An assistant can solve all the exercises of the first modules, and that is the problem: the answer arrives, but the skill does not. Until Module 8, write the code yourself. You may ask an assistant to explain an error message or a concept, after you have tried.
+
+From Module 9 on, assistants are part of the work. Accept only what you can explain and test.
+
+## Videos
+
+Video lessons will be recorded in the future and will be free. When a video exists, its link will appear in the table of lessons of the module. The book and the notebook already cover each lesson in full, so you do not need to wait.

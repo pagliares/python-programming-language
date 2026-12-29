@@ -1,0 +1,39 @@
+---
+title: "Project"
+---
+
+Each part of the course has one project. You choose the subject, and the program grows with what you learn. Building one program for several weeks teaches something that small exercises cannot: how to change code that already works.
+
+## Part I: a command-line application
+
+A program that keeps records of something you know, such as books, expenses, plants or training sessions. It reads and saves files, handles invalid data, and has tests.
+
+## Part II: an application with data
+
+Choose one path: an analysis of a public data set, or a web application with a database. You may continue the program of Part I.
+
+## Milestones
+
+| Milestone | Part I | Part II |
+|---|---|---|
+| 1 | Module 5: subject chosen, first functions working | Module 20: data source chosen, data collected |
+| 2 | Module 8: records in collections, with a summary report | Module 23: data clean, first charts |
+| 3 | Module 12: files, tests and first classes, in a repository | Module 27: complete analysis, or web application with users |
+| 4 | Module 15: version 1.0, with instructions for use | Module 30: version 2.0, published |
+
+: {tbl-colwidths="[16,42,42]"}
+
+A detailed statement will be published with the module of each first milestone.
+
+## Do not use Serra Coffee
+
+The book develops the cooperative step by step. If your project has the same subject, you will copy decisions instead of making them.
+
+## Reviewing your own work
+
+At each milestone, answer these questions before you go on:
+
+1. Can another person run the program with only your instructions?
+2. What happens with an empty file, a negative number, or a name with accents?
+3. Which part would be the most difficult to change? Why?
+4. Is there a line that you cannot explain?

@@ -1,0 +1,22 @@
+---
+title: "References"
+---
+
+The course does not adopt a textbook. The main material is the [course book](book/index.qmd). The sources below complement it, and all of them are free to read online.
+
+## Python documentation
+
+- PYTHON SOFTWARE FOUNDATION. *The Python Tutorial*. <https://docs.python.org/3/tutorial/>
+- PYTHON SOFTWARE FOUNDATION. *The Python Standard Library*. <https://docs.python.org/3/library/>
+- PYTHON SOFTWARE FOUNDATION. *The Python Language Reference*. <https://docs.python.org/3/reference/>
+- VAN ROSSUM, Guido; WARSAW, Barry; COGHLAN, Alyssa. *PEP 8: Style Guide for Python Code*. <https://peps.python.org/pep-0008/>
+
+## Books
+
+- DOWNEY, Allen B. *Think Python: How to Think Like a Computer Scientist*. 3rd ed. O'Reilly Media, 2024. <https://allendowney.github.io/ThinkPython/>
+- MCKINNEY, Wes. *Python for Data Analysis*. 3rd ed. O'Reilly Media, 2022. <https://wesmckinney.com/book/>
+
+## Tools
+
+- *Python Tutor*, which draws the memory of a program step by step. <https://pythontutor.com/>
+- *Google Colab*, which runs notebooks in the browser. <https://colab.research.google.com/>

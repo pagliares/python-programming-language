@@ -1,0 +1,28 @@
+---
+title: "Setup"
+---
+
+## Modules 1 to 8: only a browser
+
+You do not need to install anything. The notebooks run in [Google Colab](https://colab.research.google.com/), which is free and needs a Google account.
+
+1. Open the page of the module and select **Open in Colab**.
+2. Colab warns that the notebook was not authored by Google. Select **Run anyway**.
+3. Click a cell and press **Shift+Enter** to run it.
+4. To keep your changes, select **File → Save a copy in Drive**.
+
+::: {.callout-tip}
+## If a notebook behaves strangely
+A notebook remembers everything that you ran, in the order you ran it. When the results do not make sense, select **Runtime → Restart session and run all**.
+:::
+
+## From Module 9: your own computer
+
+From Module 9, you will work with projects of several files, an editor, and Git. The module will explain the installation. If you prefer to begin now:
+
+1. Install [Python](https://www.python.org/downloads/), version 3.12 or newer.
+2. Install an editor, such as [Visual Studio Code](https://code.visualstudio.com/), with its Python extension.
+3. Create a file `hello.py` with the line `print("Hello, Serra!")`.
+4. In the terminal, in the folder of the file, run `python hello.py`. On macOS and Linux, the command may be `python3 hello.py`.
+
+The course [Configurando Ambientes de Desenvolvimento](https://pagliares.github.io/configurando-ambientes-de-desenvolvimento-python/), in Portuguese, compares many ways to prepare a computer for Python.

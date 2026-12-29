@@ -1,0 +1,25 @@
+---
+title: "Module 30 · Project Conclusion"
+subtitle: "Part II · Applied Python · Unit VIII · Delivery"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 30.1 | Maintaining code written by others |
+| 30.2 | Licenses and personal data |
+| 30.3 | Finishing the project |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **Version 2.0 and a retrospective**.
+
+## Project
+
+This module closes [Milestone 4](../../project/index.qmd#milestones) of the project.

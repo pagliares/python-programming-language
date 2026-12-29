@@ -1,0 +1,343 @@
+---
+title: "1.1 How Python Runs a Program"
+subtitle: "Chapter 1 · Values, Names and Expressions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+In the harvest, trucks arrive all day at **Serra Coffee**, a small cooperative in the south of Minas Gerais. The scale shows the weight in kilograms. The coffee market, however, counts in bags of 60 kg. For each truck, somebody has to answer the same question: how many bags are these?
+
+For one truck, a calculator is enough. For forty trucks a day, during three months, the calculator becomes slow and somebody will press the wrong key. We want to explain the calculation once and let the computer repeat it. This explanation is a **program**.
+
+In this section, you will write your first programs. You will also learn what Python does with them, and what it does when something is wrong.
+
+## 1. Concept
+
+### A program is a list of instructions
+
+Here is a complete program with two instructions:
+
+```python
+print("Serra Coffee")
+print(750 / 60)
+```
+
+```{.text .output}
+Serra Coffee
+12.5
+```
+
+The first box is the **code**, which you write. The second is the **output**, which appears on the screen when the program runs. In this book, the output always comes right below the code.
+
+The program that reads your code and executes it is called the **Python interpreter**. It follows a simple rule: **one instruction at a time, from top to bottom**. If you exchange the two lines, the output changes order too.
+
+### Anatomy of an instruction
+
+`print` is a **function**: an action that has a name. To use it, we write the name and then parentheses. What goes inside the parentheses is called the **argument**. We say that we *call* `print`.
+
+Compare the two arguments:
+
+- `"Serra Coffee"` is between quotation marks. It is a text, and Python shows it exactly as it is, without the marks.
+- `750 / 60` has no quotation marks. It is a calculation, and Python shows its result.
+
+The marks make all the difference:
+
+```python
+print("750 / 60")
+print(750 / 60)
+```
+
+```{.text .output}
+750 / 60
+12.5
+```
+
+`print` accepts more than one argument, separated by commas. It puts a space between them:
+
+```python
+print("Bags:", 750 / 60)
+```
+
+```{.text .output}
+Bags: 12.5
+```
+
+### Comments
+
+Everything after the symbol `#` is a **comment**. Python ignores it. It is there for the people who read the code:
+
+```python
+# One bag of coffee has 60 kg.
+print("Bags:", 750 / 60)  # weight of the first truck
+```
+
+```{.text .output}
+Bags: 12.5
+```
+
+A good comment explains what the code cannot say by itself. The comment above tells us what the 60 means. A comment such as `# prints the bags` would only repeat the line.
+
+### Two moments, two kinds of error
+
+Before it executes the first instruction, Python reads the whole program and checks whether it is well written. Only then does it start to run. @fig-run shows the two moments.
+
+![What Python does with a program](figures/1-1-run.svg){#fig-run fig-alt="A program first goes through a check of its writing. If the check fails, there is a syntax error and nothing runs. If it passes, the instructions run one by one, and a problem in one of them stops the program at that point, with an error."}
+
+This explains why errors behave in two different ways.
+
+**A syntax error** is an error of writing, like a sentence without its final parenthesis. Python finds it in the check, and **no line is executed**:
+
+<!-- check: error -->
+```python
+print("Serra Coffee")
+print("Bags:", 750 / 60
+```
+
+```{.text .output}
+SyntaxError: '(' was never closed
+```
+
+The first line was correct, but it did not run either.
+
+**A runtime error** appears during the execution. The program is well written, but one instruction asks for something impossible. The lines before it have already run:
+
+<!-- check: error -->
+```python
+print("Serra Coffee")
+print("Bags:", 750 / 0)
+print("End")
+```
+
+```{.text .output}
+Serra Coffee
+ZeroDivisionError: division by zero
+```
+
+`Serra Coffee` appeared, the division failed, and `End` never ran.
+
+::: {.callout-tip}
+## Read the last line first
+A real error message is longer than the ones in this book, which show only its last line. The last line gives the type of the error and an explanation. The lines above it say where the error happened. Errors are not a sign that you are bad at this. Professional programmers read these messages every day.
+:::
+
+## 2. Visualization
+
+To follow a program, we can make a table with one row for each instruction. This is called **tracing** the program. Take this one:
+
+```python
+print("Truck 1")
+print(750 / 60)
+# print("Truck 2")
+print("Truck 3", 900 / 60)
+```
+
+```{.text .output}
+Truck 1
+12.5
+Truck 3 15.0
+```
+
+| Line | What Python does | What appears on the screen |
+|:-:|---|---|
+| 1 | Shows the text | `Truck 1` |
+| 2 | Calculates 750 / 60, and shows the result | `12.5` |
+| 3 | Nothing: it is a comment | |
+| 4 | Calculates 900 / 60, and shows the text and the result | `Truck 3 15.0` |
+
+: {tbl-colwidths="[10,54,36]"}
+
+Notice line 2. Python first **calculates** the argument and then calls `print` with the result. The function never sees the division. It receives only 12.5.
+
+Notice also the `15.0`. The result of a division with `/` always has a decimal part, even when it is exact. The next section explains why.
+
+## 3. Prediction
+
+Write down what each program shows on the screen. If you expect an error, write what appears before it. **Do not run anything yet.** The answers are in step 5.
+
+#### Program A
+
+<!-- check: prints=3\n2 + 2\nend -->
+```python
+print(1 + 2)
+print("2 + 2")
+print("end")
+```
+
+#### Program B
+
+<!-- check: prints=Weight: 600 kg\nBags: 10.0 -->
+```python
+print("Weight:", 600, "kg")
+# print("Weight:", 900, "kg")
+print("Bags:", 600 / 60)
+```
+
+#### Program C
+
+<!-- check: error prints=start\nNameError: name 'finish' is not defined -->
+```python
+print("start")
+print(finish)
+print("end")
+```
+
+#### Program D
+
+<!-- check: error prints=SyntaxError: unterminated string literal (detected at line 3) -->
+```python
+print("start")
+print("middle")
+print("end)
+```
+
+## 4. Implementation
+
+### Where to write the code
+
+There are two common places to write Python:
+
+- **A notebook**, such as Google Colab. The code is divided into **cells**, and you run one cell at a time. This is what we use until Module 8.
+- **A file** with the extension `.py`. Python runs the whole file at once. We will begin to use files in Module 9.
+
+A notebook has a comfortable detail that may confuse you. If the last line of a cell is a calculation, the notebook shows the result, even without `print`. In a file, nothing would appear. For this reason, the programs in this book always use `print`.
+
+### The first program of the cooperative
+
+Serra Coffee wants a note for each truck. We build it in small steps, and we run the program at every step. First, only the title:
+
+```python
+print("SERRA COFFEE")
+print("Delivery note")
+```
+
+```{.text .output}
+SERRA COFFEE
+Delivery note
+```
+
+It works, so we add the information of one truck. An empty `print()` leaves a blank line, and `"-" * 20` repeats the character twenty times:
+
+```python
+# Delivery note: the weight is in kilograms, and one bag has 60 kg.
+print("SERRA COFFEE")
+print("Delivery note")
+print("-" * 20)
+print("Producer: Helena Prado")
+print("Weight:", 750, "kg")
+print("Bags:", 750 / 60)
+print()
+print("Thank you!")
+```
+
+```{.text .output}
+SERRA COFFEE
+Delivery note
+--------------------
+Producer: Helena Prado
+Weight: 750 kg
+Bags: 12.5
+
+Thank you!
+```
+
+This program has a weakness. The weight 750 appears twice. For the next truck, we must change two places, and it is easy to forget one of them. [Section 1.3](1-3-names-and-assignment.qmd) solves this problem.
+
+Working in small steps is not only for beginners. If you write ten lines and there is an error, you have ten suspects. If you write one line, you have one.
+
+## 5. Tests
+
+### Is the result correct?
+
+A program that runs without errors can still be wrong. Imagine that somebody types this:
+
+```python
+print("Bags:", 60 / 750)
+```
+
+```{.text .output}
+Bags: 0.08
+```
+
+Python does not complain. It does not know what a bag is. The person who wrote the program must check the result, and the easiest way is to use **cases whose answer you already know**:
+
+| Weight | Expected | Why |
+|:-:|:-:|---|
+| 60 kg | 1.0 | One full bag |
+| 600 kg | 10.0 | Easy to calculate in your head |
+| 30 kg | 0.5 | Half a bag |
+
+: {tbl-colwidths="[22,22,56]"}
+
+```python
+print(60 / 60)
+print(600 / 60)
+print(30 / 60)
+```
+
+```{.text .output}
+1.0
+10.0
+0.5
+```
+
+The three are correct, so we trust the calculation for 750. The wrong version would fail in the second case.
+
+### Check your predictions
+
+Now run the four programs in the notebook, compare, and only then open the answers.
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A** shows `3`, `2 + 2` and `end`. The second line has quotation marks, so nothing is calculated.
+
+**Program B** shows `Weight: 600 kg` and `Bags: 10.0`. The line in the middle is a comment.
+
+**Program C** shows `start` and stops with a `NameError`. Without quotation marks, Python understands `finish` as a name, and nobody has defined it. It is a runtime error, so the first line had already run.
+
+**Program D** shows only a `SyntaxError`. The text of the last line was never closed. Python found this before the execution, and not even `start` appears.
+:::
+
+If you missed C or D, read again the part about the two kinds of error. The difference between them will save you a lot of time.
+
+## 6. Practice and summary
+
+1. Write a program that shows your name in one line and, in the next, the number of minutes in a week. Let Python do the calculation.
+2. This program has two errors. Find both without running it. Which one does Python report first, and why?
+
+    <!-- check: error prints=SyntaxError: '(' was never closed -->
+
+    ```python
+    print("Bags:", 900 / 0)
+    print("Thank you!"
+    ```
+
+3. A colleague says: "My program showed the first three lines and then an error, so the error is a syntax error in line 4". What is wrong with this conclusion?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** One possible solution:
+
+```python
+print("Helena Prado")
+print("Minutes in a week:", 7 * 24 * 60)
+```
+
+```{.text .output}
+Helena Prado
+Minutes in a week: 10080
+```
+
+**2.** The first line divides by zero, and the second does not close the parenthesis. Python reports the second one first, because the syntax is checked before anything runs. The division by zero appears only after you correct the parenthesis.
+
+**3.** If three lines were shown, the program was running, so its syntax had already been accepted. This is a runtime error.
+:::
+
+The [short problems](../exercises/module-01-problems.qmd) of the module continue this practice.
+
+::: {.callout-important}
+## Summary
+- A program is a list of instructions. Python executes them one at a time, from top to bottom.
+- Text goes between quotation marks. Without the marks, Python calculates.
+- A syntax error is found before the execution, and nothing runs. A runtime error stops the program in the middle.
+- Python does not know whether a result makes sense. Test with cases whose answer you know.
+:::

@@ -1,0 +1,22 @@
+---
+title: "Module 21 · pandas: Tables"
+subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 21.1 | Series and DataFrames |
+| 21.2 | Selecting and filtering |
+| 21.3 | Missing values and types |
+| 21.4 | Cleaning |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **clean several harvests of records**.

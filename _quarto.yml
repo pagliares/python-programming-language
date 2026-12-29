@@ -1,0 +1,83 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "book/"
+    - "modules/**/*.qmd"
+    - "exercises/"
+    - "project/"
+    - "!README.md"
+  resources:
+    - simulators/
+
+lang: en
+
+# Keeps the comments used by scripts/check_code.py out of the published pages.
+filters:
+  - resources/drop-comments.lua
+
+website:
+  title: "Python Programming Language"
+  description: "Course website · Python Programming Language · UNIFAL-MG"
+  site-url: "https://pagliares.github.io/python-programming-language/"
+  repo-url: "https://github.com/pagliares/python-programming-language"
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    # Short title: the full name does not fit beside the menu on laptop screens.
+    title: "Python"
+    background: "#0f2b33"
+    foreground: "#eef6f6"
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Book"
+        href: book/index.qmd
+      - text: "Schedule"
+        href: schedule.qmd
+      - text: "Weekly study"
+        href: study.qmd
+      - text: "Exercises"
+        href: exercises/index.qmd
+      - text: "Assessment"
+        href: assessment.qmd
+      - text: "Project"
+        href: project/index.qmd
+      - text: "References"
+        href: references.qmd
+      - text: "Instructor"
+        href: https://pagliares.github.io/
+    right:
+      - text: "Setup"
+        href: setup.qmd
+      - icon: github
+        href: "https://github.com/pagliares/python-programming-language"
+  sidebar:
+    # Book menu: shown only on pages inside book/.
+    # The book PDF (scripts/book_pdf.py) follows the order of this menu.
+    - id: book
+      title: "Book"
+      style: docked
+      collapse-level: 2
+      contents:
+        - text: "About the book"
+          href: book/index.qmd
+        - section: "Chapter 1 · Values, Names and Expressions"
+          contents:
+            - book/1-1-running-a-program.qmd
+            - book/1-2-numbers-text-types.qmd
+            - book/1-3-names-and-assignment.qmd
+            - book/1-4-input-and-output.qmd
+  page-footer:
+    center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(242,193,78,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[Python Programming Language]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: [cosmo, resources/dark-theme.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-title: "On this page"
+    css: resources/site.css

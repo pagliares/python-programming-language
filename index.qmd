@@ -1,0 +1,86 @@
+---
+title: "Python Programming Language"
+subtitle: "[A complete course, from the first program to a deployed application]{.cover-course} [Universidade Federal de Alfenas · [UNIFAL-MG]{.nowrap}]{.cover-institution} [Prof. Rodrigo Martins Pagliares]{.cover-author}"
+toc: false
+title-block-banner: resources/cover/cover-hills.svg
+title-block-banner-color: "#ffffff"
+---
+
+Welcome to the course website. Here you will find the book, the notebooks, the slides, the exercises with solutions, and the project.
+
+::: {.book-callout}
+The **course book** teaches every lesson in full. Its sections are published here as they are written, and there is also a PDF version.
+
+[Open the book](book/index.qmd){.btn .btn-success}
+:::
+
+## About the course
+
+This course teaches Python from zero. You need no experience with programming. It has two parts, and each one stands on its own:
+
+- **Part I, Python Foundations,** teaches you to write, test and organize programs.
+- **Part II, Applied Python,** uses the language to collect data, analyze it, and build web applications.
+
+One example grows through all the modules. **Serra Coffee** is a fictional cooperative in the south of Minas Gerais, Brazil, that receives, grades and sells coffee. It begins with a few lines of arithmetic and ends as a tested web application.
+
+## General information
+
+| | |
+|---|---|
+| Instructor | Rodrigo Martins Pagliares |
+| Workload | 120 hours: two parts of 60 hours, with 15 modules of about 4 hours in each |
+| Format | Self-study, at your own pace. Free video lessons are planned for the future |
+| Audience | Anyone who wants to learn Python |
+| Prerequisites | None for Part I. Part II requires Part I or equivalent knowledge |
+| Material | The [book](book/index.qmd), with notebooks, slides and exercises |
+| Feedback | Solutions, automatic checks and a quiz in each module ([details](assessment.qmd)) |
+| Cost | Free. No paid tool is necessary |
+
+: {tbl-colwidths="[20,80]"}
+
+## Where to start
+
+1. Open the [schedule](schedule.qmd) to see the path of the course.
+2. Prepare your [environment](setup.qmd). The first modules need only a browser.
+3. Read [how to study each week](study.qmd).
+4. Begin with [Module 1](modules/module-01/index.qmd).
+
+::: {.callout-note}
+## Course under construction
+Module 1 is available. The other modules show their plan and will be published one by one.
+:::
+
+## Organization
+
+| Part | Unit | Modules |
+|---|---|:-:|
+| I. Python Foundations | I. First Programs | 1–4 |
+| | II. Functions and Data | 5–8 |
+| | III. Reliable Code | 9–11 |
+| | IV. Objects and Design | 12–15 |
+| II. Applied Python | V. Outside Data | 16–19 |
+| | VI. Data Analysis | 20–23 |
+| | VII. Web Applications | 24–27 |
+| | VIII. Delivery | 28–30 |
+
+: {tbl-colwidths="[40,42,18]"}
+
+## Learning objectives
+
+By the end of **Part I**, you will be able to:
+
+1. **Trace** a program by hand and predict its result.
+2. **Solve** problems by combining decisions, repetition and functions.
+3. **Choose** and use Python's built-in collections, and explain the effects of mutability.
+4. **Read and write** files, and handle errors deliberately.
+5. **Test, debug and version** a program.
+6. **Design** a small application with functions, modules and classes.
+
+By the end of **Part II**, you will be able to:
+
+1. **Obtain** data from files, APIs, pages and databases, legally and safely.
+2. **Clean, analyze and visualize** a data set, and state the limits of the conclusions.
+3. **Build** a web application and an API with a database, users and tests.
+4. **Identify and prevent** common security flaws.
+5. **Measure** performance and justify an optimization.
+6. **Deliver** an application with automated quality checks.

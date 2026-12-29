@@ -1,0 +1,104 @@
+---
+title: "Quiz 1"
+subtitle: "Module 1 · Values, Names and Expressions"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** A program has five lines. The third one divides by zero, and all of them are well written. What happens?
+
+a) Nothing is shown, because Python finds the error before it starts.
+b) Lines 1 and 2 run, and the program stops at line 3.
+c) Line 3 is ignored, and the others run.
+
+**2.** What does `print("4 * 5")` show?
+
+a) `20`
+b) `4 * 5`
+c) An error
+
+**3.** What is the value of `17 // 5`?
+
+a) `3`
+b) `3.4`
+c) `2`
+
+**4.** What is the value of `12 / 4`?
+
+a) `3`
+b) `3.0`
+c) `"3"`
+
+**5.** What is the value of `10 - 2 * 3 + 1`?
+
+a) `25`
+b) `3`
+c) `5`
+
+**6.** What does this program show?
+
+<!-- check: fresh prints=5 -->
+```python
+x = 5
+y = x
+x = 8
+print(y)
+```
+
+a) `5`
+b) `8`
+c) An error
+
+**7.** Which name does Python refuse?
+
+a) `total_2026`
+b) `Total`
+c) `total-value`
+
+**8.** The user types `7`. What does this program show?
+
+<!-- check: input=7 prints=Number: 7\n777 -->
+```python
+n = input("Number: ")
+print(n * 3)
+```
+
+a) `21`
+b) `777`
+c) An error
+
+**9.** Which instruction stops with a `ValueError`?
+
+a) `int("12.5")`
+b) `float("12.5")`
+c) `int(12.5)`
+
+**10.** `price` is `1234.5`. What does `print(f"{price:,.2f}")` show?
+
+a) `1234.50`
+b) `1,234.50`
+c) `1.234,50`
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | b | It is a runtime error, so the lines before it have already run | [1.1](../book/1-1-running-a-program.qmd) |
+| 2 | b | Between quotation marks, nothing is calculated | [1.1](../book/1-1-running-a-program.qmd) |
+| 3 | a | There are 3 complete groups of 5 in 17 | [1.2](../book/1-2-numbers-text-types.qmd) |
+| 4 | b | `/` always gives a `float` | [1.2](../book/1-2-numbers-text-types.qmd) |
+| 5 | c | The multiplication comes first: 10 - 6 + 1 | [1.2](../book/1-2-numbers-text-types.qmd) |
+| 6 | a | `y` received the value 5, and it does not follow the changes of `x` | [1.3](../book/1-3-names-and-assignment.qmd) |
+| 7 | c | The hyphen is a subtraction | [1.3](../book/1-3-names-and-assignment.qmd) |
+| 8 | b | `input` gives a text, and `*` repeats it | [1.4](../book/1-4-input-and-output.qmd) |
+| 9 | a | The text is not written as an integer. `int(12.5)` receives a number and discards the decimals | [1.4](../book/1-4-input-and-output.qmd) |
+| 10 | b | The comma separates the thousands, and `.2f` gives two decimal places | [1.4](../book/1-4-input-and-output.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on. This is normal in the first week.
+:::
+
+[Module 1](../modules/module-01/index.qmd) · [All exercises](index.qmd)

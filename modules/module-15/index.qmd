@@ -1,0 +1,26 @@
+---
+title: "Module 15 · Building a Complete Program"
+subtitle: "Part I · Python Foundations · Unit IV · Objects and Design"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 15.1 | From requirements to design |
+| 15.2 | Refactoring |
+| 15.3 | Code review |
+| 15.4 | Finishing the project |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **a command-line application, version 1.0**.
+
+## Project
+
+This module closes [Milestone 4](../../project/index.qmd#milestones) of the project.

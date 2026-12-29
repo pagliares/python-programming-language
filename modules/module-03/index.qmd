@@ -1,0 +1,22 @@
+---
+title: "Module 3 · Repetition"
+subtitle: "Part I · Python Foundations · Unit I · First Programs"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 3.1 | `while` and termination |
+| 3.2 | `for` and `range` |
+| 3.3 | Counters, accumulators and searches |
+| 3.4 | Nested loops |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **process a day of deliveries**.
