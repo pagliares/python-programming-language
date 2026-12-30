@@ -1,0 +1,486 @@
+---
+title: "4.3 Unicode and Encodings"
+subtitle: "Chapter 4 · Text and Debugging"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+Serra Coffee sends the names of its producers to a company that prints labels. The name of José Conceição comes back like this:
+
+```{.text .output}
+JosÃ© ConceiÃ§Ã£o
+```
+
+Nobody typed this. The simple letters are right, and each letter with an accent became **two** strange characters. You have probably seen the same thing in an email, in a spreadsheet or in the subtitles of a film.
+
+This is not a random defect. It has a precise cause, and at the end of this section you will be able to produce it, explain it and repair it.
+
+## 1. Concept
+
+### Every character has a number
+
+A computer stores only numbers. To store a text, it needs a table that gives a number to each character. The table used today is **Unicode**. It has more than 150,000 characters: the letters of almost all the languages of the world, mathematical symbols, and also emojis.
+
+The number of a character is its **code point**. The function `ord` gives the code point of a character, and `chr` does the opposite:
+
+```python
+print(ord("A"), ord("B"), ord("a"))
+print(ord("0"), ord("é"), ord("☕"))
+print(chr(65), chr(233), chr(9749))
+```
+
+```{.text .output}
+65 66 97
+48 233 9749
+A é ☕
+```
+
+In a book about Unicode, you will find the code point of `é` written as `U+00E9`. It is the same number, 233, in base 16.
+
+### The order of the characters
+
+The table explains the comparisons of [Section 2.1](2-1-comparisons-and-logic.qmd). When Python compares two texts, it compares the code points:
+
+```python
+print("Zeca" < "ana")
+print("Érica" < "Zeca")
+```
+
+```{.text .output}
+True
+False
+```
+
+All the uppercase letters come before the lowercase ones, and the letters with accents come after `z`. For a person, both answers are wrong. To ignore the difference between uppercase and lowercase, compare `a.lower()` with `b.lower()`. The accents need more work, and we will do it in step 4.
+
+The letters from `A` to `Z` have consecutive numbers, and so do the digits. This allows small calculations:
+
+```python
+for n in range(ord("A"), ord("F")):
+    print(chr(n), end=" ")
+print()
+```
+
+```{.text .output}
+A B C D E 
+```
+
+### Characters that we cannot type
+
+Some characters have no drawing, such as the one that ends a line. Others have a special meaning in Python, such as the quotation marks. We write them with a backslash, `\`, and this is called an **escape sequence**:
+
+| In the code | Character |
+|:-:|---|
+| `\n` | End of the line |
+| `\t` | Tab |
+| `\"` | Quotation mark, inside a text that uses the same mark |
+| `\\` | One backslash |
+| `\u00e9` | The character `U+00E9`, which is `é` |
+
+: {tbl-colwidths="[26,74]"}
+
+```python
+print("Lot 147\nHarvest \"2027\"")
+print(len("a\nb"))
+```
+
+```{.text .output}
+Lot 147
+Harvest "2027"
+3
+```
+
+An escape sequence takes two or more places in the code, but it is only **one** character in the text.
+
+### From numbers to bytes: the encoding
+
+A file and a network do not carry texts. They carry **bytes**, which are numbers from 0 to 255. There are far more than 256 characters, so we need a rule to write each code point with one or more bytes. This rule is an **encoding**.
+
+Today, almost everybody uses **UTF-8**. The method `encode` shows its work, and @fig-encoding shows the complete path:
+
+```python
+name = "José"
+data = name.encode("utf-8")
+print(data)
+print(len(name), len(data))
+```
+
+```{.text .output}
+b'Jos\xc3\xa9'
+4 5
+```
+
+The letter `b` before the marks says that this value is not a text. Its type is `bytes`. Python shows the simple bytes as letters, and the others in base 16, as `\xc3`. The three letters without accent took one byte each, and the `é` took two.
+
+![From the text to the bytes, and back](figures/4-3-encoding.svg){#fig-encoding fig-alt="Three rows. The first has the characters J, o, s and é. The second has their code points: 74, 111, 115 and 233. The third has the bytes in UTF-8: one byte for each of the first three, and two bytes, c3 and a9, for é. An arrow going down says encode, and an arrow going up says decode."}
+
+| Characters | Bytes in UTF-8 |
+|---|:-:|
+| Letters without accents, digits, common punctuation | 1 |
+| Letters with accents, Greek, Arabic, Russian | 2 |
+| Chinese, Japanese, and symbols such as `☕` | 3 |
+| Most emojis | 4 |
+
+: {tbl-colwidths="[72,28]"}
+
+The first row is a table of 128 characters called **ASCII**, from the 1960s. In it, UTF-8 and almost all the older encodings agree. This is why English texts rarely have problems, and Portuguese ones often do.
+
+### The wrong key
+
+To read the bytes, we use `decode`, with the **same** encoding:
+
+```python
+print(data.decode("utf-8"))
+```
+
+```{.text .output}
+José
+```
+
+The company of the labels used another one. In `latin-1`, an older encoding, each byte is one character. So the two bytes of `é` become two characters:
+
+```python
+print(data.decode("latin-1"))
+```
+
+```{.text .output}
+JosÃ©
+```
+
+The mystery is solved. The bytes were correct all the time, and somebody read them with the wrong key. This kind of garbage even has a name, from Japanese: *mojibake*.
+
+In the opposite direction, there is an error, because not every sequence of bytes is valid in UTF-8:
+
+<!-- check: error -->
+```python
+data = "José Prado".encode("latin-1")
+print(data.decode("utf-8"))
+```
+
+```{.text .output}
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 3: invalid continuation byte
+```
+
+This is better than garbage, because the error tells us that the key is wrong.
+
+::: {.callout-tip}
+## What to remember
+Inside Python, a text is a text, and you do not need to think about bytes. The encoding matters only at the **doors** of the program, where data enters or leaves. When we open files, in Module 10, we will always say `encoding="utf-8"`.
+:::
+
+### Different texts that look the same
+
+Unicode has two ways to write `é`: as one character, or as an `e` followed by an accent that goes over it. On the screen, they are identical. For Python, they are not:
+
+```python
+one = "Jos\u00e9"
+two = "Jose\u0301"
+print(len(one), len(two), one == two)
+```
+
+```{.text .output}
+4 5 False
+```
+
+The second form is rare on the keyboard, but it appears in names of files and in texts copied from PDFs. Python has a function that converts one form into the other, `normalize`, in the module `unicodedata`. We will be able to use it after we learn `import`. For now, it is enough to recognize the symptom: two equal names that are not equal.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+This program transforms a text of digits into a number, as `int` does. Follow the calculation: `ord("0")` is 48, so the character `"3"`, which is 51, gives 3.
+
+```{=html}
+<div class="sim" data-program="my_int"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+At each new digit, the previous value is multiplied by 10, and the digit takes the last place.
+:::
+
+::: {.content-visible when-format="typst"}
+The table follows a program that transforms a text of digits into a number, as `int` does. On the [website](4-3-unicode-and-encodings.qmd#visualization), a simulator does the same step by step.
+
+```python
+value = 0
+for character in "307":
+    digit = ord(character) - ord("0")
+    value = value * 10 + digit
+```
+
+| `character` | `ord(character)` | `digit` | `value` |
+|:-:|:-:|:-:|:-:|
+| `"3"` | 51 | 3 | 3 |
+| `"0"` | 48 | 0 | 30 |
+| `"7"` | 55 | 7 | 307 |
+
+: {tbl-colwidths="[25,29,21,25]"}
+
+At each new digit, the previous value is multiplied by 10, and the digit takes the last place.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+You need only three facts: `ord("A")` is 65, `ord("a")` is 97, and the letters are consecutive.
+
+#### Program A
+
+<!-- check: fresh prints=67\nD -->
+```python
+print(ord("C"))
+print(chr(ord("A") + 3))
+```
+
+#### Program B
+
+<!-- check: fresh prints=False\nTrue -->
+```python
+print("b" < "B")
+print("B" < "b")
+```
+
+#### Program C
+
+<!-- check: fresh prints=1\n2 -->
+```python
+print(len("\n"))
+print(len("\\n"))
+```
+
+#### Program D
+
+<!-- check: fresh prints=4\n5\n4 -->
+```python
+word = "café"
+print(len(word))
+print(len(word.encode("utf-8")))
+print(len(word.encode("latin-1")))
+```
+
+#### Program E
+
+<!-- check: fresh prints=6 5 -->
+```python
+letter = "f"
+print(ord(letter) - ord("a") + 1, ord("5") - ord("0"))
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Now predict each value. You need the same three facts, and also that `ord("0")` is 48.
+
+```{=html}
+<div class="sim" data-program="next_letter" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Repeat with the other programs of the list until you complete one without any mistake.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](4-3-unicode-and-encodings.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### An X-ray of a text
+
+Somebody copied a code from a web page and pasted it into the program. On the screen it is perfect, and Python says that it is not equal to the correct one. A small function shows what is really there:
+
+```python
+def show_characters(text):
+    for i in range(len(text)):
+        print(f"{i:>2}  {text[i]!r:<10}{ord(text[i]):>5}")
+
+code = "SC-27\u200b"
+print(code == "SC-27")
+show_characters(code)
+```
+
+```{.text .output}
+False
+ 0  'S'          83
+ 1  'C'          67
+ 2  '-'          45
+ 3  '2'          50
+ 4  '7'          55
+ 5  '\u200b'   8203
+```
+
+There is a sixth character, a space of width zero. Web pages use it to say where a long word may be divided. It is invisible, and `strip` does not remove it, because Unicode does not classify it as a space.
+
+Our function `repair` survives this problem. It keeps only what is a letter or a digit, so it does not need a list of all the invisible characters.
+
+### Names without accents
+
+The printer of the labels is old and knows only ASCII. We must send `Jose Conceicao`. In Python, we can write two texts in parallel, in which each character has its substitute at the **same index**:
+
+```python
+ACCENTED = "ÁÀÂÃÉÊÍÓÔÕÚÜÇáàâãéêíóôõúüç"
+PLAIN    = "AAAAEEIOOOUUCaaaaeeiooouuc"
+
+def to_ascii(text):
+    result = ""
+    for character in text:
+        position = ACCENTED.find(character)
+        if position != -1:
+            result += PLAIN[position]
+        elif character.isascii():
+            result += character
+        else:
+            result += "?"
+    return result
+
+print(to_ascii("José Conceição"))
+print(to_ascii("Café ☕"))
+```
+
+```{.text .output}
+Jose Conceicao
+Cafe ?
+```
+
+The `find` gives the position, and the other text gives the substitute. The method `isascii` accepts the characters that the printer knows. For the others, a visible `?` is better than nothing: somebody will notice it.
+
+### A search that forgives
+
+The same function solves the problem of the search. At the counter, people type `jose`, `José` or `JOSÉ `, and all of them want the same producer:
+
+```python
+def same_name(a, b):
+    return to_ascii(a.strip().lower()) == to_ascii(b.strip().lower())
+
+print(same_name("José Conceição", " jose conceicao"))
+print(same_name("José Conceição", "Josué Conceição"))
+```
+
+```{.text .output}
+True
+False
+```
+
+We remove the accents only to **compare**. The name that we keep is always the original, because José has the right to his accent.
+
+## 5. Tests
+
+### Is the table right?
+
+If `ACCENTED` and `PLAIN` do not have the same length, some letters receive the wrong substitute, or there is an `IndexError`. One line protects us:
+
+```python
+print(len(ACCENTED) == len(PLAIN))
+```
+
+```{.text .output}
+True
+```
+
+### Go and return
+
+To test two operations that are opposite, do one, then the other, and compare with the beginning. This is a **round trip**:
+
+```python
+text = "José ☕ 100%"
+print(text.encode("utf-8").decode("utf-8") == text)
+
+for n in range(32, 1000):
+    if ord(chr(n)) != n:
+        print("Problem at", n)
+print("Finished")
+```
+
+```{.text .output}
+True
+Finished
+```
+
+The second test made 968 checks, and it shows only the failures. This is a good form for tests with many cases.
+
+### Digits that are not digits
+
+Why did `only_digits` compare with `"0123456789"`, if there is the method `isdigit`? Look at the small 2 of "m²":
+
+```python
+print("²".isdigit())
+print("²" in "0123456789")
+```
+
+```{.text .output}
+True
+False
+```
+
+For Unicode, `²` is a digit. For `int`, it is not, and `int("²")` stops with a `ValueError`. The same care is necessary with `isalpha`, which accepts the letters of all the languages. When your data must have exactly some characters, write which ones.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `67` and `D`. A is 65, B is 66, C is 67 and D is 68.
+
+**Program B:** `False` and `True`. The uppercase letters come first: B is 66 and b is 98.
+
+**Program C:** `1` and `2`. `\n` is one character, the end of the line. In `"\\n"`, the first two symbols are one backslash, and then comes the letter n.
+
+**Program D:** `4`, `5` and `4`. The word has four characters. In UTF-8, the `é` takes two bytes, and in `latin-1` it takes one.
+
+**Program E:** `6 5`. The letter f is the sixth of the alphabet, and the second calculation transforms the character `"5"` into the number 5.
+:::
+
+## 6. Practice and summary
+
+1. Repair the text of the beginning, `"JosÃ© ConceiÃ§Ã£o"`. What must you undo, and in which order?
+2. Write `letter_position(letter)`, which gives 1 for `a` or `A`, 2 for `b` or `B`, and so on.
+3. A form accepts messages with at most 160 **bytes**. Write `fits(message)`. Does a text with 160 letters always fit?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** The bytes were in UTF-8, and somebody read them as `latin-1`. We go back to the bytes with `latin-1`, and read them with the correct key:
+
+```python
+broken = "JosÃ© ConceiÃ§Ã£o"
+print(broken.encode("latin-1").decode("utf-8"))
+```
+
+```{.text .output}
+José Conceição
+```
+
+**2.**
+
+```python
+def letter_position(letter):
+    return ord(letter.upper()) - ord("A") + 1
+
+print(letter_position("a"), letter_position("Z"))
+```
+
+```{.text .output}
+1 26
+```
+
+**3.** Not always. With accents, there are more bytes than characters:
+
+```python
+def fits(message):
+    return len(message.encode("utf-8")) <= 160
+
+print(fits("a" * 160), fits("é" * 160), fits("é" * 80))
+```
+
+```{.text .output}
+True False True
+```
+:::
+
+::: {.callout-important}
+## Summary
+- Unicode gives a number to each character. `ord` gives the number, and `chr` gives the character.
+- Comparisons follow these numbers: uppercase, then lowercase, then the letters with accents.
+- An encoding writes the characters as bytes. Use UTF-8 to write and to read.
+- Garbage such as `JosÃ©` means that the bytes were read with the wrong encoding.
+- Two texts that look the same can be different. Show them with `!r`, or character by character.
+:::

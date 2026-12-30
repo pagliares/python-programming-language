@@ -1,0 +1,169 @@
+---
+pagetitle: "Module 4 · Lesson 4.3 · Unicode and Encodings"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Unicode and Encodings {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 4 · Lesson 4.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-3.pdf) · [Course website](../../index.html)
+:::
+
+## What happened to José?
+
+::: {.big}
+JosÃ© ConceiÃ§Ã£o
+:::
+
+Nobody typed this. The simple letters are right, and each letter with an accent became **two** strange characters.
+
+This is not a random defect. We can produce it, explain it and repair it.
+
+## Every character has a number
+
+```python
+print(ord("A"), ord("B"), ord("a"))
+print(ord("0"), ord("é"))
+print(chr(65), chr(233))
+```
+
+```{.text .output}
+65 66 97
+48 233
+A é
+```
+
+**Unicode** is the table. The number of a character is its **code point**.
+
+## The order follows the numbers
+
+```python
+print("Zeca" < "ana")
+print("Érica" < "Zeca")
+```
+
+```{.text .output}
+True
+False
+```
+
+Uppercase letters come first, then the lowercase ones, and then the letters with accents.
+
+::: {.note}
+To ignore uppercase and lowercase, compare `a.lower()` with `b.lower()`.
+:::
+
+## From the text to the bytes {.compact}
+
+![](../../book/figures/4-3-encoding.svg){.figure-wide alt="The characters of José, their code points 74, 111, 115 and 233, and their bytes in UTF-8. The letter é takes two bytes, c3 and a9."}
+
+An **encoding** is the rule that writes each character as bytes. Today, almost everybody uses **UTF-8**.
+
+## The wrong key
+
+```python
+data = "José".encode("utf-8")
+print(data)
+print(data.decode("utf-8"))
+print(data.decode("latin-1"))
+```
+
+```{.text .output}
+b'Jos\xc3\xa9'
+José
+JosÃ©
+```
+
+The bytes were correct. Somebody read them with the wrong encoding.
+
+## Characters that nobody can see
+
+```python
+code = "SC-27\u200b"
+print(code == "SC-27", len(code))
+print(f"{code!r}")
+```
+
+```{.text .output}
+False 6
+'SC-27\u200b'
+```
+
+A space of width zero came from a web page. `!r` shows it.
+
+## Names without accents {.compact}
+
+```python
+ACCENTED = "áâãéêíóôõúç"
+PLAIN    = "aaaeeiooouc"
+
+result = ""
+for character in "José Conceição":
+    position = ACCENTED.find(character)
+    if position != -1:
+        character = PLAIN[position]
+    result += character
+print(result)
+```
+
+```{.text .output}
+Jose Conceicao
+```
+
+Two texts in parallel: the same index gives the substitute.
+
+## Predict before you run
+
+<!-- check: fresh prints=4 5\nD -->
+```python
+word = "café"
+print(len(word), len(word.encode("utf-8")))
+print(chr(ord("A") + 3))
+```
+
+::: {.note .fragment}
+`4 5`, because the `é` takes two bytes, and then `D`, three letters after `A`.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 4.3](../../book/4-3-unicode-and-encodings.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Move letters with ord and chr, and continue with Lesson 4.4.
+:::
+::::

@@ -1,0 +1,186 @@
+---
+pagetitle: "Module 4 · Lesson 4.2 · String Methods and Formatting"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## String Methods<br>and Formatting {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 4 · Lesson 4.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-2.pdf) · [Course website](../../index.html)
+:::
+
+## Four times the same lot
+
+```python
+print("SC-27-N-0147" == "sc-27-n-0147")
+print("SC-27-N-0147" == " SC-27-N-0147")
+print("SC-27-N-0147" == "SC 27 N 0147")
+print("SC-27-N-0147" == "SC-27-N-147")
+```
+
+```{.text .output}
+False
+False
+False
+False
+```
+
+A good program repairs the **form**, and refuses what is really wrong.
+
+## Methods
+
+| Method | Gives | Example | Result |
+|---|---|---|---|
+| `upper()`, `lower()` | Uppercase, lowercase | `"Lot".upper()` | `"LOT"` |
+| `strip()` | No spaces at the ends | `"  7 ".strip()` | `"7"` |
+| `replace(a, b)` | Every `a` becomes `b` | `"1,5".replace(",", ".")` | `"1.5"` |
+| `zfill(n)` | Zeros at the left | `"147".zfill(4)` | `"0147"` |
+| `find(a)` | The first index, or -1 | `"coffee".find("f")` | `2` |
+
+## The most common mistake
+
+:::: {.split}
+::: {.side}
+```python
+code = " SC-27 "
+code.strip()
+print("[" + code + "]")
+```
+
+```{.text .output}
+[ SC-27 ]
+```
+:::
+
+::: {.side}
+```python
+code = " SC-27 "
+code = code.strip()
+print("[" + code + "]")
+```
+
+```{.text .output}
+[SC-27]
+```
+:::
+::::
+
+::: {.warn}
+A method gives a **new** text. Give the result to a name.
+:::
+
+## One method after another {.compact}
+
+![](../../book/figures/4-2-chain.svg){.figure-wide alt="The typed text goes through strip, upper and replace, and becomes SC-27-N-0147."}
+
+```python
+typed = " sc 27 n 0147 "
+print(typed.strip().upper().replace(" ", "-"))
+```
+
+```{.text .output}
+SC-27-N-0147
+```
+
+## The trap of -1
+
+```python
+producer = "Helena"
+space = producer.find(" ")
+print(space, producer[:space])
+```
+
+```{.text .output}
+-1 Helen
+```
+
+-1 means "not found", and it is also a valid index. Test it **before** you use the position.
+
+## Formats
+
+| Format | Effect | Example | Result |
+|---|---|---|---|
+| `:04` | Zeros at the left | `f"{147:04}"` | `0147` |
+| `:-<9` | Filled with `-` | `f"{'LOT':-<9}"` | `LOT------` |
+| `:.1%` | Percentage | `f"{0.125:.1%}"` | `12.5%` |
+| `!r` | With quotation marks | `f"{'LOT '!r}"` | `'LOT '` |
+
+`!r` shows the spaces that nobody can see.
+
+## Repair, validate, use {.compact}
+
+```python
+def repair(typed):
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+print(repair(" sc 27 n 147"), repair("SC/27/N/O147"))
+```
+
+```{.text .output}
+SC-27-N-0147 SC-27-N-0147
+```
+
+Repair only what has a **single possible reading**. If the process is missing, refuse.
+
+## Predict before you run
+
+<!-- check: fresh prints=Bourbon\nBOURBON -->
+```python
+variety = "Bourbon"
+variety.upper()
+print(variety)
+print(variety.upper())
+```
+
+::: {.note .fragment}
+`Bourbon`, and then `BOURBON`. The second line calculates a new text and loses it.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 4.2](../../book/4-2-string-methods-and-formatting.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+See how a result is lost, and continue with Lesson 4.3.
+:::
+::::

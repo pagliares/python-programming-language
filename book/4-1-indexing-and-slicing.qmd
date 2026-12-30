@@ -1,0 +1,563 @@
+---
+title: "4.1 Indexing and Slicing"
+subtitle: "Chapter 4 · Text and Debugging"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+Every bag that leaves Serra Coffee carries the code of its lot, such as `SC-27-N-0147`. The code is a small summary of the lot:
+
+- `SC` is the cooperative.
+- `27` is the year of the harvest, 2027.
+- `N` is the process: natural. The others are `W`, washed, and `P`, pulped natural.
+- `0147` is the number of the lot in this harvest.
+
+A person sees these four parts at once. For our programs, until now, a text was a single block. We could show it, join it to another one, and compare it, but we could not ask "which process is this?".
+
+To answer, the program must look **inside** the text.
+
+## 1. Concept
+
+### A text is a sequence of characters
+
+The function `len` tells us how many characters a text has. Letters, digits, hyphens and spaces all count:
+
+```python
+code = "SC-27-N-0147"
+print(len(code))
+print(len("Helena Prado"))
+print(len(""))
+```
+
+```{.text .output}
+12
+12
+0
+```
+
+The characters are in order, and each one has a position, called its **index**. To read one character, write its index between square brackets:
+
+```python
+print(code[0])
+print(code[6])
+```
+
+```{.text .output}
+S
+N
+```
+
+The first index is **0**, and not 1. For this reason, the seventh character has the index 6. @fig-index shows all the positions of the code.
+
+![The indexes of a lot code](figures/4-1-index.svg){#fig-index fig-alt="The twelve characters of SC-27-N-0147 in boxes. Above them, the indexes from 0 to 11. Below them, the negative indexes from -12 to -1. The slice from 3 to 5 is marked and contains the characters 2 and 7."}
+
+The index says how far the character is from the beginning. The first one is at a distance of 0. You already know this way of counting: `range(12)` also begins at 0 and ends at 11.
+
+### The last character
+
+A text with 12 characters has the indexes from 0 to 11. If we ask for number 12, there is nothing there:
+
+<!-- check: error -->
+```python
+print(code[12])
+```
+
+```{.text .output}
+IndexError: string index out of range
+```
+
+The last index is always `len(code) - 1`. Python has a shorter way to write it. **Negative** indexes count from the end:
+
+```python
+print(code[len(code) - 1])
+print(code[-1])
+print(code[-4])
+```
+
+```{.text .output}
+7
+7
+0
+```
+
+There is no `-0`, so the last character is `-1`.
+
+### Slices: a part of the text
+
+With two indexes, separated by a colon, we obtain a **slice**:
+
+```python
+print(code[3:5])
+print(code[8:12])
+```
+
+```{.text .output}
+27
+0147
+```
+
+`code[3:5]` begins at the index 3 and stops **before** 5. This is the rule of `range`, with the same advantage: the slice has `5 - 3 = 2` characters.
+
+If you leave out the first number, the slice begins at the beginning. If you leave out the second, it goes to the end:
+
+```python
+print(code[:2])
+print(code[8:])
+print(code[-4:])
+```
+
+```{.text .output}
+SC
+0147
+0147
+```
+
+The last form is the best way to say "the last four characters". It works for a text of any length.
+
+A slice may have a third number, the step, also as in `range`. In practice, only one case is common. The step -1 goes through the whole text from the end to the beginning:
+
+```python
+print("Serra"[::-1])
+```
+
+```{.text .output}
+arreS
+```
+
+### A slice does not complain
+
+An index that does not exist is an error. A slice that goes beyond the end is not. Python gives what there is:
+
+```python
+short = "SC-27"
+print(short[3:10])
+print("[" + short[8:] + "]")
+```
+
+```{.text .output}
+27
+[]
+```
+
+In the second case there is nothing, so the result is an empty text. This is convenient, and it is also dangerous: an incomplete code does not stop the program. We must check it ourselves.
+
+### A text never changes
+
+Somebody typed `V` in the place of `N`. Can we exchange only this character?
+
+<!-- check: error -->
+```python
+code = "SC-27-V-0147"
+code[6] = "N"
+```
+
+```{.text .output}
+TypeError: 'str' object does not support item assignment
+```
+
+No. A text is **immutable**: after it is created, nobody can change it. What we can do is create a new text with the parts of the old one, and give it the same name:
+
+```python
+code = code[:6] + "N" + code[7:]
+print(code)
+```
+
+```{.text .output}
+SC-27-N-0147
+```
+
+Look at the two slices: everything **before** 6, and everything **from** 7 on.
+
+### Is it there? The operator `in`
+
+The operator `in` asks whether a text is inside another one, and `not in` asks the opposite. The answer is a `bool`:
+
+```python
+print("-" in code)
+print("27-N" in code)
+print("W" not in code)
+```
+
+```{.text .output}
+True
+True
+True
+```
+
+It is also a short way to compare one character with several options. `letter in "NWP"` replaces three comparisons with `==`:
+
+```python
+letter = code[6]
+print(letter in "NWP")
+```
+
+```{.text .output}
+True
+```
+
+::: {.callout-warning}
+## `in` looks for a piece, and not for an option
+`"NW" in "NWP"` is `True`, and `"" in "NWP"` is also `True`, because the empty text is inside every text. Use this short form only when you are sure that the left side has exactly one character.
+:::
+
+### `for` goes through the characters
+
+Chapter 3 promised that `for` would work with texts. Its form does not change. In the place of the `range`, we write the text:
+
+```python
+for character in "SC-27":
+    print(character, end=" ")
+print()
+```
+
+```{.text .output}
+S C - 2 7 
+```
+
+The patterns of [Section 3.3](3-3-counters-accumulators-searches.qmd) also work here. This is a counter:
+
+```python
+hyphens = 0
+for character in code:
+    if character == "-":
+        hyphens += 1
+print(hyphens)
+```
+
+```{.text .output}
+3
+```
+
+If you also need the **position**, go through the indexes, and use each one to read the character:
+
+```python
+for i in range(len(code)):
+    if code[i] == "-":
+        print("There is a hyphen at", i)
+```
+
+```{.text .output}
+There is a hyphen at 2
+There is a hyphen at 5
+There is a hyphen at 7
+```
+
+`range(len(code))` gives exactly the valid indexes, from 0 to 11. When the position does not matter, prefer the first form, which is easier to read.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+This program removes the hyphens. Follow the name `plain`: at each iteration, it receives a new text, with one more character or with none.
+
+```{=html}
+<div class="sim" data-program="no_hyphens"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The accumulator of Chapter 3 is here again. It begins with the empty text `""`, as a sum begins with 0.
+:::
+
+::: {.content-visible when-format="typst"}
+The table follows a program that removes the hyphens. On the [website](4-1-indexing-and-slicing.qmd#visualization), a simulator does the same step by step.
+
+```python
+code = "SC-27"
+plain = ""
+for character in code:
+    if character != "-":
+        plain += character
+length = len(plain)
+```
+
+| `character` | `character != "-"` | `plain` after the block |
+|:-:|:-:|:-:|
+| `"S"` | `True` | `"S"` |
+| `"C"` | `True` | `"SC"` |
+| `"-"` | `False` | `"SC"` |
+| `"2"` | `True` | `"SC2"` |
+| `"7"` | `True` | `"SC27"` |
+
+: {tbl-colwidths="[24,38,38]"}
+
+The accumulator of Chapter 3 is here again. It begins with the empty text `""`, as a sum begins with 0.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+Write the text in boxes, with the indexes above them, and only then answer.
+
+#### Program A
+
+<!-- check: fresh prints=o\ne\nff -->
+```python
+word = "coffee"
+print(word[1])
+print(word[-1])
+print(word[2:4])
+```
+
+#### Program B
+
+<!-- check: fresh prints=har\nvest\nharvest -->
+```python
+word = "harvest"
+print(word[:3])
+print(word[3:])
+print(word[:3] + word[3:])
+```
+
+#### Program C
+
+<!-- check: fresh prints=a-b-c- -->
+```python
+result = ""
+for letter in "abc":
+    result += letter + "-"
+print(result)
+```
+
+#### Program D
+
+<!-- check: fresh error prints=B\nIndexError: string index out of range -->
+```python
+word = "BAG"
+print(word[0])
+print(word[3])
+```
+
+#### Program E
+
+<!-- check: fresh prints=3 T\n[] -->
+```python
+word = "ROAST"
+print(len(word[1:4]), word[4])
+print("[" + word[4:2] + "]")
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Before each step, type the value or the answer. A text needs quotation marks, as in `"SC"`. When the `for` has no more characters, type `end`.
+
+```{=html}
+<div class="sim" data-program="swap_letter" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Repeat with the other programs of the list until you complete one without any mistake.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](4-1-indexing-and-slicing.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Read the parts of a code
+
+In a complete code, each part is always in the same place. Slices separate them, and the `match` of [Section 2.3](2-3-ordering-and-match.qmd) gives the name of the process:
+
+```python
+def process_name(letter):
+    match letter:
+        case "N":
+            return "Natural"
+        case "W":
+            return "Washed"
+        case "P":
+            return "Pulped natural"
+        case _:
+            return "Unknown"
+
+def show_lot(code):
+    print(f"{'Harvest':<10}{2000 + int(code[3:5])}")
+    print(f"{'Process':<10}{process_name(code[6])}")
+    print(f"{'Lot':<10}{int(code[8:])}")
+
+show_lot("SC-27-N-0147")
+```
+
+```{.text .output}
+Harvest   2027
+Process   Natural
+Lot       147
+```
+
+The slices are texts, even when they contain only digits. `int` converts them, and the zero at the left of `0147` disappears, because it has no meaning in a number.
+
+This function trusts the code completely. With `"SC-27-0147"`, in which the process is missing, `code[6]` is the character `0`. The function would show `Unknown`, and then the lot 47. So we need another function, which checks the form **before** we read the parts.
+
+### Check the form of a code
+
+A code has the correct form if all these sentences are true:
+
+- It has 12 characters.
+- It begins with `SC-`, and there are hyphens at 5 and at 7.
+- The letter at 6 is one of `N`, `W` and `P`.
+- The year and the number have only digits.
+
+The last one is a search. It looks for a character that is **not** a digit, and one is enough to say no:
+
+```python
+def only_digits(text):
+    for character in text:
+        if character not in "0123456789":
+            return False
+    return True
+
+def has_lot_form(code):
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+print(has_lot_form("SC-27-N-0147"))
+print(has_lot_form("SC-27-0147"))
+print(has_lot_form("SC-27-N-O147"))
+```
+
+```{.text .output}
+True
+False
+False
+```
+
+Can you see what is wrong with the last code? The number begins with the letter O, and not with a zero. People confuse the two all the time, and the function does not.
+
+The length is tested first for a good reason. After it, we know that the indexes 5, 6 and 7 exist, so there is no danger of an `IndexError`. As in Chapter 2, **first the test that protects the others**.
+
+## 5. Tests
+
+### One mistake at a time
+
+A correct code proves little: a function that always returns `True` would pass. For each sentence of the list, we need a code that breaks **only** this sentence:
+
+| Code | What is wrong |
+|---|---|
+| `SC-27-N-0147` | Nothing |
+| `SC-27-N-147` | Too short |
+| `SC-27-N-01470` | Too long |
+| `SE-27-N-0147` | The beginning |
+| `SC-27/N-0147` | A hyphen |
+| `SC-27-X-0147` | The process |
+| `SC-2A-N-0147` | The year |
+| `SC-27-N-01 7` | The number |
+
+: {tbl-colwidths="[40,60]"}
+
+```python
+print(has_lot_form("SC-27-N-0147"))
+print(not has_lot_form("SC-27-N-147"), not has_lot_form("SC-27-N-01470"))
+print(not has_lot_form("SE-27-N-0147"), not has_lot_form("SC-27/N-0147"))
+print(not has_lot_form("SC-27-X-0147"), not has_lot_form("SC-2A-N-0147"))
+print(not has_lot_form("SC-27-N-01 7"), not has_lot_form(""))
+```
+
+```{.text .output}
+True
+True True
+True True
+True True
+True True
+```
+
+If two things were wrong in the same code, one test could hide a mistake in the other.
+
+### The empty text
+
+The empty text is to strings what 0 is to numbers. Always ask what your function does with it:
+
+```python
+print(only_digits(""))
+```
+
+```{.text .output}
+True
+```
+
+There is no character that is not a digit, so the answer is `True`. Is this right? For the lot code it does no harm, because the length was tested first. If you use `only_digits` to protect an `int`, it does: `int("")` is a `ValueError`. Write down such cases when you find them. In [Section 4.2](4-2-string-methods-and-formatting.qmd), this one will come back.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `o`, `e` and `ff`. The index 1 is the second letter. The slice has the indexes 2 and 3.
+
+**Program B:** `har`, `vest` and `harvest`. When one slice ends where the other begins, the two together are always the whole text.
+
+**Program C:** `a-b-c-`. The hyphen is added after every letter, and also after the last one.
+
+**Program D:** `B`, and then an `IndexError`. The word has three letters, with the indexes 0, 1 and 2.
+
+**Program E:** `3 T` and `[]`. The slice `[1:4]` has 4 - 1 = 3 characters. The slice `[4:2]` would have to go backwards, so it is empty, like `range(4, 2)`.
+:::
+
+## 6. Practice and summary
+
+1. With `date = "2027-06-18"`, use slices to show the date in the Brazilian form, `18/06/2027`.
+2. Write `first_position(text, character)`, which returns the index of the first occurrence, or `None` if there is none.
+3. This function should say whether a word begins and ends with the same letter. For which word does it stop with an error? Correct it.
+
+    ```python
+    def same_ends(word):
+        return word[0] == word[-1]
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+date = "2027-06-18"
+print(date[8:] + "/" + date[5:7] + "/" + date[:4])
+```
+
+```{.text .output}
+18/06/2027
+```
+
+**2.** It is a search, and it needs the position:
+
+```python
+def first_position(text, character):
+    for i in range(len(text)):
+        if text[i] == character:
+            return i
+    return None
+
+print(first_position("SC-27-N-0147", "-"), first_position("SC", "-"))
+```
+
+```{.text .output}
+2 None
+```
+
+**3.** For the empty text, which has no index 0. One possible decision is that an empty text does not have equal ends. The `and` protects the index:
+
+```python
+def same_ends(word):
+    return len(word) > 0 and word[0] == word[-1]
+
+print(same_ends("arara"), same_ends("a"), same_ends(""))
+```
+
+```{.text .output}
+True True False
+```
+:::
+
+::: {.callout-important}
+## Summary
+- The indexes go from 0 to `len(text) - 1`, and the negative ones count from the end.
+- `text[a:b]` begins at `a` and stops before `b`, like `range`. A slice never causes an `IndexError`.
+- A text is immutable. To "change" it, create a new one from its parts.
+- `in` asks whether a text is inside another one.
+- `for character in text` goes through the characters. Use `range(len(text))` only if you need the position.
+- Test each rule with a text that breaks only this rule, and always test the empty text.
+:::

@@ -8,6 +8,8 @@ before a block changes how it runs:
 
   <!-- check: input=750|1850 -->   what the user types, separated by |
   <!-- check: error -->            must stop with an error; the output ends with it
+  <!-- check: traceback -->        must stop with an error; the output is the message of a
+                                   notebook, and only its line numbers and last line count
   <!-- check: prints=3\\n4 -->      output that the page does not show below the
                                    code, as in the predictions; must come last
   <!-- check: fresh -->            forgets the names of the previous blocks
@@ -36,7 +38,7 @@ BLOCK = re.compile(
 
 
 def run(code, names, typed):
-    """Returns the screen after running the code, and whether it stopped with an error."""
+    """Returns the screen after running the code, and the lines of the traceback, if it stopped."""
     answers = iter(typed)
 
     def fake_input(prompt=""):
@@ -44,22 +46,29 @@ def run(code, names, typed):
         print(f"{prompt}{answer}")
         return answer
 
-    screen, failed = io.StringIO(), False
+    screen, stopped = io.StringIO(), []
     names["input"] = fake_input
     with contextlib.redirect_stdout(screen):
         try:
             exec(compile(code, "<page>", "exec"), names)
         except Exception as error:
-            failed = True
+            stopped = [f.lineno for f in traceback.extract_tb(error.__traceback__) if f.filename == "<page>"]
+            stopped = stopped or [error.lineno]  # a syntax error has no traceback in the page
             print(traceback.format_exception(error)[-1].strip())
     if next(answers, None) is not None:
         screen.write("[the program did not read every input]\n")
-    return screen.getvalue(), failed
+    return screen.getvalue(), stopped
 
 
 def clean(text):
     """Ignores the spaces at the end of the lines."""
     return "\n".join(line.rstrip() for line in text.strip("\n").splitlines())
+
+
+def summarize(message):
+    """Reduces the traceback of a notebook to its line numbers and its last line."""
+    lines = [int(n) for n in re.findall(r"^Cell In\[\d+\], line (\d+)", message, flags=re.M)]
+    return f"lines {lines}\n{clean(message).splitlines()[-1]}"
 
 
 def check(file):
@@ -74,15 +83,17 @@ def check(file):
         if "fresh" in words:
             names = {"__builtins__": builtins}
         typed = re.search(r"input=(.*?)(?: error)?\s*$", how)
-        screen, failed = run(textwrap.dedent(m["code"]), names, typed[1].split("|") if typed else [])
+        screen, stopped = run(textwrap.dedent(m["code"]), names, typed[1].split("|") if typed else [])
         if m["output"] is not None:
             # Removes only the indentation of the block: an output may begin with spaces.
             expected = re.sub(rf"^{m['indent']}", "", m["output"], flags=re.M)
         else:
             expected = hidden.replace(r"\n", "\n")
         line = text.count("\n", 0, m.start("code")) + 1
-        should_fail = bool(re.search(r"\berror\b", how))
-        if failed != should_fail or clean(screen) != clean(expected):
+        if "traceback" in words:
+            screen, expected = f"lines {stopped}\n{clean(screen).splitlines()[-1]}", summarize(expected)
+        should_fail = bool(re.search(r"\b(error|traceback)\b", how))
+        if bool(stopped) != should_fail or clean(screen) != clean(expected):
             problems.append(f"{file.relative_to(ROOT)}:{line}\n--- expected\n{clean(expected)}\n"
                             f"--- obtained\n{clean(screen)}\n")
     return count, problems

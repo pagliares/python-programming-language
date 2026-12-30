@@ -3970,5 +3970,1817 @@ window.TRACES = {
     }
    }
   ]
+ },
+ "no_hyphens": {
+  "group": "text",
+  "title": "Without the hyphens",
+  "code": [
+   "code = \"SC-27\"",
+   "plain = \"\"",
+   "for character in code:",
+   "    if character != \"-\":",
+   "        plain += character",
+   "length = len(plain)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "'SC-27'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "plain",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "''"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 1,
+    "last": 5,
+    "names": {
+     "code": "'SC-27'",
+     "plain": "''",
+     "character": "'S'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character != \"-\"",
+    "value": "True",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "''",
+     "character": "'S'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "plain",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'S'",
+     "character": "'S'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 2,
+    "last": 5,
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'S'",
+     "character": "'C'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character != \"-\"",
+    "value": "True",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'S'",
+     "character": "'C'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "plain",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC'",
+     "character": "'C'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 3,
+    "last": 5,
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC'",
+     "character": "'-'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character != \"-\"",
+    "value": "False",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC'",
+     "character": "'-'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 4,
+    "last": 5,
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC'",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character != \"-\"",
+    "value": "True",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC'",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "plain",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC2'",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 5,
+    "last": 5,
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC2'",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character != \"-\"",
+    "value": "True",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC2'",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "plain",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC27'",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 3,
+    "over": "character",
+    "iteration": 6,
+    "last": 5,
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC27'",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "length",
+    "names": {
+     "code": "'SC-27'",
+     "plain": "'SC27'",
+     "character": "'7'",
+     "length": "4"
+    }
+   }
+  ]
+ },
+ "swap_letter": {
+  "group": "text",
+  "title": "Exchanging one letter",
+  "code": [
+   "code = \"SC-27-V\"",
+   "letter = code[6]",
+   "year = code[3:5]",
+   "code = code[:6] + \"N\"",
+   "last = code[-1]",
+   "is_natural = last == \"N\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "'SC-27-V'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "letter",
+    "names": {
+     "code": "'SC-27-V'",
+     "letter": "'V'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "year",
+    "names": {
+     "code": "'SC-27-V'",
+     "letter": "'V'",
+     "year": "'27'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "code",
+    "names": {
+     "code": "'SC-27-N'",
+     "letter": "'V'",
+     "year": "'27'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "last",
+    "names": {
+     "code": "'SC-27-N'",
+     "letter": "'V'",
+     "year": "'27'",
+     "last": "'N'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_natural",
+    "names": {
+     "code": "'SC-27-N'",
+     "letter": "'V'",
+     "year": "'27'",
+     "last": "'N'",
+     "is_natural": "True"
+    }
+   }
+  ]
+ },
+ "slices": {
+  "group": "text",
+  "title": "Slices of a word",
+  "code": [
+   "word = \"harvest\"",
+   "start = word[:3]",
+   "middle = word[2:5]",
+   "end = word[-2:]",
+   "size = len(middle)",
+   "both = start + end"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "word",
+    "names": {
+     "word": "'harvest'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "start",
+    "names": {
+     "word": "'harvest'",
+     "start": "'har'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "middle",
+    "names": {
+     "word": "'harvest'",
+     "start": "'har'",
+     "middle": "'rve'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "end",
+    "names": {
+     "word": "'harvest'",
+     "start": "'har'",
+     "middle": "'rve'",
+     "end": "'st'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "size",
+    "names": {
+     "word": "'harvest'",
+     "start": "'har'",
+     "middle": "'rve'",
+     "end": "'st'",
+     "size": "3"
+    }
+   },
+   {
+    "line": 6,
+    "name": "both",
+    "names": {
+     "word": "'harvest'",
+     "start": "'har'",
+     "middle": "'rve'",
+     "end": "'st'",
+     "size": "3",
+     "both": "'harst'"
+    }
+   }
+  ]
+ },
+ "backwards": {
+  "group": "text",
+  "title": "Backwards",
+  "code": [
+   "word = \"bag\"",
+   "result = \"\"",
+   "for letter in word:",
+   "    result = letter + result",
+   "is_same = result == word"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "word",
+    "names": {
+     "word": "'bag'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "''"
+    }
+   },
+   {
+    "line": 3,
+    "name": "letter",
+    "iteration": 1,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "''",
+     "letter": "'b'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "'b'",
+     "letter": "'b'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "letter",
+    "iteration": 2,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "'b'",
+     "letter": "'a'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "'ab'",
+     "letter": "'a'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "letter",
+    "iteration": 3,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "'ab'",
+     "letter": "'g'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "'gab'",
+     "letter": "'g'"
+    }
+   },
+   {
+    "line": 3,
+    "over": "letter",
+    "iteration": 4,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "'gab'",
+     "letter": "'g'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_same",
+    "names": {
+     "word": "'bag'",
+     "result": "'gab'",
+     "letter": "'g'",
+     "is_same": "False"
+    }
+   }
+  ]
+ },
+ "position": {
+  "group": "text",
+  "title": "Where is the hyphen?",
+  "code": [
+   "code = \"SC-7\"",
+   "position = -1",
+   "for i in range(len(code)):",
+   "    if code[i] == \"-\":",
+   "        position = i",
+   "        break",
+   "number = code[position + 1:]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "'SC-7'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "position",
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 1,
+    "last": 6,
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1",
+     "i": "0"
+    }
+   },
+   {
+    "line": 4,
+    "test": "code[i] == \"-\"",
+    "value": "False",
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1",
+     "i": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 2,
+    "last": 6,
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1",
+     "i": "1"
+    }
+   },
+   {
+    "line": 4,
+    "test": "code[i] == \"-\"",
+    "value": "False",
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1",
+     "i": "1"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 3,
+    "last": 6,
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1",
+     "i": "2"
+    }
+   },
+   {
+    "line": 4,
+    "test": "code[i] == \"-\"",
+    "value": "True",
+    "names": {
+     "code": "'SC-7'",
+     "position": "-1",
+     "i": "2"
+    }
+   },
+   {
+    "line": 5,
+    "name": "position",
+    "names": {
+     "code": "'SC-7'",
+     "position": "2",
+     "i": "2"
+    }
+   },
+   {
+    "line": 6,
+    "jump": "break",
+    "loop": 3,
+    "names": {
+     "code": "'SC-7'",
+     "position": "2",
+     "i": "2"
+    }
+   },
+   {
+    "line": 7,
+    "name": "number",
+    "names": {
+     "code": "'SC-7'",
+     "position": "2",
+     "i": "2",
+     "number": "'7'"
+    }
+   }
+  ]
+ },
+ "digits_only": {
+  "group": "text",
+  "title": "Only the digits",
+  "code": [
+   "code = \"N-08\"",
+   "digits = \"\"",
+   "for character in code:",
+   "    if character in \"0123456789\":",
+   "        digits += character",
+   "number = int(digits)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "'N-08'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "digits",
+    "names": {
+     "code": "'N-08'",
+     "digits": "''"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 1,
+    "last": 5,
+    "names": {
+     "code": "'N-08'",
+     "digits": "''",
+     "character": "'N'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character in \"0123456789\"",
+    "value": "False",
+    "names": {
+     "code": "'N-08'",
+     "digits": "''",
+     "character": "'N'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 2,
+    "last": 5,
+    "names": {
+     "code": "'N-08'",
+     "digits": "''",
+     "character": "'-'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character in \"0123456789\"",
+    "value": "False",
+    "names": {
+     "code": "'N-08'",
+     "digits": "''",
+     "character": "'-'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 3,
+    "last": 5,
+    "names": {
+     "code": "'N-08'",
+     "digits": "''",
+     "character": "'0'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character in \"0123456789\"",
+    "value": "True",
+    "names": {
+     "code": "'N-08'",
+     "digits": "''",
+     "character": "'0'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "digits",
+    "names": {
+     "code": "'N-08'",
+     "digits": "'0'",
+     "character": "'0'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "character",
+    "iteration": 4,
+    "last": 5,
+    "names": {
+     "code": "'N-08'",
+     "digits": "'0'",
+     "character": "'8'"
+    }
+   },
+   {
+    "line": 4,
+    "test": "character in \"0123456789\"",
+    "value": "True",
+    "names": {
+     "code": "'N-08'",
+     "digits": "'0'",
+     "character": "'8'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "digits",
+    "names": {
+     "code": "'N-08'",
+     "digits": "'08'",
+     "character": "'8'"
+    }
+   },
+   {
+    "line": 3,
+    "over": "character",
+    "iteration": 5,
+    "last": 5,
+    "names": {
+     "code": "'N-08'",
+     "digits": "'08'",
+     "character": "'8'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "number",
+    "names": {
+     "code": "'N-08'",
+     "digits": "'08'",
+     "character": "'8'",
+     "number": "8"
+    }
+   }
+  ]
+ },
+ "clean_code": {
+  "group": "methods",
+  "title": "Repairing a code",
+  "code": [
+   "typed = \" sc-27-n-147 \"",
+   "code = typed.strip()",
+   "code = code.upper()",
+   "number = code[8:]",
+   "number = number.zfill(4)",
+   "code = code[:8] + number"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "typed",
+    "names": {
+     "typed": "' sc-27-n-147 '"
+    }
+   },
+   {
+    "line": 2,
+    "name": "code",
+    "names": {
+     "typed": "' sc-27-n-147 '",
+     "code": "'sc-27-n-147'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "code",
+    "names": {
+     "typed": "' sc-27-n-147 '",
+     "code": "'SC-27-N-147'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "number",
+    "names": {
+     "typed": "' sc-27-n-147 '",
+     "code": "'SC-27-N-147'",
+     "number": "'147'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "number",
+    "names": {
+     "typed": "' sc-27-n-147 '",
+     "code": "'SC-27-N-147'",
+     "number": "'0147'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "code",
+    "names": {
+     "typed": "' sc-27-n-147 '",
+     "code": "'SC-27-N-0147'",
+     "number": "'0147'"
+    }
+   }
+  ]
+ },
+ "first_name": {
+  "group": "methods",
+  "title": "The first name",
+  "code": [
+   "producer = \"Ana Prado\"",
+   "space = producer.find(\" \")",
+   "first = producer[:space]",
+   "last = producer[space + 1:]",
+   "label = last.upper() + \", \" + first"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "producer",
+    "names": {
+     "producer": "'Ana Prado'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "space",
+    "names": {
+     "producer": "'Ana Prado'",
+     "space": "3"
+    }
+   },
+   {
+    "line": 3,
+    "name": "first",
+    "names": {
+     "producer": "'Ana Prado'",
+     "space": "3",
+     "first": "'Ana'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "last",
+    "names": {
+     "producer": "'Ana Prado'",
+     "space": "3",
+     "first": "'Ana'",
+     "last": "'Prado'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "label",
+    "names": {
+     "producer": "'Ana Prado'",
+     "space": "3",
+     "first": "'Ana'",
+     "last": "'Prado'",
+     "label": "'PRADO, Ana'"
+    }
+   }
+  ]
+ },
+ "lost": {
+  "group": "methods",
+  "title": "A lost result",
+  "code": [
+   "code = \" n-8 \"",
+   "code.strip()",
+   "length = len(code)",
+   "code = code.strip()",
+   "length = len(code)",
+   "code = code.replace(\"-\", \"\")"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "' n-8 '"
+    }
+   },
+   {
+    "line": 2,
+    "lost": "'n-8'",
+    "names": {
+     "code": "' n-8 '"
+    }
+   },
+   {
+    "line": 3,
+    "name": "length",
+    "names": {
+     "code": "' n-8 '",
+     "length": "5"
+    }
+   },
+   {
+    "line": 4,
+    "name": "code",
+    "names": {
+     "code": "'n-8'",
+     "length": "5"
+    }
+   },
+   {
+    "line": 5,
+    "name": "length",
+    "names": {
+     "code": "'n-8'",
+     "length": "3"
+    }
+   },
+   {
+    "line": 6,
+    "name": "code",
+    "names": {
+     "code": "'n8'",
+     "length": "3"
+    }
+   }
+  ]
+ },
+ "not_found": {
+  "group": "methods",
+  "title": "The trap of -1",
+  "code": [
+   "producer = \"Helena\"",
+   "space = producer.find(\" \")",
+   "first = producer[:space]",
+   "is_right = first == \"Helena\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "producer",
+    "names": {
+     "producer": "'Helena'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "space",
+    "names": {
+     "producer": "'Helena'",
+     "space": "-1"
+    }
+   },
+   {
+    "line": 3,
+    "name": "first",
+    "names": {
+     "producer": "'Helena'",
+     "space": "-1",
+     "first": "'Helen'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_right",
+    "names": {
+     "producer": "'Helena'",
+     "space": "-1",
+     "first": "'Helen'",
+     "is_right": "False"
+    }
+   }
+  ]
+ },
+ "comma": {
+  "group": "methods",
+  "title": "A decimal with a comma",
+  "code": [
+   "typed = \"1.250,5\"",
+   "text = typed.replace(\".\", \"\")",
+   "text = text.replace(\",\", \".\")",
+   "weight_kg = float(text)",
+   "label = f\"{weight_kg:.2f} kg\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "typed",
+    "names": {
+     "typed": "'1.250,5'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "text",
+    "names": {
+     "typed": "'1.250,5'",
+     "text": "'1250,5'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "text",
+    "names": {
+     "typed": "'1.250,5'",
+     "text": "'1250.5'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "weight_kg",
+    "names": {
+     "typed": "'1.250,5'",
+     "text": "'1250.5'",
+     "weight_kg": "1250.5"
+    }
+   },
+   {
+    "line": 5,
+    "name": "label",
+    "names": {
+     "typed": "'1.250,5'",
+     "text": "'1250.5'",
+     "weight_kg": "1250.5",
+     "label": "'1250.50 kg'"
+    }
+   }
+  ]
+ },
+ "formats": {
+  "group": "methods",
+  "title": "Zeros and spaces",
+  "code": [
+   "number = 32",
+   "code = f\"{number:04}\"",
+   "row = f\"{number:>5}\"",
+   "is_text = code == \"0032\"",
+   "is_long = len(row) > len(code)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "number",
+    "names": {
+     "number": "32"
+    }
+   },
+   {
+    "line": 2,
+    "name": "code",
+    "names": {
+     "number": "32",
+     "code": "'0032'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "row",
+    "names": {
+     "number": "32",
+     "code": "'0032'",
+     "row": "'   32'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_text",
+    "names": {
+     "number": "32",
+     "code": "'0032'",
+     "row": "'   32'",
+     "is_text": "True"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_long",
+    "names": {
+     "number": "32",
+     "code": "'0032'",
+     "row": "'   32'",
+     "is_text": "True",
+     "is_long": "True"
+    }
+   }
+  ]
+ },
+ "my_int": {
+  "group": "unicode",
+  "title": "From a text to a number",
+  "code": [
+   "value = 0",
+   "for character in \"307\":",
+   "    digit = ord(character) - ord(\"0\")",
+   "    value = value * 10 + digit"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "value",
+    "names": {
+     "value": "0"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 1,
+    "last": 4,
+    "names": {
+     "value": "0",
+     "character": "'3'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "digit",
+    "names": {
+     "value": "0",
+     "character": "'3'",
+     "digit": "3"
+    }
+   },
+   {
+    "line": 4,
+    "name": "value",
+    "names": {
+     "value": "3",
+     "character": "'3'",
+     "digit": "3"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 2,
+    "last": 4,
+    "names": {
+     "value": "3",
+     "character": "'0'",
+     "digit": "3"
+    }
+   },
+   {
+    "line": 3,
+    "name": "digit",
+    "names": {
+     "value": "3",
+     "character": "'0'",
+     "digit": "0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "value",
+    "names": {
+     "value": "30",
+     "character": "'0'",
+     "digit": "0"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 3,
+    "last": 4,
+    "names": {
+     "value": "30",
+     "character": "'7'",
+     "digit": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "digit",
+    "names": {
+     "value": "30",
+     "character": "'7'",
+     "digit": "7"
+    }
+   },
+   {
+    "line": 4,
+    "name": "value",
+    "names": {
+     "value": "307",
+     "character": "'7'",
+     "digit": "7"
+    }
+   },
+   {
+    "line": 2,
+    "over": "character",
+    "iteration": 4,
+    "last": 4,
+    "names": {
+     "value": "307",
+     "character": "'7'",
+     "digit": "7"
+    }
+   }
+  ]
+ },
+ "next_letter": {
+  "group": "unicode",
+  "title": "Three letters ahead",
+  "code": [
+   "letter = \"B\"",
+   "number = ord(letter)",
+   "number += 3",
+   "letter = chr(number)",
+   "is_uppercase = letter < \"a\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "letter",
+    "names": {
+     "letter": "'B'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "number",
+    "names": {
+     "letter": "'B'",
+     "number": "66"
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "names": {
+     "letter": "'B'",
+     "number": "69"
+    }
+   },
+   {
+    "line": 4,
+    "name": "letter",
+    "names": {
+     "letter": "'E'",
+     "number": "69"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_uppercase",
+    "names": {
+     "letter": "'E'",
+     "number": "69",
+     "is_uppercase": "True"
+    }
+   }
+  ]
+ },
+ "alphabet": {
+  "group": "unicode",
+  "title": "A piece of the alphabet",
+  "code": [
+   "letters = \"\"",
+   "for n in range(ord(\"A\"), ord(\"D\")):",
+   "    letters += chr(n)",
+   "size = len(letters)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "letters",
+    "names": {
+     "letters": "''"
+    }
+   },
+   {
+    "line": 2,
+    "name": "n",
+    "iteration": 1,
+    "last": 3,
+    "names": {
+     "letters": "''",
+     "n": "65"
+    }
+   },
+   {
+    "line": 3,
+    "name": "letters",
+    "names": {
+     "letters": "'A'",
+     "n": "65"
+    }
+   },
+   {
+    "line": 2,
+    "name": "n",
+    "iteration": 2,
+    "last": 3,
+    "names": {
+     "letters": "'A'",
+     "n": "66"
+    }
+   },
+   {
+    "line": 3,
+    "name": "letters",
+    "names": {
+     "letters": "'AB'",
+     "n": "66"
+    }
+   },
+   {
+    "line": 2,
+    "name": "n",
+    "iteration": 3,
+    "last": 3,
+    "names": {
+     "letters": "'AB'",
+     "n": "67"
+    }
+   },
+   {
+    "line": 3,
+    "name": "letters",
+    "names": {
+     "letters": "'ABC'",
+     "n": "67"
+    }
+   },
+   {
+    "line": 2,
+    "over": "n",
+    "iteration": 4,
+    "last": 3,
+    "names": {
+     "letters": "'ABC'",
+     "n": "67"
+    }
+   },
+   {
+    "line": 4,
+    "name": "size",
+    "names": {
+     "letters": "'ABC'",
+     "n": "67",
+     "size": "3"
+    }
+   }
+  ]
+ },
+ "go_round": {
+  "group": "unicode",
+  "title": "After Z comes A",
+  "code": [
+   "position = ord(\"Z\") - ord(\"A\")",
+   "position = position + 1",
+   "position = position % 26",
+   "letter = chr(ord(\"A\") + position)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "position",
+    "names": {
+     "position": "25"
+    }
+   },
+   {
+    "line": 2,
+    "name": "position",
+    "names": {
+     "position": "26"
+    }
+   },
+   {
+    "line": 3,
+    "name": "position",
+    "names": {
+     "position": "0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "letter",
+    "names": {
+     "position": "0",
+     "letter": "'A'"
+    }
+   }
+  ]
+ },
+ "bytes": {
+  "group": "unicode",
+  "title": "Characters and bytes",
+  "code": [
+   "word = \"S\u00e3o\"",
+   "characters = len(word)",
+   "size = len(word.encode(\"utf-8\"))",
+   "extra = size - characters"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "word",
+    "names": {
+     "word": "'S\u00e3o'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "characters",
+    "names": {
+     "word": "'S\u00e3o'",
+     "characters": "3"
+    }
+   },
+   {
+    "line": 3,
+    "name": "size",
+    "names": {
+     "word": "'S\u00e3o'",
+     "characters": "3",
+     "size": "4"
+    }
+   },
+   {
+    "line": 4,
+    "name": "extra",
+    "names": {
+     "word": "'S\u00e3o'",
+     "characters": "3",
+     "size": "4",
+     "extra": "1"
+    }
+   }
+  ]
+ },
+ "count_bug": {
+  "group": "debug",
+  "title": "Counting the digits",
+  "code": [
+   "count = 0",
+   "for character in \"A12\":",
+   "    if character.isdigit():",
+   "        count = 1",
+   "is_right = count == 2"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "count",
+    "names": {
+     "count": "0"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 1,
+    "last": 4,
+    "names": {
+     "count": "0",
+     "character": "'A'"
+    }
+   },
+   {
+    "line": 3,
+    "test": "character.isdigit()",
+    "value": "False",
+    "names": {
+     "count": "0",
+     "character": "'A'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 2,
+    "last": 4,
+    "names": {
+     "count": "0",
+     "character": "'1'"
+    }
+   },
+   {
+    "line": 3,
+    "test": "character.isdigit()",
+    "value": "True",
+    "names": {
+     "count": "0",
+     "character": "'1'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "count",
+    "names": {
+     "count": "1",
+     "character": "'1'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 3,
+    "last": 4,
+    "names": {
+     "count": "1",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 3,
+    "test": "character.isdigit()",
+    "value": "True",
+    "names": {
+     "count": "1",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "count",
+    "names": {
+     "count": "1",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 2,
+    "over": "character",
+    "iteration": 4,
+    "last": 4,
+    "names": {
+     "count": "1",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_right",
+    "names": {
+     "count": "1",
+     "character": "'2'",
+     "is_right": "False"
+    }
+   }
+  ]
+ },
+ "first_hyphen": {
+  "group": "debug",
+  "title": "The number of the lot",
+  "code": [
+   "code = \"SC-27-08\"",
+   "position = code.find(\"-\")",
+   "number = code[position + 1:]",
+   "is_right = number == \"08\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "'SC-27-08'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "position",
+    "names": {
+     "code": "'SC-27-08'",
+     "position": "2"
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "names": {
+     "code": "'SC-27-08'",
+     "position": "2",
+     "number": "'27-08'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_right",
+    "names": {
+     "code": "'SC-27-08'",
+     "position": "2",
+     "number": "'27-08'",
+     "is_right": "False"
+    }
+   }
+  ]
+ },
+ "zeros": {
+  "group": "debug",
+  "title": "Without the zeros at the left",
+  "code": [
+   "number = \"0080\"",
+   "while number[0] == \"0\":",
+   "    number = number[1:]",
+   "is_right = number == \"80\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "number",
+    "names": {
+     "number": "'0080'"
+    }
+   },
+   {
+    "line": 2,
+    "test": "number[0] == \"0\"",
+    "value": "True",
+    "iteration": 1,
+    "last": 3,
+    "names": {
+     "number": "'0080'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "names": {
+     "number": "'080'"
+    }
+   },
+   {
+    "line": 2,
+    "test": "number[0] == \"0\"",
+    "value": "True",
+    "iteration": 2,
+    "last": 3,
+    "names": {
+     "number": "'080'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "names": {
+     "number": "'80'"
+    }
+   },
+   {
+    "line": 2,
+    "test": "number[0] == \"0\"",
+    "value": "False",
+    "iteration": 3,
+    "last": 3,
+    "names": {
+     "number": "'80'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_right",
+    "names": {
+     "number": "'80'",
+     "is_right": "True"
+    }
+   }
+  ]
+ },
+ "last_missing": {
+  "group": "debug",
+  "title": "Joining the letters",
+  "code": [
+   "word = \"bag\"",
+   "result = \"\"",
+   "for i in range(len(word) - 1):",
+   "    result += word[i]",
+   "is_right = result == \"bag\""
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "word",
+    "names": {
+     "word": "'bag'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "''"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 1,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "''",
+     "i": "0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "'b'",
+     "i": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 2,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "'b'",
+     "i": "1"
+    }
+   },
+   {
+    "line": 4,
+    "name": "result",
+    "names": {
+     "word": "'bag'",
+     "result": "'ba'",
+     "i": "1"
+    }
+   },
+   {
+    "line": 3,
+    "over": "i",
+    "iteration": 3,
+    "last": 4,
+    "names": {
+     "word": "'bag'",
+     "result": "'ba'",
+     "i": "1"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_right",
+    "names": {
+     "word": "'bag'",
+     "result": "'ba'",
+     "i": "1",
+     "is_right": "False"
+    }
+   }
+  ]
+ },
+ "all_digits": {
+  "group": "debug",
+  "title": "Are there only digits?",
+  "code": [
+   "answer = True",
+   "for character in \"2A7\":",
+   "    answer = character.isdigit()",
+   "is_right = answer == False"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "answer",
+    "names": {
+     "answer": "True"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 1,
+    "last": 3,
+    "names": {
+     "answer": "True",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "answer",
+    "names": {
+     "answer": "True",
+     "character": "'2'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 2,
+    "last": 3,
+    "names": {
+     "answer": "True",
+     "character": "'A'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "answer",
+    "names": {
+     "answer": "False",
+     "character": "'A'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "character",
+    "iteration": 3,
+    "last": 3,
+    "names": {
+     "answer": "False",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "answer",
+    "names": {
+     "answer": "True",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 2,
+    "over": "character",
+    "iteration": 4,
+    "last": 3,
+    "names": {
+     "answer": "True",
+     "character": "'7'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_right",
+    "names": {
+     "answer": "True",
+     "character": "'7'",
+     "is_right": "False"
+    }
+   }
+  ]
  }
 };

@@ -4,8 +4,9 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
         python3 scripts/build_traces.py --check   only verifies that it is up to date
 
 The steps come from Python itself, so the simulator cannot disagree with it.
-Programs may use only assignments, if/elif/else, while, for, break and continue. PROGRAMS has one group for each
-section of the book, and the list of a simulator shows only the programs of its group.
+Programs may use only assignments, if/elif/else, while, for, break, continue and calls whose
+result is lost. PROGRAMS has one group for each section of the book, and the list of a simulator
+shows only the programs of its group.
 """
 import ast
 import json
@@ -295,6 +296,164 @@ for a in range(1, 3):
             break
         count += 1
 """),
+}, "text": {
+    "no_hyphens": ("Without the hyphens", """\
+code = "SC-27"
+plain = ""
+for character in code:
+    if character != "-":
+        plain += character
+length = len(plain)
+"""),
+    "swap_letter": ("Exchanging one letter", """\
+code = "SC-27-V"
+letter = code[6]
+year = code[3:5]
+code = code[:6] + "N"
+last = code[-1]
+is_natural = last == "N"
+"""),
+    "slices": ("Slices of a word", """\
+word = "harvest"
+start = word[:3]
+middle = word[2:5]
+end = word[-2:]
+size = len(middle)
+both = start + end
+"""),
+    "backwards": ("Backwards", """\
+word = "bag"
+result = ""
+for letter in word:
+    result = letter + result
+is_same = result == word
+"""),
+    "position": ("Where is the hyphen?", """\
+code = "SC-7"
+position = -1
+for i in range(len(code)):
+    if code[i] == "-":
+        position = i
+        break
+number = code[position + 1:]
+"""),
+    "digits_only": ("Only the digits", """\
+code = "N-08"
+digits = ""
+for character in code:
+    if character in "0123456789":
+        digits += character
+number = int(digits)
+"""),
+}, "methods": {
+    "clean_code": ("Repairing a code", """\
+typed = " sc-27-n-147 "
+code = typed.strip()
+code = code.upper()
+number = code[8:]
+number = number.zfill(4)
+code = code[:8] + number
+"""),
+    "first_name": ("The first name", """\
+producer = "Ana Prado"
+space = producer.find(" ")
+first = producer[:space]
+last = producer[space + 1:]
+label = last.upper() + ", " + first
+"""),
+    "lost": ("A lost result", """\
+code = " n-8 "
+code.strip()
+length = len(code)
+code = code.strip()
+length = len(code)
+code = code.replace("-", "")
+"""),
+    "not_found": ("The trap of -1", """\
+producer = "Helena"
+space = producer.find(" ")
+first = producer[:space]
+is_right = first == "Helena"
+"""),
+    "comma": ("A decimal with a comma", """\
+typed = "1.250,5"
+text = typed.replace(".", "")
+text = text.replace(",", ".")
+weight_kg = float(text)
+label = f"{weight_kg:.2f} kg"
+"""),
+    "formats": ("Zeros and spaces", """\
+number = 32
+code = f"{number:04}"
+row = f"{number:>5}"
+is_text = code == "0032"
+is_long = len(row) > len(code)
+"""),
+}, "unicode": {
+    "my_int": ("From a text to a number", """\
+value = 0
+for character in "307":
+    digit = ord(character) - ord("0")
+    value = value * 10 + digit
+"""),
+    "next_letter": ("Three letters ahead", """\
+letter = "B"
+number = ord(letter)
+number += 3
+letter = chr(number)
+is_uppercase = letter < "a"
+"""),
+    "alphabet": ("A piece of the alphabet", """\
+letters = ""
+for n in range(ord("A"), ord("D")):
+    letters += chr(n)
+size = len(letters)
+"""),
+    "go_round": ("After Z comes A", """\
+position = ord("Z") - ord("A")
+position = position + 1
+position = position % 26
+letter = chr(ord("A") + position)
+"""),
+    "bytes": ("Characters and bytes", """\
+word = "São"
+characters = len(word)
+size = len(word.encode("utf-8"))
+extra = size - characters
+"""),
+}, "debug": {
+    "count_bug": ("Counting the digits", """\
+count = 0
+for character in "A12":
+    if character.isdigit():
+        count = 1
+is_right = count == 2
+"""),
+    "first_hyphen": ("The number of the lot", """\
+code = "SC-27-08"
+position = code.find("-")
+number = code[position + 1:]
+is_right = number == "08"
+"""),
+    "zeros": ("Without the zeros at the left", """\
+number = "0080"
+while number[0] == "0":
+    number = number[1:]
+is_right = number == "80"
+"""),
+    "last_missing": ("Joining the letters", """\
+word = "bag"
+result = ""
+for i in range(len(word) - 1):
+    result += word[i]
+is_right = result == "bag"
+"""),
+    "all_digits": ("Are there only digits?", """\
+answer = True
+for character in "2A7":
+    answer = character.isdigit()
+is_right = answer == False
+"""),
 }}
 
 MAX_STEPS = 100  # a program that needs more is too long to follow, or never ends
@@ -306,7 +465,8 @@ def trace(code):
     An assignment has the name assigned. An if or elif has its test and the answer.
     The line of a loop has one step for each iteration and one more when the loop ends:
     a while has its test, and a for has the name that receives the value. "last" is the
-    last line of the block. A break or continue has the line of its loop.
+    last line of the block. A break or continue has the line of its loop. A call whose result
+    nobody keeps has the result in "lost".
     """
     names, steps, loops = {}, [], []
 
@@ -366,6 +526,8 @@ def trace(code):
                 jump = "break" if isinstance(statement, ast.Break) else "continue"
                 record(statement, jump=jump, loop=loops[-1])
                 raise Jump(jump)
+            elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
+                record(statement, lost=repr(evaluate(statement.value)))
             elif isinstance(statement, (ast.Assign, ast.AugAssign)):
                 target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
                 exec(compile(ast.Module([statement], []), "<trace>", "exec"), names)

@@ -81,6 +81,12 @@ website:
             - book/3-2-for-and-range.qmd
             - book/3-3-counters-accumulators-searches.qmd
             - book/3-4-nested-loops.qmd
+        - section: "Chapter 4 · Text and Debugging"
+          contents:
+            - book/4-1-indexing-and-slicing.qmd
+            - book/4-2-string-methods-and-formatting.qmd
+            - book/4-3-unicode-and-encodings.qmd
+            - book/4-4-tracebacks-and-the-debugger.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(242,193,78,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[Python Programming Language]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 

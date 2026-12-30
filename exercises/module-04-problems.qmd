@@ -1,0 +1,306 @@
+---
+title: "Short problems · Module 4"
+subtitle: "Module 4 · Text and Debugging"
+---
+
+Ten small tasks about the four lessons of [Module 4](../modules/module-04/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-04/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the names with the exact spelling that the statement asks for. Some problems ask you to **change the data and run again**, and the notebook knows the answer for each value of the list.
+
+When a cell stops with an error, read the last line first, and then the last arrow. If you do not see the cause, run `%debug` in a new cell, and leave it with `q`.
+
+## 1. The two ends
+
+Create the text `ends`, with the first and the last characters of a word. For `"coffee"`, it is `"ce"`.
+
+```python
+word = "coffee"
+```
+
+Create: `ends`. Test with: coffee, ab, x.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+ends = word[0] + word[-1]
+print("ends =", ends)
+```
+
+```{.text .output}
+ends = ce
+```
+
+For a word with one letter, the first character is also the last, so the answer is `xx`. If you wrote `word[5]`, the program works only for words with six letters.
+:::
+
+## 2. A hidden card number
+
+A receipt shows only the last four digits of a card. Create `hidden`, with an asterisk in the place of each of the other digits. The number of digits can change.
+
+```python
+card = "4539148803436467"
+```
+
+Create: `hidden`. Test with: 4539148803436467, 12345678, 1234.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+hidden = "*" * (len(card) - 4) + card[-4:]
+print("hidden =", hidden)
+```
+
+```{.text .output}
+hidden = ************6467
+```
+
+The operator `*` repeats a text. For `"1234"`, it repeats the asterisk zero times, and the result is the card itself.
+:::
+
+## 3. Counting vowels
+
+Write `count_vowels(text)`, which returns how many vowels (a, e, i, o, u) there are, in uppercase or in lowercase. Ignore the letters with accents.
+
+Create: `count_vowels`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def count_vowels(text):
+    count = 0
+    for character in text:
+        if character in "aeiouAEIOU":
+            count += 1
+    return count
+
+print(count_vowels("Outstanding"), count_vowels("Rhythm"), count_vowels(""))
+```
+
+```{.text .output}
+4 0 0
+```
+
+Here the operator `in` is safe, because `character` always has exactly one character.
+:::
+
+## 4. A clean name
+
+This function should remove the spaces at the ends and give each word a capital letter. For `"  ana PRADO "`, the answer is `"Ana Prado"`. There is no error message, but the result is wrong. Correct it.
+
+<!-- check: prints='  ana PRADO ' -->
+```python
+def clean_name(name):
+    name.strip()
+    name.title()
+    return name
+
+print(f"{clean_name('  ana PRADO ')!r}")
+```
+
+Create: `clean_name`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def clean_name(name):
+    return name.strip().title()
+
+print(f"{clean_name('  ana PRADO ')!r}")
+```
+
+```{.text .output}
+'Ana Prado'
+```
+
+The two methods calculated new texts, and nobody kept them. You can also write `name = name.strip()` and `name = name.title()`, one in each line.
+:::
+
+## 5. Before the at sign
+
+Write `user_of(email)`, which returns the part of an email address before the `@`. For `"helena@example.com"`, it is `"helena"`. If there is no `@`, return an empty text.
+
+Create: `user_of`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def user_of(email):
+    position = email.find("@")
+    if position == -1:
+        return ""
+    return email[:position]
+
+print(user_of("helena@example.com"), f"{user_of('helena')!r}")
+```
+
+```{.text .output}
+helena ''
+```
+
+If `"helena"` gave you `"helen"`, you met the trap of -1: the slice `email[:-1]` is valid, and it loses the last character.
+:::
+
+## 6. A line of a report
+
+Write `report_line(number, value)`, which returns a text with exactly 24 characters: the letters `NF-`, the number with zeros up to 6 digits, and the value at the right of 15 characters, with separated thousands and two decimal places. For 42 and 1234.5:
+
+```{.text .output}
+NF-000042       1,234.50
+```
+
+Create: `report_line`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def report_line(number, value):
+    return f"NF-{number:06}{value:>15,.2f}"
+
+print(report_line(42, 1234.5))
+print(report_line(1503, 80))
+```
+
+```{.text .output}
+NF-000042       1,234.50
+NF-001503          80.00
+```
+
+The function returns the line, and does not show it. If the notebook says that it gave back `None`, you probably used `print` inside it.
+:::
+
+## 7. Palindromes
+
+A palindrome is the same when we read it backwards, such as `"Ana"` or `"Never odd or even"`. Write `is_palindrome(text)`, which returns `True` or `False`. Ignore the spaces and the difference between uppercase and lowercase.
+
+Create: `is_palindrome`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def is_palindrome(text):
+    plain = text.lower().replace(" ", "")
+    return plain == plain[::-1]
+
+print(is_palindrome("Never odd or even"), is_palindrome("Python"))
+```
+
+```{.text .output}
+True False
+```
+
+First clean, and then compare. If you compare `text` with `plain[::-1]`, only the texts that were already clean will pass.
+:::
+
+## 8. A secret message
+
+Write `encrypt(text, key)`, which moves each letter from `A` to `Z` forward by `key` places in the alphabet. After `Z` comes `A` again. The other characters do not change. For `"XYZ 7"` and 3, the answer is `"ABC 7"`.
+
+Create: `encrypt`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def encrypt(text, key):
+    result = ""
+    for character in text:
+        if "A" <= character <= "Z":
+            position = ord(character) - ord("A")
+            position = (position + key) % 26
+            result += chr(ord("A") + position)
+        else:
+            result += character
+    return result
+
+print(encrypt("XYZ 7", 3))
+print(encrypt("ATTACK", 5), encrypt("FYYFHP", -5))
+```
+
+```{.text .output}
+ABC 7
+FYYFHP ATTACK
+```
+
+The letter becomes a position from 0 to 25, the remainder by 26 makes it go around, and then it becomes a letter again. With a negative key, the same function reads the message. This is the cipher that Julius Caesar used. Today, it protects nothing: there are only 25 keys to try.
+:::
+
+## 9. Characters that need more space
+
+Write `count_wide(text)`, which returns how many characters of the text need more than one byte in UTF-8. For `"José ☕"`, the answer is 2.
+
+Create: `count_wide`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def count_wide(text):
+    count = 0
+    for character in text:
+        if len(character.encode("utf-8")) > 1:
+            count += 1
+    return count
+
+print(count_wide("José ☕"), count_wide("Jose"))
+```
+
+```{.text .output}
+2 0
+```
+
+If you obtained 3, you calculated the difference between the number of bytes and the number of characters. The `☕` alone has two extra bytes. The condition `not character.isascii()` also works.
+:::
+
+## 10. The sum of the digits
+
+This function should add all the digits of a text. For `"SC-27"`, the answer is 9. It has **two** mistakes, and each one causes a different error. Use the tracebacks and the debugger to find them.
+
+<!-- check: error prints=TypeError: unsupported operand type(s) for +=: 'int' and 'str' -->
+```python
+def digit_sum(text):
+    total = 0
+    for i in range(len(text) + 1):
+        if text[i].isdigit():
+            total += text[i]
+    return total
+
+print(digit_sum("SC-27"))
+```
+
+Create: `digit_sum`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def digit_sum(text):
+    total = 0
+    for character in text:
+        if character.isdigit():
+            total += int(character)
+    return total
+
+print(digit_sum("SC-27"), digit_sum("SC"), digit_sum(""))
+```
+
+```{.text .output}
+9 0 0
+```
+
+The first message is a `TypeError`: `text[i]` is a character, and it needs `int`. After you correct it, an `IndexError` appears, because the `range` goes one position beyond the end. If you run `%debug` and type `p i, len(text)`, you will see two equal numbers.
+
+You may keep the indexes, with `range(len(text))`. But the position is not used for anything else, so the `for` that goes through the characters is simpler, and in it the second mistake is impossible.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-04-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 4.1](../book/4-1-indexing-and-slicing.qmd), problems 4 to 7 practice [Section 4.2](../book/4-2-string-methods-and-formatting.qmd), problems 8 and 9 practice [Section 4.3](../book/4-3-unicode-and-encodings.qmd), and problem 10 practices [Section 4.4](../book/4-4-tracebacks-and-the-debugger.qmd).

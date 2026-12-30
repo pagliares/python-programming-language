@@ -1,0 +1,200 @@
+---
+title: "Is This ISBN Correct?"
+subtitle: "Module 4 · Guided exercise"
+---
+
+Every book has a number on the back cover, the ISBN. Its last digit is calculated from the others, so a program can discover that somebody typed one digit wrong. Write a program that receives an ISBN in any form, cleans it, checks it, and explains what is wrong.
+
+**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 4](../modules/module-04/index.qmd).
+
+These are the rules of an ISBN with 13 digits:
+
+1. People write it with hyphens or spaces, in different places. They are not part of the number.
+2. Multiply the first digit by 1, the second by 3, the third by 1, the fourth by 3, and so on, until the thirteenth.
+3. Add the 13 results. If the sum is a multiple of 10, the ISBN is correct.
+
+## Steps
+
+### 1. Solve it on paper (8 min)
+
+Take a real one: `978-0-306-40615-7`. The first digits are done. Complete the table:
+
+| Digit | 9 | 7 | 8 | 0 | 3 | 0 | 6 | 4 | 0 | 6 | 1 | 5 | 7 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Weight | 1 | 3 | 1 | 3 | | | | | | | | | |
+| Result | 9 | 21 | 8 | 0 | | | | | | | | | |
+| Sum until here | 9 | 30 | 38 | 38 | | | | | | | | | |
+
+Is the last sum a multiple of 10? Keep this table, because you will need it in step 4.
+
+### 2. Clean the text (7 min)
+
+Write `clean(typed)`, which removes the hyphens and all the spaces, and returns the rest. Letters and other symbols must **stay**. Why would it be dangerous to remove them in silence?
+
+### 3. Find the problem (10 min)
+
+Write `problem_with(isbn)`, which receives a clean text and returns a message, or an empty text if there is no problem. Test in this order:
+
+- there is a character that is not a digit;
+- the number of digits is not 13. The message must say how many there are;
+- the sum is not a multiple of 10.
+
+For the last one, you need the sum. Use this function, which a colleague wrote. It has a mistake, and you will find it in the next step:
+
+<!-- check: prints=124 -->
+```python
+def weighted_sum(isbn):
+    total = 0
+    for i in range(len(isbn)):
+        if i % 2 == 1:
+            total += int(isbn[i])
+        else:
+            total += int(isbn[i]) * 3
+    return total
+
+print(weighted_sum("9780306406157"))
+```
+
+### 4. Debug the sum (10 min)
+
+Your table and the function do not agree. In a new cell, follow the function with the debugger:
+
+<!-- check: skip -->
+```python
+%debug weighted_sum("9780306406157")
+```
+
+Enter with `s`, and go on with `n`. After each digit, type `p i, total` and compare with the row "Sum until here" of your table. Stop at the **first** difference, write the cause in one sentence, and correct the function.
+
+### 5. Complete the program (10 min)
+
+Ask for one ISBN after another, until the user presses **Enter** without typing anything. For each one, show the clean number and `correct`, or the problem:
+
+```{.text .output}
+ISBN (Enter to finish): 978-0-306-40615-7
+  9780306406157: correct
+ISBN (Enter to finish): 978 0 306 40651 7
+  9780306406517: the check digit does not match. Look for a wrong digit
+ISBN (Enter to finish): 978-0-306-4061
+  97803064061: there are 11 digits, and not 13
+ISBN (Enter to finish): 
+```
+
+Test also an ISBN with the letter `O` in the place of a zero, and one with spaces at the ends.
+
+## Before you finish
+
+- The table of step 1 was filled on paper before the code.
+- You found the mistake of `weighted_sum` by comparing values, and not by exchanging lines until it worked.
+- Letters are refused with a message, and never removed in silence.
+- `int` runs only after the program knows that there are only digits.
+- Each message says what is wrong, and not only "invalid".
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+<!-- check: fresh input=978-0-306-40615-7|978 0 306 40651 7|978-0-306-4061| -->
+```python
+def clean(typed):
+    return typed.replace("-", "").replace(" ", "")
+
+def only_digits(text):
+    for character in text:
+        if character not in "0123456789":
+            return False
+    return True
+
+def weighted_sum(isbn):
+    total = 0
+    for i in range(len(isbn)):
+        if i % 2 == 0:
+            total += int(isbn[i])
+        else:
+            total += int(isbn[i]) * 3
+    return total
+
+def problem_with(isbn):
+    if not only_digits(isbn):
+        return "use only digits, hyphens and spaces"
+    if len(isbn) != 13:
+        return f"there are {len(isbn)} digits, and not 13"
+    if weighted_sum(isbn) % 10 != 0:
+        return "the check digit does not match. Look for a wrong digit"
+    return ""
+
+while True:
+    typed = input("ISBN (Enter to finish): ")
+    if typed == "":
+        break
+    isbn = clean(typed)
+    problem = problem_with(isbn)
+    if problem == "":
+        print(f"  {isbn}: correct")
+    else:
+        print(f"  {isbn}: {problem}")
+```
+
+```{.text .output}
+ISBN (Enter to finish): 978-0-306-40615-7
+  9780306406157: correct
+ISBN (Enter to finish): 978 0 306 40651 7
+  9780306406517: the check digit does not match. Look for a wrong digit
+ISBN (Enter to finish): 978-0-306-4061
+  97803064061: there are 11 digits, and not 13
+ISBN (Enter to finish): 
+```
+
+**The table.** The weights are 1, 3, 1, 3 and so on. The sums are 9, 30, 38, 38, 41, 41, 47, 59, 59, 77, 78, 93 and 100. The last one is a multiple of 10, so the ISBN is correct.
+
+**The mistake.** After the first digit, the table has 9 and the function has 27. In one sentence: *the first digit has the index 0, which is even, and the function gives the weight 3 to the even indexes*. The correction is `i % 2 == 0`. The person who wrote it was thinking of "first, third, fifth", and forgot that Python begins at 0.
+
+**Why letters must stay.** If `clean` removed every strange character, `97803O6406157`, with the letter O, would become a number with 12 digits. The message would say that one is missing, and the user would look for the wrong mistake. In a worse case, the program would accept something that nobody typed.
+
+**The tests.** Each rule has a text that breaks only this rule:
+
+```python
+print(problem_with("9780306406157") == "")
+print(problem_with(clean(" 978-0-306-40615-7 ")) == "")
+print(problem_with("97803O6406157"))
+print(problem_with("978030640615"))
+print(problem_with("9780306406158"))
+```
+
+```{.text .output}
+True
+True
+use only digits, hyphens and spaces
+there are 12 digits, and not 13
+the check digit does not match. Look for a wrong digit
+```
+:::
+
+## If you want to go further
+
+A coffee stain covers one digit of an ISBN: `978-0-3?6-40615-7`. Write `recover(isbn)`, which receives a clean text with one `?` and returns the complete ISBN. There is always exactly one answer.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Try the ten digits, and stop at the first one that gives a correct ISBN. It is the search of [Section 3.3](../book/3-3-counters-accumulators-searches.qmd):
+
+```python
+def recover(isbn):
+    for digit in range(10):
+        candidate = isbn.replace("?", str(digit))
+        if weighted_sum(candidate) % 10 == 0:
+            return candidate
+
+print(recover(clean("978-0-3?6-40615-7")))
+print(recover("978030640615?"))
+```
+
+```{.text .output}
+9780306406157
+9780306406157
+```
+
+The second line calculates a check digit. When one digit changes, the sum changes by a value that is never a multiple of 10, for the weight 1 and also for the weight 3. For this reason, two different digits can never both be correct. The same fact guarantees that the ISBN discovers **every** mistake in a single digit.
+:::
+
+[Module 4](../modules/module-04/index.qmd) · [Short problems](module-04-problems.qmd) · [Quiz](module-04-quiz.qmd)
