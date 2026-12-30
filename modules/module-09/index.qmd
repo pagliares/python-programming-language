@@ -17,6 +17,29 @@ toc: false
 
 : {tbl-colwidths="[10,90]"}
 
+## Notes for lesson 9.1
+
+Lesson 8.4 uses `import` for the first time, in a few lines. Lesson 9.1 will explain it in full, with `math` and `pathlib`, which come with Python. It will connect each form of import to the way you use the name:
+
+| Import statement | Usage |
+|---|---|
+| `import math` | `math.sqrt(25)` |
+| `import math as m` | `m.sqrt(25)` |
+| `import os.path as osp` | `osp.exists("datasets")` |
+| `from pathlib import Path` | `Path("datasets")` |
+| `from math import sqrt` | `sqrt(25)` |
+| `from math import *` (not recommended) | `sqrt(25)`, `cos(0)` and all the other public names |
+
+: {tbl-colwidths="[50,50]"}
+
+The lesson will also cover:
+
+- **Conventional aliases.** `np`, `pd`, `plt` and `sns` are conventions, and not keywords. The lesson only mentions them. They return in Modules 20 to 23, with their libraries.
+- **The problem with `*`.** After `from math import *`, `pow(2, 3)` gives `8.0`, and not `8`, because the function of `math` replaces the built-in one.
+- **Your own modules.** How to import a `.py` file that you wrote, and what `if __name__ == "__main__"` is for.
+- **A dangerous file name.** A file of yours called `random.py` can hide the module `random` of Python.
+- **Good practice.** One import per line, the usual aliases for well-known libraries, explicit names for single functions and classes, and no `*`.
+
 ## Serra Coffee
 
 In the running example, this module will take one step: **turn the script into a repository**.

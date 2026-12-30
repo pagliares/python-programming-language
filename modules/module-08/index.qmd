@@ -17,6 +17,10 @@ toc: false
 
 : {tbl-colwidths="[10,90]"}
 
+## Notes for lesson 8.4
+
+`Counter` and `deque` are not available until you import them. For this reason, the lesson will open with a few lines about `import` and `from ... import`, only enough to use the two collections. The full explanation comes in lesson 9.1, in [Module 9](../module-09/index.qmd).
+
 ## Serra Coffee
 
 In the running example, this module will take one step: **rank and summarize the harvest**.
