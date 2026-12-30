@@ -1,5 +1,6 @@
 /* Trace simulator: shows the names of a program after each line, the answer of each
- * test, the iterations of each loop, and the names of each call that did not end.
+ * test, the iterations of each loop, the names of each call that did not end, and which
+ * names are the same list.
  * Load traces.js first (created by scripts/build_traces.py).
  *
  *   <div class="sim" data-program="delivery"></div>
@@ -21,6 +22,11 @@
   // 'Python' and "Python" are the same text; 10.0 and 10 are not the same value.
   function normalize(typed) {
     const t = typed.trim();
+    // In a list or a tuple, the spaces outside the texts do not matter.
+    if (/^[[(]/.test(t)) {
+      return t.replace(/'([^']*)'|"([^"]*)"|\s+/g, (piece, a, b) => (/^\s/.test(piece) ? "" : `'${a ?? b}'`))
+        .replace(/,/g, ", ");
+    }
     const quoted = /^(["'])(.*)\1$/.exec(t);
     return quoted ? `'${quoted[2]}'` : t;
   }
@@ -37,12 +43,21 @@
 
   function isRight(typed, step) {
     if (isFor(step) && /^["']?end["']?$/i.test(typed.trim())) return Boolean(step.over);
-    return normalize(typed) === result(step);
+    return normalize(typed) === normalize(result(step));
   }
+
+  // "a, b and c"
+  const joined = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
   function hint(typed, step) {
     const t = normalize(typed);
     const expected = result(step);
+    if (step.items) {
+      if (step.over) return "The loop has already used the last item, so type end.";
+      if (/^["']?end["']?$/i.test(t)) return "There is still an item. Find the last one that the loop used.";
+      if (`'${t}'` === expected) return "The value is a text, so it needs quotation marks.";
+      return "The loop takes the items of the list one at a time, from the left to the right.";
+    }
     if (isFor(step) && /^'/.test(step.names[step.name || step.over])) {
       if (step.over) return "The loop has already used the last character, so type end.";
       if (/^["']?end["']?$/i.test(t)) return "There is still a character. Find the last one that the loop used.";
@@ -59,6 +74,14 @@
       return step.implicit ? "The block ended, and no return was executed. What does Python give in this case?"
         : "Which value means that there is nothing here?";
     }
+    if (/^\[/.test(expected) && !/^\[/.test(t)) return "The value is a list. Write all of it, between square brackets.";
+    if (/^\(/.test(expected) && !/^\(/.test(t)) return "The value is a tuple. Write all of it, between parentheses.";
+    if (/^\[/.test(expected) && t.replace(/'/g, "") === normalize(expected).replace(/'/g, "")) {
+      return "Look at the quotation marks: which items are texts?";
+    }
+    if (step.change && step.lists) return `This line changes a list. Look at its letter. Is it also the list of ${step.name}, or is it inside it?`;
+    if (step.change) return `This line changes the list. Begin with the value that ${step.name} has now, and change only what the line says.`;
+    if (step.default && step.lists) return "The call has no argument for this parameter. The default is one list, created at the line of the def. Did somebody already change it?";
     if (step.default) return "The call has no argument for this parameter, so look at the line of the def. The default was calculated when that line was executed.";
     if (step.param && !/^'/.test(expected)) return `Look at the call, in line ${step.caller}. Which argument goes to ${step.name}?`;
     if (/^(True|False)$/.test(expected)) {
@@ -93,6 +116,12 @@
     }
     if (step.implicit) return `Line ${step.line}: the block of ${step.function} ended without a return, so the call gives None.`;
     if (step.returns) return `Line ${step.line}: ${step.function} returns ${step.returns}, and this call ends.`;
+    if (step.effect) return `Line ${step.line}: the call gave ${step.lost}, and nobody kept it. But the function changed a list of the program.`;
+    if (step.change) {
+      const names = [step.name, ...(step.also || [])];
+      return `Line ${step.line}: ${step.change} ${names.length > 1 ? `changed what ${joined(names)} show` : `changed ${step.name}`}. No name received a new value.`;
+    }
+    if (step.also) return `Line ${step.line}: ${step.name} received ${result(step)}. ${joined(step.also)} changed too.`;
     if (step.lost) return `Line ${step.line}: the call gave ${step.lost}, and nobody kept it. No name changed.`;
     if (step.over) return `Line ${step.line}: there are no more values for ${step.over}, so the loop ends.`;
     if (isFor(step)) return `Line ${step.line}: ${step.name} received ${result(step)}. Iteration ${step.iteration} begins.`;
@@ -141,16 +170,22 @@
 
   // One table with the names, or one for the program and one for each call that did not end.
   function tablesOf(step) {
-    const frames = step && step.frames ? step.frames : [{ names: step ? step.names : {} }];
+    const frames = step && step.frames ? step.frames : [{ names: step ? step.names : {}, lists: step && step.lists }];
     return frames.map((frame, i) => {
       const isNow = i === frames.length - 1;
       const table = make("table", `sim-names${frames.length > 1 ? (isNow ? " sim-frame sim-active" : " sim-frame") : ""}`);
       const rows = Object.entries(frame.names).map(([name, value]) => {
-        const row = make("tr", isNow && name === step.name ? "sim-changed" : "");
+        const hasChanged = isNow && (name === step.name || (step.also || []).includes(name));
+        const row = make("tr", hasChanged ? "sim-changed" : "");
         const head = make("th", "", name);
         head.scope = "row";
         const cell = make("td");
         cell.append(make("code", "", value));
+        const letters = frame.lists && frame.lists[name];
+        if (letters) {
+          const [own, ...inside] = letters;
+          cell.append(make("span", "sim-list", `list ${own}${inside.length ? `, with ${joined(inside)} inside` : ""}`));
+        }
         row.append(head, cell);
         return row;
       });
@@ -237,6 +272,8 @@
       } else if (predict && next.returns) {
         message.textContent = next.implicit ? `The block of ${next.function} ended. Which value does the call give?`
           : `Line ${next.line}: which value does ${next.function} return?`;
+      } else if (predict && next.change) {
+        message.textContent = `Line ${next.line}: ${next.change}. What will ${next.name} be after this line?`;
       } else if (predict && isFor(next)) {
         message.textContent = `Line ${next.line}: which value will ${next.name || next.over} receive? If there are no more values, type end.`;
       } else if (predict) {

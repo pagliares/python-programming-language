@@ -36,6 +36,8 @@ body.quarto-dark .sim {
 .sim-frame tr:last-child :is(th, td) { border-bottom: 0; }
 .sim-names th { font-family: var(--bs-font-monospace); font-weight: 400; }
 .sim-names :is(th, td) { padding: 0.2rem 0.9rem 0.2rem 0.5rem; border-bottom: 1px solid var(--sim-line); }
+.sim-list { display: block; color: var(--sim-soft); font-size: 0.82rem; }
+.sim-names tr.sim-changed .sim-list { color: inherit; }
 .sim-names tr.sim-changed { background: var(--sim-mark); }
 .sim .sim-message { min-height: 3em; margin: 1rem 0 0.3rem; }
 .sim-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -43,7 +45,7 @@ body.quarto-dark .sim {
   height: 2.4rem; max-width: 100%; padding: 0 0.6rem; font: inherit;
   color: var(--sim-ink); background: var(--sim-paper); border: 1px solid var(--sim-soft); border-radius: 6px;
 }
-.sim-controls input { width: 11rem; font-family: var(--bs-font-monospace); }
+.sim-controls input { width: 16rem; font-family: var(--bs-font-monospace); }
 .sim button {
   min-height: 2.4rem; padding: 0.3rem 0.9rem; font: inherit; color: var(--sim-ink);
   background: var(--sim-paper); border: 1px solid var(--sim-soft); border-radius: 6px; cursor: pointer;

@@ -1,0 +1,205 @@
+---
+pagetitle: "Module 6 · Lesson 6.4 · Nested Lists"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Nested Lists {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 6 · Lesson 6.4
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-4.pdf) · [Course website](../../index.html)
+:::
+
+## The yard is a table
+
+```python
+yard = [
+    [60, 45, 0, 30],
+    [0, 60, 60, 25],
+    [15, 0, 0, 90],
+]
+print(len(yard), len(yard[0]))
+print(yard[1])
+print(yard[1][2])
+```
+
+```{.text .output}
+3 4
+[0, 60, 60, 25]
+60
+```
+
+A list of rows, and each row is a list. The row comes first, always.
+
+## From the yard to one place {.compact}
+
+![](../../book/figures/6-4-nested.svg){.figure-wide alt="The list yard has an arrow to each of its three rows. The path of yard[1][2] goes to row 1, and then to the item 2, which is 60."}
+
+## Values, or positions {.compact}
+
+:::: {.columns}
+::: {.column width="38%"}
+To **read**, go through the values:
+
+```python
+for row in yard:
+    print(sum(row))
+```
+
+```{.text .output}
+135
+145
+105
+```
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="58%"}
+To **change**, or to know **where**, go through the indexes:
+
+```python
+for r in range(3):
+    for p in range(4):
+        if yard[r][p] == 0:
+            print(r, p)
+```
+
+```{.text .output}
+0 2
+1 0
+2 1
+2 2
+```
+:::
+::::
+
+## The row that appears three times
+
+```python
+yard = [[0] * 4] * 3
+yard[0][1] = 60
+print(yard)
+```
+
+```{.text .output}
+[[0, 60, 0, 0], [0, 60, 0, 0], [0, 60, 0, 0]]
+```
+
+```python
+yard = []
+for _ in range(3):
+    yard.append([0] * 4)     # a new row at each iteration
+yard[0][1] = 60
+print(yard)
+```
+
+```{.text .output}
+[[0, 60, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+```
+
+## A copy with only one level
+
+```python
+plan = [[1, 2], [3, 4]]
+other = plan.copy()
+other.append([5, 6])
+other[0][0] = 9
+print(plan)
+print(other)
+```
+
+```{.text .output}
+[[9, 2], [3, 4]]
+[[9, 2], [3, 4], [5, 6]]
+```
+
+::: {.warn}
+The outer list is new, and the rows are shared. For a table, copy each row too.
+:::
+
+## Two forms of nested data {.compact}
+
+| | The yard | The harvest |
+|---|---|---|
+| Form | A list of lists | A list of tuples |
+| The inner item | A row: all the places have the same meaning | A lot: each position has a meaning |
+| We change | The value of a place | The whole lot, with a new tuple |
+| `copy()` | Shares the rows | Is enough |
+
+## When we do not know how many levels
+
+```python
+def total_weight(load):
+    total = 0
+    for item in load:
+        if isinstance(item, list):
+            total += total_weight(item)
+        else:
+            total += item
+    return total
+
+print(total_weight([60, [30, 30], [15, [5, 5], 20]]))
+```
+
+```{.text .output}
+165
+```
+
+A list inside a list has the same form as the whole: recursion.
+
+## Predict before you run
+
+<!-- check: fresh prints=[['x', '.'], ['x', '.']] -->
+```python
+board = [["."] * 2] * 2
+board[1][0] = "x"
+print(board)
+```
+
+::: {.note .fragment}
+`[['x', '.'], ['x', '.']]`. The two rows are the same list.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 6.4](../../book/6-4-nested-lists.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Fill the yard until there is no free place.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "A copy of the outer list", and finish with the exercises of the module.
+:::
+::::

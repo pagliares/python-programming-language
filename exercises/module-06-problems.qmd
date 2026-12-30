@@ -1,0 +1,326 @@
+---
+title: "Short problems · Module 6"
+subtitle: "Module 6 · Lists and Tuples"
+---
+
+Ten small tasks about the four lessons of [Module 6](../modules/module-06/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-06/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the functions with the exact names that the statement asks for, and give the parameters the same names too. Unless the statement says the contrary, a function must **not change** the list that it receives. The notebook verifies this in some problems.
+
+## 1. The last readings
+
+A thermometer keeps its readings in a list. Write `last_readings(values, n=3)`, which returns a new list with the last `n` readings, in the same order. If there are fewer than `n`, return all of them. If `n` is 0, return an empty list.
+
+Create: `last_readings`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def last_readings(values, n=3):
+    if n == 0:
+        return []
+    return values[-n:]
+
+print(last_readings([20, 21, 23, 22]), last_readings([20, 21], 5), last_readings([20, 21], 0))
+```
+
+```{.text .output}
+[21, 23, 22] [20, 21] []
+```
+
+The slice does not complain when there are fewer. The trap is the 0: there is no `-0`, so `values[-0:]` is `values[0:]`, the whole list.
+:::
+
+## 2. Above the average
+
+Write `above_average(values)`, which returns a new list with the values larger than the average, in the same order. For `[2, 4, 9]`, the average is 5, and the answer is `[9]`. For an empty list, the answer is an empty list.
+
+Create: `above_average`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def above_average(values):
+    if len(values) == 0:
+        return []
+    average = sum(values) / len(values)
+    result = []
+    for value in values:
+        if value > average:
+            result.append(value)
+    return result
+
+print(above_average([2, 4, 9]), above_average([7, 1, 8]), above_average([5, 5]), above_average([]))
+```
+
+```{.text .output}
+[9] [7, 8] [] []
+```
+
+The average is calculated once, before the loop. Inside it, the program would add the whole list again for each value.
+:::
+
+## 3. The initials
+
+Write `initials(name)`, which returns the first letter of each word, in uppercase, with a period after each one. For `"ana maria prado"`, the answer is `"A.M.P."`.
+
+Create: `initials`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def initials(name):
+    result = ""
+    for word in name.split():
+        result += word[0].upper() + "."
+    return result
+
+print(initials("ana maria prado"), initials("  Rui   Costa "), initials("Lia"))
+```
+
+```{.text .output}
+A.M.P. R.C. L.
+```
+
+`split()` without an argument ignores the extra spaces. With `split(" ")`, there would be empty words, and `word[0]` would stop with an `IndexError`.
+:::
+
+## 4. The second place
+
+Write `second_best(scores)`, which returns the second value from the largest to the smallest. If two people share the largest score, this score is also the second one. If there are fewer than two scores, return `None`.
+
+Create: `second_best`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def second_best(scores):
+    if len(scores) < 2:
+        return None
+    return sorted(scores)[-2]
+
+print(second_best([70, 95, 88]), second_best([90, 90, 10]), second_best([50]))
+```
+
+```{.text .output}
+88 90 None
+```
+
+If you wrote `scores.sort()`, the result is right, and the list of the program is now in another order.
+:::
+
+## 5. The longest words first
+
+Write `by_length(words)`, which returns a new list with the longest words first. Words with the same length are in alphabetical order. For `["to", "be", "question", "not"]`, the answer is `["question", "not", "be", "to"]`.
+
+Create: `by_length`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def length_key(word):
+    return -len(word), word
+
+def by_length(words):
+    return sorted(words, key=length_key)
+
+print(by_length(["to", "be", "question", "not"]))
+```
+
+```{.text .output}
+['question', 'not', 'be', 'to']
+```
+
+With `key=len, reverse=True`, the lengths are right, but `to` comes before `be`, because the sort keeps the original order of equal keys.
+:::
+
+## 6. Two answers in one
+
+Write `trip_summary(distances)`, which returns a tuple with the total distance and the longest one. For `[12, 40, 8]`, the answer is `(60, 40)`. For an empty list, it is `(0, 0)`.
+
+Create: `trip_summary`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def trip_summary(distances):
+    if len(distances) == 0:
+        return 0, 0
+    return sum(distances), max(distances)
+
+total, longest = trip_summary([12, 40, 8])
+print(total, longest, trip_summary([]))
+```
+
+```{.text .output}
+60 40 (0, 0)
+```
+
+Without the guard, `max` stops with a `ValueError` for the empty list.
+:::
+
+## 7. The prices that changed alone
+
+This function calculates the prices with a discount. The answer is right, but the original prices disappear. Correct it: it must return a new list and leave `prices` as it was.
+
+```python
+def with_discount(prices, percent):
+    result = prices
+    for i in range(len(result)):
+        result[i] = result[i] * (100 - percent) / 100
+    return result
+
+shop = [100, 50]
+print(with_discount(shop, 10))
+print(shop)
+```
+
+```{.text .output}
+[90.0, 45.0]
+[90.0, 45.0]
+```
+
+Create: `with_discount`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def with_discount(prices, percent):
+    result = []
+    for price in prices:
+        result.append(price * (100 - percent) / 100)
+    return result
+
+shop = [100, 50]
+print(with_discount(shop, 10), shop)
+```
+
+```{.text .output}
+[90.0, 45.0] [100, 50]
+```
+
+`result = prices` only gives one more name to the same list. You could also write `result = prices.copy()` and keep the rest. To build a new list is simpler, because no index is necessary.
+:::
+
+## 8. Tasks of another person
+
+Each person should begin with an empty list of tasks. In this program, Rui receives the task of Ana. Correct the function, so that `add_task("...")` always begins a new list. When there is a second argument, the function adds the task to this same list, and returns it.
+
+```python
+def add_task(task, tasks=[]):
+    tasks.append(task)
+    return tasks
+
+ana = add_task("water the plants")
+rui = add_task("buy bread")
+print(rui)
+```
+
+```{.text .output}
+['water the plants', 'buy bread']
+```
+
+Create: `add_task`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def add_task(task, tasks=None):
+    if tasks is None:
+        tasks = []
+    tasks.append(task)
+    return tasks
+
+ana = add_task("water the plants")
+rui = add_task("buy bread")
+add_task("cook", rui)
+print(ana, rui)
+```
+
+```{.text .output}
+['water the plants'] ['buy bread', 'cook']
+```
+
+Do not write `if tasks == []`. The function would then ignore an empty list that somebody gave it on purpose.
+:::
+
+## 9. One column
+
+Write `column(table, p)`, which returns a list with the item in the position `p` of each row. For the table `[[1, 2], [3, 4], [5, 6]]` and the position 1, the answer is `[2, 4, 6]`.
+
+Create: `column`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def column(table, p):
+    result = []
+    for row in table:
+        result.append(row[p])
+    return result
+
+print(column([[1, 2], [3, 4], [5, 6]], 1), column([[7, 8, 9]], -1), column([], 0))
+```
+
+```{.text .output}
+[2, 4, 6] [9] []
+```
+
+It works for a list of tuples too. If each row is a record, `column` gives one field of all of them.
+:::
+
+## 10. One move, three marks
+
+A game begins with an empty board, in which each place has a period. The first move should mark one place, and it marks three. Correct the function.
+
+```python
+def new_board(rows, places):
+    return [["."] * places] * rows
+
+board = new_board(3, 2)
+board[0][1] = "X"
+print(board)
+```
+
+```{.text .output}
+[['.', 'X'], ['.', 'X'], ['.', 'X']]
+```
+
+Create: `new_board`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def new_board(rows, places):
+    board = []
+    for _ in range(rows):
+        board.append(["."] * places)
+    return board
+
+board = new_board(3, 2)
+board[0][1] = "X"
+print(board)
+```
+
+```{.text .output}
+[['.', 'X'], ['.', '.'], ['.', '.']]
+```
+
+The expression `["."] * places` is now executed once for each row, and each time it creates another list.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-06-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 6.1](../book/6-1-list-operations-and-slicing.qmd), problems 4 to 6 practice [Section 6.2](../book/6-2-sorting-and-tuples.qmd), problems 7 and 8 practice [Section 6.3](../book/6-3-mutability-aliasing-copies.qmd), and problems 9 and 10 practice [Section 6.4](../book/6-4-nested-lists.qmd).

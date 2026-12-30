@@ -11670,5 +11670,2746 @@ window.TRACES = {
     ]
    }
   ]
+ },
+ "day": {
+  "group": "lists",
+  "title": "The deliveries of a day",
+  "code": [
+   "weights = [600, 480]",
+   "weights.append(720)",
+   "first = weights[0]",
+   "weights[0] = 610",
+   "size = len(weights)",
+   "total = sum(weights)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "weights",
+    "names": {
+     "weights": "[600, 480]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights.append(720)",
+    "names": {
+     "weights": "[600, 480, 720]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "first",
+    "names": {
+     "weights": "[600, 480, 720]",
+     "first": "600"
+    }
+   },
+   {
+    "line": 4,
+    "name": "weights",
+    "change": "weights[0] = 610",
+    "names": {
+     "weights": "[610, 480, 720]",
+     "first": "600"
+    }
+   },
+   {
+    "line": 5,
+    "name": "size",
+    "names": {
+     "weights": "[610, 480, 720]",
+     "first": "600",
+     "size": "3"
+    }
+   },
+   {
+    "line": 6,
+    "name": "total",
+    "names": {
+     "weights": "[610, 480, 720]",
+     "first": "600",
+     "size": "3",
+     "total": "1810"
+    }
+   }
+  ]
+ },
+ "both_ends": {
+  "group": "lists",
+  "title": "In and out",
+  "code": [
+   "queue = [\"Ana\", \"Rui\"]",
+   "queue.append(\"Lia\")",
+   "served = queue.pop(0)",
+   "queue.insert(1, \"Davi\")",
+   "last = queue[-1]",
+   "size = len(queue)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "queue",
+    "names": {
+     "queue": "['Ana', 'Rui']"
+    }
+   },
+   {
+    "line": 2,
+    "name": "queue",
+    "change": "queue.append(\"Lia\")",
+    "names": {
+     "queue": "['Ana', 'Rui', 'Lia']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "served",
+    "also": [
+     "queue"
+    ],
+    "names": {
+     "queue": "['Rui', 'Lia']",
+     "served": "'Ana'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "queue",
+    "change": "queue.insert(1, \"Davi\")",
+    "names": {
+     "queue": "['Rui', 'Davi', 'Lia']",
+     "served": "'Ana'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "last",
+    "names": {
+     "queue": "['Rui', 'Davi', 'Lia']",
+     "served": "'Ana'",
+     "last": "'Lia'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "queue": "['Rui', 'Davi', 'Lia']",
+     "served": "'Ana'",
+     "last": "'Lia'",
+     "size": "3"
+    }
+   }
+  ]
+ },
+ "list_slices": {
+  "group": "lists",
+  "title": "Slices of a list",
+  "code": [
+   "scores = [82, 79, 91, 86]",
+   "start = scores[:2]",
+   "end = scores[2:]",
+   "scores = end + start",
+   "size = len(scores[1:3])"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "scores",
+    "names": {
+     "scores": "[82, 79, 91, 86]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "start",
+    "names": {
+     "scores": "[82, 79, 91, 86]",
+     "start": "[82, 79]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "end",
+    "names": {
+     "scores": "[82, 79, 91, 86]",
+     "start": "[82, 79]",
+     "end": "[91, 86]"
+    }
+   },
+   {
+    "line": 4,
+    "name": "scores",
+    "names": {
+     "scores": "[91, 86, 82, 79]",
+     "start": "[82, 79]",
+     "end": "[91, 86]"
+    }
+   },
+   {
+    "line": 5,
+    "name": "size",
+    "names": {
+     "scores": "[91, 86, 82, 79]",
+     "start": "[82, 79]",
+     "end": "[91, 86]",
+     "size": "2"
+    }
+   }
+  ]
+ },
+ "filter": {
+  "group": "lists",
+  "title": "Only the large ones",
+  "code": [
+   "weights = [60, 45, 58]",
+   "large = []",
+   "for kg in weights:",
+   "    if kg > 50:",
+   "        large.append(kg)",
+   "count = len(large)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "weights",
+    "names": {
+     "weights": "[60, 45, 58]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "large",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "kg",
+    "iteration": 1,
+    "last": 5,
+    "items": true,
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[]",
+     "kg": "60"
+    }
+   },
+   {
+    "line": 4,
+    "test": "kg > 50",
+    "value": "True",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[]",
+     "kg": "60"
+    }
+   },
+   {
+    "line": 5,
+    "name": "large",
+    "change": "large.append(kg)",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60]",
+     "kg": "60"
+    }
+   },
+   {
+    "line": 3,
+    "name": "kg",
+    "iteration": 2,
+    "last": 5,
+    "items": true,
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60]",
+     "kg": "45"
+    }
+   },
+   {
+    "line": 4,
+    "test": "kg > 50",
+    "value": "False",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60]",
+     "kg": "45"
+    }
+   },
+   {
+    "line": 3,
+    "name": "kg",
+    "iteration": 3,
+    "last": 5,
+    "items": true,
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60]",
+     "kg": "58"
+    }
+   },
+   {
+    "line": 4,
+    "test": "kg > 50",
+    "value": "True",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60]",
+     "kg": "58"
+    }
+   },
+   {
+    "line": 5,
+    "name": "large",
+    "change": "large.append(kg)",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60, 58]",
+     "kg": "58"
+    }
+   },
+   {
+    "line": 3,
+    "over": "kg",
+    "iteration": 4,
+    "last": 5,
+    "items": true,
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60, 58]",
+     "kg": "58"
+    }
+   },
+   {
+    "line": 6,
+    "name": "count",
+    "names": {
+     "weights": "[60, 45, 58]",
+     "large": "[60, 58]",
+     "kg": "58",
+     "count": "2"
+    }
+   }
+  ]
+ },
+ "parts": {
+  "group": "lists",
+  "title": "Cut and join",
+  "code": [
+   "code = \"SC-27-N\"",
+   "parts = code.split(\"-\")",
+   "year = parts[1]",
+   "parts[2] = \"W\"",
+   "code = \"/\".join(parts)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "code",
+    "names": {
+     "code": "'SC-27-N'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "parts",
+    "names": {
+     "code": "'SC-27-N'",
+     "parts": "['SC', '27', 'N']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "year",
+    "names": {
+     "code": "'SC-27-N'",
+     "parts": "['SC', '27', 'N']",
+     "year": "'27'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "parts",
+    "change": "parts[2] = \"W\"",
+    "names": {
+     "code": "'SC-27-N'",
+     "parts": "['SC', '27', 'W']",
+     "year": "'27'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "code",
+    "names": {
+     "code": "'SC/27/W'",
+     "parts": "['SC', '27', 'W']",
+     "year": "'27'"
+    }
+   }
+  ]
+ },
+ "two_ways": {
+  "group": "sorting",
+  "title": "A new list, or the same one",
+  "code": [
+   "scores = [86, 79, 91]",
+   "ranking = sorted(scores)",
+   "best = ranking[-1]",
+   "scores.sort(reverse=True)",
+   "worst = scores[-1]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "scores",
+    "names": {
+     "scores": "[86, 79, 91]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "ranking",
+    "names": {
+     "scores": "[86, 79, 91]",
+     "ranking": "[79, 86, 91]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "best",
+    "names": {
+     "scores": "[86, 79, 91]",
+     "ranking": "[79, 86, 91]",
+     "best": "91"
+    }
+   },
+   {
+    "line": 4,
+    "name": "scores",
+    "change": "scores.sort(reverse=True)",
+    "names": {
+     "scores": "[91, 86, 79]",
+     "ranking": "[79, 86, 91]",
+     "best": "91"
+    }
+   },
+   {
+    "line": 5,
+    "name": "worst",
+    "names": {
+     "scores": "[91, 86, 79]",
+     "ranking": "[79, 86, 91]",
+     "best": "91",
+     "worst": "79"
+    }
+   }
+  ]
+ },
+ "lost_list": {
+  "group": "sorting",
+  "title": "The list that disappeared",
+  "code": [
+   "scores = [86, 79, 91]",
+   "ordered = sorted(scores)",
+   "scores = scores.sort()",
+   "is_lost = scores is None"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "scores",
+    "names": {
+     "scores": "[86, 79, 91]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "ordered",
+    "names": {
+     "scores": "[86, 79, 91]",
+     "ordered": "[79, 86, 91]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "scores",
+    "names": {
+     "scores": "None",
+     "ordered": "[79, 86, 91]"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_lost",
+    "names": {
+     "scores": "None",
+     "ordered": "[79, 86, 91]",
+     "is_lost": "True"
+    }
+   }
+  ]
+ },
+ "as_texts": {
+  "group": "sorting",
+  "title": "Numbers that are texts",
+  "code": [
+   "typed = \"9 10 8\"",
+   "parts = typed.split()",
+   "parts.sort()",
+   "first = parts[0]",
+   "is_right = int(first) == 8"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "typed",
+    "names": {
+     "typed": "'9 10 8'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "parts",
+    "names": {
+     "typed": "'9 10 8'",
+     "parts": "['9', '10', '8']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "parts",
+    "change": "parts.sort()",
+    "names": {
+     "typed": "'9 10 8'",
+     "parts": "['10', '8', '9']"
+    }
+   },
+   {
+    "line": 4,
+    "name": "first",
+    "names": {
+     "typed": "'9 10 8'",
+     "parts": "['10', '8', '9']",
+     "first": "'10'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_right",
+    "names": {
+     "typed": "'9 10 8'",
+     "parts": "['10', '8', '9']",
+     "first": "'10'",
+     "is_right": "False"
+    }
+   }
+  ]
+ },
+ "pairs_of": {
+  "group": "sorting",
+  "title": "Pairs in order",
+  "code": [
+   "lots = [(86, \"B\"), (91, \"A\"), (86, \"A\")]",
+   "lots.sort()",
+   "best = lots[-1]",
+   "score = best[0]",
+   "code = best[1]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "lots",
+    "names": {
+     "lots": "[(86, 'B'), (91, 'A'), (86, 'A')]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "lots",
+    "change": "lots.sort()",
+    "names": {
+     "lots": "[(86, 'A'), (86, 'B'), (91, 'A')]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "best",
+    "names": {
+     "lots": "[(86, 'A'), (86, 'B'), (91, 'A')]",
+     "best": "(91, 'A')"
+    }
+   },
+   {
+    "line": 4,
+    "name": "score",
+    "names": {
+     "lots": "[(86, 'A'), (86, 'B'), (91, 'A')]",
+     "best": "(91, 'A')",
+     "score": "91"
+    }
+   },
+   {
+    "line": 5,
+    "name": "code",
+    "names": {
+     "lots": "[(86, 'A'), (86, 'B'), (91, 'A')]",
+     "best": "(91, 'A')",
+     "score": "91",
+     "code": "'A'"
+    }
+   }
+  ]
+ },
+ "champion": {
+  "group": "sorting",
+  "title": "The first after sorting",
+  "code": [
+   "words = [\"harvest\", \"bag\", \"lot\"]",
+   "words.sort(key=len)",
+   "shortest = words[0]",
+   "words.sort()",
+   "first = words[0]",
+   "is_same = first == shortest"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "words",
+    "names": {
+     "words": "['harvest', 'bag', 'lot']"
+    }
+   },
+   {
+    "line": 2,
+    "name": "words",
+    "change": "words.sort(key=len)",
+    "names": {
+     "words": "['bag', 'lot', 'harvest']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "shortest",
+    "names": {
+     "words": "['bag', 'lot', 'harvest']",
+     "shortest": "'bag'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "words",
+    "change": "words.sort()",
+    "names": {
+     "words": "['bag', 'harvest', 'lot']",
+     "shortest": "'bag'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "first",
+    "names": {
+     "words": "['bag', 'harvest', 'lot']",
+     "shortest": "'bag'",
+     "first": "'bag'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_same",
+    "names": {
+     "words": "['bag', 'harvest', 'lot']",
+     "shortest": "'bag'",
+     "first": "'bag'",
+     "is_same": "True"
+    }
+   }
+  ]
+ },
+ "two_names": {
+  "group": "aliasing",
+  "title": "Two names, one list",
+  "code": [
+   "morning = [600, 480]",
+   "day = morning",
+   "day.append(720)",
+   "size = len(morning)",
+   "day = [100]",
+   "is_same = day is morning"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "morning",
+    "names": {
+     "morning": "[600, 480]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "day",
+    "names": {
+     "morning": "[600, 480]",
+     "day": "[600, 480]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "morning",
+    "change": "day.append(720)",
+    "also": [
+     "day"
+    ],
+    "names": {
+     "morning": "[600, 480, 720]",
+     "day": "[600, 480, 720]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "size",
+    "names": {
+     "morning": "[600, 480, 720]",
+     "day": "[600, 480, 720]",
+     "size": "3"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "day",
+    "names": {
+     "morning": "[600, 480, 720]",
+     "day": "[100]",
+     "size": "3"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_same",
+    "names": {
+     "morning": "[600, 480, 720]",
+     "day": "[100]",
+     "size": "3",
+     "is_same": "False"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "B"
+     ]
+    }
+   }
+  ]
+ },
+ "a_copy": {
+  "group": "aliasing",
+  "title": "A copy",
+  "code": [
+   "morning = [600, 480]",
+   "day = morning.copy()",
+   "day.append(720)",
+   "morning[0] = 0",
+   "is_same = day is morning"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "morning",
+    "names": {
+     "morning": "[600, 480]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "day",
+    "names": {
+     "morning": "[600, 480]",
+     "day": "[600, 480]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "day",
+    "change": "day.append(720)",
+    "names": {
+     "morning": "[600, 480]",
+     "day": "[600, 480, 720]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "morning",
+    "change": "morning[0] = 0",
+    "names": {
+     "morning": "[0, 480]",
+     "day": "[600, 480, 720]"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_same",
+    "names": {
+     "morning": "[0, 480]",
+     "day": "[600, 480, 720]",
+     "is_same": "False"
+    },
+    "lists": {
+     "morning": [
+      "A"
+     ],
+     "day": [
+      "B"
+     ]
+    }
+   }
+  ]
+ },
+ "in_function": {
+  "group": "aliasing",
+  "title": "A list as an argument",
+  "code": [
+   "def receive(weights, kg):",
+   "    weights.append(kg)",
+   "    kg = 0",
+   "",
+   "day = [600]",
+   "bag = 60",
+   "receive(day, bag)",
+   "receive(day, bag)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "receive",
+    "names": {},
+    "lists": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {},
+      "lists": {}
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "day",
+    "names": {
+     "day": "[600]"
+    },
+    "lists": {
+     "day": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "day": "[600]"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "bag",
+    "names": {
+     "day": "[600]",
+     "bag": "60"
+    },
+    "lists": {
+     "day": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "day": "[600]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weights",
+    "param": "receive",
+    "caller": 7,
+    "first": true,
+    "end": 3,
+    "names": {
+     "weights": "[600]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "day": "[600]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 1,
+      "names": {
+       "weights": "[600]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "receive",
+    "caller": 7,
+    "end": 3,
+    "names": {
+     "weights": "[600]",
+     "kg": "60"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "day": "[600]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 1,
+      "names": {
+       "weights": "[600]",
+       "kg": "60"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights.append(kg)",
+    "names": {
+     "weights": "[600, 60]",
+     "kg": "60"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "day": "[600, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 2,
+      "names": {
+       "weights": "[600, 60]",
+       "kg": "60"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "name": "kg",
+    "names": {
+     "weights": "[600, 60]",
+     "kg": "0"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "day": "[600, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 3,
+      "names": {
+       "weights": "[600, 60]",
+       "kg": "0"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "None",
+    "function": "receive",
+    "implicit": true,
+    "names": {
+     "weights": "[600, 60]",
+     "kg": "0"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "day": "[600, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 3,
+      "names": {
+       "weights": "[600, 60]",
+       "kg": "0"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "lost": "None",
+    "effect": true,
+    "names": {
+     "day": "[600, 60]",
+     "bag": "60"
+    },
+    "lists": {
+     "day": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "day": "[600, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weights",
+    "param": "receive",
+    "caller": 8,
+    "first": true,
+    "end": 3,
+    "names": {
+     "weights": "[600, 60]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "day": "[600, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 1,
+      "names": {
+       "weights": "[600, 60]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "receive",
+    "caller": 8,
+    "end": 3,
+    "names": {
+     "weights": "[600, 60]",
+     "kg": "60"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "day": "[600, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 1,
+      "names": {
+       "weights": "[600, 60]",
+       "kg": "60"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights.append(kg)",
+    "names": {
+     "weights": "[600, 60, 60]",
+     "kg": "60"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "day": "[600, 60, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 2,
+      "names": {
+       "weights": "[600, 60, 60]",
+       "kg": "60"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "name": "kg",
+    "names": {
+     "weights": "[600, 60, 60]",
+     "kg": "0"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "day": "[600, 60, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 3,
+      "names": {
+       "weights": "[600, 60, 60]",
+       "kg": "0"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "None",
+    "function": "receive",
+    "implicit": true,
+    "names": {
+     "weights": "[600, 60, 60]",
+     "kg": "0"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "day": "[600, 60, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "receive",
+      "line": 3,
+      "names": {
+       "weights": "[600, 60, 60]",
+       "kg": "0"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "lost": "None",
+    "effect": true,
+    "names": {
+     "day": "[600, 60, 60]",
+     "bag": "60"
+    },
+    "lists": {
+     "day": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "day": "[600, 60, 60]",
+       "bag": "60"
+      },
+      "lists": {
+       "day": [
+        "A"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "new_or_same": {
+  "group": "aliasing",
+  "title": "Change, or create?",
+  "code": [
+   "a = [1, 2]",
+   "b = a",
+   "a += [3]",
+   "a = a + [4]",
+   "a.append(5)",
+   "size = len(b)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "a",
+    "names": {
+     "a": "[1, 2]"
+    },
+    "lists": {
+     "a": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "b",
+    "names": {
+     "a": "[1, 2]",
+     "b": "[1, 2]"
+    },
+    "lists": {
+     "a": [
+      "A"
+     ],
+     "b": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "a",
+    "also": [
+     "b"
+    ],
+    "names": {
+     "a": "[1, 2, 3]",
+     "b": "[1, 2, 3]"
+    },
+    "lists": {
+     "a": [
+      "A"
+     ],
+     "b": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "a",
+    "names": {
+     "a": "[1, 2, 3, 4]",
+     "b": "[1, 2, 3]"
+    },
+    "lists": {
+     "a": [
+      "B"
+     ],
+     "b": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "a",
+    "change": "a.append(5)",
+    "names": {
+     "a": "[1, 2, 3, 4, 5]",
+     "b": "[1, 2, 3]"
+    },
+    "lists": {
+     "a": [
+      "B"
+     ],
+     "b": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "a": "[1, 2, 3, 4, 5]",
+     "b": "[1, 2, 3]",
+     "size": "3"
+    },
+    "lists": {
+     "a": [
+      "B"
+     ],
+     "b": [
+      "A"
+     ]
+    }
+   }
+  ]
+ },
+ "old_list": {
+  "group": "aliasing",
+  "title": "The default that remembers",
+  "code": [
+   "def register(kg, weights=[]):",
+   "    weights.append(kg)",
+   "    return weights",
+   "",
+   "monday = register(600)",
+   "tuesday = register(480)",
+   "other = register(60, [])"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "register",
+    "names": {},
+    "lists": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {},
+      "lists": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "register",
+    "caller": 5,
+    "first": true,
+    "end": 3,
+    "names": {
+     "kg": "600"
+    },
+    "lists": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {},
+      "lists": {}
+     },
+     {
+      "title": "register",
+      "line": 1,
+      "names": {
+       "kg": "600"
+      },
+      "lists": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weights",
+    "param": "register",
+    "caller": 5,
+    "default": true,
+    "end": 3,
+    "names": {
+     "kg": "600",
+     "weights": "[]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {},
+      "lists": {}
+     },
+     {
+      "title": "register",
+      "line": 1,
+      "names": {
+       "kg": "600",
+       "weights": "[]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights.append(kg)",
+    "names": {
+     "kg": "600",
+     "weights": "[600]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {},
+      "lists": {}
+     },
+     {
+      "title": "register",
+      "line": 2,
+      "names": {
+       "kg": "600",
+       "weights": "[600]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "[600]",
+    "function": "register",
+    "names": {
+     "kg": "600",
+     "weights": "[600]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {},
+      "lists": {}
+     },
+     {
+      "title": "register",
+      "line": 3,
+      "names": {
+       "kg": "600",
+       "weights": "[600]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "monday",
+    "names": {
+     "monday": "[600]"
+    },
+    "lists": {
+     "monday": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "monday": "[600]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "register",
+    "caller": 6,
+    "first": true,
+    "end": 3,
+    "names": {
+     "kg": "480"
+    },
+    "lists": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "monday": "[600]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 1,
+      "names": {
+       "kg": "480"
+      },
+      "lists": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weights",
+    "param": "register",
+    "caller": 6,
+    "default": true,
+    "end": 3,
+    "names": {
+     "kg": "480",
+     "weights": "[600]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "monday": "[600]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 1,
+      "names": {
+       "kg": "480",
+       "weights": "[600]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights.append(kg)",
+    "names": {
+     "kg": "480",
+     "weights": "[600, 480]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "monday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 2,
+      "names": {
+       "kg": "480",
+       "weights": "[600, 480]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "[600, 480]",
+    "function": "register",
+    "names": {
+     "kg": "480",
+     "weights": "[600, 480]"
+    },
+    "lists": {
+     "weights": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "monday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 3,
+      "names": {
+       "kg": "480",
+       "weights": "[600, 480]"
+      },
+      "lists": {
+       "weights": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "tuesday",
+    "also": [
+     "monday"
+    ],
+    "names": {
+     "monday": "[600, 480]",
+     "tuesday": "[600, 480]"
+    },
+    "lists": {
+     "monday": [
+      "A"
+     ],
+     "tuesday": [
+      "A"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "monday": "[600, 480]",
+       "tuesday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ],
+       "tuesday": [
+        "A"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "register",
+    "caller": 7,
+    "first": true,
+    "end": 3,
+    "names": {
+     "kg": "60"
+    },
+    "lists": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "monday": "[600, 480]",
+       "tuesday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ],
+       "tuesday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 1,
+      "names": {
+       "kg": "60"
+      },
+      "lists": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weights",
+    "param": "register",
+    "caller": 7,
+    "end": 3,
+    "names": {
+     "kg": "60",
+     "weights": "[]"
+    },
+    "lists": {
+     "weights": [
+      "B"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "monday": "[600, 480]",
+       "tuesday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ],
+       "tuesday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 1,
+      "names": {
+       "kg": "60",
+       "weights": "[]"
+      },
+      "lists": {
+       "weights": [
+        "B"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights.append(kg)",
+    "names": {
+     "kg": "60",
+     "weights": "[60]"
+    },
+    "lists": {
+     "weights": [
+      "B"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "monday": "[600, 480]",
+       "tuesday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ],
+       "tuesday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 2,
+      "names": {
+       "kg": "60",
+       "weights": "[60]"
+      },
+      "lists": {
+       "weights": [
+        "B"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "[60]",
+    "function": "register",
+    "names": {
+     "kg": "60",
+     "weights": "[60]"
+    },
+    "lists": {
+     "weights": [
+      "B"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "monday": "[600, 480]",
+       "tuesday": "[600, 480]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ],
+       "tuesday": [
+        "A"
+       ]
+      }
+     },
+     {
+      "title": "register",
+      "line": 3,
+      "names": {
+       "kg": "60",
+       "weights": "[60]"
+      },
+      "lists": {
+       "weights": [
+        "B"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "other",
+    "names": {
+     "monday": "[600, 480]",
+     "tuesday": "[600, 480]",
+     "other": "[60]"
+    },
+    "lists": {
+     "monday": [
+      "A"
+     ],
+     "tuesday": [
+      "A"
+     ],
+     "other": [
+      "B"
+     ]
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "monday": "[600, 480]",
+       "tuesday": "[600, 480]",
+       "other": "[60]"
+      },
+      "lists": {
+       "monday": [
+        "A"
+       ],
+       "tuesday": [
+        "A"
+       ],
+       "other": [
+        "B"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "yard_places": {
+  "group": "tables",
+  "title": "Two rows of the yard",
+  "code": [
+   "yard = [[0, 0], [0, 0]]",
+   "yard[0][1] = 60",
+   "row = yard[1]",
+   "row[0] = 45",
+   "yard.append([30, 30])",
+   "size = len(yard)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "yard",
+    "names": {
+     "yard": "[[0, 0], [0, 0]]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "yard",
+    "change": "yard[0][1] = 60",
+    "names": {
+     "yard": "[[0, 60], [0, 0]]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "row",
+    "names": {
+     "yard": "[[0, 60], [0, 0]]",
+     "row": "[0, 0]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "yard",
+    "change": "row[0] = 45",
+    "also": [
+     "row"
+    ],
+    "names": {
+     "yard": "[[0, 60], [45, 0]]",
+     "row": "[45, 0]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "yard",
+    "change": "yard.append([30, 30])",
+    "names": {
+     "yard": "[[0, 60], [45, 0], [30, 30]]",
+     "row": "[45, 0]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "yard": "[[0, 60], [45, 0], [30, 30]]",
+     "row": "[45, 0]",
+     "size": "3"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "row_totals": {
+  "group": "tables",
+  "title": "The total of each row",
+  "code": [
+   "yard = [[10, 20], [30, 40]]",
+   "totals = []",
+   "for row in yard:",
+   "    totals.append(sum(row))",
+   "last = yard[-1][-1]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "yard",
+    "names": {
+     "yard": "[[10, 20], [30, 40]]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "totals",
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "row",
+    "iteration": 1,
+    "last": 4,
+    "items": true,
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[]",
+     "row": "[10, 20]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ],
+     "row": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "totals",
+    "change": "totals.append(sum(row))",
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[30]",
+     "row": "[10, 20]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ],
+     "row": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "row",
+    "iteration": 2,
+    "last": 4,
+    "items": true,
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[30]",
+     "row": "[30, 40]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "totals",
+    "change": "totals.append(sum(row))",
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[30, 70]",
+     "row": "[30, 40]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "over": "row",
+    "iteration": 3,
+    "last": 4,
+    "items": true,
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[30, 70]",
+     "row": "[30, 40]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "last",
+    "names": {
+     "yard": "[[10, 20], [30, 40]]",
+     "totals": "[30, 70]",
+     "row": "[30, 40]",
+     "last": "40"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "C"
+     ],
+     "totals": [
+      "D"
+     ],
+     "row": [
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "same_row": {
+  "group": "tables",
+  "title": "The row that appears twice",
+  "code": [
+   "row = [0, 0]",
+   "yard = [row, row]",
+   "yard[0][0] = 60",
+   "yard[1] = [0, 0]",
+   "yard[0][1] = 45"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "row",
+    "names": {
+     "row": "[0, 0]"
+    },
+    "lists": {
+     "row": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "yard",
+    "names": {
+     "row": "[0, 0]",
+     "yard": "[[0, 0], [0, 0]]"
+    },
+    "lists": {
+     "row": [
+      "A"
+     ],
+     "yard": [
+      "B",
+      "A",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "row",
+    "change": "yard[0][0] = 60",
+    "also": [
+     "yard"
+    ],
+    "names": {
+     "row": "[60, 0]",
+     "yard": "[[60, 0], [60, 0]]"
+    },
+    "lists": {
+     "row": [
+      "A"
+     ],
+     "yard": [
+      "B",
+      "A",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "yard",
+    "change": "yard[1] = [0, 0]",
+    "names": {
+     "row": "[60, 0]",
+     "yard": "[[60, 0], [0, 0]]"
+    },
+    "lists": {
+     "row": [
+      "A"
+     ],
+     "yard": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "row",
+    "change": "yard[0][1] = 45",
+    "also": [
+     "yard"
+    ],
+    "names": {
+     "row": "[60, 45]",
+     "yard": "[[60, 45], [0, 0]]"
+    },
+    "lists": {
+     "row": [
+      "A"
+     ],
+     "yard": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "times": {
+  "group": "tables",
+  "title": "Three rows, or only one?",
+  "code": [
+   "yard = [[0] * 2] * 3",
+   "yard[0][1] = 60",
+   "is_right = yard[2][1] == 0"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "yard",
+    "names": {
+     "yard": "[[0, 0], [0, 0], [0, 0]]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "B",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "yard",
+    "change": "yard[0][1] = 60",
+    "names": {
+     "yard": "[[0, 60], [0, 60], [0, 60]]"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "B",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "is_right",
+    "names": {
+     "yard": "[[0, 60], [0, 60], [0, 60]]",
+     "is_right": "False"
+    },
+    "lists": {
+     "yard": [
+      "A",
+      "B",
+      "B",
+      "B"
+     ]
+    }
+   }
+  ]
+ },
+ "outer_copy": {
+  "group": "tables",
+  "title": "A copy of the outer list",
+  "code": [
+   "plan = [[1, 2], [3, 4]]",
+   "other = plan.copy()",
+   "other.append([5, 6])",
+   "other[0][0] = 9",
+   "other[1] = [0, 0]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "plan",
+    "names": {
+     "plan": "[[1, 2], [3, 4]]"
+    },
+    "lists": {
+     "plan": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "other",
+    "names": {
+     "plan": "[[1, 2], [3, 4]]",
+     "other": "[[1, 2], [3, 4]]"
+    },
+    "lists": {
+     "plan": [
+      "A",
+      "B",
+      "C"
+     ],
+     "other": [
+      "D",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "other",
+    "change": "other.append([5, 6])",
+    "names": {
+     "plan": "[[1, 2], [3, 4]]",
+     "other": "[[1, 2], [3, 4], [5, 6]]"
+    },
+    "lists": {
+     "plan": [
+      "A",
+      "B",
+      "C"
+     ],
+     "other": [
+      "D",
+      "B",
+      "C",
+      "E"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "plan",
+    "change": "other[0][0] = 9",
+    "also": [
+     "other"
+    ],
+    "names": {
+     "plan": "[[9, 2], [3, 4]]",
+     "other": "[[9, 2], [3, 4], [5, 6]]"
+    },
+    "lists": {
+     "plan": [
+      "A",
+      "B",
+      "C"
+     ],
+     "other": [
+      "D",
+      "B",
+      "C",
+      "E"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "other",
+    "change": "other[1] = [0, 0]",
+    "names": {
+     "plan": "[[9, 2], [3, 4]]",
+     "other": "[[9, 2], [0, 0], [5, 6]]"
+    },
+    "lists": {
+     "plan": [
+      "A",
+      "B",
+      "C"
+     ],
+     "other": [
+      "D",
+      "B",
+      "F",
+      "E"
+     ]
+    }
+   }
+  ]
  }
 };

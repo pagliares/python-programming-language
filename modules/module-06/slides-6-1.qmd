@@ -1,0 +1,168 @@
+---
+pagetitle: "Module 6 · Lesson 6.1 · List Operations and Slicing"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## List Operations<br>and Slicing {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 6 · Lesson 6.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-1.pdf) · [Course website](../../index.html)
+:::
+
+## The question we could not answer
+
+> "Which deliveries were below the average?"
+
+- The program knows the average only at the end.
+- At this moment, it has already forgotten the deliveries.
+
+::: {.note}
+We need **one** name for **many** values: a list.
+:::
+
+## A list works like a text
+
+```python
+weights = [600, 480, 720, 1200, 540]
+print(weights[0], weights[-1], len(weights))
+print(weights[1:3], 720 in weights)
+```
+
+```{.text .output}
+600 540 5
+[480, 720] True
+```
+
+The same indexes, the same slices, the same `in` and the same `for`. A slice is a **new list**.
+
+## The indexes of a list {.compact}
+
+![](../../book/figures/6-1-list.svg){.figure-wide alt="The five items of the list weights, with the indexes from 0 to 4 and the negative indexes from -5 to -1. The slice from 1 to 3 contains 480 and 720. A sixth place, after the last item, is where append puts a new item."}
+
+## But a list can change {.compact}
+
+```python
+queue = ["Ana", "Rui"]
+queue[1] = "Eva"
+queue.append("Lia")
+first = queue.pop(0)
+print(first, queue)
+```
+
+```{.text .output}
+Ana ['Eva', 'Lia']
+```
+
+| You know | Write |
+|---|---|
+| The position, and you want the item | `queue.pop(0)` |
+| The position | `del queue[0]` |
+| The value | `queue.remove("Lia")` |
+
+## With `append`, write no `=`
+
+```python
+queue = ["Ana", "Rui"]
+queue = queue.append("Lia")
+print(queue)
+```
+
+```{.text .output}
+None
+```
+
+::: {.warn}
+`append` changes the list and returns `None`. The assignment loses the list.
+:::
+
+## Answer the manager
+
+```python
+weights = [600, 480, 720, 1200, 540]
+average = sum(weights) / len(weights)
+below = []
+for kg in weights:
+    if kg < average:
+        below.append(kg)
+print(average, below)
+```
+
+```{.text .output}
+708.0 [600, 480, 540]
+```
+
+Build a **new** list. Never remove items from the list of the loop.
+
+## From a text to a list, and back
+
+```python
+parts = "SC-27-N-0147".split("-")
+print(parts)
+print("/".join(parts))
+print("600  480 720".split())
+```
+
+```{.text .output}
+['SC', '27', 'N', '0147']
+SC/27/N/0147
+['600', '480', '720']
+```
+
+The parts are always **texts**. To add them, convert each one.
+
+## Predict before you run
+
+<!-- check: fresh prints=[1, 2, [3, 4]]\n3 -->
+```python
+numbers = [1, 2]
+numbers.append([3, 4])
+print(numbers)
+print(len(numbers))
+```
+
+::: {.note .fragment}
+`[1, 2, [3, 4]]`, and then `3`. `append` always puts one item, and here it is a list.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 6.1](../../book/6-1-list-operations-and-slicing.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 6.2.
+:::
+::::

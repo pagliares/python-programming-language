@@ -1,0 +1,201 @@
+---
+pagetitle: "Module 6 · Lesson 6.3 · Mutability, Aliasing and Copies"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Mutability, Aliasing<br>and Copies {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 6 · Lesson 6.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-3.pdf) · [Course website](../../index.html)
+:::
+
+## Who changed the original?
+
+```python
+weights = [600, 480, 720]
+original = weights
+weights[0] = 610
+print("Original: ", original)
+print("Corrected:", weights)
+```
+
+```{.text .output}
+Original:  [610, 480, 720]
+Corrected: [610, 480, 720]
+```
+
+There are two names, and only **one** list.
+
+## A link, or a copy {.compact}
+
+![](../../book/figures/6-3-alias.svg){.figure-wide alt="After original = weights, the two names have arrows to the same list. After original = weights.copy(), each name has an arrow to its own list."}
+
+An assignment never copies a list. It gives one more name to it: an **alias**.
+
+## Change the list, or move the arrow
+
+```python
+a = [1, 2]
+b = a
+b.append(3)      # changes the list
+print(a, b)
+b = [9]          # moves the arrow of b
+print(a, b)
+```
+
+```{.text .output}
+[1, 2, 3] [1, 2, 3]
+[1, 2, 3] [9]
+```
+
+All the aliases see a change in the list. An assignment moves only one name.
+
+## Equal, or the same?
+
+```python
+a = [1, 2]
+b = a
+c = a.copy()
+print(a == b, a is b)
+print(a == c, a is c)
+```
+
+```{.text .output}
+True True
+True False
+```
+
+`==` compares the items. `is` asks whether it is the same list.
+
+## A parameter is an alias
+
+```python
+def register(weights, kg):
+    weights.append(kg)
+
+morning = [600, 480]
+register(morning, 720)
+print(morning)
+```
+
+```{.text .output}
+[600, 480, 720]
+```
+
+| | Changes the argument | Creates a new list |
+|---|---|---|
+| Returns | `None` | The new list |
+| In Python | `weights.sort()` | `sorted(weights)` |
+
+## The default that remembers
+
+```python
+def register(kg, weights=[]):
+    weights.append(kg)
+    return weights
+
+print(register(600))
+print(register(480))
+```
+
+```{.text .output}
+[600]
+[600, 480]
+```
+
+::: {.warn}
+The default is **one** list, created at the line of the `def`. All the calls share it.
+:::
+
+## Never use a list as a default value
+
+```python
+def register(kg, weights=None):
+    if weights is None:
+        weights = []
+    weights.append(kg)
+    return weights
+
+print(register(600))
+print(register(480))
+```
+
+```{.text .output}
+[600]
+[480]
+```
+
+`None` never changes, and the function creates a list at each call.
+
+## The program remembers the harvest
+
+<!-- check: skip -->
+```python
+position = find_lot(harvest, code)
+if position is None:
+    harvest.append((code, score, weight_kg))
+else:
+    correct_weight(harvest, position, weight_kg)
+```
+
+- `main` owns the list, and lends it to the functions.
+- A lot is a tuple, so a correction puts **another tuple** in the same place.
+
+## Predict before you run
+
+<!-- check: fresh prints=[1, 2] -->
+```python
+def restart(items):
+    items = []
+
+numbers = [1, 2]
+restart(numbers)
+print(numbers)
+```
+
+::: {.note .fragment}
+`[1, 2]`. The assignment moves only the arrow of the local name.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 6.3](../../book/6-3-mutability-aliasing-copies.html)
+Draw the names, the lists and the arrows.
+:::
+
+::: {.item}
+### Run the notebook
+Register a lot twice, and correct its weight.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "The default that remembers", and continue with Lesson 6.4.
+:::
+::::
