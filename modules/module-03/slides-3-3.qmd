@@ -1,0 +1,229 @@
+---
+pagetitle: "Module 3 · Lesson 3.3 · Counters, Accumulators and Searches"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Counters, Accumulators<br>and Searches {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 3 · Lesson 3.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-3.pdf) · [Course website](../../index.html)
+:::
+
+## The loop forgets
+
+<!-- check: input=750|1200|600 -->
+```python
+for truck in range(1, 4):
+    weight_kg = float(input(f"Truck {truck} (kg): "))
+print("At the end:", weight_kg)
+```
+
+```{.text .output}
+Truck 1 (kg): 750
+Truck 2 (kg): 1200
+Truck 3 (kg): 600
+At the end: 600.0
+```
+
+How many kilograms arrived? Each truck erased the previous one.
+
+## The accumulator {.compact}
+
+![](../../book/figures/3-3-moments.svg){.figure-wide alt="Before the loop, once: total_kg = 0. Inside, for each truck: total_kg += weight_kg. After, once: print(total_kg)."}
+
+:::: {.cards .three}
+::: {.card}
+### Sum
+Begins at **0**.
+:::
+
+::: {.card}
+### Product
+Begins at **1**.
+:::
+
+::: {.card}
+### Largest value
+Begins with the **first value**.
+:::
+::::
+
+## Counting some of the values
+
+```python
+count = 0
+for n in range(1, 101):
+    if n % 7 == 0:
+        count += 1
+print(count)
+```
+
+```{.text .output}
+14
+```
+
+A counter is an accumulator that adds 1.
+
+## The search stops at the first success {.compact}
+
+```python
+order_kg = 340
+found = False
+for bags in range(order_kg // 60 + 1):
+    left_kg = order_kg - bags * 60
+    if left_kg % 25 == 0:
+        found = True
+        break
+if found:
+    print(bags, "bags and", left_kg // 25, "boxes")
+else:
+    print("There is no exact combination.")
+```
+
+```{.text .output}
+4 bags and 4 boxes
+```
+
+## "Not found" comes at the end {.compact}
+
+:::: {.split}
+::: {.side}
+```python
+def has_seven(n):
+    for i in range(n):
+        if i == 7:
+            return True
+        else:
+            return False
+
+print(has_seven(10))
+```
+
+```{.text .output}
+False
+```
+:::
+
+::: {.side}
+```python
+def has_seven(n):
+    for i in range(n):
+        if i == 7:
+            return True
+    return False
+
+
+print(has_seven(10))
+```
+
+```{.text .output}
+True
+```
+:::
+::::
+
+::: {.warn}
+One success is enough to say "yes". To say "no", you must have tried everything.
+:::
+
+## A day of deliveries {.compact}
+
+<!-- check: input=750|18000|0 -->
+```python
+total_kg = 0
+while True:
+    weight_kg = float(input("Weight in kg (0 to finish): "))
+    if weight_kg == 0:
+        break
+    if weight_kg < 0 or weight_kg > 15_000:
+        continue
+    total_kg += weight_kg
+print("Total:", total_kg)
+```
+
+```{.text .output}
+Weight in kg (0 to finish): 750
+Weight in kg (0 to finish): 18000
+Weight in kg (0 to finish): 0
+Total: 750.0
+```
+
+## Two ways to leave an iteration
+
+:::: {.cards .two}
+::: {.card}
+### `break`
+Ends the **loop**.
+
+The day is over.
+:::
+
+::: {.card}
+### `continue`
+Ends only this **iteration**, and goes back to the top.
+
+This truck was refused.
+:::
+
+::: {.card .wide}
+### Sentinel
+A value that means "no more data". It must never be real data: no truck weighs 0 kg.
+:::
+::::
+
+## Predict before you run
+
+<!-- check: fresh prints=3 -->
+```python
+for n in range(1, 4):
+    total = 0
+    total += n
+print(total)
+```
+
+::: {.note .fragment}
+`3`, and not 6. The total returns to zero in each iteration. The first line belongs **before** the loop.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 3.3](../../book/3-3-counters-accumulators-searches.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Find the moment when the total is lost, and continue with Lesson 3.4.
+:::
+::::

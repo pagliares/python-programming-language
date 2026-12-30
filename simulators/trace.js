@@ -1,4 +1,5 @@
-/* Trace simulator: shows the names of a program after each line, and the answer of each test.
+/* Trace simulator: shows the names of a program after each line, the answer of each
+ * test, and the iterations of each loop.
  * Load traces.js first (created by scripts/build_traces.py).
  *
  *   <div class="sim" data-program="delivery"></div>
@@ -24,12 +25,26 @@
     return quoted ? `'${quoted[2]}'` : t;
   }
 
-  // The value that a step produces: of the name assigned, or of the test.
-  const result = (step) => (step.test ? step.value : step.names[step.name]);
+  // The value that a step produces: of the name assigned, or of the test. A for that
+  // has no more values gives "end".
+  const result = (step) => (step.test ? step.value : step.over ? "end" : step.names[step.name]);
+
+  // Whether the step is the line of a for, in an iteration or at its end.
+  const isFor = (step) => Boolean(step.last) && !step.test;
+
+  function isRight(typed, step) {
+    if (isFor(step) && /^["']?end["']?$/i.test(typed.trim())) return Boolean(step.over);
+    return normalize(typed) === result(step);
+  }
 
   function hint(typed, step) {
     const t = normalize(typed);
     const expected = result(step);
+    if (isFor(step)) {
+      if (step.over) return "There are no more values. The end of the range is not included, so type end.";
+      if (/^["']?end["']?$/i.test(t)) return "There is still a value. Look at the end and at the step of the range.";
+      return "Look at the range: where does it begin, and what is the step?";
+    }
     if (/^(True|False)$/.test(expected)) {
       if (/^(true|false)$/.test(t)) return "In Python, True and False begin with a capital letter.";
       if (!/^(True|False)$/.test(t)) return "The answer of a comparison is True or False, without quotation marks.";
@@ -46,8 +61,38 @@
   }
 
   function told(step) {
+    if (step.jump) {
+      return `Line ${step.line}: ${step.jump} ${step.jump === "break" ? "leaves" : "goes back to the top of"} the loop of line ${step.loop}.`;
+    }
+    if (step.over) return `Line ${step.line}: there are no more values for ${step.over}, so the loop ends.`;
+    if (isFor(step)) return `Line ${step.line}: ${step.name} received ${result(step)}. Iteration ${step.iteration} begins.`;
+    if (step.last) {
+      return `Line ${step.line}: ${step.test} is ${step.value}, so ${step.value === "True" ? `iteration ${step.iteration} begins` : "the loop ends"}.`;
+    }
     if (!step.test) return `Line ${step.line}: ${step.name} received ${result(step)}.`;
     return `Line ${step.line}: ${step.test} is ${step.value}, so Python ${step.value === "True" ? "enters" : "skips"} the block.`;
+  }
+
+  // The lines that ran, counted from 0. Each iteration of a loop begins with a clean block,
+  // so the lines that it skips become pale even if an earlier iteration ran them. When the
+  // loop ends, the lines that ran in any of its iterations return.
+  function linesThatRan(steps) {
+    const ran = new Set();
+    steps.forEach((step, i) => {
+      if (step.last) {
+        const inBlock = (line) => line > step.line && line <= step.last;
+        if (step.over || step.value === "False") {
+          for (let j = i - 1; step.iteration > 1 && j >= 0; j--) {
+            if (inBlock(steps[j].line)) ran.add(steps[j].line - 1);
+            if (steps[j].line === step.line && steps[j].iteration === 1) break;
+          }
+        } else {
+          for (let line = step.line + 1; line <= step.last; line++) ran.delete(line - 1);
+        }
+      }
+      ran.add(step.line - 1);
+    });
+    return ran;
   }
 
   let counter = 0;
@@ -94,7 +139,7 @@
       const { code: lines, steps } = window.TRACES[key];
       const step = steps[done - 1];
       const now = step ? step.line - 1 : -1;
-      const visited = new Set(steps.slice(0, done).map((s) => s.line - 1));
+      const visited = linesThatRan(steps.slice(0, done));
       // A line above the current one that did not run was skipped. An else has no
       // step of its own: it was used if the line after it ran.
       const skipped = (i) => !visited.has(i) && !(lines[i].trim() === "else:" && visited.has(i + 1))
@@ -122,8 +167,12 @@
       const next = steps[done];
       if (!next) {
         message.textContent = !predict ? `${told(step)} End of the program.`
-          : mistakes ? `End of the program. You missed ${mistakes} of ${steps.length} steps. Restart and try again.`
+          : mistakes ? `End of the program. You missed ${mistakes} of ${steps.filter((s) => !s.jump).length} steps. Restart and try again.`
           : "End of the program, without any mistake. Well done!";
+      } else if (predict && next.jump) {
+        message.textContent = `Line ${next.line}: ${next.jump}. There is no value here. Watch where Python goes.`;
+      } else if (predict && isFor(next)) {
+        message.textContent = `Line ${next.line}: which value will ${next.name || next.over} receive? If there are no more values, type end.`;
       } else if (predict) {
         message.textContent = next.test ? `Line ${next.line}: is ${next.test} True or False?`
           : `Line ${next.line}: which value will ${next.name} receive?`;
@@ -141,13 +190,13 @@
         return b;
       };
       let first;
-      if (next && predict) {
+      if (next && predict && !next.jump) {
         const input = make("input");
         input.id = id;
         input.autocomplete = "off";
         input.spellcheck = false;
         input.setAttribute("autocapitalize", "off");
-        input.setAttribute("aria-label", `Value of ${next.test || next.name}`);
+        input.setAttribute("aria-label", `Value of ${next.test || next.name || next.over}`);
         controls.append(input);
         button("Check", "sim-main");
         button("Show", "", () => { if (!missed) mistakes++; missed = false; done++; draw(true); });
@@ -165,10 +214,10 @@
     controls.addEventListener("submit", (event) => {
       event.preventDefault();
       const next = window.TRACES[key].steps[done];
-      if (predict) {
+      if (predict && !next.jump) {
         const typed = controls.querySelector("input").value;
         if (!typed.trim()) return;
-        if (normalize(typed) !== result(next)) {
+        if (!isRight(typed, next)) {
           if (!missed) mistakes++;
           missed = true;
           message.textContent = `Not yet. ${hint(typed, next)}`;

@@ -2,7 +2,7 @@
 |:-:|---|---|---|:-:|
 | 1 | [Values, Names and Expressions](modules/module-01/index.qmd) | I. First Programs | — | [In progress]{.status .status-draft} |
 | 2 | [Decisions](modules/module-02/index.qmd) | I. First Programs | — | [In progress]{.status .status-draft} |
-| 3 | [Repetition](modules/module-03/index.qmd) | I. First Programs | — | [Coming soon]{.status .status-soon} |
+| 3 | [Repetition](modules/module-03/index.qmd) | I. First Programs | — | [In progress]{.status .status-draft} |
 | 4 | [Text and Debugging](modules/module-04/index.qmd) | I. First Programs | — | [Coming soon]{.status .status-soon} |
 | 5 | [Functions](modules/module-05/index.qmd) | II. Functions and Data | [Milestone 1](project/index.qmd#milestones) | [Coming soon]{.status .status-soon} |
 | 6 | [Lists and Tuples](modules/module-06/index.qmd) | II. Functions and Data | — | [Coming soon]{.status .status-soon} |

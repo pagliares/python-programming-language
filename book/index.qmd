@@ -44,4 +44,11 @@ The contents show the status of each chapter:
 - [2.3 Ordering Conditions and match](2-3-ordering-and-match.qmd)
 - [2.4 Writing a First Function](2-4-first-function.qmd)
 
+### Chapter 3 sections
+
+- [3.1 while and Termination](3-1-while-and-termination.qmd)
+- [3.2 for and range](3-2-for-and-range.qmd)
+- [3.3 Counters, Accumulators and Searches](3-3-counters-accumulators-searches.qmd)
+- [3.4 Nested Loops](3-4-nested-loops.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

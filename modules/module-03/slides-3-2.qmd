@@ -1,0 +1,177 @@
+---
+pagetitle: "Module 3 · Lesson 3.2 · for and range"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## for and range {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 3 · Lesson 3.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-2.pdf) · [Course website](../../index.html)
+:::
+
+## One line works, three lines count
+
+```python
+bag = 1
+while bag <= 3:
+    print("Bag", bag, "of 3")
+    bag += 1
+```
+
+```{.text .output}
+Bag 1 of 3
+Bag 2 of 3
+Bag 3 of 3
+```
+
+We know the number of labels **before** the loop begins. Python can count for us.
+
+## One iteration for each value
+
+```python
+for bag in range(1, 4):
+    print("Bag", bag, "of 3")
+```
+
+```{.text .output}
+Bag 1 of 3
+Bag 2 of 3
+Bag 3 of 3
+```
+
+- `range` produces the numbers, and `for` gives them to `bag`, one at a time.
+- The update is automatic. You cannot forget it.
+
+## The end is not included {.compact}
+
+![](../../book/figures/3-2-range.svg){.figure-wide alt="range(1, 6) has the values 1 to 5. range(0, 10, 3) has the values 0, 3, 6 and 9."}
+
+To include `n`, write `range(1, n + 1)`.
+
+## One, two or three numbers
+
+| Call | Values |
+|---|---|
+| `range(5)` | 0, 1, 2, 3, 4 |
+| `range(1, 6)` | 1, 2, 3, 4, 5 |
+| `range(0, 10, 3)` | 0, 3, 6, 9 |
+| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
+| `range(5, 1)` | None: the block never runs |
+
+::: {.note}
+`range(n)` has exactly `n` values.
+:::
+
+## A table of prices {.compact}
+
+```python
+print(f"{'Bags':>5}{'Value (R$)':>14}")
+print("-" * 19)
+for bags in range(5, 21, 5):
+    print(f"{bags:>5}{bags * 1850:>14,.2f}")
+```
+
+```{.text .output}
+ Bags    Value (R$)
+-------------------
+    5      9,250.00
+   10     18,500.00
+   15     27,750.00
+   20     37,000.00
+```
+
+For each line, decide: **once before, many times inside, or once after?**
+
+## `for` or `while`?
+
+:::: {.cards .two}
+::: {.card}
+### `for`
+The number of iterations is known before the loop begins.
+
+Five labels, twelve months.
+:::
+
+::: {.card}
+### `while`
+It is not known.
+
+Until the coffee is dry, until the answer is valid.
+:::
+::::
+
+## Predict before you run
+
+<!-- check: fresh prints=1\n4\n9\n9 -->
+```python
+for n in range(1, 4):
+    square = n * n
+    print(square)
+print(square)
+```
+
+::: {.note .fragment}
+`1`, `4`, `9` and `9`. After the loop, the names keep their last values.
+:::
+
+## One too many, or one too few
+
+:::: {.steps}
+::: {.item}
+### Check the first value
+`range(5)` begins at 0, and not at 1.
+:::
+
+::: {.item}
+### Check the last value
+`range(5, 30, 5)` ends at 25.
+:::
+
+::: {.item}
+### Check how many there are
+From day 3 to day 7, there are 5 days, and not 4.
+:::
+::::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 3.2](../../book/3-2-for-and-range.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+See what happens when the `range` ends, and continue with Lesson 3.3.
+:::
+::::

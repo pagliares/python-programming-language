@@ -76,7 +76,8 @@ def check(file):
         typed = re.search(r"input=(.*?)(?: error)?\s*$", how)
         screen, failed = run(textwrap.dedent(m["code"]), names, typed[1].split("|") if typed else [])
         if m["output"] is not None:
-            expected = textwrap.dedent(m["output"])
+            # Removes only the indentation of the block: an output may begin with spaces.
+            expected = re.sub(rf"^{m['indent']}", "", m["output"], flags=re.M)
         else:
             expected = hidden.replace(r"\n", "\n")
         line = text.count("\n", 0, m.start("code")) + 1

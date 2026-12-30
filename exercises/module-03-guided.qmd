@@ -1,0 +1,206 @@
+---
+title: "Paying Off a Debt"
+subtitle: "Module 3 · Guided exercise"
+---
+
+Write a program that follows a debt month by month until it is paid. It asks for the debt, the monthly interest and the payment, refuses data that would never end, and shows a statement with the total interest. The bank and the numbers are fictional.
+
+**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 3](../modules/module-03/index.qmd).
+
+These are the rules of the bank. In each month, in this order:
+
+1. The interest is calculated on the balance, rounded to cents, and added to the balance.
+2. The client makes the payment. In the last month, the client pays only what is left.
+
+## Steps
+
+### 1. Solve it on paper (8 min)
+
+With a calculator, follow a debt of R$ 500, with interest of 2% a month and payments of R$ 200. The first month is done:
+
+| Month | Interest | Payment | Balance |
+|:-:|:-:|:-:|:-:|
+| 1 | 500 × 0.02 = 10.00 | 200.00 | 310.00 |
+| 2 | | | |
+| 3 | | | |
+
+: {tbl-colwidths="[16,36,24,24]"}
+
+Now try a debt of R$ 500 with 2% and payments of R$ 10. What happens in the first month? And in the second?
+
+### 2. Count the months (12 min)
+
+Write the function `months_to_pay(debt, rate, payment)`, which returns the number of months. Here, `rate` is the percentage, such as 2.
+
+- `for` or `while`? Does the program know the number of months before the loop begins?
+- When do you **continue**?
+- What must happen when the payment is greater than the balance?
+
+To round to cents, use `round(value, 2)` after each calculation. Your function must return 3 for the debt of your table.
+
+### 3. Show the statement (10 min)
+
+With fixed data, show one row for each month, and then the total interest. Which lines go before the loop, which go inside, and which go after?
+
+```{.text .output}
+Month  Interest   Payment   Balance
+-----------------------------------
+    1     10.00    200.00    310.00
+    2      6.20    200.00    116.20
+    3      2.32    118.52      0.00
+-----------------------------------
+Total interest: R$ 18.52
+```
+
+### 4. Ask for the data, and insist (10 min)
+
+Exchange the fixed data for `input`. Ask again while:
+
+- the debt is not greater than zero;
+- the interest is negative;
+- the payment is not greater than the interest of the **first** month. The message must say this value.
+
+Why is the third rule necessary? Which kind of loop would the program have without it?
+
+### 5. Test (5 min)
+
+Use `months_to_pay` with these cases, and write the expected result before you run each one: a debt that is paid in one month, a debt with 0% of interest, and a payment that is equal to the last balance.
+
+## Before you finish
+
+- The table of step 1 was filled on paper before the code.
+- The loop ends for any data that the program accepts, and you can explain why.
+- The total interest receives its initial value before the loop.
+- In the last month, the payment is only what is left, and the balance is exactly 0.00.
+- Each invalid answer produces a message that says what the program expects.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+<!-- check: input=500|2|10|200 -->
+```python
+def months_to_pay(debt, rate, payment):
+    balance = debt
+    months = 0
+    while balance > 0:
+        balance = round(balance + balance * rate / 100, 2)
+        if payment >= balance:
+            balance = 0
+        else:
+            balance = round(balance - payment, 2)
+        months += 1
+    return months
+
+# Data
+debt = float(input("Debt (R$): "))
+while debt <= 0:
+    print("The debt must be greater than zero.")
+    debt = float(input("Debt (R$): "))
+
+rate = float(input("Interest (% a month): "))
+while rate < 0:
+    print("The interest cannot be negative.")
+    rate = float(input("Interest (% a month): "))
+
+first_interest = round(debt * rate / 100, 2)
+payment = float(input("Monthly payment (R$): "))
+while payment <= first_interest:
+    print(f"The payment must be greater than R$ {first_interest:.2f}.")
+    payment = float(input("Monthly payment (R$): "))
+
+# Statement
+print()
+print(f"{'Month':>5}{'Interest':>10}{'Payment':>10}{'Balance':>10}")
+print("-" * 35)
+balance = debt
+total_interest = 0
+month = 0
+while balance > 0:
+    month += 1
+    interest = round(balance * rate / 100, 2)
+    total_interest += interest
+    balance = round(balance + interest, 2)
+    if payment < balance:
+        paid = payment
+    else:
+        paid = balance
+    balance = round(balance - paid, 2)
+    print(f"{month:>5}{interest:>10,.2f}{paid:>10,.2f}{balance:>10,.2f}")
+print("-" * 35)
+print(f"Total interest: R$ {total_interest:,.2f}")
+```
+
+```{.text .output}
+Debt (R$): 500
+Interest (% a month): 2
+Monthly payment (R$): 10
+The payment must be greater than R$ 10.00.
+Monthly payment (R$): 200
+
+Month  Interest   Payment   Balance
+-----------------------------------
+    1     10.00    200.00    310.00
+    2      6.20    200.00    116.20
+    3      2.32    118.52      0.00
+-----------------------------------
+Total interest: R$ 18.52
+```
+
+**The tests.** Each case has a result that you can find without the program:
+
+```python
+print(months_to_pay(500, 2, 200) == 3)
+print(months_to_pay(100, 5, 200) == 1)
+print(months_to_pay(600, 0, 200) == 3)
+print(months_to_pay(100, 10, 110) == 1)
+```
+
+```{.text .output}
+True
+True
+True
+True
+```
+
+In the last one, the balance with interest is 110.00, equal to the payment. If the condition were `payment > balance`, it would work too, because the subtraction gives 0. Test it.
+
+**Why the loop ends.** With a payment of R$ 10, the interest of the first month is also R$ 10. The balance returns to 500 every month, and the loop is infinite. If the payment is greater than the first interest, the balance falls. A smaller balance gives a smaller interest, so in the next month it falls again, until it reaches zero.
+
+**Why `round`.** Without it, the balance would have fractions of a cent, which no client can pay. [Section 1.2](../book/1-2-numbers-text-types.qmd) also showed that calculations with floats leave small errors.
+:::
+
+## If you want to go further
+
+How much does it cost to pay slowly? For a debt of R$ 1,000, show the number of months for payments from R$ 100 to R$ 300, in steps of 50. Put the payments in the rows and three interests in the columns: 2%, 5% and 8%.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+This is a nested loop, and the function of step 2 does the difficult part:
+
+```python
+print(f"{'Payment':>8}", end="")
+for rate in range(2, 9, 3):
+    print(f"{rate:>7}%", end="")
+print()
+
+for payment in range(100, 301, 50):
+    print(f"{payment:>8}", end="")
+    for rate in range(2, 9, 3):
+        print(f"{months_to_pay(1000, rate, payment):>8}", end="")
+    print()
+```
+
+```{.text .output}
+ Payment      2%      5%      8%
+     100      12      15      21
+     150       8       9      10
+     200       6       6       7
+     250       5       5       6
+     300       4       4       5
+```
+
+With 8% of interest, a payment of R$ 100 needs 21 months. With only R$ 50 more, it needs less than half of the time. In the first case, R$ 80 of the first payment are only interest.
+:::
+
+[Module 3](../modules/module-03/index.qmd) · [Short problems](module-03-problems.qmd) · [Quiz](module-03-quiz.qmd)

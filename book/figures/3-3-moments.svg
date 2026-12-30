@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="176" rx="8" fill="#fbfdfd"/>
+<text x="130.0" y="34" text-anchor="middle" fill="#0f2b33" font-weight="600">Before</text>
+<rect x="30" y="52" width="200" height="52" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="130.0" y="83.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">total_kg = 0</text>
+<text x="130.0" y="128" text-anchor="middle" fill="#45636a" font-size="14">once</text>
+<text x="390.0" y="34" text-anchor="middle" fill="#0f2b33" font-weight="600">Inside</text>
+<rect x="270" y="52" width="240" height="52" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="390.0" y="83.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">total_kg += weight_kg</text>
+<text x="390.0" y="162" text-anchor="middle" fill="#45636a" font-size="14">for each truck</text>
+<text x="650.0" y="34" text-anchor="middle" fill="#0f2b33" font-weight="600">After</text>
+<rect x="550" y="52" width="200" height="52" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="650.0" y="83.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">print(total_kg)</text>
+<text x="650.0" y="128" text-anchor="middle" fill="#45636a" font-size="14">once</text>
+<path d="M230 78H268" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M510 78H548" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M450 104V136H330V106" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+</svg>
