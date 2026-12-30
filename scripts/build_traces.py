@@ -4,11 +4,12 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
         python3 scripts/build_traces.py --check   only verifies that it is up to date
 
 The steps come from Python itself, so the simulator cannot disagree with it.
-Programs may use only assignments, if/elif/else, while, for, break, continue and calls whose
-result is lost. PROGRAMS has one group for each section of the book, and the list of a simulator
-shows only the programs of its group.
+Programs may use only assignments, if/elif/else, while, for, break, continue, calls whose result
+is lost, and functions with simple parameters. PROGRAMS has one group for each section of the
+book, and the list of a simulator shows only the programs of its group.
 """
 import ast
+import inspect
 import json
 import sys
 from itertools import count
@@ -454,6 +455,193 @@ for character in "2A7":
     answer = character.isdigit()
 is_right = answer == False
 """),
+}, "parameters": {
+    "usual_price": ("The usual price", """\
+def value(weight_kg, price=1800):
+    bags = weight_kg // 60
+    return bags * price
+
+usual = value(600)
+special = value(120, 2000)
+total = usual + special
+"""),
+    "by_name": ("Position or name?", """\
+def difference(a, b):
+    return a - b
+
+x = difference(9, 4)
+y = difference(b=9, a=4)
+z = difference(x, y)
+"""),
+    "old_default": ("When does the default receive its value?", """\
+size = 60
+def to_kg(bags, bag_kg=size):
+    return bags * bag_kg
+
+size = 50
+first = to_kg(2)
+second = to_kg(2, size)
+"""),
+    "two_exits": ("Two exits", """\
+def freight(weight_kg, limit_kg=1000):
+    if weight_kg > limit_kg:
+        return 50
+    return 20
+
+small = freight(400)
+large = freight(400, limit_kg=300)
+total = small + large
+"""),
+    "no_return": ("Where is the result?", """\
+def add_fee(price):
+    price += 20
+
+total = 100
+result = add_fee(total)
+is_lost = result is None
+"""),
+}, "scope": {
+    "same_name": ("Two names called total", """\
+def discount(price):
+    total = price - 10
+    return total
+
+total = 100
+other = discount(50)
+total = total + other
+"""),
+    "reads": ("A name from outside", """\
+KG_PER_BAG = 60
+
+def to_kg(bags):
+    kg = bags * KG_PER_BAG
+    return kg
+
+kg = 5
+load = to_kg(kg)
+is_same = kg == load
+"""),
+    "crossed": ("Crossed names", """\
+def half(b):
+    a = b // 2
+    return a
+
+a = 20
+b = half(a)
+a = half(b)
+"""),
+    "forgets_calls": ("Does it remember?", """\
+def count_one(bags):
+    count = 0
+    count += bags
+    return count
+
+count = count_one(3)
+count = count_one(4)
+is_seven = count == 7
+"""),
+    "lost_change": ("The change that nobody sees", """\
+def receive(stock):
+    stock += 100
+    return stock
+
+stock = 500
+receive(stock)
+stock = receive(stock)
+"""),
+}, "helpers": {
+    "chain": ("A function that calls another", """\
+def to_bags(weight_kg):
+    return weight_kg // 60
+
+def value(weight_kg, price):
+    bags = to_bags(weight_kg)
+    return bags * price
+
+total = value(300, 1000)
+"""),
+    "inside_out": ("From the inside to the outside", """\
+def double(n):
+    return n * 2
+
+def add_one(n):
+    return n + 1
+
+a = double(add_one(3))
+b = add_one(double(3))
+"""),
+    "yes_or_no": ("A function that decides", """\
+def is_valid(score):
+    return 0 <= score <= 100
+
+def grade(score):
+    if not is_valid(score):
+        return "?"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+first = grade(82)
+second = grade(820)
+"""),
+    "in_a_loop": ("One call for each iteration", """\
+def fee(bags):
+    if bags >= 3:
+        return 0
+    return 10
+
+total = 0
+for bags in range(2, 5):
+    total += fee(bags)
+"""),
+}, "recursion": {
+    "halvings": ("How many halves?", """\
+def halvings(weight_g):
+    if weight_g <= 300:
+        return 0
+    rest = halvings(weight_g // 2)
+    return 1 + rest
+
+times = halvings(1200)
+"""),
+    "factorial": ("The factorial", """\
+def factorial(n):
+    if n == 0:
+        return 1
+    smaller = factorial(n - 1)
+    return n * smaller
+
+result = factorial(3)
+"""),
+    "reverse": ("The end comes first", """\
+def reverse(text):
+    if text == "":
+        return ""
+    rest = reverse(text[1:])
+    return rest + text[0]
+
+word = reverse("bag")
+"""),
+    "digits_total": ("The sum of the digits", """\
+def digit_sum(n):
+    if n < 10:
+        return n
+    rest = digit_sum(n // 10)
+    return rest + n % 10
+
+total = digit_sum(472)
+"""),
+    "portions": ("Two calls", """\
+def portions(weight_g):
+    if weight_g <= 300:
+        return 1
+    half = weight_g // 2
+    left = portions(half)
+    right = portions(half)
+    return left + right
+
+total = portions(600)
+"""),
 }}
 
 MAX_STEPS = 100  # a program that needs more is too long to follow, or never ends
@@ -467,23 +655,84 @@ def trace(code):
     a while has its test, and a for has the name that receives the value. "last" is the
     last line of the block. A break or continue has the line of its loop. A call whose result
     nobody keeps has the result in "lost".
+
+    A def has the name of the function in "defines". A call has one step for each parameter,
+    in the line of the def, with the function in "param" and the line that called in "caller".
+    "first" marks the beginning of the call, and "end" is the last line of the function.
+    "default" marks a parameter without an argument. The end of a call has the result in
+    "returns", and "implicit" if no return was executed. In a program with functions, "frames"
+    has one group of names for the program itself and one for each call that did not end.
     """
+    program = ast.parse(code)
     names, steps, loops = {}, [], []
+    frames = [{"title": "Program", "names": names, "own": set(), "line": 0}]
+    has_functions = any(isinstance(node, ast.FunctionDef) for node in program.body)
 
     class Jump(Exception):
         """A break or a continue on its way to the loop."""
+
+    class Return(Exception):
+        """A result on its way to the call."""
+
+    def show(names):
+        return {n: repr(v) for n, v in names.items() if n != "__builtins__" and not inspect.isfunction(v)}
 
     def record(node, **what):
         if len(steps) == MAX_STEPS:
             sys.exit(f"This program has more than {MAX_STEPS} steps:\n{code}")
         steps.append({
-            "line": node.lineno,
+            "line": node if isinstance(node, int) else node.lineno,
             **what,
-            "names": {n: repr(v) for n, v in names.items() if n != "__builtins__"},
+            "names": show(frames[-1]["names"]),
         })
+        if has_functions:
+            steps[-1]["frames"] = [{"title": f["title"], "line": f["line"], "names": show(f["names"])} for f in frames]
+
+    def execute(tree, mode):
+        """Runs a piece of the program with the names of the current call."""
+        frame = frames[-1]
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node.id in frame["own"] and node.id not in frame["names"] \
+                    and not isinstance(node.ctx, ast.Store):
+                sys.exit(f"The simulator does not support the UnboundLocalError of {node.id}:\n{code}")
+        return (eval if mode == "eval" else exec)(compile(tree, "<trace>", mode), names, frame["names"])
 
     def evaluate(expression):
-        return eval(compile(ast.Expression(expression), "<trace>", "eval"), names)
+        return execute(ast.Expression(expression), "eval")
+
+    def define(node):
+        """Creates a function that records its calls."""
+        own = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        header = ast.parse(ast.unparse(node)).body[0]
+        header.body = [ast.Pass()]
+        execute(ast.Module([ast.fix_missing_locations(header)], []), "exec")
+        signature = inspect.signature(names[node.name])  # with the defaults already calculated
+
+        def call(*args, **kwargs):
+            given = signature.bind(*args, **kwargs)
+            values = signature.bind(*args, **kwargs)
+            values.apply_defaults()
+            frame = {"title": node.name, "names": {}, "own": own, "line": node.lineno}
+            caller = frames[-1]["line"]
+            frames.append(frame)
+            for i, (name, value) in enumerate(values.arguments.items()):
+                frame["names"][name] = value
+                record(node, name=name, param=node.name, caller=caller, **({} if i else {"first": True}),
+                       **({} if name in given.arguments else {"default": True}), end=node.end_lineno)
+            try:
+                run(node.body)
+                result = None
+                record(node.end_lineno, returns="None", function=node.name, implicit=True)
+            except Return as end:
+                result = end.args[0]
+                record(frame["line"], returns=repr(result), function=node.name)
+            frames.pop()
+            return result
+
+        if not signature.parameters:
+            sys.exit(f"The simulator needs at least one parameter in {node.name}:\n{code}")
+        names[node.name] = call
+        record(node, defines=node.name)
 
     def run_block(loop):
         """Runs one iteration. Returns whether a break ended the loop."""
@@ -506,7 +755,8 @@ def trace(code):
 
     def run_for(loop):
         iteration = 0
-        for iteration, names[loop.target.id] in enumerate(evaluate(loop.iter), 1):
+        for iteration, value in enumerate(evaluate(loop.iter), 1):
+            frames[-1]["names"][loop.target.id] = value
             record(loop, name=loop.target.id, iteration=iteration, last=loop.end_lineno)
             if run_block(loop):
                 return
@@ -514,7 +764,12 @@ def trace(code):
 
     def run(statements):
         for statement in statements:
-            if isinstance(statement, ast.If):
+            frames[-1]["line"] = statement.lineno
+            if isinstance(statement, ast.FunctionDef) and len(frames) == 1:
+                define(statement)
+            elif isinstance(statement, ast.Return) and statement.value:
+                raise Return(evaluate(statement.value))
+            elif isinstance(statement, ast.If):
                 answer = bool(evaluate(statement.test))
                 record(statement, test=ast.get_source_segment(code, statement.test), value=repr(answer))
                 run(statement.body if answer else statement.orelse)
@@ -530,12 +785,17 @@ def trace(code):
                 record(statement, lost=repr(evaluate(statement.value)))
             elif isinstance(statement, (ast.Assign, ast.AugAssign)):
                 target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
-                exec(compile(ast.Module([statement], []), "<trace>", "exec"), names)
+                execute(ast.Module([statement], []), "exec")
                 record(statement, name=target.id)
             else:
                 sys.exit(f"The simulator does not support line {statement.lineno}: {ast.unparse(statement)}")
 
-    run(ast.parse(code).body)
+    run(program.body)
+    # The same program, without the simulator, must end with the same values.
+    real = {}
+    exec(code, real)
+    if show(real) != show(names):
+        sys.exit(f"The simulator and Python disagree:\n{code}")
     return steps
 
 

@@ -1,0 +1,124 @@
+---
+title: "Quiz 5"
+subtitle: "Module 5 · Functions"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** What does this program show?
+
+<!-- check: fresh prints=7 -->
+```python
+def f(a, b=2):
+    return a + b
+
+print(f(5))
+```
+
+a) `5`
+b) `7`
+c) An error, because an argument is missing
+
+**2.** Which call gives 8 to `b` and 1 to `a`?
+
+```python
+def g(a, b):
+    return a - b
+```
+
+a) `g(8, 1)`
+b) `g(b=1, a=8)`
+c) `g(b=8, a=1)`
+
+**3.** A function has the parameter `rate=fee`. When does Python calculate this default?
+
+a) Once, at the line of the `def`
+b) At each call without this argument
+c) At the first call
+
+**4.** A function returns a number, or `None` if there is no answer. Which test is right?
+
+a) `if result:`
+b) `if result is not None:`
+c) `if result != 0:`
+
+**5.** What does this program show?
+
+<!-- check: fresh prints=1 -->
+```python
+x = 1
+
+def change():
+    x = 5
+
+change()
+print(x)
+```
+
+a) `1`
+b) `5`
+c) An error
+
+**6.** A function has the line `total = total + 1`, and `total` is not a parameter. The program has `total = 0` outside. What happens when we call the function?
+
+a) The `total` of the program becomes 1.
+b) A new `total` begins at 0 and becomes 1.
+c) There is an `UnboundLocalError`.
+
+**7.** Which function is the easiest to test with `==`?
+
+a) One that asks for the data and shows the result.
+b) One that receives the data as parameters and returns the result.
+c) One that receives the data as parameters and shows the result.
+
+**8.** A function has the hint `n: int`, and somebody calls it with the text `"3"`. What does Python do?
+
+a) It stops with a `TypeError` at the call.
+b) It converts the text into the number 3.
+c) It calls the function normally, with the text.
+
+**9.** What does this program show?
+
+<!-- check: fresh prints=9 -->
+```python
+def mystery(n):
+    if n == 0:
+        return 0
+    return 3 + mystery(n - 1)
+
+print(mystery(3))
+```
+
+a) `3`
+b) `9`
+c) `6`
+
+**10.** A recursive function has the base case `if n == 0`, and it calls itself with `n - 2`. Which argument causes a `RecursionError`?
+
+a) `4`
+b) `0`
+c) `5`
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | b | The parameter `b` receives its default value, and 5 + 2 is 7 | [5.1](../book/5-1-parameters-and-return.qmd) |
+| 2 | c | With names, the order of the arguments does not matter | [5.1](../book/5-1-parameters-and-return.qmd) |
+| 3 | a | The value is calculated with the definition, and Python keeps it | [5.1](../book/5-1-parameters-and-return.qmd) |
+| 4 | b | The number 0 is an answer, and the other two tests would lose it | [5.1](../book/5-1-parameters-and-return.qmd) |
+| 5 | a | The assignment creates a local `x`, which disappears with the call | [5.2](../book/5-2-scope.qmd) |
+| 6 | c | The assignment makes `total` local, and it has no value yet | [5.2](../book/5-2-scope.qmd) |
+| 7 | b | Nobody needs to type or to look, so a call can be compared | [5.3](../book/5-3-decomposition-docstrings-hints.qmd) |
+| 8 | c | Python does not check the hints | [5.3](../book/5-3-decomposition-docstrings-hints.qmd) |
+| 9 | b | There are three calls that add 3, and the base case gives 0 | [5.4](../book/5-4-recursion.qmd) |
+| 10 | c | The calls receive 5, 3, 1 and -1, and they jump over 0 | [5.4](../book/5-4-recursion.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 5](../modules/module-05/index.qmd) · [All exercises](index.qmd)

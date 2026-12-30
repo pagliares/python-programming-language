@@ -1,0 +1,176 @@
+---
+pagetitle: "Module 5 · Lesson 5.3 · Decomposition, Docstrings and Type Hints"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Decomposition, Docstrings<br>and Type Hints {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 5 · Lesson 5.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-3.pdf) · [Course website](../../index.html)
+:::
+
+## One small change
+
+"From now on, the fee is 3% for lots below 80 points."
+
+- In a program without functions, you read **everything** to find the place.
+- To test the change, you type a score and a weight each time.
+
+::: {.note}
+To **decompose** is to divide a problem into smaller ones, until each of them is easy.
+:::
+
+## One job for each function
+
+:::: {.cards .two}
+::: {.card}
+### The sentence
+Describe the function in one sentence. If you need "and", there are probably two functions.
+:::
+
+::: {.card}
+### The name
+If you cannot find a good name, the piece has no clear job.
+:::
+::::
+
+## Three kinds of work
+
+| Kind | Example | Test with `==`? |
+|---|---|---|
+| Asks the user | `read_number` | No |
+| Calculates or decides | `price_of`, `delivery_value` | **Yes** |
+| Shows | `show_receipt` | No |
+
+Put the rules in the second group, without any `input` or `print`.
+
+## A small main function {.compact}
+
+<!-- check: skip -->
+```python
+def main() -> None:
+    """Receive one delivery, and show its receipt."""
+    code = read_lot()
+    score = read_number("Score: ", maximum=100)
+    weight_kg = read_number("Weight in kg: ", minimum=1)
+    grade = classify(score)
+    value = delivery_value(weight_kg, price_of(grade))
+    show_receipt(code, grade, weight_kg, value)
+
+main()
+```
+
+It only connects the pieces. Begin to read a program here.
+
+## Who calls whom {.compact}
+
+![](../../book/figures/5-3-tree.svg){.figure-wide alt="The function main calls read_lot, read_number, classify, price_of, delivery_value, show_receipt and report_line. The function read_lot calls repair and has_lot_form, which calls only_digits. The function show_receipt also calls report_line."}
+
+## The docstring
+
+```python
+def average_weight(total_kg, bags):
+    """Return the average weight of a bag, in kg.
+
+    Return None if there are no bags.
+    """
+    if bags == 0:
+        return None
+    return total_kg / bags
+```
+
+It says **what** the function gives, the units and the special cases. `help(average_weight)` shows it.
+
+## Type hints
+
+```python
+def delivery_value(weight_kg: float, price_per_bag: float,
+                   fee_percent: float = 2) -> float:
+    """Return the value of a delivery in R$, without the fee."""
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+```
+
+| Hint | Meaning |
+|---|---|
+| `-> None` | It returns nothing |
+| `-> float | None` | A `float`, or `None` when there is no answer |
+
+## Python does not check the hints
+
+```python
+def double(n: float) -> float:
+    return n * 2
+
+print(double("60"))
+```
+
+```{.text .output}
+6060
+```
+
+::: {.warn}
+Hints are for people and tools. They do not replace the conversion of an `input`, or the tests.
+:::
+
+## Predict before you run
+
+<!-- check: fresh prints=A\nB\nC -->
+```python
+def second():
+    print("B")
+
+def first():
+    print("A")
+    second()
+    print("C")
+
+first()
+```
+
+::: {.note .fragment}
+`A`, `B` and `C`. The function `first` waits while `second` runs.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 5.3](../../book/5-3-decomposition-docstrings-hints.html)
+Read the complete program from `main`, and not from the first line.
+:::
+
+::: {.item}
+### Run the notebook
+Add the new fee, and run the tests again.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 5.4.
+:::
+::::

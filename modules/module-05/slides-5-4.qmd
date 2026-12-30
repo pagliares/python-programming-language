@@ -1,0 +1,203 @@
+---
+pagetitle: "Module 5 · Lesson 5.4 · A First Look at Recursion"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## A First Look<br>at Recursion {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 5 · Lesson 5.4
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-4.pdf) · [Course website](../../index.html)
+:::
+
+## Do the same with the half
+
+A sample must have 300 g or less before the tasting.
+
+::: {.note}
+If the sample has 300 g or less, it is ready. If not, divide it in half, **and do the same with the half**.
+:::
+
+The explanation uses itself. A function can do it too: this is **recursion**.
+
+## A function that calls itself
+
+```python
+def halvings(weight_g):
+    if weight_g <= 300:
+        return 0
+    return 1 + halvings(weight_g // 2)
+
+print(halvings(1200))
+```
+
+```{.text .output}
+2
+```
+
+"This division, **plus** the ones that the half still needs."
+
+## Two parts, and one condition
+
+:::: {.steps}
+::: {.item}
+### The base case
+A problem so small that the answer is immediate.
+:::
+
+::: {.item}
+### The recursive case
+The function solves a smaller problem with a call to itself, and completes the answer.
+:::
+
+::: {.item}
+### Always closer
+Each call must be closer to the base case than the previous one.
+:::
+::::
+
+## The calls wait {.compact}
+
+![](../../book/figures/5-4-calls.svg){.figure-wide alt="The call halvings(1200) calls halvings(600), which calls halvings(300). The last one returns 0, the second returns 1, and the first returns 2."}
+
+Each call has its own `weight_g`.
+
+## Trust the smaller call
+
+```python
+def reverse(text):
+    if text == "":
+        return ""
+    return reverse(text[1:]) + text[0]
+
+print(reverse("bag"))
+```
+
+```{.text .output}
+gab
+```
+
+If somebody gave me `"ag"` backwards, how would I complete `"bag"`?
+
+## Without a base case
+
+<!-- check: error -->
+```python
+def halvings(weight_g):
+    return 1 + halvings(weight_g // 2)
+
+print(halvings(1200))
+```
+
+```{.text .output}
+RecursionError: maximum recursion depth exceeded
+```
+
+::: {.warn}
+Look for a missing base case, calls that jump over it, or a problem that does not become smaller.
+:::
+
+## Two halves {.compact}
+
+:::: {.columns}
+::: {.column width="69%"}
+<!-- check: prints=1000 g\n    500 g\n        250 g\n        250 g\n    500 g\n        250 g\n        250 g -->
+```python
+def show_division(weight_g, level=0):
+    print("    " * level + f"{weight_g} g")
+    if weight_g > 300:
+        show_division(weight_g // 2, level + 1)
+        show_division(weight_g // 2, level + 1)
+
+show_division(1000)
+```
+:::
+
+::: {.column width="31%"}
+```{.text .output}
+1000 g
+    500 g
+        250 g
+        250 g
+    500 g
+        250 g
+        250 g
+```
+:::
+::::
+
+The first half is divided until the end **before** the second one begins.
+
+## Recursion or loop?
+
+:::: {.cards .two}
+::: {.card}
+### Loop
+To count, to add, to go through a text. In Python, prefer it when it is natural.
+:::
+
+::: {.card}
+### Recursion
+When the problem contains smaller copies of itself, such as folders inside folders.
+:::
+::::
+
+## Predict before you run
+
+<!-- check: fresh prints=go\n1\n2 -->
+```python
+def countdown(n):
+    if n == 0:
+        print("go")
+        return
+    countdown(n - 1)
+    print(n)
+
+countdown(2)
+```
+
+::: {.note .fragment}
+`go`, `1` and `2`. Each call shows its number after the smaller one ends.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 5.4](../../book/5-4-recursion.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Do the exercises of the module
+Short problems, guided exercise and quiz.
+:::
+
+::: {.item}
+### Begin your [project](../../project/part-1.html)
+Choose the subject, and write the first functions.
+:::
+::::

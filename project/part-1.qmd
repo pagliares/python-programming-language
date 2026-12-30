@@ -1,0 +1,173 @@
+---
+title: "Project of Part I"
+subtitle: "A command-line application that keeps records"
+---
+
+During Part I, you will build one program of your own, about a subject that you choose. It begins small, in Module 5, and it grows until version 1.0, in Module 15.
+
+This page has the general statement and the details of **Milestone 1**. The details of the other milestones will be published with their modules.
+
+## What you will build
+
+A program that runs in the terminal and keeps **records** of something: books, expenses, plants, training sessions. At the end of Part I, it will:
+
+- add, show, search, correct and remove records;
+- refuse invalid data, and explain why;
+- calculate something useful, and show a report;
+- save the records in a file, and read them again;
+- have automated tests and instructions for use, in a repository of your own.
+
+You do not know yet how to do most of this. You do not need to. Each milestone asks only for what the course has already taught:
+
+| Milestone | After | The program can | New tools |
+|:-:|:-:|---|---|
+| 1 | Module 5 | Receive one record after another, validate it, show it, and summarize the session | Functions |
+| 2 | Module 8 | Remember all the records, search them, and show a report | Collections |
+| 3 | Module 12 | Save and load the records, with tests, in a repository | Files, tests, classes |
+| 4 | Module 15 | Everything above, as version 1.0 for another person to use | Design and review |
+
+: {tbl-colwidths="[13,15,48,24]"}
+
+## Choose your subject
+
+Choose something that you know and that has **data**. You will live with it for ten modules, so your own curiosity matters more than originality. A good subject answers "yes" to these five questions:
+
+1. Can I describe one record with **4 to 6 fields**?
+2. Is there at least one **number** that I can add or compare, and one field with only a few **possible values**?
+3. Is there a **rule** that I can explain, such as "a loan is late after 14 days"?
+4. Can I invent, or remember, **20 records** without any effort?
+5. Will I want to see a report about it?
+
+Some examples, to show the size:
+
+| Subject | A record has | A rule | A question for the report |
+|---|---|---|---|
+| Books read | Title, author, pages, format, stars | More than 400 pages is a long book | How many pages this year? |
+| House expenses | Description, value, category, day | More than R$ 500 needs attention | Which category costs the most? |
+| Plants | Name, place, days between waterings, height | More than 10 days: a resistant plant | Which ones need water today? |
+| Training | Activity, minutes, effort from 1 to 5, day | Load is minutes × effort | How was the load of this week? |
+
+: {tbl-colwidths="[17,33,27,23]"}
+
+Avoid these:
+
+- **Serra Coffee, or anything with lots and producers.** The book develops this example, and you would copy decisions in the place of making them.
+- **Something that needs the internet, images or a real payment.** This belongs to Part II.
+- **Real personal data of other people**, such as health information or documents. Your repository can become public one day, so invent the data.
+
+::: {.callout-tip}
+## Still in doubt?
+Take a sheet of paper and write three complete records of each candidate. The subject in which this was easy, and in which you began to think about rules, is the right one.
+:::
+
+## Milestone 1: subject chosen, first functions working
+
+**When:** after Module 5. **Time:** about 3 hours, in two or three sessions. This time is in addition to the 4 hours of the module, so you may use another week for it.
+
+### What the program does
+
+It asks for one record after another, until the user presses **Enter** without typing anything. For each record, it validates the data, calculates something, and shows the record in one line. At the end, it shows a summary of the session.
+
+This is a session of a program about training. **Yours will have another subject, other fields and another rule:**
+
+```{.text .output}
+Activity (Enter to finish): running
+Minutes: 400
+  The value must be between 1 and 300.
+Minutes: 45
+Effort (1 to 5): 4
+running         45 min   load  180  hard
+Activity (Enter to finish): Yoga
+Minutes: 60
+Effort (1 to 5): 1
+yoga            60 min   load   60  easy
+Activity (Enter to finish): 
+
+SUMMARY OF THE SESSION
+Records: 2
+Total load: 240
+Longest: 60 min
+```
+
+The program **forgets** each record when the next one arrives. It keeps only the counts, the totals and the largest value, as in [Section 3.3](../book/3-3-counters-accumulators-searches.qmd). To remember all of them, you need the lists of Module 6. This is the work of Milestone 2, so do not try to solve it now.
+
+### What you must have
+
+A notebook with these four parts, in this order:
+
+1. **A text cell** that presents the project: the subject, for whom the program is, a table with the fields of a record (name, type and which values are valid), and your rule in one sentence.
+2. **The functions**, each one with a docstring and type hints:
+
+| At least | Kind of function | In the example |
+|:-:|---|---|
+| 2 | **Validate**: return `True` or `False` | `is_valid_effort(effort)` |
+| 1 | **Clean** a text, such as spaces and capital letters | `clean_activity(typed)` |
+| 2 | **Calculate or classify**, with your rule. One of them has a parameter with a default value | `load_of(minutes, effort)`, `level_of(load, hard_from=150)` |
+| 1 | **Format** a record: return one line of text, without showing it | `record_line(...)` |
+| 1 | **Ask** until the answer is valid | `read_number(prompt, minimum, maximum)` |
+| 1 | `main()`, which connects everything and keeps the totals | `main()` |
+
+: {tbl-colwidths="[12,50,38]"}
+
+3. **A cell with at least 12 tests**, with `==` and expected values that you calculated by hand. They must include the limits of each rule, an empty text and a name with an accent.
+4. **The call `main()`**, in the last cell.
+
+### What you must not have
+
+- Lists, dictionaries, files, classes or `import`. If you already know them, resist. The next milestones change this program, and you will feel why each tool exists.
+- `input` or `print` in the functions that validate, clean, calculate or format.
+- A function that reads a name of the program. The only exception is a constant in uppercase.
+- Code that you cannot explain, from any source. Until Module 8, [write the code yourself](../study.qmd#about-ai-assistants).
+
+If the user types letters in the place of a number, the program may stop with a `ValueError`. You will correct this in Module 10. Write it in the text cell, as a **known limit**.
+
+### A path for the three hours
+
+| Step | What you do | Time |
+|:-:|---|:-:|
+| 1 | Choose the subject, and write three records on paper | 20 min |
+| 2 | Write the text cell: fields, valid values and the rule | 20 min |
+| 3 | Write only the first line and the docstring of each function | 20 min |
+| 4 | Write the functions that validate, clean and calculate, each one **with its tests** before you go on to the next | 50 min |
+| 5 | Write the function that formats, and test the length of the line | 15 min |
+| 6 | Write the function that asks, and then `main` | 30 min |
+| 7 | Review your work, with the table below | 25 min |
+
+: {tbl-colwidths="[10,72,18]"}
+
+If you are blocked in step 6, the problem is usually in step 3: a function has two jobs, or it does not return what `main` needs.
+
+## Judge your own work
+
+There is no grade. The question is whether the next milestone will have a good base. Leave the program for one day, and then read it as if it were from another person. For each row, choose the column that describes it honestly:
+
+| | Not yet | Works | Solid |
+|---|---|---|---|
+| **Subject** | I cannot say what a record is | The fields and their valid values are written | Another person could fill in a record without asking me |
+| **Functions** | There are functions that calculate and show | Each one has a single job | I can describe each one in a sentence without "and" |
+| **Names and documentation** | I need to read the block to remember what it does | Every function has a docstring and hints | The docstrings say the units, the limits and the special cases |
+| **Invalid data** | A wrong number enters the total | It is refused, and the program asks again | The message says what is expected |
+| **Tests** | I tested by typing | 12 tests pass | Each rule has a test on each side of its limit |
+| **Independence** | It works only in my session | It works after "Restart session and run all" | Another person used it without my help |
+
+: {tbl-colwidths="[17,26,27,30]"}
+
+**You have completed the milestone** when no row is in "Not yet" and at least two are in "Solid". If a row is in "Not yet", it says what to do next.
+
+### Three experiments
+
+They take ten minutes, and they find more problems than reading:
+
+1. **The impatient user.** Type only spaces in the place of a name, then a negative number, a huge number and a name with accents. Did anything wrong enter the summary?
+2. **The deliberate mistake.** In one function, exchange `>=` for `>`, and run the tests. If all of them pass, a test at the limit is missing. Then undo the change.
+3. **The new rule.** Change your rule, for example the value of a limit. How many functions did you need to open? If there was more than one, the rule is written twice.
+
+### Write three sentences
+
+At the end of the notebook, in a text cell, answer: What was the most difficult part? Which function do you like the most, and why? What do you want the program to do that it cannot do yet? The last answer is the beginning of Milestone 2.
+
+## Keep your work
+
+Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name. If something goes wrong, you can always return, and at the end you will see how far you came. In Module 9, Git will do this work for you.
+
+[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd)
