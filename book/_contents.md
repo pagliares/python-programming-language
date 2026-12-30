@@ -2,7 +2,7 @@
 |:-:|---|:-:|
 | 1 | Values, Names and Expressions | [In progress]{.status .status-draft} |
 | 2 | Decisions | [In progress]{.status .status-draft} |
-| 3 | Repetition | [Coming soon]{.status .status-soon} |
+| 3 | Repetition | [In progress]{.status .status-draft} |
 | 4 | Text and Debugging | [Coming soon]{.status .status-soon} |
 | 5 | Functions | [Coming soon]{.status .status-soon} |
 | 6 | Lists and Tuples | [Coming soon]{.status .status-soon} |

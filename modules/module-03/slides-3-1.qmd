@@ -1,0 +1,196 @@
+---
+pagetitle: "Module 3 · Lesson 3.1 · while and Termination"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## while and Termination {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 3 · Lesson 3.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-1.pdf) · [Course website](../../index.html)
+:::
+
+## How many times?
+
+```python
+moisture = 30
+days = 0
+if moisture > 12:
+    moisture -= 3
+    days += 1
+if moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
+
+```{.text .output}
+2 24
+```
+
+The coffee is not dry yet. How many copies of the `if` do we need?
+
+## Repeat while it is true
+
+```python
+moisture = 30
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
+
+```{.text .output}
+6 12
+```
+
+At the end of the block, Python **goes back** and tests the condition again.
+
+## The path of a `while` {.compact}
+
+![](../../book/figures/3-1-while.svg){.figure-wide alt="The test moisture > 12. If it is true, the block runs and goes back to the test. If it is false, the program continues after the loop."}
+
+Each execution of the block is an **iteration**.
+
+## Three parts
+
+:::: {.cards .three}
+::: {.card}
+### Beginning
+`moisture = 30`
+
+What does the first test see?
+:::
+
+::: {.card}
+### Condition
+`moisture > 12`
+
+When do we **continue**?
+:::
+
+::: {.card}
+### Update
+`moisture -= 3`
+
+What changes each time?
+:::
+::::
+
+::: {.note}
+The condition is tested only at the top. The block may run zero times, and it always runs to its end.
+:::
+
+## Loops that never end
+
+:::: {.steps}
+::: {.item}
+### The update is missing
+The moisture is always 30.
+:::
+
+::: {.item}
+### The update goes in the wrong direction
+`moisture += 3`
+:::
+
+::: {.item}
+### The value jumps over the limit
+With `!= 12` and steps of 4: 14, 10, 6, 2… Prefer `>` and `<`.
+:::
+::::
+
+::: {.warn}
+To stop the program: the stop button in Colab, or **Ctrl+C** in a terminal.
+:::
+
+## Ask until the answer is valid {.compact}
+
+<!-- check: input=-50|750 -->
+```python
+while True:
+    weight_kg = float(input("Weight in kg: "))
+    if weight_kg > 0:
+        break
+    print("The weight must be greater than zero.")
+print(f"Bags: {weight_kg / 60:.1f}")
+```
+
+```{.text .output}
+Weight in kg: -50
+The weight must be greater than zero.
+Weight in kg: 750
+Bags: 12.5
+```
+
+`break` leaves the loop. Use it when the decision comes in the **middle** of the block.
+
+## Predict before you run
+
+<!-- check: fresh prints=16 -->
+```python
+x = 1
+while x < 10:
+    x = x * 2
+print(x)
+```
+
+::: {.note .fragment}
+`16`. The values are 1, 2, 4, 8 and 16. The test with 8 is true, so the block runs once more.
+:::
+
+## What to test
+
+| Case | Example | Days |
+|---|---|---|
+| No iteration | 12%, already at the limit | 0 |
+| One iteration | 13% | 1 |
+| Exact end | 15%, arrives at 12 | 1 |
+| Many iterations | 30% | 6 |
+
+::: {.note}
+A loop can be right for ten iterations and wrong for zero.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 3.1](../../book/3-1-while-and-termination.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Watch the arrow go back to the `while`, and continue with Lesson 3.2.
+:::
+::::

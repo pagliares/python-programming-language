@@ -1,0 +1,323 @@
+---
+title: "Short problems · Module 3"
+subtitle: "Module 3 · Repetition"
+---
+
+Ten small tasks about the four lessons of [Module 3](../modules/module-03/index.qmd). They are in order of difficulty.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-03/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the names with the exact spelling that the statement asks for. Some problems ask you to **change the data and run again**, and the notebook knows the answer for each value of the list.
+
+If a cell does not finish after a few seconds, you probably have an infinite loop. Click the stop button of the cell, and look for the name that does not change.
+
+## 1. Charging a battery
+
+A battery gains 15 points of charge every hour. Count the hours that it needs to reach **at least** 90%. The charge may go above 100 in the calculation.
+
+```python
+battery = 35
+```
+
+Create: `hours`. Test with: 35, 0, 89, 90.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+hours = 0
+while battery < 90:
+    battery += 15
+    hours += 1
+print("hours =", hours)
+```
+
+```{.text .output}
+hours = 4
+```
+
+The charge goes through 50, 65, 80 and 95. If you obtained 1 for a battery of 90, your condition is `<=`. The goal is "at least 90", so with 90 there is nothing to do.
+
+The loop changes `battery`. Before you check another value, run the whole cell again, including its first line.
+:::
+
+## 2. The tank that never empties
+
+A tank has 100 liters and loses 7 liters every hour. This program should count the hours until it is empty, but it never ends. Correct it.
+
+<!-- check: skip -->
+```python
+liters = 100
+hours = 0
+while liters != 0:
+    liters -= 7
+    hours += 1
+```
+
+Create: `hours`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+liters = 100
+hours = 0
+while liters > 0:
+    liters -= 7
+    hours += 1
+print("hours =", hours)
+```
+
+```{.text .output}
+hours = 15
+```
+
+After 14 hours there are 2 liters, and after 15 there would be -5. The value jumps over the zero, so `!=` is always true.
+:::
+
+## 3. A countdown in a text
+
+Create the text `line` with the even numbers from 10 down to 0, and a space after **each** number: `"10 8 6 4 2 0 "`. Begin with an empty text, and add one number at a time.
+
+Create: `line`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+line = ""
+for n in range(10, -1, -2):
+    line += str(n) + " "
+print("line =", line)
+```
+
+```{.text .output}
+line = 10 8 6 4 2 0 
+```
+
+This is an accumulator of texts, and it begins with `""`. To include the 0, the end must be below it. An f-string also works: `line += f"{n} "`.
+:::
+
+## 4. Savings that grow
+
+Somebody leaves R$ 1,000 in an investment that gives 1% every month. The gain is added to the amount, so the next month gives a little more. Calculate `amount` after the number of months. Do not round.
+
+```python
+months = 12
+```
+
+Create: `amount`. Test with: 12, 1, 0.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+amount = 1000.0
+for _ in range(months):
+    amount *= 1.01
+print(f"amount = {amount:.2f}")
+```
+
+```{.text .output}
+amount = 1126.83
+```
+
+The number of the month does not appear in the calculation, so the name of the loop can be `_`. With 0 months, the block never runs, and the amount does not change. If the notebook complains about the type for 0 months, begin with `1000.0`, a `float`.
+:::
+
+## 5. Three or five, but not both
+
+How many integers from 1 to 100 are divisible by 3 or by 5, but **not** by both?
+
+Create: `count`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+count = 0
+for n in range(1, 101):
+    if (n % 3 == 0 or n % 5 == 0) and n % 15 != 0:
+        count += 1
+print("count =", count)
+```
+
+```{.text .output}
+count = 41
+```
+
+If you obtained 47, you counted the multiples of both, such as 15 and 30. If you obtained 40, your `range` probably ends before 100.
+:::
+
+## 6. The factorial
+
+The factorial of 5 is 1 × 2 × 3 × 4 × 5 = 120. The factorial of 0 is 1, by definition. This program has **two** mistakes. Correct them.
+
+<!-- check: prints=0 -->
+```python
+number = 5
+product = 0
+for n in range(1, number):
+    product *= n
+print(product)
+```
+
+Create: `product`. Test with: 5, 1, 0, 10.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+product = 1
+for n in range(1, number + 1):
+    product *= n
+print("product =", product)
+```
+
+```{.text .output}
+product = 120
+```
+
+A product begins at 1, and the end of the `range` must be `number + 1` to include the number. If you correct only the first mistake, you obtain 24. For 0, the `range` is empty, and the initial value is already the answer.
+:::
+
+## 7. The warmest hour
+
+A sensor in the mountains gives the temperature of each hour of the day, from 0 to 23. Here, a function takes the place of the sensor. Find the highest temperature and the **first** hour when it happened.
+
+```python
+def temperature(hour):
+    return hour * (23 - hour) // 10 - 15
+```
+
+Create: `highest`, `warmest_hour`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+highest = temperature(0)
+warmest_hour = 0
+for hour in range(1, 24):
+    if temperature(hour) > highest:
+        highest = temperature(hour)
+        warmest_hour = hour
+print("highest =", highest)
+print("warmest_hour =", warmest_hour)
+```
+
+```{.text .output}
+highest = -2
+warmest_hour = 10
+```
+
+If you obtained 0, you began with `highest = 0`, and no temperature of this day is above zero. If your hour is 13, you used `>=`, which exchanges the record also when the value is the same.
+:::
+
+## 8. The smallest divisor
+
+Write `smallest_divisor(n)`, which returns the smallest divisor of `n` that is greater than 1. The number `n` is at least 2. For 91, the answer is 7. For 97, which has no other divisor, it is 97.
+
+Create: `smallest_divisor`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def smallest_divisor(n):
+    for candidate in range(2, n + 1):
+        if n % candidate == 0:
+            return candidate
+
+print(smallest_divisor(91), smallest_divisor(97), smallest_divisor(2))
+```
+
+```{.text .output}
+7 97 2
+```
+
+This is a search, and the `return` stops it at the first success. It always finds something, because every number divides itself. For this, the `range` must include `n`.
+:::
+
+## 9. Two dice
+
+Two dice are thrown, each with the numbers from 1 to 6. Write `ways(target)`, which returns how many of the 36 results have a sum equal to `target`. The results 1 and 2, and 2 and 1, are different.
+
+Create: `ways`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def ways(target):
+    count = 0
+    for first in range(1, 7):
+        for second in range(1, 7):
+            if first + second == target:
+                count += 1
+    return count
+
+print(ways(7), ways(2), ways(13))
+```
+
+```{.text .output}
+6 1 0
+```
+
+The counter begins before the two loops, because it is the total of all the results. If you obtained 1 for 7, the `count = 0` is probably inside the outer loop.
+:::
+
+## 10. How many primes?
+
+A prime number is an integer greater than 1 whose only divisors are 1 and itself. Write `count_primes(limit)`, which returns how many primes there are from 2 to `limit`, including `limit`. Up to 10, there are four: 2, 3, 5 and 7.
+
+Create: `count_primes`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def count_primes(limit):
+    count = 0
+    for n in range(2, limit + 1):
+        is_prime = True
+        for candidate in range(2, n):
+            if n % candidate == 0:
+                is_prime = False
+                break
+        if is_prime:
+            count += 1
+    return count
+
+print(count_primes(10), count_primes(100), count_primes(1))
+```
+
+```{.text .output}
+4 25 0
+```
+
+Two patterns work together: a counter in the outer loop, and a search in the inner one. The line `is_prime = True` is inside the outer loop, because each number begins as a candidate.
+
+If you use problem 8, only one loop is left. A number is prime when its smallest divisor is the number itself:
+
+```python
+def count_primes(limit):
+    count = 0
+    for n in range(2, limit + 1):
+        if smallest_divisor(n) == n:
+            count += 1
+    return count
+
+print(count_primes(10), count_primes(100), count_primes(1))
+```
+
+```{.text .output}
+4 25 0
+```
+
+There are still two loops, but one of them is inside a function with a good name.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-03-guided.qmd). If not, the number of each problem tells you what to review: problems 1 and 2 practice [Section 3.1](../book/3-1-while-and-termination.qmd), problems 3 and 4 practice [Section 3.2](../book/3-2-for-and-range.qmd), problems 5 to 8 practice [Section 3.3](../book/3-3-counters-accumulators-searches.qmd), and problems 9 and 10 practice [Section 3.4](../book/3-4-nested-loops.qmd).

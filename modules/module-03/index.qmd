@@ -1,22 +1,61 @@
 ---
 title: "Module 3 · Repetition"
 subtitle: "Part I · Python Foundations · Unit I · First Programs"
-toc: false
 ---
 
-[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+[In progress]{.status .status-draft} This module is complete and under review.
 
-## Planned lessons
+## About this module
 
-| # | Lesson |
-|:-:|---|
-| 3.1 | `while` and termination |
-| 3.2 | `for` and `range` |
-| 3.3 | Counters, accumulators and searches |
-| 3.4 | Nested loops |
+Your programs will repeat work, and stop at the right moment. By the end of the module, you will be able to:
 
-: {tbl-colwidths="[10,90]"}
+- repeat a block with `while` as long as a condition is true, and explain why the loop ends;
+- repeat a block with `for` and `range` when the number of iterations is known;
+- count, add, find the largest value, and search, with a loop;
+- put a loop inside another, and say how many times each line runs.
+
+**You need:** [Module 2](../module-02/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
+
+## Lessons
+
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 3.1 | `while` and Termination | [Read](../../book/3-1-while-and-termination.qmd) | [Slides](slides-3-1.qmd) · [PDF](slides-3-1.pdf){download="python-lesson-3-1-slides.pdf"} | Planned |
+| 3.2 | `for` and `range` | [Read](../../book/3-2-for-and-range.qmd) | [Slides](slides-3-2.qmd) · [PDF](slides-3-2.pdf){download="python-lesson-3-2-slides.pdf"} | Planned |
+| 3.3 | Counters, Accumulators and Searches | [Read](../../book/3-3-counters-accumulators-searches.qmd) | [Slides](slides-3-3.qmd) · [PDF](slides-3-3.pdf){download="python-lesson-3-3-slides.pdf"} | Planned |
+| 3.4 | Nested Loops | [Read](../../book/3-4-nested-loops.qmd) | [Slides](slides-3-4.qmd) · [PDF](slides-3-4.pdf){download="python-lesson-3-4-slides.pdf"} | Planned |
+
+: {tbl-colwidths="[8,44,12,22,14]"}
+
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
+
+## Notebook
+
+The notebook has the programs of the book and the short problems, with automatic checks.
+
+[Open in Colab](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-03/notebook.ipynb){.btn .btn-primary .book-button} [See the file on GitHub](https://github.com/pagliares/python-programming-language/blob/main/modules/module-03/notebook.ipynb)
+
+## Exercises
+
+- [Short problems](../../exercises/module-03-problems.qmd): ten small tasks, with solutions.
+- [Guided exercise](../../exercises/module-03-guided.qmd): paying off a debt.
+- [Quiz 3](../../exercises/module-03-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **process a day of deliveries**.
+At the end of this module, the program works during a whole day. It receives one delivery after another, refuses the impossible weights, and closes the day with a report: how many trucks, the total, the largest delivery and the average. A second program adds the lots of each truck.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the four sections, and write your predictions | 1h20 |
+| Run the notebook, and compare | 40 min |
+| Solve the short problems | 1h00 |
+| Do the guided exercise | 45 min |
+| Answer the quiz | 15 min |
+| **Total** | **4h00** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.

@@ -1,0 +1,125 @@
+---
+title: "Quiz 3"
+subtitle: "Module 3 · Repetition"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** When does Python test the condition of a `while`?
+
+a) All the time, during the whole block.
+b) Before each iteration.
+c) Only once, before the loop begins.
+
+**2.** What does this program show?
+
+<!-- check: fresh prints=4 -->
+```python
+n = 1
+while n < 4:
+    n += 1
+print(n)
+```
+
+a) `3`
+b) `4`
+c) `2`, `3` and `4`
+
+**3.** Which of these loops never ends? In all of them, `x` begins at 10.
+
+a) `while x > 0:` with `x -= 3` in the block
+b) `while x < 5:` with `x += 1` in the block
+c) `while x != 0:` with `x -= 3` in the block
+
+**4.** Which values does `range(2, 8, 2)` produce?
+
+a) 2, 4 and 6
+b) 2, 4, 6 and 8
+c) 2, 3, 4, 5, 6 and 7
+
+**5.** How many times does the block of `for i in range(10):` run?
+
+a) 9
+b) 11
+c) 10
+
+**6.** What does this program show?
+
+<!-- check: fresh prints=3 -->
+```python
+for n in range(1, 4):
+    total = 0
+    total += n
+print(total)
+```
+
+a) `3`
+b) `6`
+c) `0`
+
+**7.** What does this program show?
+
+<!-- check: fresh prints=1\n3 -->
+```python
+for n in range(1, 6):
+    if n == 4:
+        break
+    if n == 2:
+        continue
+    print(n)
+```
+
+a) `1`, `3` and `5`
+b) `1` and `3`
+c) Only `1`
+
+**8.** A program must say whether any of 100 lots has more than 90 points. When can it say "no"?
+
+a) After it has looked at all the lots.
+b) At the first lot with 90 points or less.
+c) When it has looked at half of the lots.
+
+**9.** What does this program show?
+
+<!-- check: fresh prints=8 -->
+```python
+count = 0
+for a in range(4):
+    for b in range(2):
+        count += 1
+print(count)
+```
+
+a) `6`
+b) `2`
+c) `8`
+
+**10.** In a nested loop, the inner loop executes a `break`. What happens?
+
+a) Both loops end.
+b) The inner loop ends, and the outer one goes on.
+c) The program ends.
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | b | The block always runs to its end before the next test | [3.1](../book/3-1-while-and-termination.qmd) |
+| 2 | b | The loop ends when `n < 4` is false, and the `print` is outside | [3.1](../book/3-1-while-and-termination.qmd) |
+| 3 | c | The values are 10, 7, 4, 1 and -2, so `x` is never 0. The block of the second loop never runs | [3.1](../book/3-1-while-and-termination.qmd) |
+| 4 | a | The end is not included | [3.2](../book/3-2-for-and-range.qmd) |
+| 5 | c | `range(n)` has `n` values, from 0 to `n - 1` | [3.2](../book/3-2-for-and-range.qmd) |
+| 6 | a | The total returns to zero in each iteration, so only the last value is left | [3.3](../book/3-3-counters-accumulators-searches.qmd) |
+| 7 | b | `continue` skips the 2, and `break` ends the loop at 4 | [3.3](../book/3-3-counters-accumulators-searches.qmd) |
+| 8 | a | One success is enough for "yes", but "no" needs all the attempts | [3.3](../book/3-3-counters-accumulators-searches.qmd) |
+| 9 | c | The inner block runs 4 × 2 times | [3.4](../book/3-4-nested-loops.qmd) |
+| 10 | b | `break` leaves only the loop in which it is written | [3.4](../book/3-4-nested-loops.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 3](../modules/module-03/index.qmd) · [All exercises](index.qmd)

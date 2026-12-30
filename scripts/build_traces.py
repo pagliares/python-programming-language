@@ -4,12 +4,13 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
         python3 scripts/build_traces.py --check   only verifies that it is up to date
 
 The steps come from Python itself, so the simulator cannot disagree with it.
-Programs may use only assignments and if/elif/else. PROGRAMS has one group for each
+Programs may use only assignments, if/elif/else, while, for, break and continue. PROGRAMS has one group for each
 section of the book, and the list of a simulator shows only the programs of its group.
 """
 import ast
 import json
 import sys
+from itertools import count
 from pathlib import Path
 
 TARGET = Path(__file__).resolve().parent.parent / "simulators" / "traces.js"
@@ -121,29 +122,250 @@ else:
     discount = 0
 label = str(discount) + "%"
 """),
+}, "while": {
+    "dry": ("Drying until 12%", """\
+moisture = 20
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+is_dry = moisture <= 12
+"""),
+    "filling": ("Filling a small truck", """\
+load_kg = 0
+bags = 0
+while load_kg + 60 <= 200:
+    load_kg += 60
+    bags += 1
+free_kg = 200 - load_kg
+"""),
+    "countdown": ("Counting down", """\
+n = 3
+total = 0
+while n > 0:
+    total += n
+    n -= 1
+is_over = n == 0
+"""),
+    "digits": ("How many digits?", """\
+n = 472
+digits = 0
+while n > 0:
+    n = n // 10
+    digits += 1
+is_long = digits > 5
+"""),
+    "speeds": ("Slower at the end", """\
+moisture = 20
+days = 0
+while moisture > 12:
+    if moisture > 16:
+        moisture -= 4
+    else:
+        moisture -= 2
+    days += 1
+"""),
+    "already_dry": ("A lot that is already dry", """\
+moisture = 11
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+can_store = days == 0
+"""),
+}, "for": {
+    "labels": ("Three bags", """\
+used_kg = 0
+for bag in range(1, 4):
+    used_kg += 60
+    left_kg = 200 - used_kg
+label = "Done"
+"""),
+    "steps": ("In steps of 3", """\
+double = 0
+for n in range(2, 11, 3):
+    double = n * 2
+total = n + double
+"""),
+    "down": ("Going down", """\
+left = 10
+for n in range(3, 0, -1):
+    left -= n
+is_empty = left == 0
+"""),
+    "from_zero": ("Only one number", """\
+count = 0
+for n in range(4):
+    count += 1
+is_equal = n == count
+"""),
+    "empty": ("A range without values", """\
+count = 0
+for n in range(5, 1):
+    count += 1
+label = "Count: " + str(count)
+"""),
+    "changed": ("Changing the name of the loop", """\
+total = 0
+for n in range(1, 4):
+    total += n
+    n = 100
+is_large = total > 100
+"""),
+}, "patterns": {
+    "order_search": ("Bags and boxes for 340 kg", """\
+order_kg = 340
+found = False
+for bags in range(order_kg // 60 + 1):
+    left_kg = order_kg - bags * 60
+    if left_kg % 25 == 0:
+        found = True
+        break
+boxes = left_kg // 25
+"""),
+    "weekly_total": ("The total of four days", """\
+total_kg = 0
+for day in range(1, 5):
+    total_kg += day * 100
+average_kg = total_kg / 4
+"""),
+    "forgets": ("A total that forgets", """\
+for day in range(1, 4):
+    total_kg = 0
+    total_kg += day * 100
+is_right = total_kg == 600
+"""),
+    "multiples": ("Counting with a condition", """\
+count = 0
+for n in range(2, 7):
+    if n % 3 == 0:
+        count += 1
+has_any = count > 0
+"""),
+    "record": ("The largest value", """\
+largest = 0
+for n in range(1, 5):
+    value = n * (5 - n)
+    if value > largest:
+        largest = value
+"""),
+    "divisor": ("Looking for a divisor of 15", """\
+found = False
+for n in range(2, 15):
+    if 15 % n == 0:
+        found = True
+        break
+other = 15 // n
+"""),
+}, "nested": {
+    "yard": ("Two rows with three places", """\
+yard_kg = 0
+for row in range(1, 3):
+    row_kg = 0
+    for place in range(1, 4):
+        row_kg += place * 10
+    yard_kg += row_kg
+"""),
+    "pairs": ("Pairs of numbers", """\
+total = 0
+for a in range(1, 3):
+    for b in range(2):
+        total += a
+is_six = total == 6
+"""),
+    "stairs": ("A staircase", """\
+stars = 0
+for row in range(1, 4):
+    for place in range(row):
+        stars += 1
+"""),
+    "two_counters": ("Two counters", """\
+total = 0
+for a in range(1, 4):
+    count = 0
+    for b in range(2):
+        count += 1
+    total += count
+"""),
+    "inner_break": ("Leaving the inner loop", """\
+count = 0
+for a in range(1, 3):
+    for b in range(1, 4):
+        if b > a:
+            break
+        count += 1
+"""),
 }}
+
+MAX_STEPS = 100  # a program that needs more is too long to follow, or never ends
 
 
 def trace(code):
     """Returns the steps in the order Python runs them, with all names and their values.
 
     An assignment has the name assigned. An if or elif has its test and the answer.
+    The line of a loop has one step for each iteration and one more when the loop ends:
+    a while has its test, and a for has the name that receives the value. "last" is the
+    last line of the block. A break or continue has the line of its loop.
     """
-    names, steps = {}, []
+    names, steps, loops = {}, [], []
+
+    class Jump(Exception):
+        """A break or a continue on its way to the loop."""
 
     def record(node, **what):
+        if len(steps) == MAX_STEPS:
+            sys.exit(f"This program has more than {MAX_STEPS} steps:\n{code}")
         steps.append({
             "line": node.lineno,
             **what,
             "names": {n: repr(v) for n, v in names.items() if n != "__builtins__"},
         })
 
+    def evaluate(expression):
+        return eval(compile(ast.Expression(expression), "<trace>", "eval"), names)
+
+    def run_block(loop):
+        """Runs one iteration. Returns whether a break ended the loop."""
+        loops.append(loop.lineno)
+        try:
+            run(loop.body)
+        except Jump as jump:
+            return jump.args[0] == "break"
+        finally:
+            loops.pop()
+        return False
+
+    def run_while(loop):
+        for iteration in count(1):
+            answer = bool(evaluate(loop.test))
+            record(loop, test=ast.get_source_segment(code, loop.test), value=repr(answer),
+                   iteration=iteration, last=loop.end_lineno)
+            if not answer or run_block(loop):
+                return
+
+    def run_for(loop):
+        iteration = 0
+        for iteration, names[loop.target.id] in enumerate(evaluate(loop.iter), 1):
+            record(loop, name=loop.target.id, iteration=iteration, last=loop.end_lineno)
+            if run_block(loop):
+                return
+        record(loop, over=loop.target.id, iteration=iteration + 1, last=loop.end_lineno)
+
     def run(statements):
         for statement in statements:
             if isinstance(statement, ast.If):
-                answer = bool(eval(compile(ast.Expression(statement.test), "<trace>", "eval"), names))
+                answer = bool(evaluate(statement.test))
                 record(statement, test=ast.get_source_segment(code, statement.test), value=repr(answer))
                 run(statement.body if answer else statement.orelse)
+            elif isinstance(statement, ast.While) and not statement.orelse:
+                run_while(statement)
+            elif isinstance(statement, ast.For) and not statement.orelse:
+                run_for(statement)
+            elif isinstance(statement, (ast.Break, ast.Continue)):
+                jump = "break" if isinstance(statement, ast.Break) else "continue"
+                record(statement, jump=jump, loop=loops[-1])
+                raise Jump(jump)
             elif isinstance(statement, (ast.Assign, ast.AugAssign)):
                 target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
                 exec(compile(ast.Module([statement], []), "<trace>", "exec"), names)
