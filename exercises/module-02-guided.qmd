@@ -1,0 +1,187 @@
+---
+title: "The Electricity Bill"
+subtitle: "Module 2 · Guided exercise"
+---
+
+Write a program that calculates the electricity bill of a house. It asks for the consumption of the month and the color of the tariff flag, refuses impossible data, and shows the amount to pay. The company and the prices are fictional. The flags are inspired by the Brazilian system, in which energy costs more when the reservoirs are low.
+
+**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 2](../modules/module-02/index.qmd).
+
+These are the rules of the company:
+
+| Consumption of the month | Price of each kWh |
+|---|:-:|
+| Up to 100 kWh | R$ 0.60 |
+| More than 100, up to 220 kWh | R$ 0.75 |
+| More than 220 kWh | R$ 0.90 |
+
+: {tbl-colwidths="[60,40]"}
+
+- The price of the row applies to **all** the consumption of the month.
+- The company charges at least 30 kWh, even if the house used less.
+- The flag adds an amount for each 100 kWh charged: nothing if it is green, R$ 2.00 if it is yellow, and R$ 5.00 if it is red.
+
+## Steps
+
+### 1. Solve it on paper (8 min)
+
+With a calculator, find the four bills. The first one is done:
+
+| Consumption | Flag | Energy | Flag amount | Total |
+|:-:|:-:|:-:|:-:|:-:|
+| 180 kWh | yellow | 180 × 0.75 = 135.00 | 1.8 × 2.00 = 3.60 | 138.60 |
+| 100 kWh | green | | | |
+| 260 kWh | red | | | |
+| 12 kWh | red | | | |
+
+: {tbl-colwidths="[18,14,30,24,14]"}
+
+Pay attention to the last one. How many kWh does the company charge?
+
+### 2. Write the two functions (12 min)
+
+- `price_per_kwh(kwh)` returns the price of one kWh. Should you use `if` or `match`?
+- `flag_price(flag)` returns the amount for each 100 kWh. And this one?
+
+Test each function before you go on. For the first, use 100, 101, 220 and 221. Why these values?
+
+### 3. Calculate one bill with fixed data (8 min)
+
+Use `kwh = 180` and `flag = "yellow"`. Find the consumption charged, with the minimum of 30 kWh, and then the energy, the flag amount and the total. Compare with your paper, and repeat with the other three rows.
+
+### 4. Ask for the data and refuse the impossible (10 min)
+
+Exchange the fixed data for `input`. Before the calculation, show a message and calculate nothing if:
+
+- the consumption is negative;
+- the flag is not one of the three colors.
+
+For valid data, your output should look like this:
+
+```{.text .output}
+ELECTRICITY BILL
+----------------------------
+Charged (kWh)          180.0
+Price (R$/kWh)          0.75
+Energy (R$)           135.00
+Flag (R$)               3.60
+----------------------------
+Total (R$)            138.60
+```
+
+### 5. Test every path (7 min)
+
+Run the four rows of your table, a negative consumption, and a flag that does not exist. Did every block of the program run at least once?
+
+## Before you finish
+
+- The four bills were calculated on paper before the code.
+- Each limit (100, 220 and 30) appears only once in the program.
+- The functions use `return`, and not `print`.
+- Impossible data is refused before any calculation, with a message that explains the problem.
+- You tested the values on both sides of each limit.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+<!-- check: input=180|yellow -->
+```python
+MINIMUM_KWH = 30
+
+def price_per_kwh(kwh):
+    if kwh <= 100:
+        return 0.60
+    if kwh <= 220:
+        return 0.75
+    return 0.90
+
+def flag_price(flag):
+    match flag:
+        case "yellow":
+            return 2.00
+        case "red":
+            return 5.00
+        case _:
+            return 0.00
+
+# Data
+kwh = float(input("Consumption (kWh): "))
+flag = input("Flag (green, yellow or red): ")
+
+if kwh < 0:
+    print("The consumption cannot be negative.")
+elif flag != "green" and flag != "yellow" and flag != "red":
+    print("The flag must be green, yellow or red.")
+else:
+    # Calculation
+    if kwh < MINIMUM_KWH:
+        charged = MINIMUM_KWH
+    else:
+        charged = kwh
+    price = price_per_kwh(charged)
+    energy = charged * price
+    flag_amount = charged / 100 * flag_price(flag)
+
+    # Output
+    print()
+    print("ELECTRICITY BILL")
+    print("-" * 28)
+    print(f"{'Charged (kWh)':<18}{charged:>10.1f}")
+    print(f"{'Price (R$/kWh)':<18}{price:>10.2f}")
+    print(f"{'Energy (R$)':<18}{energy:>10.2f}")
+    print(f"{'Flag (R$)':<18}{flag_amount:>10.2f}")
+    print("-" * 28)
+    print(f"{'Total (R$)':<18}{energy + flag_amount:>10.2f}")
+```
+
+```{.text .output}
+Consumption (kWh): 180
+Flag (green, yellow or red): yellow
+
+ELECTRICITY BILL
+----------------------------
+Charged (kWh)          180.0
+Price (R$/kWh)          0.75
+Energy (R$)           135.00
+Flag (R$)               3.60
+----------------------------
+Total (R$)            138.60
+```
+
+**The other three bills.** For 100 kWh and green, the total is R$ 60.00. For 260 kWh and red, it is 234.00 + 13.00 = R$ 247.00. For 12 kWh and red, the company charges 30 kWh: 18.00 + 1.50 = R$ 19.50.
+
+**About the flag.** The condition uses `and`, and not `or`. Every text is different from at least one of the three colors, so with `or` the program would refuse all of them. The user must type the color in lowercase letters. In Module 4, you will learn to accept `Yellow` too.
+
+**About the functions.** The price depends on an interval, so it needs `if`. The flag is a list of fixed options, so `match` fits well.
+:::
+
+## If you want to go further
+
+With these rules, 100 kWh of energy cost R$ 60.00, and 101 kWh cost R$ 75.75. One more kWh costs R$ 15.75! To avoid this jump, many bills are **progressive**: the first 100 kWh always cost 0.60 each, only the next 120 cost 0.75, and only what goes beyond 220 costs 0.90. Write `progressive_energy(kwh)`.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+```python
+def progressive_energy(kwh):
+    if kwh <= 100:
+        return kwh * 0.60
+    if kwh <= 220:
+        return 100 * 0.60 + (kwh - 100) * 0.75
+    return 100 * 0.60 + 120 * 0.75 + (kwh - 220) * 0.90
+
+print(f"{progressive_energy(100):.2f}")
+print(f"{progressive_energy(101):.2f}")
+print(f"{progressive_energy(260):.2f}")
+```
+
+```{.text .output}
+60.00
+60.75
+186.00
+```
+
+Now one more kWh costs only R$ 0.75. The income tax in Brazil follows the same idea.
+:::
+
+[Module 2](../modules/module-02/index.qmd) · [Short problems](module-02-problems.qmd) · [Quiz](module-02-quiz.qmd)

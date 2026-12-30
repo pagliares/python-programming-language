@@ -37,4 +37,11 @@ The contents show the status of each chapter:
 - [1.3 Names and Assignment](1-3-names-and-assignment.qmd)
 - [1.4 Input, Conversion and f-Strings](1-4-input-and-output.qmd)
 
+### Chapter 2 sections
+
+- [2.1 Comparisons and Boolean Logic](2-1-comparisons-and-logic.qmd)
+- [2.2 if, elif and else](2-2-if-elif-else.qmd)
+- [2.3 Ordering Conditions and match](2-3-ordering-and-match.qmd)
+- [2.4 Writing a First Function](2-4-first-function.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

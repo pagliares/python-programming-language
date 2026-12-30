@@ -1,11 +1,11 @@
-/* Trace simulator: shows the names of a program after each line.
+/* Trace simulator: shows the names of a program after each line, and the answer of each test.
  * Load traces.js first (created by scripts/build_traces.py).
  *
  *   <div class="sim" data-program="delivery"></div>
  *
  *   data-program   key of the program in traces.js
  *   data-predict   "yes": asks for the new value before showing each step
- *   data-choose    "yes": shows a list to choose the program
+ *   data-choose    "yes": shows a list to choose a program of the same group
  */
 (function () {
   "use strict";
@@ -24,8 +24,17 @@
     return quoted ? `'${quoted[2]}'` : t;
   }
 
-  function hint(typed, expected) {
+  // The value that a step produces: of the name assigned, or of the test.
+  const result = (step) => (step.test ? step.value : step.names[step.name]);
+
+  function hint(typed, step) {
     const t = normalize(typed);
+    const expected = result(step);
+    if (/^(True|False)$/.test(expected)) {
+      if (/^(true|false)$/.test(t)) return "In Python, True and False begin with a capital letter.";
+      if (!/^(True|False)$/.test(t)) return "The answer of a comparison is True or False, without quotation marks.";
+      return "Exchange each name for the value that it has now, and compare again.";
+    }
     if (`'${t}'` === expected) return "The value is a text, so it needs quotation marks.";
     if (t === expected.replace(/'/g, "") || t === `'${expected}'`) return "The value is a number, so it has no quotation marks.";
     if (/^-?\d+(\.\d+)?$/.test(t) && /^-?\d+(\.\d+)?$/.test(expected) && Number(t) === Number(expected)) {
@@ -36,13 +45,18 @@
     return "Calculate the right side with the values that the names have now.";
   }
 
+  function told(step) {
+    if (!step.test) return `Line ${step.line}: ${step.name} received ${result(step)}.`;
+    return `Line ${step.line}: ${step.test} is ${step.value}, so Python ${step.value === "True" ? "enters" : "skips"} the block.`;
+  }
+
   let counter = 0;
 
   function start(root) {
     const predict = root.dataset.predict === "yes";
     const id = `sim-${++counter}`;
     let key = root.dataset.program;
-    let done = 0;       // lines already executed
+    let done = 0;       // steps already executed
     let mistakes = 0;   // lines that needed more than one attempt
     let missed = false; // whether the current line has a wrong attempt
     root.replaceChildren();
@@ -50,7 +64,9 @@
     if (root.dataset.choose === "yes") {
       const label = make("label", "sim-choose", "Program ");
       const select = make("select");
+      const group = window.TRACES[key].group;
       for (const [k, program] of Object.entries(window.TRACES)) {
+        if (program.group !== group) continue;
         const option = make("option", "", program.title);
         option.value = k;
         option.selected = k === key;
@@ -76,14 +92,21 @@
 
     function draw(focus) {
       const { code: lines, steps } = window.TRACES[key];
+      const step = steps[done - 1];
+      const now = step ? step.line - 1 : -1;
+      const visited = new Set(steps.slice(0, done).map((s) => s.line - 1));
+      // A line above the current one that did not run was skipped. An else has no
+      // step of its own: it was used if the line after it ran.
+      const skipped = (i) => !visited.has(i) && !(lines[i].trim() === "else:" && visited.has(i + 1))
+        && (i < now || done === steps.length);
       code.replaceChildren(...lines.map((text, i) => {
-        const li = make("li", i === done - 1 ? "sim-now" : i < done ? "sim-past" : "");
+        const li = make("li", i === now ? "sim-now" : skipped(i) ? "sim-skipped" : "");
         li.append(make("code", "", text));
-        if (i === done - 1) li.setAttribute("aria-current", "step");
+        if (i === now) li.setAttribute("aria-current", "step");
+        if (skipped(i)) li.append(make("span", "visually-hidden", " (skipped)"));
         return li;
       }));
 
-      const step = steps[done - 1];
       const names = step ? Object.entries(step.names) : [];
       table.replaceChildren(...names.map(([name, value]) => {
         const row = make("tr", name === step.name ? "sim-changed" : "");
@@ -98,13 +121,14 @@
 
       const next = steps[done];
       if (!next) {
-        message.textContent = !predict ? "End of the program."
-          : mistakes ? `End of the program. You missed ${mistakes} of ${steps.length} lines. Restart and try again.`
+        message.textContent = !predict ? `${told(step)} End of the program.`
+          : mistakes ? `End of the program. You missed ${mistakes} of ${steps.length} steps. Restart and try again.`
           : "End of the program, without any mistake. Well done!";
       } else if (predict) {
-        message.textContent = `Line ${done + 1}: which value will ${next.name} receive?`;
+        message.textContent = next.test ? `Line ${next.line}: is ${next.test} True or False?`
+          : `Line ${next.line}: which value will ${next.name} receive?`;
       } else {
-        message.textContent = step ? `Line ${done}: ${step.name} received ${step.names[step.name]}.`
+        message.textContent = step ? told(step)
           : "No line has been executed yet.";
       }
 
@@ -123,7 +147,7 @@
         input.autocomplete = "off";
         input.spellcheck = false;
         input.setAttribute("autocapitalize", "off");
-        input.setAttribute("aria-label", `Value of ${next.name}`);
+        input.setAttribute("aria-label", `Value of ${next.test || next.name}`);
         controls.append(input);
         button("Check", "sim-main");
         button("Show", "", () => { if (!missed) mistakes++; missed = false; done++; draw(true); });
@@ -143,12 +167,11 @@
       const next = window.TRACES[key].steps[done];
       if (predict) {
         const typed = controls.querySelector("input").value;
-        const expected = next.names[next.name];
         if (!typed.trim()) return;
-        if (normalize(typed) !== expected) {
+        if (normalize(typed) !== result(next)) {
           if (!missed) mistakes++;
           missed = true;
-          message.textContent = `Not yet. ${hint(typed, expected)}`;
+          message.textContent = `Not yet. ${hint(typed, next)}`;
           controls.querySelector("input").select();
           return;
         }

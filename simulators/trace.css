@@ -24,6 +24,7 @@ body.quarto-dark .sim {
 .sim-code li::marker { color: var(--sim-soft); font-size: 0.8rem; }
 .sim-code li.sim-now { background: var(--sim-mark); }
 .sim-code li.sim-now::marker { content: "→ "; color: var(--sim-ink); font-size: 1rem; }
+.sim-code li.sim-skipped code { opacity: 0.6; }
 .sim-title { font-size: 0.85rem; font-weight: 600; color: var(--sim-soft); margin-bottom: 0.3rem; }
 .sim-names { border-collapse: collapse; min-width: 60%; font-size: 0.95rem; }
 .sim-names caption { caption-side: top; padding: 0; color: var(--sim-soft); }

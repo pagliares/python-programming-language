@@ -1,0 +1,172 @@
+---
+pagetitle: "Module 2 · Lesson 2.4 · Writing a First Function"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Writing a First Function {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 2 · Lesson 2.4
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-4.pdf) · [Course website](../../index.html)
+:::
+
+## Copied code, copied mistakes
+
+```python
+score_1 = 86.5
+score_2 = 78
+if score_2 >= 85:
+    grade_2 = "Excellent"
+elif score_1 >= 80:
+    grade_2 = "Specialty"
+else:
+    grade_2 = "Commercial"
+print(grade_2)
+```
+
+```{.text .output}
+Specialty
+```
+
+The lot has 78 points. One copied line still says `score_1`.
+
+## Define once, call many times
+
+```python
+def to_bags(weight_kg):
+    return weight_kg / 60
+
+print(to_bags(600))
+print(to_bags(750))
+```
+
+```{.text .output}
+10.0
+12.5
+```
+
+- `weight_kg` is the **parameter**. 600 and 750 are the **arguments**.
+- The body runs only when somebody calls the function.
+
+## The path of a call
+
+![](../../book/figures/2-4-call.svg){.figure-wide alt="The argument 86.5 goes to the parameter score, the function tests the conditions, and return gives back the text Excellent."}
+
+The call is replaced by its result.
+
+## `return` ends the function
+
+```python
+def classify(score):
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+print(classify(86.5), classify(78))
+```
+
+```{.text .output}
+Excellent Commercial
+```
+
+## `return` is not `print`
+
+```python
+def show_bags(weight_kg):
+    print(weight_kg / 60)
+
+result = show_bags(600)
+print("Result:", result)
+```
+
+```{.text .output}
+10.0
+Result: None
+```
+
+`print` shows to a **person**. `return` gives to the **program**.
+
+::: {.warn}
+Did you find `None` where you expected a value? Look for a missing `return`.
+:::
+
+## Predict before you run
+
+<!-- check: fresh prints=big\nsmall -->
+```python
+def size(n):
+    if n > 10:
+        return "big"
+    return "small"
+    print("never")
+
+print(size(50))
+print(size(10))
+```
+
+::: {.note .fragment}
+`big` and `small`. No line after a `return` that runs is executed.
+:::
+
+## Tests without typing
+
+```python
+def classify(score):
+    return "Specialty" if score >= 80 else "Commercial"
+
+print(classify(79.9) == "Commercial")
+print(classify(80) == "Specialty")
+```
+
+```{.text .output}
+True
+True
+```
+
+This is possible because the function **returns** the class.
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 2.4](../../book/2-4-first-function.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Do the exercises of the module
+Short problems, guided exercise and quiz.
+:::
+::::

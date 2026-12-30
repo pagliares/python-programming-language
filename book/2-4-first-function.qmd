@@ -1,0 +1,487 @@
+---
+title: "2.4 Writing a First Function"
+subtitle: "Chapter 2 · Decisions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 2](../modules/module-02/index.qmd).
+
+A truck arrives with **two** lots, one with 86.5 points and the other with 78. To classify both, we could copy the chain:
+
+```python
+score_1 = 86.5
+if score_1 >= 90:
+    grade_1 = "Outstanding"
+elif score_1 >= 85:
+    grade_1 = "Excellent"
+elif score_1 >= 80:
+    grade_1 = "Specialty"
+else:
+    grade_1 = "Commercial"
+
+score_2 = 78
+if score_2 >= 90:
+    grade_2 = "Outstanding"
+elif score_2 >= 85:
+    grade_2 = "Excellent"
+elif score_1 >= 80:
+    grade_2 = "Specialty"
+else:
+    grade_2 = "Commercial"
+
+print(grade_1, grade_2)
+```
+
+```{.text .output}
+Excellent Specialty
+```
+
+The second lot has 78 points, and it became Specialty. Did you find the mistake? In one of the copied lines, somebody forgot to change `score_1` to `score_2`.
+
+Copied code multiplies the mistakes, and also the work: when the cooperative changes a limit, we must find all the copies. You already know the solution, because you have used it since the first page. `print`, `round` and `float` were written once, and we only call them. Now you will write a function of your own.
+
+## 1. Concept
+
+### Defining and calling
+
+```python
+def to_bags(weight_kg):
+    return weight_kg / 60
+```
+
+These two lines **define** a function:
+
+- `def` begins the definition, and `to_bags` is the name of the function.
+- `weight_kg`, between parentheses, is the **parameter**: a name that will receive the value to work with.
+- The block, with its indentation, is the **body**: what the function does.
+- `return` gives the result back.
+
+If you run only the definition, nothing appears on the screen. Python learned what `to_bags` means, but nobody asked it to do anything. To use the function, we **call** it:
+
+```python
+print(to_bags(600))
+print(to_bags(750))
+```
+
+```{.text .output}
+10.0
+12.5
+```
+
+The value that we write in the call is the **argument**. In the first call, the parameter `weight_kg` receives 600. In the second, it receives 750. The body was written once and executed twice.
+
+### The call becomes the result
+
+Remember how Python evaluates an expression: it replaces one operation at a time by its result. A call works in the same way. `to_bags(600)` is replaced by `10.0`, so it can go wherever a value can:
+
+```python
+total = to_bags(600) + to_bags(750)
+print(f"{total:.1f} bags")
+is_large = to_bags(9000) > 100
+print(is_large)
+```
+
+```{.text .output}
+22.5 bags
+True
+```
+
+@fig-call shows the path of a call to `classify`, a function that we will write below.
+
+![The path of a call](figures/2-4-call.svg){#fig-call fig-alt="The program calls classify with 86.5. The parameter score receives 86.5, the body tests the conditions, return gives back the text Excellent, and this text goes to the name grade in the program."}
+
+### More than one parameter
+
+The parameters are separated by commas, and each argument goes to the parameter in the **same position**:
+
+```python
+def delivery_value(weight_kg, price_per_bag):
+    bags = weight_kg / 60
+    return bags * price_per_bag
+
+print(delivery_value(600, 1850))
+print(delivery_value(1850, 600))
+```
+
+```{.text .output}
+18500.0
+18500.0
+```
+
+The second call exchanged the weight and the price. By coincidence, the result is the same here, because the order of a multiplication does not matter. In most functions, it does.
+
+If an argument is missing, Python says which one:
+
+<!-- check: error -->
+```python
+print(delivery_value(600))
+```
+
+```{.text .output}
+TypeError: delivery_value() missing 1 required positional argument: 'price_per_bag'
+```
+
+### `return` ends the function
+
+When Python arrives at a `return`, it leaves the function immediately. The lines below it do not run. With decisions, this is very useful:
+
+```python
+def classify(score):
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+print(classify(86.5), classify(78))
+```
+
+```{.text .output}
+Excellent Commercial
+```
+
+Here we can use separate `if`s in the place of `elif`. If the first condition is true, the function ends there, and the second one is never tested. The last line runs only when all the conditions were false.
+
+### `return` is not `print`
+
+This is the most common confusion about functions. `print` shows a value to a **person**. `return` gives a value to the **program**. Compare:
+
+```python
+def show_bags(weight_kg):
+    print(weight_kg / 60)
+
+result = show_bags(600)
+print("Result:", result)
+```
+
+```{.text .output}
+10.0
+Result: None
+```
+
+The 10.0 appeared on the screen, but the program did not receive it. A function without `return` gives back `None`, a special value that means "nothing here". If you try to calculate with it, there is an error:
+
+<!-- check: error -->
+```python
+total = show_bags(600) + 1
+```
+
+```{.text .output}
+10.0
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+```
+
+When you see `None` or `NoneType` where you expected a value, look for a missing `return`.
+
+::: {.callout-tip}
+## Calculate in the function, show outside
+If a function calculates something, let it `return` the result, and leave the `print` to whoever calls it. The same function will then serve to show, to add, to compare and to test.
+:::
+
+## 2. Visualization
+
+Follow the order in which Python executes the lines. The numbers are the lines of the program:
+
+<!-- check: fresh -->
+```python
+def fee(weight_kg):
+    if weight_kg > 1000:
+        return 50
+    return 20
+
+first = fee(400)
+second = fee(1200)
+print(first + second)
+```
+
+```{.text .output}
+70
+```
+
+| Step | Line | What happens |
+|:-:|:-:|---|
+| 1 | 1 | Python stores the function `fee`. The body does not run |
+| 2 | 6 | Calls `fee(400)`: the parameter `weight_kg` receives 400 |
+| 3 | 2 | `400 > 1000` is `False` |
+| 4 | 4 | Returns 20, and the function ends |
+| 5 | 6 | `first` receives 20 |
+| 6 | 7 | Calls `fee(1200)`: the parameter `weight_kg` receives 1200 |
+| 7 | 2 | `1200 > 1000` is `True` |
+| 8 | 3 | Returns 50, and the function ends. Line 4 does not run |
+| 9 | 7 | `second` receives 50 |
+| 10 | 8 | Shows 70 |
+
+: {tbl-colwidths="[12,12,76]"}
+
+"From top to bottom" is still true, with one addition: a call makes Python jump into the function, and `return` brings it back to the point of the call.
+
+What about `weight_kg`? This name exists only while the function runs. After the call, the program does not know it:
+
+<!-- check: error -->
+```python
+print(weight_kg)
+```
+
+```{.text .output}
+NameError: name 'weight_kg' is not defined
+```
+
+Each call begins with clean names, so a function does not disturb the rest of the program. Module 5 explains this in detail.
+
+## 3. Prediction
+
+#### Program A
+
+<!-- check: fresh prints=start\n14 -->
+```python
+def double(n):
+    return n * 2
+
+print("start")
+print(double(3) + double(4))
+```
+
+#### Program B
+
+<!-- check: fresh prints=end -->
+```python
+def hello():
+    print("hello")
+
+print("end")
+```
+
+#### Program C
+
+<!-- check: fresh prints=big\nsmall -->
+```python
+def size(n):
+    if n > 10:
+        return "big"
+    return "small"
+    print("never")
+
+print(size(50))
+print(size(10))
+```
+
+#### Program D
+
+<!-- check: fresh prints=9\nNone -->
+```python
+def square(n):
+    print(n * n)
+
+x = square(3)
+print(x)
+```
+
+#### Program E
+
+<!-- check: fresh prints=1\n-1 -->
+```python
+def difference(a, b):
+    return a - b
+
+print(difference(5, 4))
+print(difference(4, 5))
+```
+
+## 4. Implementation
+
+### The program of the cooperative, with functions
+
+The program of [Section 2.3](2-3-ordering-and-match.qmd) had two parts: "which class?" and "how much does the class cost?". Each one becomes a function. We also want a third one, which answers whether a score is valid. It returns the comparison directly, without any `if`:
+
+<!-- check: fresh input=Helena Prado|86.5|1000 -->
+```python
+KG_PER_BAG = 60
+
+def is_valid_score(score):
+    return 0 <= score <= 100
+
+def classify(score):
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+def price_of(grade):
+    match grade:
+        case "Outstanding":
+            return 4000
+        case "Excellent":
+            return 2700
+        case "Specialty":
+            return 2200
+        case _:
+            return 1850
+
+# Data
+producer = input("Producer: ")
+score = float(input("Score: "))
+weight_kg = float(input("Weight in kg: "))
+
+# Decision, calculation and output
+if not is_valid_score(score):
+    print("The score must be between 0 and 100.")
+elif weight_kg <= 0:
+    print("The weight must be greater than zero.")
+else:
+    grade = classify(score)
+    price_per_bag = price_of(grade)
+    total_value = weight_kg / KG_PER_BAG * price_per_bag
+    print()
+    print("SERRA COFFEE")
+    print("-" * 32)
+    print(f"{'Producer':<12}{producer:>20}")
+    print(f"{'Class':<12}{grade:>20}")
+    print(f"{'Price (R$)':<12}{price_per_bag:>20,.2f}")
+    print(f"{'Value (R$)':<12}{total_value:>20,.2f}")
+```
+
+```{.text .output}
+Producer: Helena Prado
+Score: 86.5
+Weight in kg: 1000
+
+SERRA COFFEE
+--------------------------------
+Producer            Helena Prado
+Class                  Excellent
+Price (R$)              2,700.00
+Value (R$)             45,000.00
+```
+
+Read only the last part. `if not is_valid_score(score)` and `grade = classify(score)` say **what** the program does, and the functions above say **how**. A person who wants to know the prices goes directly to `price_of`.
+
+The definitions come first, because a function must exist before the line that calls it runs.
+
+### Names for functions
+
+The rules are the same as for the other names: lowercase letters and `_`. A function that does or calculates something usually has a verb, such as `classify`. A function that answers yes or no reads as a question, such as `is_valid_score`.
+
+## 5. Tests
+
+### Fourteen tests in one second
+
+Section 2.3 ended with a table of 14 cases. With the function, each test is a call, and we compare the result with what we expect:
+
+```python
+print(classify(70) == "Commercial", classify(82) == "Specialty")
+print(classify(86) == "Excellent", classify(92) == "Outstanding")
+print(classify(79.9) == "Commercial", classify(80) == "Specialty")
+print(classify(84.9) == "Specialty", classify(85) == "Excellent")
+print(classify(89.9) == "Excellent", classify(90) == "Outstanding")
+print(classify(0) == "Commercial", classify(100) == "Outstanding")
+print(not is_valid_score(-0.1), not is_valid_score(100.1))
+```
+
+```{.text .output}
+True True
+True True
+True True
+True True
+True True
+True True
+True True
+```
+
+Now nobody needs to type anything. If somebody changes `classify` next month, these seven lines will say immediately whether the classification still works. A `False` in the middle would show which limit is wrong. This is the main idea of automated testing, the subject of Module 11.
+
+Notice why it was possible: `classify` **returns** the class. If it used `print`, there would be nothing to compare.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `start` and `14`. The definition shows nothing. Then the two calls give 6 and 8.
+
+**Program B:** only `end`. The function was defined, and nobody called it.
+
+**Program C:** `big` and `small`. The value 10 is not greater than 10. The line with `never` comes after a `return`, so it is unreachable.
+
+**Program D:** `9` and `None`. The function shows the 9 and has no `return`, so `x` receives `None`.
+
+**Program E:** `1` and `-1`. The arguments follow the order of the parameters, and here the order matters.
+:::
+
+## 6. Practice and summary
+
+1. Write the function `to_miles(km)`, which uses 1 mile = 1.609 km. Show 100 km and 42.195 km in miles, with one decimal place.
+2. The function below should return the larger of two numbers. What does `larger(8, 3)` give? Correct it.
+
+    <!-- check: fresh prints=None -->
+
+    ```python
+    def larger(a, b):
+        if a > b:
+            a
+        else:
+            b
+
+    print(larger(8, 3))
+    ```
+
+3. Write `is_even(n)`, which returns `True` or `False`, without using `if`.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+def to_miles(km):
+    return km / 1.609
+
+print(f"{to_miles(100):.1f}")
+print(f"{to_miles(42.195):.1f}")
+```
+
+```{.text .output}
+62.2
+26.2
+```
+
+**2.** It gives `None`. The lines with only `a` and `b` calculate a value and do nothing with it. `return` is missing:
+
+```python
+def larger(a, b):
+    if a > b:
+        return a
+    return b
+
+print(larger(8, 3), larger(3, 8), larger(5, 5))
+```
+
+```{.text .output}
+8 8 5
+```
+
+**3.** The comparison is already the answer:
+
+```python
+def is_even(n):
+    return n % 2 == 0
+
+print(is_even(4), is_even(7))
+```
+
+```{.text .output}
+True False
+```
+:::
+
+You have completed the second chapter. Now do the [short problems](../exercises/module-02-problems.qmd), then the [guided exercise](../exercises/module-02-guided.qmd), and finish with the [quiz](../exercises/module-02-quiz.qmd).
+
+::: {.callout-important}
+## Summary
+- `def` defines a function, and nothing in its body runs until somebody calls it.
+- The parameters receive the arguments, in the same order.
+- `return` gives the result back to the program and ends the function.
+- `print` only shows. A function without `return` gives `None`.
+- A function that returns a value is easy to reuse and to test.
+:::

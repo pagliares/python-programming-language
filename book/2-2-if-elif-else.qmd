@@ -1,0 +1,513 @@
+---
+title: "2.2 if, elif and else"
+subtitle: "Chapter 2 · Decisions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 2](../modules/module-02/index.qmd).
+
+We can now ask whether a weight is possible:
+
+```python
+weight_kg = -50
+print("Weight accepted:", weight_kg > 0)
+print("Bags:", weight_kg / 60)
+```
+
+```{.text .output}
+Weight accepted: False
+Bags: -0.8333333333333334
+```
+
+The program knows that the weight is wrong, and calculates the bags anyway. Until now, every line of our programs was always executed, from the first to the last. We need lines that run **only in some cases**.
+
+## 1. Concept
+
+### `if`: run only when the condition is true
+
+```python
+weight_kg = 750
+if weight_kg > 0:
+    print("The weight is valid.")
+    print("Bags:", weight_kg / 60)
+print("End")
+```
+
+```{.text .output}
+The weight is valid.
+Bags: 12.5
+End
+```
+
+The first line has the word `if`, a condition, and a **colon**. The lines below it, moved to the right, form a **block**. If the condition is true, Python runs the block. If it is false, Python skips the whole block and continues after it:
+
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("The weight is valid.")
+    print("Bags:", weight_kg / 60)
+print("End")
+```
+
+```{.text .output}
+End
+```
+
+`End` appears in both cases, because this line is not in the block.
+
+### The spaces are part of the program
+
+The spaces at the beginning of a line are its **indentation**. In many languages, they only make the code look better. In Python, they **decide which lines belong to the block**. The convention is four spaces, and the editor adds them when you press Enter after a colon.
+
+Compare this program with the last one. The only difference is the space before one `print`:
+
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("The weight is valid.")
+print("Bags:", weight_kg / 60)
+print("End")
+```
+
+```{.text .output}
+Bags: -0.8333333333333334
+End
+```
+
+There is no error, but the calculation left the block and now always runs. When the block is missing, Python does complain:
+
+<!-- check: error -->
+```python
+weight_kg = 750
+if weight_kg > 0:
+print("The weight is valid.")
+```
+
+```{.text .output}
+IndentationError: expected an indented block after 'if' statement on line 2
+```
+
+An `IndentationError` is a kind of syntax error, so nothing runs. Another frequent mistake is to use `=` where we need `==`:
+
+<!-- check: error -->
+```python
+if weight_kg = 750:
+    print("Exactly 750")
+```
+
+```{.text .output}
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
+```
+
+### `else`: the other path
+
+Often there is something to do in both cases. `else` introduces the block that runs when the condition is false:
+
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("Bags:", weight_kg / 60)
+else:
+    print("The weight must be greater than zero.")
+```
+
+```{.text .output}
+The weight must be greater than zero.
+```
+
+**One of the two blocks always runs, and never both.** The `else` has no condition. It means "in all the other cases".
+
+### `elif`: more than two paths
+
+A specialist, the *cupper*, tastes a sample of each lot and gives it a score from 0 to 100. From 80 points on, the market calls it specialty coffee. Serra Coffee divides the lots into four classes, with names of its own:
+
+| Score | Class |
+|:-:|---|
+| 90 or more | Outstanding |
+| From 85 to less than 90 | Excellent |
+| From 80 to less than 85 | Specialty |
+| Less than 80 | Commercial |
+
+: {tbl-colwidths="[50,50]"}
+
+For this, we use `elif`, a contraction of *else if*:
+
+```python
+score = 86.5
+if score >= 90:
+    grade = "Outstanding"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 80:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Excellent
+```
+
+Python tests the conditions from top to bottom and **stops at the first one that is true**. The score 86.5 is also greater than 80, but Python never reached this line. @fig-chain shows the paths.
+
+![Only one of the four paths is taken](figures/2-2-chain.svg){#fig-chain fig-alt="A chain of three tests: score >= 90, score >= 85 and score >= 80. When a test is true, an arrow goes to its class: Outstanding, Excellent or Specialty. When it is false, an arrow goes down to the next test. If all are false, the class is Commercial."}
+
+This is why we do not need to write `score >= 85 and score < 90`. When Python arrives at the second test, the first has already failed, so we know that the score is less than 90.
+
+### A chain, or several questions?
+
+An `elif` chain chooses **one** path. Several separate `if`s are independent questions, and any number of them can be true:
+
+```python
+score = 92
+is_organic = True
+bonus = 0
+if score >= 90:
+    bonus += 300
+if is_organic:
+    bonus += 150
+print("Bonus per bag:", bonus)
+```
+
+```{.text .output}
+Bonus per bag: 450
+```
+
+This lot receives both bonuses. With `elif` in the place of the second `if`, it would receive only the first one. Ask yourself: do these cases exclude each other? If yes, use a chain. If not, use separate `if`s.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+Follow the classification of a lot. The simulator shows each test and its answer, and the lines that Python skipped become pale.
+
+```{=html}
+<div class="sim" data-program="grading"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+Notice that the third test, `score >= 80`, is never made. Notice also that the last line, outside the chain, always runs.
+:::
+
+::: {.content-visible when-format="typst"}
+The table follows the classification of a lot with 86.5 points. On the [website](2-2-if-elif-else.qmd#visualization), a simulator does the same step by step.
+
+| Line | Condition | What happens |
+|---|:-:|---|
+| `score = 86.5` | | `score` receives 86.5 |
+| `if score >= 90:` | `False` | Skips the block |
+| `elif score >= 85:` | `True` | Enters the block |
+| `grade = "Excellent"` | | `grade` receives the text |
+| `label = "Lot 7: " + grade` | | Runs after the chain |
+
+: {tbl-colwidths="[42,18,40]"}
+
+Notice that the third test, `score >= 80`, is never made. Notice also that the last line, outside the chain, always runs.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+Mark the lines that Python executes, and then write the output.
+
+#### Program A
+
+<!-- check: fresh prints=B\nC -->
+```python
+x = 7
+if x > 10:
+    print("A")
+else:
+    print("B")
+print("C")
+```
+
+#### Program B
+
+<!-- check: fresh prints=small\nend -->
+```python
+n = 3
+if n < 5:
+    print("small")
+elif n < 10:
+    print("medium")
+else:
+    print("large")
+print("end")
+```
+
+#### Program C
+
+<!-- check: fresh prints=small\nmedium\nend -->
+```python
+n = 3
+if n < 5:
+    print("small")
+if n < 10:
+    print("medium")
+else:
+    print("large")
+print("end")
+```
+
+#### Program D
+
+<!-- check: fresh prints=90 -->
+```python
+price = 100
+if price >= 100:
+    price = price - 10
+elif price >= 90:
+    price = price - 5
+print(price)
+```
+
+#### Program E
+
+<!-- check: fresh prints=two\nthree -->
+```python
+rain = False
+if rain:
+    print("one")
+    print("umbrella")
+if not rain:
+    print("two")
+print("three")
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Now the simulator asks before it shows. At each test, type `True` or `False`. At each assignment, type the value that the name receives.
+
+```{=html}
+<div class="sim" data-program="truck" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Repeat with the other programs of the list until you complete one without any mistake.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](2-2-if-elif-else.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### The note refuses an impossible weight
+
+We return to the delivery note of [Section 1.4](1-4-input-and-output.qmd). The calculation goes inside an `if`, and the `else` explains the problem:
+
+<!-- check: input=-50 -->
+```python
+KG_PER_BAG = 60
+
+weight_kg = float(input("Weight in kg: "))
+if weight_kg > 0:
+    full_bags = int(weight_kg // KG_PER_BAG)
+    left_over_kg = weight_kg % KG_PER_BAG
+    print(f"Full bags: {full_bags}")
+    print(f"Left (kg): {left_over_kg:.1f}")
+else:
+    print("The weight must be greater than zero.")
+```
+
+```{.text .output}
+Weight in kg: -50
+The weight must be greater than zero.
+```
+
+A good message says what the program expects. "Error" or "Invalid data" would not help the person at the scale.
+
+### More than one reason to refuse
+
+The scale has a limit of 15,000 kg, and the moisture must be between 10% and 12%. Each problem deserves its own message, so we test the problems first and leave the good case for the end:
+
+<!-- check: input=1000|13.4 -->
+```python
+weight_kg = float(input("Weight in kg: "))
+moisture = float(input("Moisture (%): "))
+
+if weight_kg <= 0:
+    print("The weight must be greater than zero.")
+elif weight_kg > 15_000:
+    print("The scale goes up to 15,000 kg. Check the weight.")
+elif moisture < 10:
+    print("Too dry: the beans can break.")
+elif moisture > 12:
+    print("Too wet: return the lot to the drying yard.")
+else:
+    print(f"Lot received: {weight_kg / 60:.1f} bags.")
+```
+
+```{.text .output}
+Weight in kg: 1000
+Moisture (%): 13.4
+Too wet: return the lot to the drying yard.
+```
+
+Only the first problem is shown. If the weight were also wrong, the person would correct it and then find out about the moisture.
+
+### An `if` inside another
+
+A block can contain another `if`, with four more spaces. We say that it is **nested**:
+
+```python
+score = 82
+moisture = 13.4
+if score >= 80:
+    if moisture <= 12:
+        print("Store as specialty coffee.")
+    else:
+        print("Good coffee, but dry it again.")
+else:
+    print("Store as commercial coffee.")
+```
+
+```{.text .output}
+Good coffee, but dry it again.
+```
+
+The first `else` belongs to the inner `if`, and the last one to the outer `if`. The indentation shows it. Two levels are easy to read, and three or four are not. When you have too many, try a chain, or combine the conditions with `and`.
+
+::: {.callout-note}
+## A choice in one line
+To choose between two values, there is a short form: `status = "accepted" if weight_kg > 0 else "refused"`. Read it as it is written. Use it only when both the values and the condition are short.
+:::
+
+## 5. Tests
+
+### Every path must run once
+
+A program with decisions is several programs in one. Python checks the writing of all the lines, but a runtime error in a block appears only on the day that this block runs:
+
+<!-- check: fresh -->
+```python
+weight_kg = 750
+if weight_kg > 0:
+    print("Bags:", weight_kg / 60)
+else:
+    print("Invalid weight:", wieght_kg)
+```
+
+```{.text .output}
+Bags: 12.5
+```
+
+The name in the last line has a typing mistake. The program works for every valid weight, and fails with a `NameError` at the first invalid one.
+
+So we need at least one test for each path. For the program that receives a lot, there are five:
+
+| Weight | Moisture | Expected |
+|:-:|:-:|---|
+| -50 | 11 | The weight must be greater than zero |
+| 20000 | 11 | The limit of the scale |
+| 1000 | 9 | Too dry |
+| 1000 | 13.4 | Too wet |
+| 1000 | 11 | Lot received: 16.7 bags |
+
+: {tbl-colwidths="[20,20,60]"}
+
+Then add the limits: a weight of 0 and of 15000, and a moisture of 10 and of 12. The first is refused, and the other three are accepted. Run these cases in the notebook.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `B` and `C`. The condition is false, so the `else` runs. The last line is outside both blocks.
+
+**Program B:** `small` and `end`. In a chain, Python stops at the first true condition.
+
+**Program C:** `small`, `medium` and `end`. Here there are two separate questions, and both are true. The `else` belongs only to the second `if`.
+
+**Program D:** `90`. After the first block, `price` is 90, but the chain has already finished. Python does not test the `elif`.
+
+**Program E:** `two` and `three`. A name that keeps a `bool` can be the whole condition. There is no need to write `rain == True`.
+:::
+
+If you confused B and C, use the simulator again with the program "Drying time", which has separate `if`s.
+
+## 6. Practice and summary
+
+1. In the [guided exercise of Module 1](../exercises/module-01-guided.qmd), the program stopped with 0 people. Ask for the total cost and the number of people. Show the part of each one, or a message if the number is less than 1.
+2. This program should show only one message. What does it show for a temperature of 35? Correct it.
+
+    <!-- check: fresh prints=Very hot\nHot\nWarm -->
+
+    ```python
+    temperature = 35
+    if temperature >= 30:
+        print("Very hot")
+    if temperature >= 25:
+        print("Hot")
+    if temperature >= 20:
+        print("Warm")
+    ```
+
+3. Rewrite the nested program of step 4 as a chain, without any `if` inside another.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** With 0 people:
+
+<!-- check: input=365.84|0 -->
+```python
+total_cost = float(input("Total cost (R$): "))
+people = int(input("Number of people: "))
+if people >= 1:
+    print(f"Each person: R$ {total_cost / people:.2f}")
+else:
+    print("There must be at least 1 person.")
+```
+
+```{.text .output}
+Total cost (R$): 365.84
+Number of people: 0
+There must be at least 1 person.
+```
+
+**2.** It shows the three messages, because 35 satisfies the three independent conditions. The cases exclude each other, so they need a chain:
+
+```python
+temperature = 35
+if temperature >= 30:
+    print("Very hot")
+elif temperature >= 25:
+    print("Hot")
+elif temperature >= 20:
+    print("Warm")
+```
+
+```{.text .output}
+Very hot
+```
+
+**3.** One possible solution:
+
+```python
+score = 82
+moisture = 13.4
+if score < 80:
+    print("Store as commercial coffee.")
+elif moisture <= 12:
+    print("Store as specialty coffee.")
+else:
+    print("Good coffee, but dry it again.")
+```
+
+```{.text .output}
+Good coffee, but dry it again.
+```
+
+After the first test fails, we know that the score is at least 80.
+:::
+
+::: {.callout-important}
+## Summary
+- The block of an `if` runs only when its condition is true.
+- The indentation decides which lines belong to a block.
+- In an `if`, `elif`, `else` chain, only the first true condition runs its block.
+- Separate `if`s are independent questions, and several can run.
+- Test every path at least once, and also the limits.
+:::

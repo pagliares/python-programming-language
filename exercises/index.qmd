@@ -16,5 +16,6 @@ All of them have solutions on the page. They stay closed until you open them, so
 | Module | Short problems | Guided exercise | Quiz | Status |
 |:-:|---|---|---|:-:|
 | 1 | [Ten short problems](module-01-problems.qmd) | [The cost of a road trip](module-01-guided.qmd) | [Quiz 1](module-01-quiz.qmd) | [In progress]{.status .status-draft} |
+| 2 | [Ten short problems](module-02-problems.qmd) | [The electricity bill](module-02-guided.qmd) | [Quiz 2](module-02-quiz.qmd) | [In progress]{.status .status-draft} |
 
 The exercises of the other modules will appear here together with their chapters.

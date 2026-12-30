@@ -1,0 +1,457 @@
+---
+title: "2.3 Ordering Conditions and match"
+subtitle: "Chapter 2 · Decisions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 2](../modules/module-02/index.qmd).
+
+A new employee at Serra Coffee wrote the classification again, "in a more natural order", from the lowest class to the highest:
+
+```python
+score = 92
+if score >= 80:
+    grade = "Specialty"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 90:
+    grade = "Outstanding"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Specialty
+```
+
+The conditions are the same as before, and all of them are correct. Even so, the best lot of the harvest was sold as an ordinary specialty coffee. There was no error message, and the producer lost money.
+
+In a chain, it is not enough to have the right conditions. They must also be in the right **order**.
+
+## 1. Concept
+
+### The first true condition wins
+
+A score of 92 satisfies the three conditions: it is at least 80, at least 85 and at least 90. Python takes the first one that is true, and it does not look for a "better" one below. @fig-order compares the two versions.
+
+![The same conditions in two orders](figures/2-3-order.svg){#fig-order fig-alt="Two bars for the scores from 70 to 100. In the first, which tests 90 first, there are four classes: Commercial, Specialty, Excellent and Outstanding. In the second, which tests 80 first, everything from 80 to 100 is Specialty, and the other two classes never appear."}
+
+In the version of the new employee, the second and the third blocks can **never** run. If a score is at least 85, it is also at least 80, and the first block has already taken it. We call these blocks **unreachable**.
+
+The rule is: **test the most demanding condition first**.
+
+- With `>=`, begin with the largest limit: 90, 85, 80.
+- With `<`, begin with the smallest one: 80, 85, 90.
+
+```python
+score = 92
+if score < 80:
+    grade = "Commercial"
+elif score < 85:
+    grade = "Specialty"
+elif score < 90:
+    grade = "Excellent"
+else:
+    grade = "Outstanding"
+print(grade)
+```
+
+```{.text .output}
+Outstanding
+```
+
+This version goes from the lowest class to the highest, as the employee wanted, and it is correct. Both directions work. What does not work is to mix a direction with the wrong operator.
+
+### Do not leave holes
+
+Another version tries to be careful and writes both limits of every class:
+
+```python
+score = 84.5
+if score >= 85 and score <= 100:
+    grade = "Excellent or better"
+elif score >= 80 and score <= 84:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Commercial
+```
+
+The author thought of integers, and between 84 and 85 there is no integer. But scores have decimals. The 84.5 fell into a **hole** between two conditions, and the `else` took it.
+
+In a well-ordered chain, each limit is written **only once**. Where one class ends, the next begins, so there is no hole. It is also easier to change: there is a single number to correct.
+
+### The `else` takes everything else
+
+The `else` accepts all the cases that you did not think of. Somebody types 865 instead of 86.5:
+
+```python
+score = 865
+if score >= 90:
+    grade = "Outstanding"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 80:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Outstanding
+```
+
+And a score of -10 would be "Commercial". Impossible values must be tested **before** the classes:
+
+```python
+score = 865
+if score < 0 or score > 100:
+    grade = "Invalid score"
+elif score >= 90:
+    grade = "Outstanding"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 80:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Invalid score
+```
+
+After the first test, all the others can trust that the score is between 0 and 100. **First validate, and then classify.**
+
+### `match`: one value, several options
+
+Sometimes the question is not "how much?", but "which one?". After the harvest, the coffee is processed in one of three ways, and the cooperative writes a letter on the form: `N` for natural, `W` for washed, and `P` for pulped natural.
+
+With `elif`, we would repeat `code ==` in every line. For these cases, Python has `match`:
+
+```python
+code = "W"
+match code:
+    case "N":
+        process = "Natural"
+    case "W":
+        process = "Washed"
+    case "P":
+        process = "Pulped natural"
+    case _:
+        process = "Unknown"
+print(process)
+```
+
+```{.text .output}
+Washed
+```
+
+Python compares the value of `code` with each `case`, from top to bottom, and runs the block of the first one that is equal. The symbol `_` accepts anything. It has the same role as the `else`, and it must be the last one. If no `case` is equal and there is no `_`, nothing runs.
+
+The symbol `|` means "or", and it joins several options in one `case`:
+
+```python
+code = "w"
+match code:
+    case "N" | "n":
+        process = "Natural"
+    case "W" | "w":
+        process = "Washed"
+    case "P" | "p":
+        process = "Pulped natural"
+    case _:
+        process = "Unknown"
+print(process)
+```
+
+```{.text .output}
+Washed
+```
+
+### Which one should you use?
+
+| Situation | Use |
+|---|---|
+| Intervals, such as `score >= 85` | `if` and `elif` |
+| Conditions with several names, `and`, `or` | `if` and `elif` |
+| One value compared with a list of fixed options | `match` |
+| Only two or three options | Either of them |
+
+: {tbl-colwidths="[62,38]"}
+
+`match` can do much more than this. It can also look inside lists and objects, which we do not need now. It arrived in Python 3.10, so an older installation shows a syntax error.
+
+::: {.callout-warning}
+## Only fixed values after `case`
+Write the options directly, as `"N"` or `90`. If you write a name, such as `case limit:`, Python does **not** compare with the value of `limit`. It gives the value to this name, and the case accepts everything.
+:::
+
+## 2. Visualization
+
+A score of 92 goes through the two versions. In the correct order, one test is enough:
+
+| Test | Result | What happens |
+|---|:-:|---|
+| `score >= 90` | `True` | `grade` receives `"Outstanding"`, and the chain ends |
+
+: {tbl-colwidths="[30,20,50]"}
+
+In the wrong order, one test is also enough, and this is the problem:
+
+| Test | Result | What happens |
+|---|:-:|---|
+| `score >= 80` | `True` | `grade` receives `"Specialty"`, and the chain ends |
+
+: {tbl-colwidths="[30,20,50]"}
+
+::: {.content-visible when-format="html"}
+Now you decide. The simulator runs a chain with an error of order, for a delivery of 80 bags. At each test, type `True` or `False`, and pay attention to the discount at the end.
+
+```{=html}
+<div class="sim" data-program="order" data-predict="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+The buyer of 80 bags should receive 10%, and received 2%. Which two lines would you exchange?
+:::
+
+::: {.content-visible when-format="typst"}
+On the [website](2-3-ordering-and-match.qmd#visualization), a simulator lets you find an error of order step by step.
+:::
+
+## 3. Prediction
+
+#### Program A
+
+<!-- check: fresh prints=young -->
+```python
+age = 8
+if age < 18:
+    print("young")
+elif age < 12:
+    print("child")
+else:
+    print("adult")
+```
+
+#### Program B
+
+<!-- check: fresh prints=child -->
+```python
+age = 8
+if age < 12:
+    print("child")
+elif age < 18:
+    print("young")
+else:
+    print("adult")
+```
+
+#### Program C
+
+<!-- check: fresh prints=C -->
+```python
+mark = 6.95
+if mark >= 9:
+    print("A")
+elif mark >= 7:
+    print("B")
+else:
+    print("C")
+```
+
+#### Program D
+
+<!-- check: fresh prints=weekend\ndone -->
+```python
+day = "Sun"
+match day:
+    case "Sat" | "Sun":
+        print("weekend")
+    case "Fri":
+        print("almost")
+    case _:
+        print("work")
+print("done")
+```
+
+#### Program E
+
+<!-- check: fresh prints=done -->
+```python
+option = "1"
+match option:
+    case 1:
+        print("one")
+    case 2:
+        print("two")
+print("done")
+```
+
+## 4. Implementation
+
+### From the score to the price
+
+The cooperative pays a price for each class. We have a value and a list of fixed options, so `match` fits well. The class itself comes from intervals, so it needs `if`. The complete program uses the two, one after the other:
+
+<!-- check: input=86.5|1000 -->
+```python
+score = float(input("Score: "))
+weight_kg = float(input("Weight in kg: "))
+
+# 1. Validate and classify
+if score < 0 or score > 100:
+    grade = "Invalid"
+elif score >= 90:
+    grade = "Outstanding"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 80:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+
+# 2. Price per bag of each class
+match grade:
+    case "Outstanding":
+        price_per_bag = 4000
+    case "Excellent":
+        price_per_bag = 2700
+    case "Specialty":
+        price_per_bag = 2200
+    case "Commercial":
+        price_per_bag = 1850
+    case _:
+        price_per_bag = 0
+
+# 3. Output
+if price_per_bag > 0:
+    print(f"Class: {grade}")
+    print(f"Value: R$ {weight_kg / 60 * price_per_bag:,.2f}")
+else:
+    print("The score must be between 0 and 100.")
+```
+
+```{.text .output}
+Score: 86.5
+Weight in kg: 1000
+Class: Excellent
+Value: R$ 45,000.00
+```
+
+The same truck was worth R$ 30,833.33 in Chapter 1, when all the coffee had the same price.
+
+Why not put the price inside the first chain? It would work, and the program would be shorter. Separated, each part answers one question: "which class?" and "how much does the class cost?". The prices change every week, and the classes do not. When the prices change, nobody has to touch the classification.
+
+## 5. Tests
+
+### One value inside each class, and the limits
+
+For a chain, we need two kinds of case. A value inside each class proves that every block can be reached. The version of the new employee fails here, at 86 and at 92. The limits prove that `>=` was not exchanged with `>`:
+
+| Score | Expected | Why this case |
+|:-:|---|---|
+| 70, 82, 86, 92 | One for each class | Every block runs |
+| 79.9 and 80 | Commercial, Specialty | First limit |
+| 84.9 and 85 | Specialty, Excellent | Second limit |
+| 89.9 and 90 | Excellent, Outstanding | Third limit |
+| 0 and 100 | Commercial, Outstanding | Extreme valid values |
+| -0.1 and 100.1 | Invalid | Just outside |
+
+: {tbl-colwidths="[28,38,34]"}
+
+There are 14 cases, and for each one you would run the program and type a score. This is slow, so people do not do it. In the next section, a function will make the 14 tests take a second.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `young`. The first condition is already true for 8. No age arrives at `child`, because the block is unreachable.
+
+**Program B:** `child`. The most demanding condition came first.
+
+**Program C:** `C`. The mark 6.95 is less than 7. Python compares the real value and does not round it.
+
+**Program D:** `weekend` and `done`. After the block of a `case`, the `match` ends. It does not continue to the next one.
+
+**Program E:** only `done`. The text `"1"` is not equal to the number 1. No `case` matched, and there is no `_`, so nothing in the `match` ran. With a `case _`, the mistake would be visible.
+:::
+
+## 6. Practice and summary
+
+1. In a store, purchases from R$ 100 receive a discount of 5%, and purchases from R$ 500 receive 15%. The program below gives 5% to a purchase of R$ 800. Explain why, and correct it.
+
+    <!-- check: fresh prints=5 -->
+
+    ```python
+    total = 800
+    if total >= 100:
+        discount = 5
+    elif total >= 500:
+        discount = 15
+    else:
+        discount = 0
+    print(discount)
+    ```
+
+2. With `match`, show the number of legs of `"cat"`, `"dog"`, `"bird"` and `"spider"`. For another animal, show a message.
+3. For each task, say whether you would use `match` or `if`: the name of the month from its number; the age group of a person; the direction of an arrow key; whether a password is long enough.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** The value 800 is also at least 100, so the first block took it, and the second one is unreachable. Test the largest limit first:
+
+```python
+total = 800
+if total >= 500:
+    discount = 15
+elif total >= 100:
+    discount = 5
+else:
+    discount = 0
+print(discount)
+```
+
+```{.text .output}
+15
+```
+
+**2.**
+
+```python
+animal = "bird"
+match animal:
+    case "cat" | "dog":
+        print(4)
+    case "bird":
+        print(2)
+    case "spider":
+        print(8)
+    case _:
+        print("I do not know this animal.")
+```
+
+```{.text .output}
+2
+```
+
+**3.** `match` for the month and for the arrow key, because they are lists of fixed options. `if` for the age group and for the password, because they compare intervals.
+:::
+
+::: {.callout-important}
+## Summary
+- In a chain, the first true condition wins. Test the most demanding one first.
+- Write each limit only once, and there will be no holes between the classes.
+- Test the impossible values before you classify. The `else` accepts everything.
+- `match` compares one value with fixed options, `|` joins options, and `_` accepts the rest.
+- Test one value inside each class, and both sides of each limit.
+:::
