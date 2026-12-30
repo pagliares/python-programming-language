@@ -1,22 +1,63 @@
 ---
 title: "Module 4 · Text and Debugging"
 subtitle: "Part I · Python Foundations · Unit I · First Programs"
-toc: false
 ---
 
-[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+[In progress]{.status .status-draft} This module is complete and under review.
 
-## Planned lessons
+## About this module
 
-| # | Lesson |
-|:-:|---|
-| 4.1 | Indexing and slicing |
-| 4.2 | String methods and formatting |
-| 4.3 | Unicode and encodings |
-| 4.4 | Tracebacks and the debugger |
+Your programs will look inside texts, and you will learn to find a mistake without guessing. By the end of the module, you will be able to:
 
-: {tbl-colwidths="[10,90]"}
+- read any part of a text with indexes and slices, and go through its characters;
+- clean, transform and format texts with methods and f-strings;
+- explain why a text sometimes appears as `JosÃ©`, and repair it;
+- read a traceback, and use the debugger of the notebook to find the cause of a wrong result.
+
+**You need:** [Module 3](../module-03/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
+
+## Lessons
+
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 4.1 | Indexing and Slicing | [Read](../../book/4-1-indexing-and-slicing.qmd) | [Slides](slides-4-1.qmd) · [PDF](slides-4-1.pdf){download="python-lesson-4-1-slides.pdf"} | Planned |
+| 4.2 | String Methods and Formatting | [Read](../../book/4-2-string-methods-and-formatting.qmd) | [Slides](slides-4-2.qmd) · [PDF](slides-4-2.pdf){download="python-lesson-4-2-slides.pdf"} | Planned |
+| 4.3 | Unicode and Encodings | [Read](../../book/4-3-unicode-and-encodings.qmd) | [Slides](slides-4-3.qmd) · [PDF](slides-4-3.pdf){download="python-lesson-4-3-slides.pdf"} | Planned |
+| 4.4 | Tracebacks and the Debugger | [Read](../../book/4-4-tracebacks-and-the-debugger.qmd) | [Slides](slides-4-4.qmd) · [PDF](slides-4-4.pdf){download="python-lesson-4-4-slides.pdf"} | Planned |
+
+: {tbl-colwidths="[8,44,12,22,14]"}
+
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
+
+## Notebook
+
+The notebook has the programs of the book and the short problems, with automatic checks.
+
+[Open in Colab](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-04/notebook.ipynb){.btn .btn-primary .book-button} [See the file on GitHub](https://github.com/pagliares/python-programming-language/blob/main/modules/module-04/notebook.ipynb)
+
+## Exercises
+
+- [Short problems](../../exercises/module-04-problems.qmd): ten small tasks, with solutions.
+- [Guided exercise](../../exercises/module-04-guided.qmd): checking the ISBN of a book.
+- [Quiz 4](../../exercises/module-04-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **validate and repair lot codes**.
+At the end of this module, the program accepts the codes of the lots as people type them. It repairs the differences of form, such as spaces, lowercase letters and missing zeros, and refuses the codes that it would have to guess. It also prepares the names of the producers for a printer that does not know accents.
+
+This module closes Unit I, First Programs.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the four sections, and write your predictions | 1h20 |
+| Run the notebook, and compare | 40 min |
+| Solve the short problems | 1h00 |
+| Do the guided exercise | 45 min |
+| Answer the quiz | 15 min |
+| **Total** | **4h00** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="150" rx="8" fill="#fbfdfd"/>
+<rect x="20" y="62" width="164" height="48" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="102.0" y="91" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">' sc 27 n 0147 '</text>
+<text x="102.0" y="44" text-anchor="middle" fill="#45636a" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">typed</text>
+<rect x="212" y="62" width="164" height="48" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="294.0" y="91" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">'sc 27 n 0147'</text>
+<text x="294.0" y="44" text-anchor="middle" fill="#45636a" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">.strip()</text>
+<path d="M184 86H210" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="404" y="62" width="164" height="48" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="486.0" y="91" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">'SC 27 N 0147'</text>
+<text x="486.0" y="44" text-anchor="middle" fill="#45636a" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">.upper()</text>
+<path d="M376 86H402" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="596" y="62" width="164" height="48" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="678.0" y="91" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">'SC-27-N-0147'</text>
+<text x="678.0" y="44" text-anchor="middle" fill="#45636a" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">.replace(" ", "-")</text>
+<path d="M568 86H594" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+</svg>

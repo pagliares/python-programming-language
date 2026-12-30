@@ -29,6 +29,9 @@
   // has no more values gives "end".
   const result = (step) => (step.test ? step.value : step.over ? "end" : step.names[step.name]);
 
+  // Whether the step has no value to predict: a jump, or a call whose result is lost.
+  const isSilent = (step) => Boolean(step.jump || step.lost);
+
   // Whether the step is the line of a for, in an iteration or at its end.
   const isFor = (step) => Boolean(step.last) && !step.test;
 
@@ -40,6 +43,12 @@
   function hint(typed, step) {
     const t = normalize(typed);
     const expected = result(step);
+    if (isFor(step) && /^'/.test(step.names[step.name || step.over])) {
+      if (step.over) return "The loop has already used the last character, so type end.";
+      if (/^["']?end["']?$/i.test(t)) return "There is still a character. Find the last one that the loop used.";
+      if (`'${t}'` === expected) return "The value is a text, so it needs quotation marks.";
+      return "The loop takes the characters one at a time, from the left to the right.";
+    }
     if (isFor(step)) {
       if (step.over) return "There are no more values. The end of the range is not included, so type end.";
       if (/^["']?end["']?$/i.test(t)) return "There is still a value. Look at the end and at the step of the range.";
@@ -57,6 +66,10 @@
         ? "The number is right, but the type is not: this operation gives a float."
         : "The number is right, but the type is not: this operation gives an int.";
     }
+    if (/^'/.test(expected) && /^'/.test(t)) {
+      if (t.replace(/ /g, "") === expected.replace(/ /g, "")) return "Look at the spaces: there are too many, or too few.";
+      if (t.toLowerCase() === expected.toLowerCase()) return "Look at the uppercase and lowercase letters.";
+    }
     return "Calculate the right side with the values that the names have now.";
   }
 
@@ -64,6 +77,7 @@
     if (step.jump) {
       return `Line ${step.line}: ${step.jump} ${step.jump === "break" ? "leaves" : "goes back to the top of"} the loop of line ${step.loop}.`;
     }
+    if (step.lost) return `Line ${step.line}: the call gave ${step.lost}, and nobody kept it. No name changed.`;
     if (step.over) return `Line ${step.line}: there are no more values for ${step.over}, so the loop ends.`;
     if (isFor(step)) return `Line ${step.line}: ${step.name} received ${result(step)}. Iteration ${step.iteration} begins.`;
     if (step.last) {
@@ -167,10 +181,12 @@
       const next = steps[done];
       if (!next) {
         message.textContent = !predict ? `${told(step)} End of the program.`
-          : mistakes ? `End of the program. You missed ${mistakes} of ${steps.filter((s) => !s.jump).length} steps. Restart and try again.`
+          : mistakes ? `End of the program. You missed ${mistakes} of ${steps.filter((s) => !isSilent(s)).length} steps. Restart and try again.`
           : "End of the program, without any mistake. Well done!";
       } else if (predict && next.jump) {
         message.textContent = `Line ${next.line}: ${next.jump}. There is no value here. Watch where Python goes.`;
+      } else if (predict && next.lost) {
+        message.textContent = `Line ${next.line}: a call without a name to receive its result. Watch what changes.`;
       } else if (predict && isFor(next)) {
         message.textContent = `Line ${next.line}: which value will ${next.name || next.over} receive? If there are no more values, type end.`;
       } else if (predict) {
@@ -190,7 +206,7 @@
         return b;
       };
       let first;
-      if (next && predict && !next.jump) {
+      if (next && predict && !isSilent(next)) {
         const input = make("input");
         input.id = id;
         input.autocomplete = "off";
@@ -214,7 +230,7 @@
     controls.addEventListener("submit", (event) => {
       event.preventDefault();
       const next = window.TRACES[key].steps[done];
-      if (predict && !next.jump) {
+      if (predict && !isSilent(next)) {
         const typed = controls.querySelector("input").value;
         if (!typed.trim()) return;
         if (!isRight(typed, next)) {

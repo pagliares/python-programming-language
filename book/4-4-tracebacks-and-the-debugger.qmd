@@ -1,0 +1,551 @@
+---
+title: "4.4 Tracebacks and the Debugger"
+subtitle: "Chapter 4 · Text and Debugging"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+A new employee of Serra Coffee writes a program for the labels of the bags. It seems simple, and it does not work. Instead of a label, the screen shows almost twenty lines in several colors.
+
+What do most people do at this moment? They look at the red text, feel bad, and begin to change the code: a parenthesis here, a `+ 1` there. Sometimes the error disappears, and nobody knows why.
+
+There is a better way. The message says what happened and where. With a method, and with one new tool, finding the cause becomes a calm investigation.
+
+## 1. Concept
+
+### The message has a name: traceback
+
+This is the program, with its line numbers from 1 to 8, and what a notebook shows:
+
+<!-- check: traceback -->
+```python
+def lot_number(code):
+    position = code.find("-")
+    return int(code[position + 1:])
+
+def label(code, bags):
+    return f"Lot {lot_number(code)}, {bags} bags"
+
+print(label("SC-27-N-0147", 40))
+```
+
+```{.text .output}
+---------------------------------------------------------------------------
+ValueError                                Traceback (most recent call last)
+Cell In[1], line 8
+      4 
+      5 def label(code, bags):
+      6     return f"Lot {lot_number(code)}, {bags} bags"
+      7 
+----> 8 print(label("SC-27-N-0147", 40))
+
+Cell In[1], line 6, in label(code, bags)
+      5 def label(code, bags):
+----> 6     return f"Lot {lot_number(code)}, {bags} bags"
+
+Cell In[1], line 3, in lot_number(code)
+      1 def lot_number(code):
+      2     position = code.find("-")
+----> 3     return int(code[position + 1:])
+
+ValueError: invalid literal for int() with base 10: '27-N-0147'
+```
+
+This is a **traceback**. It has one part for each function that was running. The arrow `---->` marks the line where each one was. In the order of the page, the story is:
+
+1. Line 8, outside any function, called `label`.
+2. Line 6, in `label`, called `lot_number`.
+3. Line 3, in `lot_number`, called `int`, and `int` failed.
+
+"Most recent call last" says exactly this: the newest call is at the bottom.
+
+::: {.callout-note}
+## Your screen may be a little different
+Depending on the version of the notebook, each part begins with the name of a temporary file, such as `/tmp/ipython-input-1.py`, in the place of `Cell In[1]`. In a terminal, there are no arrows. The order and the last line are the same everywhere.
+:::
+
+### Read it from the bottom
+
+The message has many lines, but you need only three questions, in this order:
+
+1. **What happened?** Read the **last line**: `int` received the text `'27-N-0147'`, which is not a number.
+2. **Where did it stop?** Go up to the **last arrow**: line 3.
+3. **Who called, and with which values?** If the line looks correct, go up one more part.
+
+If a part shows a file that you did not write, from Python or from a library, continue going up until the first line of **your** code. The mistake is almost never in Python.
+
+### The place where it stops is not always the place of the mistake
+
+Line 3 is not wrong. It asks for the number that comes after `position`, and it is right to do so. The value of `position` is the problem. Line 2 finds the **first** hyphen, and the number comes after the last one.
+
+The error is where Python noticed the problem. The cause is there, or **before** it. When the line of the arrow looks correct, do not change it. Ask where its values came from.
+
+### The errors that you already know
+
+The type of the error says where to look first:
+
+| Error | What it means | Usual cause |
+|---|---|---|
+| `SyntaxError` | Python does not understand the writing | A missing `:`, parenthesis or quotation mark |
+| `IndentationError` | The spaces at the left are wrong | A block without indentation |
+| `NameError` | The name does not exist | A typing mistake, or a cell that did not run |
+| `TypeError` | The operation does not exist for this type | A missing conversion, or a function that gave `None` |
+| `ValueError` | The type is right, and the value is not | `int` of a text that is not a number |
+| `IndexError` | The position does not exist | An empty text, or an index that goes beyond the end |
+| `AttributeError` | This value does not have this method | A typing mistake, or a value of another type |
+| `ZeroDivisionError` | A division by zero | A count that is still 0 |
+
+: {tbl-colwidths="[24,38,38]"}
+
+A syntax error has no calls to show, because the program did not begin to run. Python shows the line, and a `^` at the point where it stopped understanding:
+
+<!-- check: traceback -->
+```python
+for bag in range(3)
+    print(bag)
+```
+
+```{.text .output}
+Cell In[2], line 1
+    for bag in range(3)
+                       ^
+SyntaxError: expected ':'
+```
+
+If that line looks correct, look at the line **above** it. A parenthesis that was not closed makes Python continue to the next lines. In a notebook, this often appears as `incomplete input`.
+
+### When there is no message
+
+The worst mistakes do not stop the program. They only give a wrong answer. There is no traceback, so you must do the investigation yourself:
+
+1. **Reproduce.** Find an input that gives the wrong result every time.
+2. **Reduce.** Make it as small as you can. A text with three characters is better than one with three hundred.
+3. **Look.** Write what each value **should** be, and see what it is. Find the first moment when the two are different.
+4. **Explain.** Say in one sentence why this happens. If you cannot, look again.
+5. **Correct** only that, and run **all** the tests again.
+
+The third step is the heart of the method, and there are two ways to look: a temporary `print`, which you already use, and the debugger.
+
+### The debugger: stop time and look
+
+A **debugger** stops the program at a line and lets you ask for the values. In a notebook, it needs no installation. After an error, run this line in a new cell:
+
+<!-- check: skip -->
+```python
+%debug
+```
+
+The line begins with `%`, so it is a command of the notebook, and not of Python. The program returns to the moment of the error, and a small box waits for your commands, after the word `ipdb>`:
+
+```{.text .output}
+> /tmp/ipython-input-1.py(3)lot_number()
+      1 def lot_number(code):
+      2     position = code.find("-")
+----> 3     return int(code[position + 1:])
+      4 
+      5 def label(code, bags):
+
+ipdb> p code
+'SC-27-N-0147'
+ipdb> p position
+2
+ipdb> p code[position + 1:]
+'27-N-0147'
+ipdb> q
+```
+
+`p` shows the value of a name or of an expression. We asked for `position` and saw 2, but the last hyphen is at 7. The cause is found, and we did not change any line.
+
+You need only a few commands:
+
+| Command | Meaning | What it does |
+|:-:|---|---|
+| `p x` | *print* | Shows the value of `x`, which can be any expression |
+| `n` | *next* | Runs this line, and stops at the next one |
+| `s` | *step* | Enters the function that this line calls |
+| `u`, `d` | *up*, *down* | Goes to the function that called, or returns |
+| `b 4` | *break* | Marks line 4 as a place to stop, a **breakpoint** |
+| `c` | *continue* | Runs until the next breakpoint, or until the end |
+| `q` | *quit* | Leaves the debugger |
+
+: {tbl-colwidths="[14,20,66]"}
+
+::: {.callout-warning}
+## Always leave with `q`
+While the debugger is open, the notebook does not run any other cell, and it seems frozen. Look for the box with `ipdb>`, type `q` and press **Enter**.
+
+If you have a name called `n`, `s`, `c` or `q`, the letter alone is a command. To see the value, type `p n`.
+:::
+
+### Follow a function from the beginning
+
+After an error, the debugger looks at the past. For a wrong answer without an error, we want to follow the program while it runs. Write a call after `%debug`:
+
+<!-- check: skip -->
+```python
+%debug lot_number("SC-27-N-0147")
+```
+
+The debugger stops before the call. Type `s` to enter the function, and then `n` for each line. In step 4, we will use it to find a silent mistake.
+
+## 2. Visualization
+
+While `lot_number` runs, `label` has not finished. It waits for the result, and so does the program that called it. @fig-stack shows the three at the moment of the error. This pile of functions that wait is called the **call stack**, and a traceback is its photograph.
+
+![The call stack at the moment of the error](figures/4-4-stack.svg){#fig-stack fig-alt="Three boxes, one above the other. The program, at line 8, called label. The function label, at line 6, with code and bags, called lot_number. The function lot_number, at line 3, with code and position equal to 2, called int, which failed. At the side, one arrow says that the calls go down, and another says that we read going up."}
+
+Each function has its own names. In `lot_number`, `p bags` would be a `NameError`. After `u`, we are in `label`, and `p bags` shows 40.
+
+::: {.content-visible when-format="html"}
+Without an error, we must find the first moment when a value is not what we expect. This program should count the digits of `"A12"`, and the answer should be 2. Before each click, say what `count` should be.
+
+```{=html}
+<div class="sim" data-program="count_bug"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+After the character `"1"`, everything is right. After the `"2"`, the count should be 2, and it is 1. The two lines are the same, but the second time shows the mistake: `count = 1` should be `count += 1`. With the text `"A1"`, the test would pass.
+:::
+
+::: {.content-visible when-format="typst"}
+Without an error, we must find the first moment when a value is not what we expect. This program should count the digits of `"A12"`. On the [website](4-4-tracebacks-and-the-debugger.qmd#visualization), a simulator runs it step by step.
+
+```python
+count = 0
+for character in "A12":
+    if character.isdigit():
+        count = 1
+```
+
+| `character` | `count` should be | `count` is |
+|:-:|:-:|:-:|
+| `"A"` | 0 | 0 |
+| `"1"` | 1 | 1 |
+| `"2"` | 2 | **1** |
+
+: {tbl-colwidths="[30,38,32]"}
+
+The third row shows the mistake: `count = 1` should be `count += 1`. With the text `"A1"`, the test would pass.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+For each program, write what appears on the screen, the **type** of the error, and the **line** where it stops. One of them has no error.
+
+#### Program A
+
+<!-- check: fresh error prints=start\nValueError: invalid literal for int() with base 10: '27N' -->
+```python
+print("start")
+code = "SC-27N"
+year = int(code[3:])
+print(year)
+```
+
+#### Program B
+
+<!-- check: fresh error prints=AttributeError: 'int' object has no attribute 'upper' -->
+```python
+lot = 147
+print(lot.upper())
+```
+
+#### Program C
+
+<!-- check: fresh error prints=o\nIndexError: string index out of range -->
+```python
+def second(text):
+    return text[1]
+
+print(second("Lot"))
+print(second("L"))
+```
+
+#### Program D
+
+<!-- check: fresh prints=[ LOT ] -->
+```python
+text = " lot "
+text.strip()
+text = text.upper()
+print("[" + text + "]")
+```
+
+#### Program E
+
+<!-- check: fresh error prints=120\nTypeError: unsupported operand type(s) for +: 'NoneType' and 'int' -->
+```python
+def weight_kg(bags):
+    print(bags * 60)
+
+total = weight_kg(2)
+print(total + 40)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Each program of this list has the name `is_right` at the end. Some of the programs have a mistake. Predict each value, and find the line that you would correct.
+
+```{=html}
+<div class="sim" data-program="first_hyphen" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+You predict what the program **does**, and not what its author wanted. This is the main skill of a person who debugs.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](4-4-tracebacks-and-the-debugger.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Correct the label
+
+We know the cause: `find` gives the first hyphen, and we need the last one. The number always has the last four characters, so a slice from the end does not even need the hyphen:
+
+```python
+def lot_number(code):
+    return int(code[-4:])
+
+def label(code, bags):
+    return f"Lot {lot_number(code)}, {bags} bags"
+
+print(label("SC-27-N-0147", 40))
+```
+
+```{.text .output}
+Lot 147, 40 bags
+```
+
+Compare this with the way of the person who only wants the red text to disappear. A slice such as `code[8:]` in the place of the expression also works for this code. But without the explanation, nobody would know for which other codes it works.
+
+### A silent mistake
+
+The same employee wrote a short function to clean the codes. There is no error, and the result begins with a strange hyphen:
+
+```python
+def clean(typed):
+    code = typed.upper()
+    code.strip()
+    code = code.replace(" ", "-")
+    return code
+
+print(clean(" sc 27 n 0147"))
+```
+
+```{.text .output}
+-SC-27-N-0147
+```
+
+The input that fails is already small, so we go to the third step: look. In a new cell, we call the function in the debugger:
+
+<!-- check: skip -->
+```python
+%debug clean(" sc 27 n 0147")
+```
+
+Before each `n`, say what the line **should** do. This is a part of the session. The program enters the function with `s`, and two `n` take us to line 3:
+
+```{.text .output}
+      1 def clean(typed):
+      2     code = typed.upper()
+----> 3     code.strip()
+      4     code = code.replace(" ", "-")
+      5     return code
+
+ipdb> p code
+' SC 27 N 0147'
+ipdb> n
+      2     code = typed.upper()
+      3     code.strip()
+----> 4     code = code.replace(" ", "-")
+      5     return code
+
+ipdb> p code
+' SC 27 N 0147'
+ipdb> q
+```
+
+The arrow shows the line that will run **next**. So at line 4, the `strip` has already run, and the space should have disappeared. It is still there. This is the first moment when the value is not what we expect, and the explanation fits in one sentence: *`strip` gives a new text, and nobody kept it*.
+
+```python
+def clean(typed):
+    code = typed.upper()
+    code = code.strip()
+    code = code.replace(" ", "-")
+    return code
+
+print(clean(" sc 27 n 0147"))
+```
+
+```{.text .output}
+SC-27-N-0147
+```
+
+### Go directly to the interesting line
+
+In a long function, or in a loop with many iterations, nobody wants to type `n` two hundred times. Enter the function with `s`, mark a line with `b`, and use `c` to run until it:
+
+```{.text .output}
+ipdb> s
+ipdb> b 4
+Breakpoint 1 at /tmp/ipython-input-2.py:4
+ipdb> c
+1---> 4     code = code.replace(" ", "-")
+ipdb> p code
+' SC 27 N 0147'
+```
+
+If the marked line is inside a loop, the program stops there again at each `c`, once for each iteration.
+
+::: {.callout-note}
+## `breakpoint()`, for later
+Python has the function `breakpoint()`, which opens the debugger when the program arrives at it. It is very useful in files, and we will use it after Module 9. Some notebooks ignore it without any message, so here we use `%debug`.
+:::
+
+### `print` or debugger?
+
+| Situation | Use |
+|---|---|
+| There is an error, and you want to see the values | `%debug` |
+| You do not know in which line the problem is | `%debug` with a call, and `n` |
+| You want to compare the values of many iterations | A temporary `print` |
+| You have a hypothesis about one value | Either of them |
+
+: {tbl-colwidths="[66,34]"}
+
+For the `print`, the format of [Section 1.4](1-4-input-and-output.qmd) saves time. It shows the name and the value, with quotation marks:
+
+```python
+code = " SC-27"
+print(f"{code=} {len(code)=}")
+```
+
+```{.text .output}
+code=' SC-27' len(code)=6
+```
+
+Remember to remove these lines at the end. The debugger leaves nothing to remove.
+
+## 5. Tests
+
+### Every corrected mistake becomes a test
+
+You spent twenty minutes to find an input that fails. Do not throw it away. Write a test with it, next to the others:
+
+```python
+print(clean("SC-27-N-0147") == "SC-27-N-0147")
+print(clean(" sc 27 n 0147") == "SC-27-N-0147")   # began with a hyphen
+print(clean("sc 27 n 0147 ") == "SC-27-N-0147")   # ended with a hyphen
+```
+
+```{.text .output}
+True
+True
+True
+```
+
+The third line is a relative of the second one: if a mistake happens at the beginning, ask whether it also happens at the end. If somebody removes the `strip` next year, these tests will say so on the same day. A test like this is called a **regression test**.
+
+### Did you correct the cause?
+
+Before you say "it works", answer these questions:
+
+- Can you explain why the program failed, in one sentence?
+- Does the correction change the line of the cause, or does it only hide the effect?
+- Did all the old tests pass again, and not only the new one?
+- Is the same mistake in another place of the program?
+
+If the error disappeared and you do not know why, it did not disappear. It is waiting for another input.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `start`, and then a `ValueError` at line 3. The slice is `'27N'`, which is not a number. The mistake is probably in the code of line 2, where a hyphen is missing.
+
+**Program B:** an `AttributeError` at line 2. Integers do not have `upper`.
+
+**Program C:** `o`, and then an `IndexError`. The traceback has two parts: line 5, which called, and line 2, in `second`, where it stopped. The function is right for `"Lot"`, and a text with one character has no index 1.
+
+**Program D:** no error, and the result is `[ LOT ]`. The spaces are still there, because line 2 loses its result.
+
+**Program E:** `120`, and then a `TypeError` at line 5. The word `NoneType` in the message says that a value is `None`. It came from line 4, and the cause is in line 2: the function shows the weight, and does not return it.
+:::
+
+## 6. Practice and summary
+
+1. Read only this message. What happened, in which line, and what would you look at next?
+
+    ```{.text .output}
+    Cell In[4], line 9
+    ----> 9 print(average(""))
+
+    Cell In[4], line 6, in average(text)
+    ----> 6     return total / len(text)
+
+    ZeroDivisionError: division by zero
+    ```
+
+2. This function should say how many words a sentence has, but it gives 4 for `"good  coffee "`, and not 2. Follow it with the debugger, explain the cause in one sentence, and correct it. You may count the characters that are not a space and come after a space.
+
+    ```python
+    def count_words(sentence):
+        count = 1
+        for character in sentence:
+            if character == " ":
+                count += 1
+        return count
+
+    print(count_words("good  coffee "))
+    ```
+
+    ```{.text .output}
+    4
+    ```
+
+3. A colleague says: "The program stops at line 20, so I rewrote line 20 three times". What would you say?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** There was a division by zero at line 6, in the function `average`. The line divides by `len(text)`, so the text was empty. Line 9 confirms it: somebody called the function with `""`. The next question is what the average of an empty text should be.
+
+**2.** The function counts spaces, and not words. Two spaces together, or one at the end, count as words that do not exist. A word begins at each character that is not a space and comes after a space:
+
+```python
+def count_words(sentence):
+    count = 0
+    previous = " "
+    for character in sentence:
+        if character != " " and previous == " ":
+            count += 1
+        previous = character
+    return count
+
+print(count_words("good  coffee "), count_words("coffee"), count_words(""))
+```
+
+```{.text .output}
+2 1 0
+```
+
+The name `previous` begins with a space, so the first word also counts.
+
+**3.** Line 20 is where Python noticed the problem. The cause may be before it, in the line that created the wrong value. Look at the values that line 20 uses, and ask where each one came from.
+:::
+
+You have completed the fourth chapter, and with it the first unit of the course. Now do the [short problems](../exercises/module-04-problems.qmd), then the [guided exercise](../exercises/module-04-guided.qmd), and finish with the [quiz](../exercises/module-04-quiz.qmd).
+
+::: {.callout-important}
+## Summary
+- Read a traceback from the bottom: what happened, where it stopped, and who called.
+- The line of the error is where Python noticed the problem. The cause may be before it.
+- For a wrong answer without an error: reproduce, reduce, look, explain, and correct.
+- `%debug` opens the debugger after an error, and `%debug f(x)` follows a call. Use `p`, `n`, `s`, `c`, and leave with `q`.
+- Every corrected mistake becomes a test.
+:::

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="208" rx="8" fill="#fbfdfd"/>
+<text x="16" y="45" text-anchor="start" fill="#45636a" font-size="14">index</text>
+<text x="16" y="143" text-anchor="start" fill="#45636a" font-size="14">from the</text>
+<text x="16" y="160" text-anchor="start" fill="#45636a" font-size="14">end</text>
+<rect x="102" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="126.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">S</text>
+<text x="126.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">0</text>
+<text x="126.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-12</text>
+<rect x="156" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="180.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">C</text>
+<text x="180.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">1</text>
+<text x="180.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-11</text>
+<rect x="210" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="234.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">-</text>
+<text x="234.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">2</text>
+<text x="234.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-10</text>
+<rect x="264" y="58" width="48" height="52" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="288.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">2</text>
+<text x="288.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">3</text>
+<text x="288.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-9</text>
+<rect x="318" y="58" width="48" height="52" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="342.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">7</text>
+<text x="342.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">4</text>
+<text x="342.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-8</text>
+<rect x="372" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="396.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">-</text>
+<text x="396.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">5</text>
+<text x="396.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-7</text>
+<rect x="426" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="450.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">N</text>
+<text x="450.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">6</text>
+<text x="450.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-6</text>
+<rect x="480" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="504.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">-</text>
+<text x="504.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">7</text>
+<text x="504.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-5</text>
+<rect x="534" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="558.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">0</text>
+<text x="558.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">8</text>
+<text x="558.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-4</text>
+<rect x="588" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="612.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">1</text>
+<text x="612.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">9</text>
+<text x="612.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-3</text>
+<rect x="642" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="666.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">4</text>
+<text x="666.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">10</text>
+<text x="666.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-2</text>
+<rect x="696" y="58" width="48" height="52" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="720.0" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22">7</text>
+<text x="720.0" y="45" text-anchor="middle" fill="#0f2b33" font-size="15">11</text>
+<text x="720.0" y="143" text-anchor="middle" fill="#45636a" font-size="15">-1</text>
+<path d="M264 160V170H366V160" fill="none" stroke="#7a5200" stroke-width="2"/>
+<text x="315.0" y="192" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">code[3:5]</text>
+</svg>

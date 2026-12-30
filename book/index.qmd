@@ -51,4 +51,11 @@ The contents show the status of each chapter:
 - [3.3 Counters, Accumulators and Searches](3-3-counters-accumulators-searches.qmd)
 - [3.4 Nested Loops](3-4-nested-loops.qmd)
 
+### Chapter 4 sections
+
+- [4.1 Indexing and Slicing](4-1-indexing-and-slicing.qmd)
+- [4.2 String Methods and Formatting](4-2-string-methods-and-formatting.qmd)
+- [4.3 Unicode and Encodings](4-3-unicode-and-encodings.qmd)
+- [4.4 Tracebacks and the Debugger](4-4-tracebacks-and-the-debugger.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

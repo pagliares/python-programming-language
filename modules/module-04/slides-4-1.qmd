@@ -1,0 +1,214 @@
+---
+pagetitle: "Module 4 · Lesson 4.1 · Indexing and Slicing"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Indexing and Slicing {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 4 · Lesson 4.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-1.pdf) · [Course website](../../index.html)
+:::
+
+## A code with four parts
+
+`SC-27-N-0147`
+
+:::: {.cards .two}
+::: {.card}
+### `SC`
+The cooperative, Serra Coffee
+:::
+
+::: {.card}
+### `27`
+The year of the harvest
+:::
+
+::: {.card}
+### `N`
+The process: natural, washed or pulped natural
+:::
+
+::: {.card}
+### `0147`
+The number of the lot
+:::
+::::
+
+How can a program read only one of the parts?
+
+## Every character has an index {.compact}
+
+![](../../book/figures/4-1-index.svg){.figure-wide alt="The twelve characters of SC-27-N-0147, with the indexes from 0 to 11 above and from -12 to -1 below. The slice from 3 to 5 is marked."}
+
+The first index is **0**, and the last one is `len(code) - 1`, or simply **-1**.
+
+## One character, or a slice
+
+```python
+code = "SC-27-N-0147"
+print(code[6], code[-1])
+print(code[3:5], code[:2], code[-4:])
+```
+
+```{.text .output}
+N 7
+27 SC 0147
+```
+
+`code[a:b]` begins at `a` and stops **before** `b`, like `range`.
+
+## An index complains, and a slice does not
+
+<!-- check: error -->
+```python
+print("SC-27"[8])
+```
+
+```{.text .output}
+IndexError: string index out of range
+```
+
+```python
+print("SC-27"[8:] + "!")
+```
+
+```{.text .output}
+!
+```
+
+::: {.warn}
+An incomplete code does not stop a slice. We must check it ourselves.
+:::
+
+## A text never changes
+
+<!-- check: error -->
+```python
+code = "SC-27-V-0147"
+code[6] = "N"
+```
+
+```{.text .output}
+TypeError: 'str' object does not support item assignment
+```
+
+Create a new text with the parts of the old one:
+
+```python
+code = code[:6] + "N" + code[7:]
+print(code)
+```
+
+```{.text .output}
+SC-27-N-0147
+```
+
+## Going through the characters
+
+```python
+plain = ""
+for character in "SC-27":
+    if character != "-":
+        plain += character
+print(plain)
+```
+
+```{.text .output}
+SC27
+```
+
+The accumulator of Module 3, which now begins with the empty text.
+
+## Only digits?
+
+```python
+def only_digits(text):
+    for character in text:
+        if character not in "0123456789":
+            return False
+    return True
+
+print(only_digits("0147"), only_digits("O147"))
+```
+
+```{.text .output}
+True False
+```
+
+It is a search for a character that is **not** a digit. One is enough to say no.
+
+## The form of a code {.compact}
+
+```python
+def has_lot_form(code):
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+print(has_lot_form("SC-27-N-0147"), has_lot_form("SC-27-N-O147"))
+```
+
+```{.text .output}
+True False
+```
+
+## Predict before you run
+
+<!-- check: fresh prints=o ff\nfee -->
+```python
+word = "coffee"
+print(word[1], word[2:4])
+print(word[-3:])
+```
+
+::: {.note .fragment}
+`o ff`, and then `fee`. The index 1 is the second letter, and the slice has the indexes 2 and 3.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 4.1](../../book/4-1-indexing-and-slicing.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 4.2.
+:::
+::::
