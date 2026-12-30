@@ -14411,5 +14411,2735 @@ window.TRACES = {
     }
    }
   ]
+ },
+ "stock_book": {
+  "group": "lookup",
+  "title": "The stock of a store",
+  "code": [
+   "stock = {\"N\": 5}",
+   "stock[\"W\"] = 2",
+   "stock[\"N\"] += 1",
+   "bags = stock[\"N\"]",
+   "del stock[\"W\"]",
+   "size = len(stock)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "stock",
+    "names": {
+     "stock": "{'N': 5}"
+    }
+   },
+   {
+    "line": 2,
+    "name": "stock",
+    "change": "stock[\"W\"] = 2",
+    "names": {
+     "stock": "{'N': 5, 'W': 2}"
+    }
+   },
+   {
+    "line": 3,
+    "name": "stock",
+    "change": "stock[\"N\"] += 1",
+    "names": {
+     "stock": "{'N': 6, 'W': 2}"
+    }
+   },
+   {
+    "line": 4,
+    "name": "bags",
+    "names": {
+     "stock": "{'N': 6, 'W': 2}",
+     "bags": "6"
+    }
+   },
+   {
+    "line": 5,
+    "name": "stock",
+    "change": "del stock[\"W\"]",
+    "names": {
+     "stock": "{'N': 6}",
+     "bags": "6"
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "stock": "{'N': 6}",
+     "bags": "6",
+     "size": "1"
+    }
+   }
+  ]
+ },
+ "counting": {
+  "group": "lookup",
+  "title": "How many of each?",
+  "code": [
+   "counts = {}",
+   "for letter in \"aba\":",
+   "    old = counts.get(letter, 0)",
+   "    counts[letter] = old + 1",
+   "total = sum(counts.values())"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "counts",
+    "names": {
+     "counts": "{}"
+    }
+   },
+   {
+    "line": 2,
+    "name": "letter",
+    "iteration": 1,
+    "last": 4,
+    "names": {
+     "counts": "{}",
+     "letter": "'a'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "old",
+    "names": {
+     "counts": "{}",
+     "letter": "'a'",
+     "old": "0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "counts",
+    "change": "counts[letter] = old + 1",
+    "names": {
+     "counts": "{'a': 1}",
+     "letter": "'a'",
+     "old": "0"
+    }
+   },
+   {
+    "line": 2,
+    "name": "letter",
+    "iteration": 2,
+    "last": 4,
+    "names": {
+     "counts": "{'a': 1}",
+     "letter": "'b'",
+     "old": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "old",
+    "names": {
+     "counts": "{'a': 1}",
+     "letter": "'b'",
+     "old": "0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "counts",
+    "change": "counts[letter] = old + 1",
+    "names": {
+     "counts": "{'a': 1, 'b': 1}",
+     "letter": "'b'",
+     "old": "0"
+    }
+   },
+   {
+    "line": 2,
+    "name": "letter",
+    "iteration": 3,
+    "last": 4,
+    "names": {
+     "counts": "{'a': 1, 'b': 1}",
+     "letter": "'a'",
+     "old": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "old",
+    "names": {
+     "counts": "{'a': 1, 'b': 1}",
+     "letter": "'a'",
+     "old": "1"
+    }
+   },
+   {
+    "line": 4,
+    "name": "counts",
+    "change": "counts[letter] = old + 1",
+    "names": {
+     "counts": "{'a': 2, 'b': 1}",
+     "letter": "'a'",
+     "old": "1"
+    }
+   },
+   {
+    "line": 2,
+    "over": "letter",
+    "iteration": 4,
+    "last": 4,
+    "names": {
+     "counts": "{'a': 2, 'b': 1}",
+     "letter": "'a'",
+     "old": "1"
+    }
+   },
+   {
+    "line": 5,
+    "name": "total",
+    "names": {
+     "counts": "{'a': 2, 'b': 1}",
+     "letter": "'a'",
+     "old": "1",
+     "total": "3"
+    }
+   }
+  ]
+ },
+ "get_or_not": {
+  "group": "lookup",
+  "title": "With and without get",
+  "code": [
+   "prices = {\"N\": 20}",
+   "first = prices.get(\"W\")",
+   "second = prices.get(\"W\", 0)",
+   "is_there = \"W\" in prices",
+   "prices[\"W\"] = 15",
+   "third = prices.get(\"W\", 0)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "prices",
+    "names": {
+     "prices": "{'N': 20}"
+    }
+   },
+   {
+    "line": 2,
+    "name": "first",
+    "names": {
+     "prices": "{'N': 20}",
+     "first": "None"
+    }
+   },
+   {
+    "line": 3,
+    "name": "second",
+    "names": {
+     "prices": "{'N': 20}",
+     "first": "None",
+     "second": "0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_there",
+    "names": {
+     "prices": "{'N': 20}",
+     "first": "None",
+     "second": "0",
+     "is_there": "False"
+    }
+   },
+   {
+    "line": 5,
+    "name": "prices",
+    "change": "prices[\"W\"] = 15",
+    "names": {
+     "prices": "{'N': 20, 'W': 15}",
+     "first": "None",
+     "second": "0",
+     "is_there": "False"
+    }
+   },
+   {
+    "line": 6,
+    "name": "third",
+    "names": {
+     "prices": "{'N': 20, 'W': 15}",
+     "first": "None",
+     "second": "0",
+     "is_there": "False",
+     "third": "15"
+    }
+   }
+  ]
+ },
+ "through_keys": {
+  "group": "lookup",
+  "title": "What does the loop give?",
+  "code": [
+   "stock = {\"N\": 5, \"W\": 2}",
+   "total = 0",
+   "for kind in stock:",
+   "    total += stock[kind]",
+   "is_there = 5 in stock"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "stock",
+    "names": {
+     "stock": "{'N': 5, 'W': 2}"
+    }
+   },
+   {
+    "line": 2,
+    "name": "total",
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "kind",
+    "iteration": 1,
+    "last": 4,
+    "keys": true,
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "0",
+     "kind": "'N'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "total",
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "5",
+     "kind": "'N'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "kind",
+    "iteration": 2,
+    "last": 4,
+    "keys": true,
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "5",
+     "kind": "'W'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "total",
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "7",
+     "kind": "'W'"
+    }
+   },
+   {
+    "line": 3,
+    "over": "kind",
+    "iteration": 3,
+    "last": 4,
+    "keys": true,
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "7",
+     "kind": "'W'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_there",
+    "names": {
+     "stock": "{'N': 5, 'W': 2}",
+     "total": "7",
+     "kind": "'W'",
+     "is_there": "False"
+    }
+   }
+  ]
+ },
+ "first_place": {
+  "group": "lookup",
+  "title": "Only the first time",
+  "code": [
+   "word = \"noon\"",
+   "places = {}",
+   "for i in range(len(word)):",
+   "    if word[i] not in places:",
+   "        places[word[i]] = i",
+   "size = len(places)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "word",
+    "names": {
+     "word": "'noon'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "places",
+    "names": {
+     "word": "'noon'",
+     "places": "{}"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 1,
+    "last": 5,
+    "names": {
+     "word": "'noon'",
+     "places": "{}",
+     "i": "0"
+    }
+   },
+   {
+    "line": 4,
+    "test": "word[i] not in places",
+    "value": "True",
+    "names": {
+     "word": "'noon'",
+     "places": "{}",
+     "i": "0"
+    }
+   },
+   {
+    "line": 5,
+    "name": "places",
+    "change": "places[word[i]] = i",
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0}",
+     "i": "0"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 2,
+    "last": 5,
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0}",
+     "i": "1"
+    }
+   },
+   {
+    "line": 4,
+    "test": "word[i] not in places",
+    "value": "True",
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0}",
+     "i": "1"
+    }
+   },
+   {
+    "line": 5,
+    "name": "places",
+    "change": "places[word[i]] = i",
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "1"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 3,
+    "last": 5,
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "2"
+    }
+   },
+   {
+    "line": 4,
+    "test": "word[i] not in places",
+    "value": "False",
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "2"
+    }
+   },
+   {
+    "line": 3,
+    "name": "i",
+    "iteration": 4,
+    "last": 5,
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "3"
+    }
+   },
+   {
+    "line": 4,
+    "test": "word[i] not in places",
+    "value": "False",
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "3"
+    }
+   },
+   {
+    "line": 3,
+    "over": "i",
+    "iteration": 5,
+    "last": 5,
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "3"
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "word": "'noon'",
+     "places": "{'n': 0, 'o': 1}",
+     "i": "3",
+     "size": "2"
+    }
+   }
+  ]
+ },
+ "by_length": {
+  "group": "grouping",
+  "title": "Words by length",
+  "code": [
+   "groups = {}",
+   "for word in [\"bag\", \"lot\", \"yard\"]:",
+   "    size = len(word)",
+   "    if size not in groups:",
+   "        groups[size] = []",
+   "    groups[size].append(word)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "groups",
+    "names": {
+     "groups": "{}"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "word",
+    "iteration": 1,
+    "last": 6,
+    "items": true,
+    "names": {
+     "groups": "{}",
+     "word": "'bag'"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "size",
+    "names": {
+     "groups": "{}",
+     "word": "'bag'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "test": "size not in groups",
+    "value": "True",
+    "names": {
+     "groups": "{}",
+     "word": "'bag'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "groups",
+    "change": "groups[size] = []",
+    "names": {
+     "groups": "{3: []}",
+     "word": "'bag'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "groups",
+    "change": "groups[size].append(word)",
+    "names": {
+     "groups": "{3: ['bag']}",
+     "word": "'bag'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "word",
+    "iteration": 2,
+    "last": 6,
+    "items": true,
+    "names": {
+     "groups": "{3: ['bag']}",
+     "word": "'lot'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "size",
+    "names": {
+     "groups": "{3: ['bag']}",
+     "word": "'lot'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "test": "size not in groups",
+    "value": "False",
+    "names": {
+     "groups": "{3: ['bag']}",
+     "word": "'lot'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "groups",
+    "change": "groups[size].append(word)",
+    "names": {
+     "groups": "{3: ['bag', 'lot']}",
+     "word": "'lot'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "word",
+    "iteration": 3,
+    "last": 6,
+    "items": true,
+    "names": {
+     "groups": "{3: ['bag', 'lot']}",
+     "word": "'yard'",
+     "size": "3"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "size",
+    "names": {
+     "groups": "{3: ['bag', 'lot']}",
+     "word": "'yard'",
+     "size": "4"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "test": "size not in groups",
+    "value": "True",
+    "names": {
+     "groups": "{3: ['bag', 'lot']}",
+     "word": "'yard'",
+     "size": "4"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "groups",
+    "change": "groups[size] = []",
+    "names": {
+     "groups": "{3: ['bag', 'lot'], 4: []}",
+     "word": "'yard'",
+     "size": "4"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "groups",
+    "change": "groups[size].append(word)",
+    "names": {
+     "groups": "{3: ['bag', 'lot'], 4: ['yard']}",
+     "word": "'yard'",
+     "size": "4"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "over": "word",
+    "iteration": 4,
+    "last": 6,
+    "items": true,
+    "names": {
+     "groups": "{3: ['bag', 'lot'], 4: ['yard']}",
+     "word": "'yard'",
+     "size": "4"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "group_total": {
+  "group": "grouping",
+  "title": "A total for each name",
+  "code": [
+   "lots = [(\"A\", 6), (\"B\", 3), (\"A\", 1)]",
+   "totals = {}",
+   "for lot in lots:",
+   "    name = lot[0]",
+   "    old = totals.get(name, 0)",
+   "    totals[name] = old + lot[1]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "lots",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "totals",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{}"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "lot",
+    "iteration": 1,
+    "last": 6,
+    "items": true,
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{}",
+     "lot": "('A', 6)"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "name",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{}",
+     "lot": "('A', 6)",
+     "name": "'A'"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "old",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{}",
+     "lot": "('A', 6)",
+     "name": "'A'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "totals",
+    "change": "totals[name] = old + lot[1]",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6}",
+     "lot": "('A', 6)",
+     "name": "'A'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "lot",
+    "iteration": 2,
+    "last": 6,
+    "items": true,
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6}",
+     "lot": "('B', 3)",
+     "name": "'A'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "name",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6}",
+     "lot": "('B', 3)",
+     "name": "'B'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "old",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6}",
+     "lot": "('B', 3)",
+     "name": "'B'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "totals",
+    "change": "totals[name] = old + lot[1]",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6, 'B': 3}",
+     "lot": "('B', 3)",
+     "name": "'B'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "lot",
+    "iteration": 3,
+    "last": 6,
+    "items": true,
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6, 'B': 3}",
+     "lot": "('A', 1)",
+     "name": "'B'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "name",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6, 'B': 3}",
+     "lot": "('A', 1)",
+     "name": "'A'",
+     "old": "0"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "old",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 6, 'B': 3}",
+     "lot": "('A', 1)",
+     "name": "'A'",
+     "old": "6"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "totals",
+    "change": "totals[name] = old + lot[1]",
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 7, 'B': 3}",
+     "lot": "('A', 1)",
+     "name": "'A'",
+     "old": "6"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "over": "lot",
+    "iteration": 4,
+    "last": 6,
+    "items": true,
+    "names": {
+     "lots": "[('A', 6), ('B', 3), ('A', 1)]",
+     "totals": "{'A': 7, 'B': 3}",
+     "lot": "('A', 1)",
+     "name": "'A'",
+     "old": "6"
+    },
+    "lists": {
+     "lots": [
+      "A"
+     ],
+     "totals": [
+      "B"
+     ]
+    }
+   }
+  ]
+ },
+ "group_forgets": {
+  "group": "grouping",
+  "title": "The group that forgets",
+  "code": [
+   "groups = {}",
+   "for n in [1, 2, 3]:",
+   "    rest = n % 2",
+   "    groups[rest] = []",
+   "    groups[rest].append(n)",
+   "is_right = groups[1] == [1, 3]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "groups",
+    "names": {
+     "groups": "{}"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "n",
+    "iteration": 1,
+    "last": 5,
+    "items": true,
+    "names": {
+     "groups": "{}",
+     "n": "1"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "rest",
+    "names": {
+     "groups": "{}",
+     "n": "1",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "groups",
+    "change": "groups[rest] = []",
+    "names": {
+     "groups": "{1: []}",
+     "n": "1",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "groups",
+    "change": "groups[rest].append(n)",
+    "names": {
+     "groups": "{1: [1]}",
+     "n": "1",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "n",
+    "iteration": 2,
+    "last": 5,
+    "items": true,
+    "names": {
+     "groups": "{1: [1]}",
+     "n": "2",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "rest",
+    "names": {
+     "groups": "{1: [1]}",
+     "n": "2",
+     "rest": "0"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "groups",
+    "change": "groups[rest] = []",
+    "names": {
+     "groups": "{1: [1], 0: []}",
+     "n": "2",
+     "rest": "0"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "groups",
+    "change": "groups[rest].append(n)",
+    "names": {
+     "groups": "{1: [1], 0: [2]}",
+     "n": "2",
+     "rest": "0"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "n",
+    "iteration": 3,
+    "last": 5,
+    "items": true,
+    "names": {
+     "groups": "{1: [1], 0: [2]}",
+     "n": "3",
+     "rest": "0"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "rest",
+    "names": {
+     "groups": "{1: [1], 0: [2]}",
+     "n": "3",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "groups",
+    "change": "groups[rest] = []",
+    "names": {
+     "groups": "{1: [], 0: [2]}",
+     "n": "3",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "D",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "groups",
+    "change": "groups[rest].append(n)",
+    "names": {
+     "groups": "{1: [3], 0: [2]}",
+     "n": "3",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "D",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "over": "n",
+    "iteration": 4,
+    "last": 5,
+    "items": true,
+    "names": {
+     "groups": "{1: [3], 0: [2]}",
+     "n": "3",
+     "rest": "1"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "D",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_right",
+    "names": {
+     "groups": "{1: [3], 0: [2]}",
+     "n": "3",
+     "rest": "1",
+     "is_right": "False"
+    },
+    "lists": {
+     "groups": [
+      "A",
+      "D",
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "one_for_all": {
+  "group": "grouping",
+  "title": "One list for all",
+  "code": [
+   "empty = []",
+   "groups = {\"N\": empty, \"W\": empty}",
+   "groups[\"N\"].append(7)",
+   "groups[\"W\"] = []",
+   "groups[\"W\"].append(8)",
+   "size = len(empty)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "empty",
+    "names": {
+     "empty": "[]"
+    },
+    "lists": {
+     "empty": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "groups",
+    "names": {
+     "empty": "[]",
+     "groups": "{'N': [], 'W': []}"
+    },
+    "lists": {
+     "empty": [
+      "A"
+     ],
+     "groups": [
+      "B",
+      "A",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "empty",
+    "change": "groups[\"N\"].append(7)",
+    "also": [
+     "groups"
+    ],
+    "names": {
+     "empty": "[7]",
+     "groups": "{'N': [7], 'W': [7]}"
+    },
+    "lists": {
+     "empty": [
+      "A"
+     ],
+     "groups": [
+      "B",
+      "A",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "groups",
+    "change": "groups[\"W\"] = []",
+    "names": {
+     "empty": "[7]",
+     "groups": "{'N': [7], 'W': []}"
+    },
+    "lists": {
+     "empty": [
+      "A"
+     ],
+     "groups": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "groups",
+    "change": "groups[\"W\"].append(8)",
+    "names": {
+     "empty": "[7]",
+     "groups": "{'N': [7], 'W': [8]}"
+    },
+    "lists": {
+     "empty": [
+      "A"
+     ],
+     "groups": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "empty": "[7]",
+     "groups": "{'N': [7], 'W': [8]}",
+     "size": "1"
+    },
+    "lists": {
+     "empty": [
+      "A"
+     ],
+     "groups": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "inverted": {
+  "group": "grouping",
+  "title": "From the lot to the name, and back",
+  "code": [
+   "owner = {7: \"Ana\", 8: \"Rui\", 9: \"Ana\"}",
+   "lots = {}",
+   "for number in owner:",
+   "    name = owner[number]",
+   "    if name not in lots:",
+   "        lots[name] = []",
+   "    lots[name].append(number)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "owner",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "lots",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{}"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "iteration": 1,
+    "last": 7,
+    "keys": true,
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{}",
+     "number": "7"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "name",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{}",
+     "number": "7",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "test": "name not in lots",
+    "value": "True",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{}",
+     "number": "7",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "lots",
+    "change": "lots[name] = []",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': []}",
+     "number": "7",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 7,
+    "name": "lots",
+    "change": "lots[name].append(number)",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7]}",
+     "number": "7",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "iteration": 2,
+    "last": 7,
+    "keys": true,
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7]}",
+     "number": "8",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "name",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7]}",
+     "number": "8",
+     "name": "'Rui'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "test": "name not in lots",
+    "value": "True",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7]}",
+     "number": "8",
+     "name": "'Rui'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "lots",
+    "change": "lots[name] = []",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7], 'Rui': []}",
+     "number": "8",
+     "name": "'Rui'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 7,
+    "name": "lots",
+    "change": "lots[name].append(number)",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7], 'Rui': [8]}",
+     "number": "8",
+     "name": "'Rui'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "number",
+    "iteration": 3,
+    "last": 7,
+    "keys": true,
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7], 'Rui': [8]}",
+     "number": "9",
+     "name": "'Rui'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "name",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7], 'Rui': [8]}",
+     "number": "9",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "test": "name not in lots",
+    "value": "False",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7], 'Rui': [8]}",
+     "number": "9",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 7,
+    "name": "lots",
+    "change": "lots[name].append(number)",
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7, 9], 'Rui': [8]}",
+     "number": "9",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "over": "number",
+    "iteration": 4,
+    "last": 7,
+    "keys": true,
+    "names": {
+     "owner": "{7: 'Ana', 8: 'Rui', 9: 'Ana'}",
+     "lots": "{'Ana': [7, 9], 'Rui': [8]}",
+     "number": "9",
+     "name": "'Ana'"
+    },
+    "lists": {
+     "owner": [
+      "A"
+     ],
+     "lots": [
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   }
+  ]
+ },
+ "one_record": {
+  "group": "records",
+  "title": "A record inside a dictionary",
+  "code": [
+   "lot = {\"kg\": 60, \"score\": 86}",
+   "harvest = {7: lot}",
+   "harvest[7][\"kg\"] = 75",
+   "weight_kg = lot[\"kg\"]",
+   "lot = {\"kg\": 30, \"score\": 91}",
+   "harvest[8] = lot",
+   "size = len(harvest)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "lot",
+    "names": {
+     "lot": "{'kg': 60, 'score': 86}"
+    },
+    "lists": {
+     "lot": [
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "harvest",
+    "names": {
+     "lot": "{'kg': 60, 'score': 86}",
+     "harvest": "{7: {'kg': 60, 'score': 86}}"
+    },
+    "lists": {
+     "lot": [
+      "A"
+     ],
+     "harvest": [
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "lot",
+    "change": "harvest[7][\"kg\"] = 75",
+    "also": [
+     "harvest"
+    ],
+    "names": {
+     "lot": "{'kg': 75, 'score': 86}",
+     "harvest": "{7: {'kg': 75, 'score': 86}}"
+    },
+    "lists": {
+     "lot": [
+      "A"
+     ],
+     "harvest": [
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "weight_kg",
+    "names": {
+     "lot": "{'kg': 75, 'score': 86}",
+     "harvest": "{7: {'kg': 75, 'score': 86}}",
+     "weight_kg": "75"
+    },
+    "lists": {
+     "lot": [
+      "A"
+     ],
+     "harvest": [
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "lot",
+    "names": {
+     "lot": "{'kg': 30, 'score': 91}",
+     "harvest": "{7: {'kg': 75, 'score': 86}}",
+     "weight_kg": "75"
+    },
+    "lists": {
+     "lot": [
+      "C"
+     ],
+     "harvest": [
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "line": 6,
+    "name": "harvest",
+    "change": "harvest[8] = lot",
+    "names": {
+     "lot": "{'kg': 30, 'score': 91}",
+     "harvest": "{7: {'kg': 75, 'score': 86}, 8: {'kg': 30, 'score': 91}}",
+     "weight_kg": "75"
+    },
+    "lists": {
+     "lot": [
+      "C"
+     ],
+     "harvest": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 7,
+    "name": "size",
+    "names": {
+     "lot": "{'kg': 30, 'score': 91}",
+     "harvest": "{7: {'kg': 75, 'score': 86}, 8: {'kg': 30, 'score': 91}}",
+     "weight_kg": "75",
+     "size": "2"
+    },
+    "lists": {
+     "lot": [
+      "C"
+     ],
+     "harvest": [
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "lists_inside": {
+  "group": "records",
+  "title": "Lists inside a dictionary",
+  "code": [
+   "weights = {\"Ana\": [60, 30]}",
+   "weights[\"Ana\"].append(15)",
+   "last = weights[\"Ana\"][-1]",
+   "weights[\"Rui\"] = []",
+   "size = len(weights[\"Ana\"])"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "weights",
+    "names": {
+     "weights": "{'Ana': [60, 30]}"
+    },
+    "lists": {
+     "weights": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "weights",
+    "change": "weights[\"Ana\"].append(15)",
+    "names": {
+     "weights": "{'Ana': [60, 30, 15]}"
+    },
+    "lists": {
+     "weights": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "last",
+    "names": {
+     "weights": "{'Ana': [60, 30, 15]}",
+     "last": "15"
+    },
+    "lists": {
+     "weights": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "weights",
+    "change": "weights[\"Rui\"] = []",
+    "names": {
+     "weights": "{'Ana': [60, 30, 15], 'Rui': []}",
+     "last": "15"
+    },
+    "lists": {
+     "weights": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "size",
+    "names": {
+     "weights": "{'Ana': [60, 30, 15], 'Rui': []}",
+     "last": "15",
+     "size": "3"
+    },
+    "lists": {
+     "weights": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "record_loop": {
+  "group": "records",
+  "title": "A loop that changes the records",
+  "code": [
+   "lots = [{\"kg\": 60}, {\"kg\": 45}]",
+   "total = 0",
+   "for lot in lots:",
+   "    lot[\"kg\"] -= 5",
+   "    total += lot[\"kg\"]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "lots",
+    "names": {
+     "lots": "[{'kg': 60}, {'kg': 45}]"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "total",
+    "names": {
+     "lots": "[{'kg': 60}, {'kg': 45}]",
+     "total": "0"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "lot",
+    "iteration": 1,
+    "last": 5,
+    "items": true,
+    "names": {
+     "lots": "[{'kg': 60}, {'kg': 45}]",
+     "total": "0",
+     "lot": "{'kg': 60}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "lots",
+    "change": "lot[\"kg\"] -= 5",
+    "also": [
+     "lot"
+    ],
+    "names": {
+     "lots": "[{'kg': 55}, {'kg': 45}]",
+     "total": "0",
+     "lot": "{'kg': 55}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "total",
+    "names": {
+     "lots": "[{'kg': 55}, {'kg': 45}]",
+     "total": "55",
+     "lot": "{'kg': 55}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "lot",
+    "iteration": 2,
+    "last": 5,
+    "items": true,
+    "names": {
+     "lots": "[{'kg': 55}, {'kg': 45}]",
+     "total": "55",
+     "lot": "{'kg': 45}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "lots",
+    "change": "lot[\"kg\"] -= 5",
+    "also": [
+     "lot"
+    ],
+    "names": {
+     "lots": "[{'kg': 55}, {'kg': 40}]",
+     "total": "55",
+     "lot": "{'kg': 40}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "total",
+    "names": {
+     "lots": "[{'kg': 55}, {'kg': 40}]",
+     "total": "95",
+     "lot": "{'kg': 40}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "C"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "over": "lot",
+    "iteration": 3,
+    "last": 5,
+    "items": true,
+    "names": {
+     "lots": "[{'kg': 55}, {'kg': 40}]",
+     "total": "95",
+     "lot": "{'kg': 40}"
+    },
+    "lists": {
+     "lots": [
+      "A",
+      "B",
+      "C"
+     ],
+     "lot": [
+      "C"
+     ]
+    }
+   }
+  ]
+ },
+ "record_copy": {
+  "group": "records",
+  "title": "A copy of the outer dictionary",
+  "code": [
+   "harvest = {7: {\"kg\": 60}}",
+   "other = harvest.copy()",
+   "other[7][\"kg\"] = 75",
+   "other[8] = {\"kg\": 20}",
+   "size = len(harvest)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "harvest",
+    "names": {
+     "harvest": "{7: {'kg': 60}}"
+    },
+    "lists": {
+     "harvest": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "name": "other",
+    "names": {
+     "harvest": "{7: {'kg': 60}}",
+     "other": "{7: {'kg': 60}}"
+    },
+    "lists": {
+     "harvest": [
+      "A",
+      "B"
+     ],
+     "other": [
+      "C",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 3,
+    "name": "harvest",
+    "change": "other[7][\"kg\"] = 75",
+    "also": [
+     "other"
+    ],
+    "names": {
+     "harvest": "{7: {'kg': 75}}",
+     "other": "{7: {'kg': 75}}"
+    },
+    "lists": {
+     "harvest": [
+      "A",
+      "B"
+     ],
+     "other": [
+      "C",
+      "B"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "name": "other",
+    "change": "other[8] = {\"kg\": 20}",
+    "names": {
+     "harvest": "{7: {'kg': 75}}",
+     "other": "{7: {'kg': 75}, 8: {'kg': 20}}"
+    },
+    "lists": {
+     "harvest": [
+      "A",
+      "B"
+     ],
+     "other": [
+      "C",
+      "B",
+      "D"
+     ]
+    }
+   },
+   {
+    "line": 5,
+    "name": "size",
+    "names": {
+     "harvest": "{7: {'kg': 75}}",
+     "other": "{7: {'kg': 75}, 8: {'kg': 20}}",
+     "size": "1"
+    },
+    "lists": {
+     "harvest": [
+      "A",
+      "B"
+     ],
+     "other": [
+      "C",
+      "B",
+      "D"
+     ]
+    }
+   }
+  ]
+ },
+ "two_days": {
+  "group": "sets",
+  "title": "Two days",
+  "code": [
+   "monday = {1, 2, 3}",
+   "tuesday = {3, 4}",
+   "both = monday & tuesday",
+   "all_lots = monday | tuesday",
+   "only_monday = monday - tuesday",
+   "only_one = monday ^ tuesday"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "monday",
+    "names": {
+     "monday": "{1, 2, 3}"
+    }
+   },
+   {
+    "line": 2,
+    "name": "tuesday",
+    "names": {
+     "monday": "{1, 2, 3}",
+     "tuesday": "{3, 4}"
+    }
+   },
+   {
+    "line": 3,
+    "name": "both",
+    "names": {
+     "monday": "{1, 2, 3}",
+     "tuesday": "{3, 4}",
+     "both": "{3}"
+    }
+   },
+   {
+    "line": 4,
+    "name": "all_lots",
+    "names": {
+     "monday": "{1, 2, 3}",
+     "tuesday": "{3, 4}",
+     "both": "{3}",
+     "all_lots": "{1, 2, 3, 4}"
+    }
+   },
+   {
+    "line": 5,
+    "name": "only_monday",
+    "names": {
+     "monday": "{1, 2, 3}",
+     "tuesday": "{3, 4}",
+     "both": "{3}",
+     "all_lots": "{1, 2, 3, 4}",
+     "only_monday": "{1, 2}"
+    }
+   },
+   {
+    "line": 6,
+    "name": "only_one",
+    "names": {
+     "monday": "{1, 2, 3}",
+     "tuesday": "{3, 4}",
+     "both": "{3}",
+     "all_lots": "{1, 2, 3, 4}",
+     "only_monday": "{1, 2}",
+     "only_one": "{1, 2, 4}"
+    }
+   }
+  ]
+ },
+ "no_repeats": {
+  "group": "sets",
+  "title": "Without repetitions",
+  "code": [
+   "codes = [5, 3, 5, 3, 5]",
+   "unique = set(codes)",
+   "size = len(unique)",
+   "has_repeats = size < len(codes)",
+   "ordered = sorted(unique)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "codes",
+    "names": {
+     "codes": "[5, 3, 5, 3, 5]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "unique",
+    "names": {
+     "codes": "[5, 3, 5, 3, 5]",
+     "unique": "{3, 5}"
+    }
+   },
+   {
+    "line": 3,
+    "name": "size",
+    "names": {
+     "codes": "[5, 3, 5, 3, 5]",
+     "unique": "{3, 5}",
+     "size": "2"
+    }
+   },
+   {
+    "line": 4,
+    "name": "has_repeats",
+    "names": {
+     "codes": "[5, 3, 5, 3, 5]",
+     "unique": "{3, 5}",
+     "size": "2",
+     "has_repeats": "True"
+    }
+   },
+   {
+    "line": 5,
+    "name": "ordered",
+    "names": {
+     "codes": "[5, 3, 5, 3, 5]",
+     "unique": "{3, 5}",
+     "size": "2",
+     "has_repeats": "True",
+     "ordered": "[3, 5]"
+    }
+   }
+  ]
+ },
+ "in_out": {
+  "group": "sets",
+  "title": "Put, and put again",
+  "code": [
+   "ready = set()",
+   "ready.add(4)",
+   "ready.add(4)",
+   "ready.add(2)",
+   "ready.discard(9)",
+   "size = len(ready)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "ready",
+    "names": {
+     "ready": "set()"
+    }
+   },
+   {
+    "line": 2,
+    "name": "ready",
+    "change": "ready.add(4)",
+    "names": {
+     "ready": "{4}"
+    }
+   },
+   {
+    "line": 3,
+    "lost": "None",
+    "names": {
+     "ready": "{4}"
+    }
+   },
+   {
+    "line": 4,
+    "name": "ready",
+    "change": "ready.add(2)",
+    "names": {
+     "ready": "{2, 4}"
+    }
+   },
+   {
+    "line": 5,
+    "lost": "None",
+    "names": {
+     "ready": "{2, 4}"
+    }
+   },
+   {
+    "line": 6,
+    "name": "size",
+    "names": {
+     "ready": "{2, 4}",
+     "size": "2"
+    }
+   }
+  ]
+ },
+ "first_repeated": {
+  "group": "sets",
+  "title": "The first that repeats",
+  "code": [
+   "seen = set()",
+   "found = None",
+   "for n in [2, 5, 2, 7]:",
+   "    if n in seen:",
+   "        found = n",
+   "        break",
+   "    seen.add(n)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "seen",
+    "names": {
+     "seen": "set()"
+    }
+   },
+   {
+    "line": 2,
+    "name": "found",
+    "names": {
+     "seen": "set()",
+     "found": "None"
+    }
+   },
+   {
+    "line": 3,
+    "name": "n",
+    "iteration": 1,
+    "last": 7,
+    "items": true,
+    "names": {
+     "seen": "set()",
+     "found": "None",
+     "n": "2"
+    }
+   },
+   {
+    "line": 4,
+    "test": "n in seen",
+    "value": "False",
+    "names": {
+     "seen": "set()",
+     "found": "None",
+     "n": "2"
+    }
+   },
+   {
+    "line": 7,
+    "name": "seen",
+    "change": "seen.add(n)",
+    "names": {
+     "seen": "{2}",
+     "found": "None",
+     "n": "2"
+    }
+   },
+   {
+    "line": 3,
+    "name": "n",
+    "iteration": 2,
+    "last": 7,
+    "items": true,
+    "names": {
+     "seen": "{2}",
+     "found": "None",
+     "n": "5"
+    }
+   },
+   {
+    "line": 4,
+    "test": "n in seen",
+    "value": "False",
+    "names": {
+     "seen": "{2}",
+     "found": "None",
+     "n": "5"
+    }
+   },
+   {
+    "line": 7,
+    "name": "seen",
+    "change": "seen.add(n)",
+    "names": {
+     "seen": "{2, 5}",
+     "found": "None",
+     "n": "5"
+    }
+   },
+   {
+    "line": 3,
+    "name": "n",
+    "iteration": 3,
+    "last": 7,
+    "items": true,
+    "names": {
+     "seen": "{2, 5}",
+     "found": "None",
+     "n": "2"
+    }
+   },
+   {
+    "line": 4,
+    "test": "n in seen",
+    "value": "True",
+    "names": {
+     "seen": "{2, 5}",
+     "found": "None",
+     "n": "2"
+    }
+   },
+   {
+    "line": 5,
+    "name": "found",
+    "names": {
+     "seen": "{2, 5}",
+     "found": "2",
+     "n": "2"
+    }
+   },
+   {
+    "line": 6,
+    "jump": "break",
+    "loop": 3,
+    "names": {
+     "seen": "{2, 5}",
+     "found": "2",
+     "n": "2"
+    }
+   }
+  ]
+ },
+ "needed": {
+  "group": "sets",
+  "title": "Is anything missing?",
+  "code": [
+   "needed = {1, 2, 3}",
+   "done = {1, 3, 6}",
+   "missing = needed - done",
+   "is_ready = needed <= done",
+   "done |= missing",
+   "is_ready = needed <= done"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "needed",
+    "names": {
+     "needed": "{1, 2, 3}"
+    }
+   },
+   {
+    "line": 2,
+    "name": "done",
+    "names": {
+     "needed": "{1, 2, 3}",
+     "done": "{1, 3, 6}"
+    }
+   },
+   {
+    "line": 3,
+    "name": "missing",
+    "names": {
+     "needed": "{1, 2, 3}",
+     "done": "{1, 3, 6}",
+     "missing": "{2}"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_ready",
+    "names": {
+     "needed": "{1, 2, 3}",
+     "done": "{1, 3, 6}",
+     "missing": "{2}",
+     "is_ready": "False"
+    }
+   },
+   {
+    "line": 5,
+    "name": "done",
+    "names": {
+     "needed": "{1, 2, 3}",
+     "done": "{1, 2, 3, 6}",
+     "missing": "{2}",
+     "is_ready": "False"
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_ready",
+    "names": {
+     "needed": "{1, 2, 3}",
+     "done": "{1, 2, 3, 6}",
+     "missing": "{2}",
+     "is_ready": "True"
+    }
+   }
+  ]
  }
 };

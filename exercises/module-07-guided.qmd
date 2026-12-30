@@ -1,0 +1,253 @@
+---
+title: "Who Owes What?"
+subtitle: "Module 7 · Guided exercise"
+---
+
+Four friends travelled together. During the trip, each expense was paid by one person, and it was not always for everybody. Write a program that says how much each one must pay or receive, and who gives money to whom.
+
+**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 7](../modules/module-07/index.qmd).
+
+Each expense is a record. The field `people` has the names of the ones who share it, in equal parts:
+
+```python
+expenses = [
+    {"payer": "Ana", "value": 240, "category": "food", "people": ["Ana", "Rui", "Lia", "Davi"]},
+    {"payer": "Rui", "value": 180, "category": "fuel", "people": ["Ana", "Rui", "Lia", "Davi"]},
+    {"payer": "Ana", "value": 90, "category": "food", "people": ["Ana", "Rui", "Lia"]},
+    {"payer": "Lia", "value": 60, "category": "tickets", "people": ["Lia", "Davi"]},
+]
+```
+
+And this is the report:
+
+```{.text .output}
+Total: R$ 570.00
+  food        330.00
+  fuel        180.00
+  tickets      60.00
+
+Name       Paid    Share  Balance
+Ana      330.00   135.00  +195.00
+Davi       0.00   135.00  -135.00
+Lia       60.00   165.00  -105.00
+Rui      180.00   135.00   +45.00
+
+Davi gives R$ 135.00 to Ana
+Lia gives R$ 60.00 to Ana
+Lia gives R$ 45.00 to Rui
+```
+
+## Steps
+
+### 1. By hand (5 min)
+
+Calculate the line of Lia. What did she pay? What is her part of each expense? A positive balance means that the person receives money. Why is hers negative?
+
+### 2. The people (6 min)
+
+Write `people_of(expenses)`, which returns a **set** with the name of everybody who paid or shared something. Notice that Davi paid nothing, and must be there.
+
+### 3. The total of each category (6 min)
+
+Write `total_by(expenses, field)`, which returns the total value for each different value of a field. With `"category"`, it gives the second part of the report. With `"payer"`, it gives how much each person paid. One function answers the two questions, because the name of a field is a text, and a text can be an argument.
+
+### 4. The share of each person (8 min)
+
+Write `shares_of(expenses)`, which returns a dictionary from each person to the sum of their parts. You need two loops: one through the expenses, and one through the people of each expense.
+
+### 5. The balance (5 min)
+
+Write `balances_of(expenses)`: for each person, what they paid minus their share. Who is missing in the dictionary of the payers? Which method solves it?
+
+### 6. The payments (10 min)
+
+Write `payments_of(balances)`, which returns a list of tuples with who gives, how much, and who receives. Repeat this until everybody is at zero:
+
+- find the person with the **smallest** balance and the one with the **largest**;
+- the first gives money to the second. How much? The smaller of the two values, without the sign;
+- change the two balances.
+
+The function changes the balances while it works. What must it do first, to leave the dictionary of the program in peace?
+
+### 7. The report (5 min)
+
+Write `show_report(expenses)`. The names and the categories are in alphabetical order.
+
+## Before you finish
+
+- The sum of all the balances is zero: the money only changes hands.
+- The sum of the categories, the sum of the payers and the sum of the shares are all equal to the total.
+- `payments_of` does not change the balances that it receives.
+- With an empty list of expenses, there are no people, no payments and no error.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+```python
+Expense = dict[str, str | float | list[str]]    # payer, value, category, people
+Payment = tuple[str, float, str]                # who gives, how much, who receives
+
+def people_of(expenses: list[Expense]) -> set[str]:
+    """Return everybody who paid or shared an expense."""
+    people = set()
+    for expense in expenses:
+        people.add(expense["payer"])
+        people |= set(expense["people"])
+    return people
+
+def total_by(expenses: list[Expense], field: str) -> dict[str, float]:
+    """Return the total value of the expenses for each value of the field."""
+    totals = {}
+    for expense in expenses:
+        key = expense[field]
+        totals[key] = totals.get(key, 0) + expense["value"]
+    return totals
+
+def shares_of(expenses: list[Expense]) -> dict[str, float]:
+    """Return how much each person should pay."""
+    shares = {}
+    for expense in expenses:
+        part = expense["value"] / len(expense["people"])
+        for person in expense["people"]:
+            shares[person] = shares.get(person, 0) + part
+    return shares
+
+def balances_of(expenses: list[Expense]) -> dict[str, float]:
+    """Return what each person paid minus their share. Positive: receives money."""
+    paid = total_by(expenses, "payer")
+    shares = shares_of(expenses)
+    balances = {}
+    for person in people_of(expenses):
+        balances[person] = paid.get(person, 0) - shares.get(person, 0)
+    return balances
+
+def payments_of(balances: dict[str, float]) -> list[Payment]:
+    """Return the payments that bring all the balances to zero."""
+    left = balances.copy()
+    payments = []
+    while True:
+        giver, receiver = None, None
+        for person in sorted(left):
+            if giver is None or left[person] < left[giver]:
+                giver = person
+            if receiver is None or left[person] > left[receiver]:
+                receiver = person
+        if giver is None or left[receiver] < 0.01 or left[giver] > -0.01:
+            return payments
+        value = min([left[receiver], -left[giver]])
+        payments.append((giver, value, receiver))
+        left[giver] += value
+        left[receiver] -= value
+
+def show_report(expenses: list[Expense]) -> None:
+    """Show the totals, the balance of each person, and the payments."""
+    categories = total_by(expenses, "category")
+    print(f"Total: R$ {sum(categories.values()):,.2f}")
+    for category in sorted(categories):
+        print(f"  {category:<9}{categories[category]:>9,.2f}")
+    paid = total_by(expenses, "payer")
+    shares = shares_of(expenses)
+    balances = balances_of(expenses)
+    print(f"\n{'Name':<6}{'Paid':>9}{'Share':>9}{'Balance':>9}")
+    for person in sorted(balances):
+        line = f"{person:<6}{paid.get(person, 0):>9,.2f}{shares.get(person, 0):>9,.2f}"
+        print(f"{line}{balances[person]:>+9,.2f}")
+    print()
+    for giver, value, receiver in payments_of(balances):
+        print(f"{giver} gives R$ {value:,.2f} to {receiver}")
+
+show_report(expenses)
+```
+
+```{.text .output}
+Total: R$ 570.00
+  food        330.00
+  fuel        180.00
+  tickets      60.00
+
+Name       Paid    Share  Balance
+Ana      330.00   135.00  +195.00
+Davi       0.00   135.00  -135.00
+Lia       60.00   165.00  -105.00
+Rui      180.00   135.00   +45.00
+
+Davi gives R$ 135.00 to Ana
+Lia gives R$ 60.00 to Ana
+Lia gives R$ 45.00 to Rui
+```
+
+**The line of Lia.** She paid 60. Her parts are 60 of the first expense, 45 of the fuel, 30 of the second food and 30 of the tickets, which makes 165. She paid 105 less than her share, so she gives 105.
+
+**The `get`.** Davi never paid, so he is not a key of `paid`. With `paid[person]`, there would be a `KeyError`. Somebody can also pay for others without sharing anything, so the shares need `get` too.
+
+**The set, and then `sorted`.** `people_of` gives a set, and its order may change each time. The report and the payments go through `sorted(...)`, so the output is always the same.
+
+**The 0.01.** If three people share R$ 100, the parts are not exact, and the balances may end at 0.0000001 in the place of 0. As in [Section 2.1](../book/2-1-comparisons-and-logic.qmd), we do not compare such a number with zero. Less than one cent is nothing.
+
+**The end of the loop.** After each payment, at least one of the two people arrives at zero. So, with four people, there are three payments at most.
+
+**The tests:**
+
+```python
+balances = balances_of(expenses)
+print(people_of(expenses) == {"Ana", "Rui", "Lia", "Davi"}, people_of([]) == set())
+print(balances == {"Ana": 195, "Rui": 45, "Lia": -105, "Davi": -135})
+print(abs(sum(balances.values())) < 0.01)
+
+total = sum(total_by(expenses, "category").values())
+print(total == sum(total_by(expenses, "payer").values()), abs(total - sum(shares_of(expenses).values())) < 0.01)
+
+before = balances.copy()
+payments = payments_of(balances)
+print(balances == before, len(payments) < len(balances), payments_of({}) == [])
+
+dinner = [{"payer": "Ana", "value": 100, "category": "food", "people": ["Ana", "Rui", "Lia"]}]
+print(len(payments_of(balances_of(dinner))) == 2)
+```
+
+```{.text .output}
+True True
+True
+True
+True True
+True True True
+True
+```
+:::
+
+## If you want to go further
+
+The friends want to know what each person spent in each category. Write `share_table(expenses)`, which returns a dictionary from each person to another dictionary, from the category to the value. For Davi, it is `{"food": 60.0, "fuel": 45.0, "tickets": 30.0}`.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+At the first time that a person appears, create their dictionary. Then count inside it:
+
+```python
+def share_table(expenses: list[Expense]) -> dict[str, dict[str, float]]:
+    """Return the share of each person in each category."""
+    table = {}
+    for expense in expenses:
+        category = expense["category"]
+        part = expense["value"] / len(expense["people"])
+        for person in expense["people"]:
+            if person not in table:
+                table[person] = {}
+            table[person][category] = table[person].get(category, 0) + part
+    return table
+
+table = share_table(expenses)
+print(table["Davi"])
+print(table["Rui"])
+```
+
+```{.text .output}
+{'food': 60.0, 'fuel': 45.0, 'tickets': 30.0}
+{'food': 90.0, 'fuel': 45.0}
+```
+
+It is a group and an accumulator at the same time. The outer key chooses the person, and the inner key chooses the category.
+:::
+
+[Module 7](../modules/module-07/index.qmd) · [Short problems](module-07-problems.qmd) · [Quiz](module-07-quiz.qmd)

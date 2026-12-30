@@ -72,4 +72,11 @@ The contents show the status of each chapter:
 - [6.3 Mutability, Aliasing and Copies](6-3-mutability-aliasing-copies.qmd)
 - [6.4 Nested Lists](6-4-nested-lists.qmd)
 
+### Chapter 7 sections
+
+- [7.1 Lookup and Counting](7-1-lookup-and-counting.qmd)
+- [7.2 Grouping](7-2-grouping.qmd)
+- [7.3 Nested Data](7-3-nested-data.qmd)
+- [7.4 Set Operations](7-4-set-operations.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

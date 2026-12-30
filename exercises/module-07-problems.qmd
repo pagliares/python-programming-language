@@ -1,0 +1,316 @@
+---
+title: "Short problems · Module 7"
+subtitle: "Module 7 · Dictionaries and Sets"
+---
+
+Ten small tasks about the four lessons of [Module 7](../modules/module-07/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-07/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the functions with the exact names that the statement asks for, and give the parameters the same names too. Unless the statement says the contrary, a function must **not change** the dictionary or the list that it receives. When the answer is a dictionary, the order of its pairs does not matter.
+
+## 1. The total of an order
+
+A snack bar has a dictionary with its prices, and an order is a dictionary from each product to a quantity. Write `order_total(order, prices)`, which returns the total to pay. For the order `{"juice": 2, "cake": 1}` and the prices `{"cake": 9, "juice": 7, "tea": 5}`, the answer is 23. All the products of the order have a price.
+
+Create: `order_total`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def order_total(order, prices):
+    total = 0
+    for product, quantity in order.items():
+        total += quantity * prices[product]
+    return total
+
+menu = {"cake": 9, "juice": 7, "tea": 5}
+print(order_total({"juice": 2, "cake": 1}, menu), order_total({}, menu))
+```
+
+```{.text .output}
+23 0
+```
+
+The same key, `product`, opens the two dictionaries. We wrote `prices[product]`, without `get`, because a product without a price is a mistake that somebody must see.
+:::
+
+## 2. The letters of a text
+
+Write `letter_counts(text)`, which returns a dictionary with the number of times that each letter appears. Uppercase and lowercase letters are the same, and the keys are lowercase. Ignore everything that is not a letter. For `"Anna 2!"`, the answer is `{"a": 2, "n": 2}`.
+
+Create: `letter_counts`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def letter_counts(text):
+    counts = {}
+    for character in text.lower():
+        if character.isalpha():
+            counts[character] = counts.get(character, 0) + 1
+    return counts
+
+print(letter_counts("Anna 2!"), letter_counts("2 + 2"))
+```
+
+```{.text .output}
+{'a': 2, 'n': 2} {}
+```
+
+The text becomes lowercase **before** its characters become keys. If you do it later, `"A"` and `"a"` are already two keys.
+:::
+
+## 3. The most frequent
+
+Write `most_common(counts)`, which receives a dictionary with counts and returns the key with the largest one. If two keys have the same count, the answer is the one that comes first in alphabetical order. For an empty dictionary, return `None`.
+
+Create: `most_common`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def most_common(counts):
+    best = None
+    for key in sorted(counts):
+        if best is None or counts[key] > counts[best]:
+            best = key
+    return best
+
+print(most_common({"tea": 2, "juice": 5, "cake": 5}), most_common({}))
+```
+
+```{.text .output}
+cake None
+```
+
+The loop goes through the keys in alphabetical order, and `>` accepts only a larger count. So, when two are equal, the first one stays.
+:::
+
+## 4. The dictionary of the first letters
+
+Write `by_first_letter(words)`, which returns a dictionary from each first letter, in uppercase, to the list of the words that begin with it. The words stay as they were written, and in the same order. For `["ant", "Bee", "ape"]`, the answer is `{"A": ["ant", "ape"], "B": ["Bee"]}`. There are no empty words.
+
+Create: `by_first_letter`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def by_first_letter(words):
+    groups = {}
+    for word in words:
+        letter = word[0].upper()
+        if letter not in groups:
+            groups[letter] = []
+        groups[letter].append(word)
+    return groups
+
+print(by_first_letter(["ant", "Bee", "ape"]))
+```
+
+```{.text .output}
+{'A': ['ant', 'ape'], 'B': ['Bee']}
+```
+
+The key has a name of its own, `letter`, because we use it three times. Only the key becomes uppercase.
+:::
+
+## 5. Minutes of each activity
+
+A person writes down each training as a tuple with the activity and the minutes. Write `minutes_by_activity(trainings)`, which returns the total of minutes of each activity. For `[("run", 30), ("swim", 45), ("run", 20)]`, the answer is `{"run": 50, "swim": 45}`.
+
+Create: `minutes_by_activity`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def minutes_by_activity(trainings):
+    totals = {}
+    for activity, minutes in trainings:
+        totals[activity] = totals.get(activity, 0) + minutes
+    return totals
+
+print(minutes_by_activity([("run", 30), ("swim", 45), ("run", 20)]))
+```
+
+```{.text .output}
+{'run': 50, 'swim': 45}
+```
+
+The question asks only for the total, so there is no list of minutes. It is an accumulator for each key.
+:::
+
+## 6. Late books
+
+Each loan of a library is a record, such as `{"title": "Emma", "reader": "Ana", "days": 20}`. Write `late_titles(loans, limit=14)`, which receives a list of loans and returns a list with the titles of the ones with **more** days than the limit, in the same order.
+
+Create: `late_titles`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def late_titles(loans, limit=14):
+    titles = []
+    for loan in loans:
+        if loan["days"] > limit:
+            titles.append(loan["title"])
+    return titles
+
+loans = [
+    {"title": "Emma", "reader": "Ana", "days": 20},
+    {"title": "Dracula", "reader": "Rui", "days": 14},
+    {"title": "Hamlet", "reader": "Ana", "days": 15},
+]
+print(late_titles(loans), late_titles(loans, limit=19))
+```
+
+```{.text .output}
+['Emma', 'Hamlet'] ['Emma']
+```
+
+A loan with exactly 14 days is not late. The names of the fields make the condition easy to read, and with tuples it would be `loan[2] > limit`.
+:::
+
+## 7. How many are there in this shop?
+
+A chain of shops has a dictionary for each one, inside another dictionary:
+
+```python
+shops = {"Alfenas": {"tea": 5, "cake": 0}, "Machado": {"tea": 2}}
+```
+
+Write `quantity_in(shops, city, product)`, which returns the quantity of a product in a city. If the city does not exist, or if this shop does not have the product, the answer is 0.
+
+Create: `quantity_in`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def quantity_in(shops, city, product):
+    if city not in shops:
+        return 0
+    return shops[city].get(product, 0)
+
+shops = {"Alfenas": {"tea": 5, "cake": 0}, "Machado": {"tea": 2}}
+print(quantity_in(shops, "Alfenas", "tea"), quantity_in(shops, "Machado", "cake"))
+print(quantity_in(shops, "Areado", "tea"))
+```
+
+```{.text .output}
+5 0
+0
+```
+
+One key may be missing at each level, so there are two protections. `shops.get(city, {}).get(product, 0)` gives the same answer in one line.
+:::
+
+## 8. The menu of last year
+
+This function should create the menu of the new year, and leave the old one as it was. The new menu is right, but the old prices disappear. Correct it.
+
+```python
+def raise_prices(menu, value):
+    result = menu.copy()
+    for product in result:
+        result[product]["price"] += value
+    return result
+
+old = {"tea": {"price": 5, "size": "small"}}
+new = raise_prices(old, 2)
+print(new)
+print(old)
+```
+
+```{.text .output}
+{'tea': {'price': 7, 'size': 'small'}}
+{'tea': {'price': 7, 'size': 'small'}}
+```
+
+Create: `raise_prices`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def raise_prices(menu, value):
+    result = {}
+    for product, record in menu.items():
+        result[product] = record.copy()
+        result[product]["price"] += value
+    return result
+
+old = {"tea": {"price": 5, "size": "small"}}
+new = raise_prices(old, 2)
+print(new)
+print(old)
+```
+
+```{.text .output}
+{'tea': {'price': 7, 'size': 'small'}}
+{'tea': {'price': 5, 'size': 'small'}}
+```
+
+`menu.copy()` creates a new outer dictionary, but its values are the same records. Each record needs its own copy.
+:::
+
+## 9. What to buy
+
+A recipe needs some ingredients, and some of them are already at home. The two are lists, and they may have repetitions. Write `to_buy(recipe, at_home)`, which returns a list with what is missing, in alphabetical order and without repetitions.
+
+Create: `to_buy`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def to_buy(recipe, at_home):
+    return sorted(set(recipe) - set(at_home))
+
+print(to_buy(["milk", "eggs", "sugar", "eggs"], ["sugar", "salt"]), to_buy(["salt"], ["salt"]))
+```
+
+```{.text .output}
+['eggs', 'milk'] []
+```
+
+The salt is at home, and it is not in the recipe. The difference ignores it. In the contrary order, `set(at_home) - set(recipe)`, the function would say what is left at home.
+:::
+
+## 10. The first to arrive twice
+
+At the entrance of an event, each person shows a number. A number that appears for the second time is a problem. Write `first_repeated(numbers)`, which returns the first number that is **repeated**, in the order in which the repetitions happen. For `[4, 7, 9, 7, 4]`, the answer is 7, because the second 7 arrives before the second 4. If there is no repetition, return `None`.
+
+Create: `first_repeated`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def first_repeated(numbers):
+    seen = set()
+    for number in numbers:
+        if number in seen:
+            return number
+        seen.add(number)
+    return None
+
+print(first_repeated([4, 7, 9, 7, 4]), first_repeated([4, 7, 9]))
+```
+
+```{.text .output}
+7 None
+```
+
+The question comes before the `add`. If you exchange the two lines, every number is already in the set, and the answer is always the first one.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-07-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 7.1](../book/7-1-lookup-and-counting.qmd), problems 4 and 5 practice [Section 7.2](../book/7-2-grouping.qmd), problems 6 to 8 practice [Section 7.3](../book/7-3-nested-data.qmd), and problems 9 and 10 practice [Section 7.4](../book/7-4-set-operations.qmd).

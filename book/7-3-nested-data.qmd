@@ -1,0 +1,716 @@
+---
+title: "7.3 Nested Data"
+subtitle: "Chapter 7 · Dictionaries and Sets"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+In [Section 7.2](7-2-grouping.qmd), the lot received one more value, the producer, and the score moved from the position 1 to the position 2. Here is a line of an old function of Serra Coffee, which nobody remembered to change:
+
+```python
+lot = ("SC-27-N-0147", "Helena Prado", 86.5, 600)
+weight_kg = lot[2]
+print(f"{weight_kg} kg")
+```
+
+```{.text .output}
+86.5 kg
+```
+
+There is no error. The program shows the score, and says that it is the weight. The problem is that `lot[2]` does not say what it is.
+
+A dictionary goes from a name to a value. Then why not give a name to each field?
+
+## 1. Concept
+
+### A record with names
+
+Here each key is the name of a **field**, and each value is the content of this field:
+
+```python
+lot = {"producer": "Helena Prado", "score": 86.5, "weight_kg": 600}
+print(lot["weight_kg"])
+lot["weight_kg"] = 660
+lot["is_paid"] = False
+print(lot)
+```
+
+```{.text .output}
+600
+{'producer': 'Helena Prado', 'score': 86.5, 'weight_kg': 660, 'is_paid': False}
+```
+
+The line says what it reads. A new field does not move the others, so the old functions continue to work. And unlike a tuple, the record can change.
+
+This is a different use of the dictionary. In the counters and in the groups, all the keys are things of the same kind, and we do not know how many there will be. In a record, the keys are **chosen by the programmer**, and all the records have the same ones.
+
+### A dictionary of records
+
+The harvest has many lots, and each lot has a code that identifies it. So the harvest can be a dictionary, from the code to the record:
+
+```python
+harvest = {
+    "SC-27-N-0147": {"producer": "Helena Prado", "score": 86.5, "weight_kg": 600},
+    "SC-27-W-0032": {"producer": "Davi Rocha", "score": 78, "weight_kg": 1200},
+}
+print(harvest["SC-27-W-0032"])
+print(harvest["SC-27-W-0032"]["weight_kg"])
+```
+
+```{.text .output}
+{'producer': 'Davi Rocha', 'score': 78, 'weight_kg': 1200}
+1200
+```
+
+Read the last line from the left to the right, as in a nested list: take the harvest, then the lot with this code, then its weight. Each pair of brackets goes one level down, as @fig-levels shows. If you get lost, print one level at a time.
+
+![The path to the weight of a lot](figures/7-3-path.svg){#fig-levels fig-alt="The dictionary harvest has two keys, SC-27-N-0147 and SC-27-W-0032. Each one has an arrow to a record with the fields producer, score and weight_kg. The path harvest, SC-27-W-0032, weight_kg goes to 1200."}
+
+The code is the key, so it is not in the record. To go through the harvest, use `items`, and you have both:
+
+```python
+for code, lot in harvest.items():
+    print(code, lot["producer"], lot["score"])
+```
+
+```{.text .output}
+SC-27-N-0147 Helena Prado 86.5
+SC-27-W-0032 Davi Rocha 78
+```
+
+### Lists inside records
+
+The levels can be of different kinds. A lot is tasted by several people, and each one gives a score. The number of scores is not fixed, so this field is a list:
+
+```python
+lot = {"producer": "Helena Prado", "scores": [86, 88, 85.5]}
+lot["scores"].append(86.5)
+print(lot["scores"][0], len(lot["scores"]))
+print(sum(lot["scores"]) / len(lot["scores"]))
+```
+
+```{.text .output}
+86 4
+86.5
+```
+
+Before each bracket, ask what you have at this moment. A dictionary needs a key, and a list needs a position.
+
+::: {.callout-note}
+## Most of the data in the world have this form
+Dictionaries and lists, one inside the other, are how programs on the internet send data to each other. The format is called JSON, and it looks almost like the code of this section. You will read and write it in Module 10.
+:::
+
+### A wrong name creates a field
+
+The names of the fields are texts, and Python does not know which ones are right. When you **read** a wrong name, there is a `KeyError`, and you find the mistake immediately. When you **write**, there is no message:
+
+```python
+lot = {"producer": "Davi Rocha", "weight_kg": 1200}
+lot["wieght_kg"] = 1150
+print(lot)
+```
+
+```{.text .output}
+{'producer': 'Davi Rocha', 'weight_kg': 1200, 'wieght_kg': 1150}
+```
+
+The correction went to a new field, and the weight is still the old one. To reduce this risk, create all the records in **one function**, and change them in as few places as possible. In Module 12, classes will give a better protection.
+
+### Something may be missing at any level
+
+In `harvest[code]["score"]`, two keys can be absent. If the code can be wrong, test it before you go down:
+
+```python
+code = "SC-27-N-9999"
+if code in harvest:
+    print(harvest[code]["score"])
+else:
+    print("There is no lot", code)
+```
+
+```{.text .output}
+There is no lot SC-27-N-9999
+```
+
+You will also see `harvest.get(code, {}).get("score")`. If the code does not exist, the first `get` gives an empty dictionary, and the second one gives `None`. It is short, but it does not tell you which of the two was missing.
+
+### The record is an alias, and the copy is shallow
+
+Everything that you learned about lists in [Section 6.3](6-3-mutability-aliasing-copies.qmd) and [Section 6.4](6-4-nested-lists.qmd) is also true here. An assignment does not copy the record, so this changes the harvest:
+
+```python
+lot = harvest["SC-27-N-0147"]
+lot["weight_kg"] = 660
+print(harvest["SC-27-N-0147"]["weight_kg"])
+```
+
+```{.text .output}
+660
+```
+
+This is useful, and we will use it. The danger is the copy. The method `copy` creates a new outer dictionary, with the **same records** inside:
+
+```python
+backup = harvest.copy()
+harvest["SC-27-N-0147"]["weight_kg"] = 0
+print(backup["SC-27-N-0147"]["weight_kg"])
+```
+
+```{.text .output}
+0
+```
+
+The backup lost the weight too. To protect the records, copy each one:
+
+```python
+def copy_records(records: dict[str, dict]) -> dict[str, dict]:
+    """Return a new dictionary with a copy of each record."""
+    result = {}
+    for key, record in records.items():
+        result[key] = record.copy()
+    return result
+
+backup = copy_records(harvest)
+harvest["SC-27-N-0147"]["weight_kg"] = 600
+print(backup["SC-27-N-0147"]["weight_kg"], harvest["SC-27-N-0147"]["weight_kg"])
+```
+
+```{.text .output}
+0 600
+```
+
+If a record has a list inside, as `scores`, this function still shares the list. Then you need `deepcopy`, which was mentioned in [Section 6.4](6-4-nested-lists.qmd).
+
+### Which form should I choose?
+
+| The data | A good form |
+|---|---|
+| Two or three values that never change, such as a row and a place | A tuple |
+| A record with several fields, or with fields that change | A dictionary with the names of the fields |
+| Many records, and you go through all of them in order | A list of records |
+| Many records, and you look for them by a code | A dictionary from the code to the record |
+| Things that belong to other things, such as the lots of a producer | A dictionary from the owner to a list |
+
+: {tbl-colwidths="[58,42]"}
+
+Begin with the **questions** that the program must answer, and not with the data. The form is good when the most frequent question becomes a short line.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+In line 2, the record enters the harvest. Look at its letter before you run line 3, and say what will happen with `lot`.
+
+```{=html}
+<div class="sim" data-program="one_record"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+Line 5 gives another record to the name `lot`. The first one is still in the harvest, and nobody changed it.
+:::
+
+::: {.content-visible when-format="typst"}
+In this table, each dictionary has a letter. On the [website](7-3-nested-data.qmd#visualization), a simulator does the same step by step.
+
+```python
+lot = {"kg": 60, "score": 86}
+harvest = {7: lot}
+harvest[7]["kg"] = 75
+weight_kg = lot["kg"]
+lot = {"kg": 30, "score": 91}
+harvest[8] = lot
+size = len(harvest)
+```
+
+| Line | `lot` | Inside `harvest` |
+|:-:|---|---|
+| 1 | A: `{'kg': 60, 'score': 86}` | |
+| 2 | A: `{'kg': 60, 'score': 86}` | 7 goes to A |
+| 3 | A: `{'kg': 75, 'score': 86}` | 7 goes to A |
+| 5 | C: `{'kg': 30, 'score': 91}` | 7 goes to A |
+| 6 | C: `{'kg': 30, 'score': 91}` | 7 goes to A, and 8 goes to C |
+
+: {tbl-colwidths="[12,44,44]"}
+
+The letter B belongs to the harvest. Line 4 gives 75 to `weight_kg`. Line 5 gives another record to the name `lot`. The first one is still in the harvest, and nobody changed it.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+One of the programs stops with an error. For it, write the type of the error.
+
+#### Program A
+
+<!-- check: fresh prints=30\n2 -->
+```python
+data = {"a": {"x": 10}, "b": {"x": 20}}
+print(data["a"]["x"] + data["b"]["x"])
+print(len(data))
+```
+
+#### Program B
+
+<!-- check: fresh prints=9\n[7, 9] -->
+```python
+data = {"Ana": [7], "Rui": [5, 6]}
+data["Ana"].append(9)
+print(data["Ana"][1])
+print(data["Ana"])
+```
+
+#### Program C
+
+<!-- check: fresh error prints=KeyError: 0 -->
+```python
+data = {"a": {"x": 10}, "b": {"x": 20}}
+print(data[0]["x"])
+```
+
+#### Program D
+
+<!-- check: fresh prints=[{'n': 2}, {'n': 6}] -->
+```python
+records = [{"n": 1}, {"n": 3}]
+for record in records:
+    record["n"] *= 2
+print(records)
+```
+
+#### Program E
+
+<!-- check: fresh prints={'a': {'x': 5}}\n{'a': {'x': 5}, 'b': {'x': 0}} -->
+```python
+a = {"a": {"x": 1}}
+b = a.copy()
+b["a"]["x"] = 5
+b["b"] = {"x": 0}
+print(a)
+print(b)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Type the nested values in one line, such as `{7: {'kg': 60}}`.
+
+```{=html}
+<div class="sim" data-program="lists_inside" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+In "A copy of the outer dictionary", only one of the lines 3 and 4 is seen by both names. Which one?
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](7-3-nested-data.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### The program of the harvest, with names
+
+Now we put the three sections together. In the new version of the program:
+
+- the harvest is a dictionary from the code to the record, so `find_lot` disappears;
+- each lot has a producer;
+- the report has one part for each producer, built from the index.
+
+These functions check, classify and calculate. The only difference from Chapter 6 is that the prices are now in a table. You do not need to read them again.
+
+```{=html}
+<details class="code-details"><summary>The functions of the previous chapters</summary>
+```
+
+<!-- check: fresh -->
+```python
+KG_PER_BAG = 60
+PRICES = {"Outstanding": 4000, "Excellent": 2700, "Specialty": 2200, "Commercial": 1850}
+
+def only_digits(text: str) -> bool:
+    """Say whether every character is a digit from 0 to 9."""
+    for character in text:
+        if character not in "0123456789":
+            return False
+    return True
+
+def has_lot_form(code: str) -> bool:
+    """Say whether the code has the form SC-27-N-0147."""
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+def repair(typed: str) -> str:
+    """Return the code in the standard form. The result may still be invalid."""
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+
+def classify(score: float) -> str:
+    """Return the class of a lot with this score, from 0 to 100."""
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+def price_of(grade: str) -> int:
+    """Return the price of a bag of this class, in R$."""
+    return PRICES[grade]
+
+def fee_of(grade: str) -> float:
+    """Return the fee of the cooperative for this class, as a percentage."""
+    if grade == "Commercial":
+        return 3
+    return 2
+
+def delivery_value(weight_kg: float, price_per_bag: float, fee_percent: float = 2) -> float:
+    """Return the value of a delivery in R$, without the fee of the cooperative."""
+    value = weight_kg / KG_PER_BAG * price_per_bag
+    return value - value * fee_percent / 100
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = 15_000) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def read_lot() -> str:
+    """Ask until the user types a valid code, and return it in the standard form.
+
+    Return an empty text if the user only presses Enter.
+    """
+    while True:
+        typed = input("Lot (Enter to finish): ")
+        if typed == "":
+            return ""
+        code = repair(typed)
+        if has_lot_form(code):
+            return code
+        print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
+
+def clean_name(typed: str) -> str:
+    """Return the name with one space between the words, and with capital letters."""
+    return " ".join(typed.split()).title()
+```
+```{=html}
+</details>
+```
+
+### One function creates the records
+
+The names of the fields are written here for the first time. The other functions only read them:
+
+```python
+Lot = dict[str, str | float]     # producer, score, weight_kg
+Harvest = dict[str, Lot]         # from the code to the lot
+
+def new_lot(producer: str, score: float, weight_kg: float) -> Lot:
+    """Return the record of a lot."""
+    return {"producer": producer, "score": score, "weight_kg": weight_kg}
+
+def lot_value(lot: Lot) -> float:
+    """Return the value of a lot in R$, without the fee of the cooperative."""
+    grade = classify(lot["score"])
+    return delivery_value(lot["weight_kg"], price_of(grade), fee_of(grade))
+```
+
+In the hint of `Lot`, `str | float` says that the values are texts or numbers. It cannot say which field has which type, so the comment is still useful.
+
+### The index of the lots by producer
+
+It is the function of [Section 7.2](7-2-grouping.qmd). It goes through the pairs, and reads the producer by its name:
+
+```python
+def index_by_producer(harvest: Harvest) -> dict[str, list[str]]:
+    """Return a dictionary from each producer to the codes of their lots."""
+    index = {}
+    for code, lot in harvest.items():
+        producer = lot["producer"]
+        if producer not in index:
+            index[producer] = []
+        index[producer].append(code)
+    return index
+```
+
+### The report
+
+The index gives the codes, and each code goes back to the harvest to find its record. This is how an index is used:
+
+```python
+def show_producers(harvest: Harvest) -> None:
+    """Show the lots of each producer, with their values and totals."""
+    index = index_by_producer(harvest)
+    for producer in sorted(index):
+        print(producer)
+        total_kg = 0
+        total_value = 0
+        for code in index[producer]:
+            lot = harvest[code]
+            value = lot_value(lot)
+            print(f"  {code:<14}{lot['score']:>6.1f}{lot['weight_kg']:>8,.0f}{value:>13,.2f}")
+            total_kg += lot["weight_kg"]
+            total_value += value
+        print(f"  {'Total':<20}{total_kg:>8,.0f}{total_value:>13,.2f}")
+```
+
+Inside the f-string with double quotation marks, we wrote the name of the field with single ones: `lot['score']`. It is easier to read, and it is necessary in Python before the version 3.12.
+
+### The main function
+
+To know whether the lot is already registered, `code in harvest` is enough. To correct its weight, one assignment is enough:
+
+<!-- check: input=sc 27 n 147|helena prado|86.5|600|sc 27 w 32|Davi Rocha|78|1200|sc 27 p 201| HELENA  PRADO|91|300|SC-27-N-0147|660| -->
+```python
+def read_name(prompt: str) -> str:
+    """Ask until the user types a name, and return it in the standard form."""
+    while True:
+        name = clean_name(input(prompt))
+        if name != "":
+            return name
+        print("  The name cannot be empty.")
+
+def main() -> None:
+    """Receive the lots of a harvest, and show the report of the producers."""
+    harvest = {}
+    while True:
+        code = read_lot()
+        if code == "":
+            break
+        if code in harvest:
+            lot = harvest[code]
+            print(f"  This lot is already here, from {lot['producer']}.")
+            print(f"  Its weight is {lot['weight_kg']:,.0f} kg.")
+            lot["weight_kg"] = read_number("Correct weight in kg: ", minimum=1)
+        else:
+            producer = read_name("Producer: ")
+            score = read_number("Score: ", maximum=100)
+            weight_kg = read_number("Weight in kg: ", minimum=1)
+            harvest[code] = new_lot(producer, score, weight_kg)
+    print()
+    show_producers(harvest)
+
+main()
+```
+
+```{.text .output}
+Lot (Enter to finish): sc 27 n 147
+Producer: helena prado
+Score: 86.5
+Weight in kg: 600
+Lot (Enter to finish): sc 27 w 32
+Producer: Davi Rocha
+Score: 78
+Weight in kg: 1200
+Lot (Enter to finish): sc 27 p 201
+Producer:  HELENA  PRADO
+Score: 91
+Weight in kg: 300
+Lot (Enter to finish): SC-27-N-0147
+  This lot is already here, from Helena Prado.
+  Its weight is 600 kg.
+Correct weight in kg: 660
+Lot (Enter to finish): 
+
+Davi Rocha
+  SC-27-W-0032    78.0   1,200    35,890.00
+  Total                  1,200    35,890.00
+Helena Prado
+  SC-27-N-0147    86.5     660    29,106.00
+  SC-27-P-0201    91.0     300    19,600.00
+  Total                    960    48,706.00
+```
+
+The two forms of typing `Helena Prado` arrived at the same group, because `read_name` cleans the text before it becomes a key.
+
+Compare this program with the one of Chapter 6. `find_lot` and `correct_weight` disappeared, and nothing took their place. When the form of the data is good, the code becomes smaller.
+
+## 5. Tests
+
+### A function that creates the data of the tests
+
+Many tests need the same harvest. A test that changes it would disturb the next one, so a function creates a new harvest at each call:
+
+```python
+def example() -> Harvest:
+    """Return a new small harvest for the tests."""
+    return {
+        "SC-27-N-0001": new_lot("Lia Torres", 80, 60),
+        "SC-27-N-0002": new_lot("Davi Rocha", 90, 120),
+        "SC-27-W-0003": new_lot("Lia Torres", 70, 60),
+    }
+
+harvest = example()
+harvest["SC-27-N-0001"]["weight_kg"] = 0
+print(example()["SC-27-N-0001"]["weight_kg"] == 60)
+```
+
+```{.text .output}
+True
+```
+
+### The index and the values
+
+The expected values were calculated by hand. A lot with 80 points and 60 kg is one bag of the class Specialty, R$ 2,200.00, and the fee is 2%:
+
+```python
+index = index_by_producer(example())
+print(index == {"Lia Torres": ["SC-27-N-0001", "SC-27-W-0003"], "Davi Rocha": ["SC-27-N-0002"]})
+print(index_by_producer({}) == {})
+print(lot_value(new_lot("Lia Torres", 80, 60)) == 2156)
+```
+
+```{.text .output}
+True
+True
+True
+```
+
+### Do all the records have the same fields?
+
+A field with a wrong name does not stop the program when we write it. This test finds it. The method `keys` gives the keys of a dictionary, and two groups of keys are equal if they have the same names:
+
+```python
+expected = new_lot("", 0, 0).keys()
+harvest = example()
+harvest["SC-27-N-0002"]["wieght_kg"] = 100
+for code, lot in harvest.items():
+    if lot.keys() != expected:
+        print("Look at the fields of", code)
+```
+
+```{.text .output}
+Look at the fields of SC-27-N-0002
+```
+
+### Is the copy independent?
+
+The function is the one of the beginning of this section. Change one field deep inside the copy, and look at the original:
+
+```python
+def copy_records(records: dict[str, dict]) -> dict[str, dict]:
+    """Return a new dictionary with a copy of each record."""
+    result = {}
+    for key, record in records.items():
+        result[key] = record.copy()
+    return result
+
+harvest = example()
+other = copy_records(harvest)
+other["SC-27-N-0001"]["weight_kg"] = 0
+print(harvest == example())
+```
+
+```{.text .output}
+True
+```
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `30` and `2`. The outer dictionary has two pairs.
+
+**Program B:** `9` and `[7, 9]`. First the key gives the list, and then the position 1 gives the item.
+
+**Program C:** `KeyError: 0`. A dictionary has no positions. Python looks for the **key** 0, and there is none.
+
+**Program D:** `[{'n': 2}, {'n': 6}]`. At each iteration, `record` is an alias of a dictionary of the list, and the line changes this dictionary.
+
+**Program E:** `{'a': {'x': 5}}` and `{'a': {'x': 5}, 'b': {'x': 0}}`. The copy has the same record inside, so the 5 appears in both. The new key entered only the outer dictionary of `b`.
+:::
+
+## 6. Practice and summary
+
+1. A library has `books = {"B1": {"title": "Emma", "copies": 2}, "B2": {"title": "Dracula", "copies": 0}}`. Write `lend(books, code)`, which takes one from the copies and returns `True`. If the code does not exist, or if there are no copies, it changes nothing and returns `False`.
+2. Write `best_lot(harvest)`, which returns the **code** of the lot with the best score, or `None` if the harvest is empty.
+3. This program should create three students with an empty list of grades, and give a 9 to the first one. Say what is wrong, and correct it.
+
+    <!-- check: fresh prints={'Ana': {'grades': [9]}, 'Rui': {'grades': [9]}, 'Lia': {'grades': [9]}} -->
+
+    ```python
+    model = {"grades": []}
+    students = {}
+    for name in ["Ana", "Rui", "Lia"]:
+        students[name] = model.copy()
+    students["Ana"]["grades"].append(9)
+    print(students)
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** The order of the tests is important: ask for the code first.
+
+```python
+def lend(books, code):
+    if code not in books or books[code]["copies"] == 0:
+        return False
+    books[code]["copies"] -= 1
+    return True
+
+books = {"B1": {"title": "Emma", "copies": 2}, "B2": {"title": "Dracula", "copies": 0}}
+print(lend(books, "B1"), lend(books, "B2"), lend(books, "B3"))
+print(books["B1"]["copies"], books["B2"]["copies"])
+```
+
+```{.text .output}
+True False False
+1 0
+```
+
+**2.** Keep the best code until now, as in the searches of Module 3:
+
+```python
+def best_lot(harvest):
+    best = None
+    for code, lot in harvest.items():
+        if best is None or lot["score"] > harvest[best]["score"]:
+            best = code
+    return best
+
+print(best_lot({"N1": {"score": 80}, "N2": {"score": 91}, "N3": {"score": 85}}), best_lot({}))
+```
+
+```{.text .output}
+N2 None
+```
+
+**3.** `model.copy()` creates a new record, but the three records share the same list. Create the record, and its list, inside the loop:
+
+```python
+students = {}
+for name in ["Ana", "Rui", "Lia"]:
+    students[name] = {"grades": []}
+students["Ana"]["grades"].append(9)
+print(students)
+```
+
+```{.text .output}
+{'Ana': {'grades': [9]}, 'Rui': {'grades': []}, 'Lia': {'grades': []}}
+```
+:::
+
+::: {.callout-important}
+## Summary
+- A record can be a dictionary, in which each key is the name of a field.
+- `harvest[code]["weight_kg"]` goes one level down at each pair of brackets.
+- To write to a wrong name creates a field, without any message. Create the records in one function.
+- If a key may be missing, test it before you go to the next level.
+- `copy` copies only the outer dictionary. Copy each record too.
+- Choose the form of the data by the question that the program answers most.
+:::

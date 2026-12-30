@@ -1,6 +1,6 @@
 /* Trace simulator: shows the names of a program after each line, the answer of each
  * test, the iterations of each loop, the names of each call that did not end, and which
- * names are the same list.
+ * names are the same list or dictionary.
  * Load traces.js first (created by scripts/build_traces.py).
  *
  *   <div class="sim" data-program="delivery"></div>
@@ -22,14 +22,25 @@
   // 'Python' and "Python" are the same text; 10.0 and 10 are not the same value.
   function normalize(typed) {
     const t = typed.trim();
-    // In a list or a tuple, the spaces outside the texts do not matter.
-    if (/^[[(]/.test(t)) {
+    // In a list, a tuple, a dictionary or a set, the spaces outside the texts do not matter.
+    if (/^[[({]/.test(t)) {
       return t.replace(/'([^']*)'|"([^"]*)"|\s+/g, (piece, a, b) => (/^\s/.test(piece) ? "" : `'${a ?? b}'`))
-        .replace(/,/g, ", ");
+        .replace(/[,:]/g, "$& ");
     }
     const quoted = /^(["'])(.*)\1$/.exec(t);
     return quoted ? `'${quoted[2]}'` : t;
   }
+
+  // What a value is, from the way in which Python writes it.
+  function kindOf(value) {
+    if (/^\[/.test(value)) return "list";
+    if (value === "set()") return "set";
+    if (!/^\{/.test(value)) return "";
+    return /^\{('[^']*'|[^'{},]*):|^\{\}$/.test(value) ? "dictionary" : "set";
+  }
+
+  // The items of a set, or the pairs of a dictionary without anything nested, in a fixed order.
+  const unordered = (value) => normalize(value).slice(1, -1).split(", ").sort().join(", ");
 
   // The value that a step produces: of the name assigned, or of the test. A for that
   // has no more values gives "end".
@@ -43,7 +54,9 @@
 
   function isRight(typed, step) {
     if (isFor(step) && /^["']?end["']?$/i.test(typed.trim())) return Boolean(step.over);
-    return normalize(typed) === normalize(result(step));
+    if (normalize(typed) === normalize(result(step))) return true;
+    // A set has no order.
+    return kindOf(result(step)) === "set" && kindOf(normalize(typed)) === "set" && unordered(typed) === unordered(result(step));
   }
 
   // "a, b and c"
@@ -57,6 +70,12 @@
       if (/^["']?end["']?$/i.test(t)) return "There is still an item. Find the last one that the loop used.";
       if (`'${t}'` === expected) return "The value is a text, so it needs quotation marks.";
       return "The loop takes the items of the list one at a time, from the left to the right.";
+    }
+    if (step.keys) {
+      if (step.over) return "The loop has already used the last key, so type end.";
+      if (/^["']?end["']?$/i.test(t)) return "There is still a key. Find the last one that the loop used.";
+      if (`'${t}'` === expected) return "The key is a text, so it needs quotation marks.";
+      return "The loop gives the keys, and not the values, in the order in which they entered.";
     }
     if (isFor(step) && /^'/.test(step.names[step.name || step.over])) {
       if (step.over) return "The loop has already used the last character, so type end.";
@@ -79,8 +98,21 @@
     if (/^\[/.test(expected) && t.replace(/'/g, "") === normalize(expected).replace(/'/g, "")) {
       return "Look at the quotation marks: which items are texts?";
     }
-    if (step.change && step.lists) return `This line changes a list. Look at its letter. Is it also the list of ${step.name}, or is it inside it?`;
-    if (step.change) return `This line changes the list. Begin with the value that ${step.name} has now, and change only what the line says.`;
+    const kind = kindOf(expected);
+    if (kind === "dictionary") {
+      if (kindOf(t) !== kind) return "The value is a dictionary. Write all its pairs between curly brackets, as in {'N': 5}. An empty one is {}.";
+      if (t.replace(/'/g, "") === normalize(expected).replace(/'/g, "")) return "Look at the quotation marks: which keys and values are texts?";
+      if (unordered(t) === unordered(expected)) return "The pairs are right. Write them in the order in which the keys entered.";
+    }
+    if (kind === "set") {
+      if (expected === "set()") return "The set has nothing inside. Python writes an empty set as set().";
+      if (kindOf(t) !== kind) return "The value is a set. Write its items between curly brackets, in any order.";
+      const items = normalize(t).slice(1, -1).split(", ");
+      if (new Set(items).size < items.length) return "A set has each item only once.";
+    }
+    const target = step.change && (kindOf(step.names[step.name]) || "list");
+    if (step.change && step.lists) return `This line changes a list or a dictionary. Look at the letters. Is it also the ${target} of ${step.name}, or is it inside it?`;
+    if (step.change) return `This line changes the ${target}. Begin with the value that ${step.name} has now, and change only what the line says.`;
     if (step.default && step.lists) return "The call has no argument for this parameter. The default is one list, created at the line of the def. Did somebody already change it?";
     if (step.default) return "The call has no argument for this parameter, so look at the line of the def. The default was calculated when that line was executed.";
     if (step.param && !/^'/.test(expected)) return `Look at the call, in line ${step.caller}. Which argument goes to ${step.name}?`;
@@ -184,7 +216,7 @@
         const letters = frame.lists && frame.lists[name];
         if (letters) {
           const [own, ...inside] = letters;
-          cell.append(make("span", "sim-list", `list ${own}${inside.length ? `, with ${joined(inside)} inside` : ""}`));
+          cell.append(make("span", "sim-list", `${kindOf(value)} ${own}${inside.length ? `, with ${joined(inside)} inside` : ""}`));
         }
         row.append(head, cell);
         return row;
