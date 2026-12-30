@@ -6,7 +6,7 @@ A complete Python course for self-study, from the first program to a deployed ap
 - **Part I, Python Foundations:** Modules 1 to 15, 60 hours
 - **Part II, Applied Python:** Modules 16 to 30, 60 hours
 
-Module 1 is written. The other modules show their plan.
+Modules 1 and 2 are written. The other modules show their plan.
 
 ## Organization
 

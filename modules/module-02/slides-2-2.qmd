@@ -1,0 +1,198 @@
+---
+pagetitle: "Module 2 · Lesson 2.2 · if, elif and else"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## if, elif and else {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 2 · Lesson 2.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-2.pdf) · [Course website](../../index.html)
+:::
+
+## Knowing is not enough
+
+```python
+weight_kg = -50
+print("Weight accepted:", weight_kg > 0)
+print("Bags:", weight_kg / 60)
+```
+
+```{.text .output}
+Weight accepted: False
+Bags: -0.8333333333333334
+```
+
+We need lines that run **only in some cases**.
+
+## Two paths
+
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("Bags:", weight_kg / 60)
+else:
+    print("The weight must be greater than zero.")
+print("End")
+```
+
+```{.text .output}
+The weight must be greater than zero.
+End
+```
+
+One of the two blocks always runs, and never both.
+
+## The spaces decide
+
+:::: {.split}
+::: {.side}
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("Valid")
+    print("Weighed")
+```
+
+Shows nothing.
+:::
+
+::: {.side}
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("Valid")
+print("Weighed")
+```
+
+```{.text .output}
+Weighed
+```
+:::
+::::
+
+::: {.note}
+Four spaces after the colon. The indentation says which lines belong to the block.
+:::
+
+## More than two paths {.compact}
+
+![](../../book/figures/2-2-chain.svg){.figure-wide alt="Three tests in sequence. The first one that is true gives the class, and the else takes the remaining cases."}
+
+Python stops at the **first** condition that is true.
+
+## The class of a lot
+
+```python
+score = 86.5
+if score >= 90:
+    grade = "Outstanding"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 80:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Excellent
+```
+
+## A chain, or several questions?
+
+:::: {.cards .two}
+::: {.card}
+### `if`, `elif`, `else`
+The cases exclude each other. **One** block runs.
+:::
+
+::: {.card}
+### Several `if`s
+Independent questions. **Any number** of blocks can run.
+:::
+
+::: {.card .wide}
+### Example
+A lot has one class, but it can receive a bonus for quality **and** a bonus for being organic.
+:::
+::::
+
+## Predict before you run
+
+<!-- check: fresh prints=small\nmedium\nend -->
+```python
+n = 3
+if n < 5:
+    print("small")
+if n < 10:
+    print("medium")
+else:
+    print("large")
+print("end")
+```
+
+::: {.note .fragment}
+`small`, `medium` and `end`. There are two separate questions.
+:::
+
+## Every path must run once
+
+```python
+weight_kg = 750
+if weight_kg > 0:
+    print("Bags:", weight_kg / 60)
+else:
+    print("Invalid weight:", wieght_kg)
+```
+
+```{.text .output}
+Bags: 12.5
+```
+
+::: {.warn}
+The mistake in the last line waits for the first invalid weight. Test each path, and the limits.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 2.2](../../book/2-2-if-elif-else.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 2.3.
+:::
+::::

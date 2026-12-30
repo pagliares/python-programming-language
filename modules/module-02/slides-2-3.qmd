@@ -1,0 +1,163 @@
+---
+pagetitle: "Module 2 · Lesson 2.3 · Ordering Conditions and match"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Ordering Conditions<br>and match {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 2 · Lesson 2.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-3.pdf) · [Course website](../../index.html)
+:::
+
+## The right conditions, the wrong result
+
+```python
+score = 92
+if score >= 80:
+    grade = "Specialty"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 90:
+    grade = "Outstanding"
+else:
+    grade = "Commercial"
+print(grade)
+```
+
+```{.text .output}
+Specialty
+```
+
+The best lot of the harvest was sold as an ordinary one.
+
+## The first true condition wins
+
+![](../../book/figures/2-3-order.svg){.figure-wide alt="Testing 90 first gives four classes. Testing 80 first makes everything from 80 to 100 Specialty."}
+
+::: {.note}
+Test the **most demanding** condition first.
+:::
+
+## Three mistakes to avoid
+
+:::: {.steps}
+::: {.item}
+### Wrong order
+Some blocks can never run.
+:::
+
+::: {.item}
+### Holes
+`<= 84` and `>= 85` leave 84.5 without a class. Write each limit only once.
+:::
+
+::: {.item}
+### An `else` that accepts everything
+A typed 865 becomes "Outstanding". Validate first, and then classify.
+:::
+::::
+
+## `match`: one value, fixed options {.compact}
+
+```python
+code = "w"
+match code:
+    case "N" | "n":
+        process = "Natural"
+    case "W" | "w":
+        process = "Washed"
+    case "P" | "p":
+        process = "Pulped natural"
+    case _:
+        process = "Unknown"
+print(process)
+```
+
+```{.text .output}
+Washed
+```
+
+`|` joins options, and `_` accepts the rest.
+
+## `if` or `match`?
+
+| Situation | Use |
+|---|---|
+| Intervals, such as `score >= 85` | `if` and `elif` |
+| Several names, with `and` and `or` | `if` and `elif` |
+| One value and a list of fixed options | `match` |
+
+In the program of the cooperative, `if` finds the class, and `match` finds its price.
+
+## Predict before you run
+
+<!-- check: fresh prints=done -->
+```python
+option = "1"
+match option:
+    case 1:
+        print("one")
+    case 2:
+        print("two")
+print("done")
+```
+
+::: {.note .fragment}
+Only `done`. The text `"1"` is not the number 1, and there is no `case _`.
+:::
+
+## What to test
+
+| Score | Why |
+|---|---|
+| 70, 82, 86, 92 | One value inside each class |
+| 79.9 and 80, 84.9 and 85, 89.9 and 90 | Both sides of each limit |
+| 0 and 100 | Extreme valid values |
+| -0.1 and 100.1 | Just outside |
+
+::: {.note}
+Fourteen tests, typed by hand? The next lesson has a better way.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 2.3](../../book/2-3-ordering-and-match.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Continue with Lesson 2.4
+Two lots in the same truck. Do we copy the whole chain?
+:::
+::::

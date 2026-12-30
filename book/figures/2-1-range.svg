@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 146" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="146" rx="8" fill="#fbfdfd"/>
+<path d="M60 90H720" stroke="#45636a" stroke-width="2"/>
+<path d="M60 82V98" stroke="#45636a" stroke-width="2"/>
+<text x="60" y="124" text-anchor="middle" fill="#0f2b33">75</text>
+<path d="M225 82V98" stroke="#45636a" stroke-width="2"/>
+<text x="225" y="124" text-anchor="middle" fill="#0f2b33">80</text>
+<path d="M390 82V98" stroke="#45636a" stroke-width="2"/>
+<text x="390" y="124" text-anchor="middle" fill="#0f2b33">85</text>
+<path d="M555 82V98" stroke="#45636a" stroke-width="2"/>
+<text x="555" y="124" text-anchor="middle" fill="#0f2b33">90</text>
+<path d="M720 82V98" stroke="#45636a" stroke-width="2"/>
+<text x="720" y="124" text-anchor="middle" fill="#0f2b33">95</text>
+<path d="M225 90H390" stroke="#d99a1c" stroke-width="8"/>
+<circle cx="225" cy="90" r="9" fill="#d99a1c" stroke="#7a5200" stroke-width="2"/>
+<circle cx="390" cy="90" r="9" fill="#ffffff" stroke="#7a5200" stroke-width="2"/>
+<text x="307.5" y="38" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">80 &lt;= score &lt; 85</text>
+<text x="225" y="64" text-anchor="middle" fill="#45636a" font-size="14">included</text>
+<text x="390" y="64" text-anchor="middle" fill="#45636a" font-size="14">not included</text>
+</svg>

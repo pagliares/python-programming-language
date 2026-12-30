@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 348" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="348" rx="8" fill="#fbfdfd"/>
+<rect x="120" y="24" width="220" height="48" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="230.0" y="53.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">score &gt;= 90</text>
+<path d="M340 48H498" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="418" y="40" text-anchor="middle" fill="#45636a" font-size="14">True</text>
+<rect x="500" y="24" width="170" height="48" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="585.0" y="53.5" text-anchor="middle" fill="#0f2b33">Outstanding</text>
+<path d="M230 72V106" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="242" y="94" text-anchor="start" fill="#45636a" font-size="14">False</text>
+<rect x="120" y="108" width="220" height="48" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="230.0" y="137.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">score &gt;= 85</text>
+<path d="M340 132H498" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="418" y="124" text-anchor="middle" fill="#45636a" font-size="14">True</text>
+<rect x="500" y="108" width="170" height="48" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="585.0" y="137.5" text-anchor="middle" fill="#0f2b33">Excellent</text>
+<path d="M230 156V190" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="242" y="178" text-anchor="start" fill="#45636a" font-size="14">False</text>
+<rect x="120" y="192" width="220" height="48" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="230.0" y="221.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">score &gt;= 80</text>
+<path d="M340 216H498" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="418" y="208" text-anchor="middle" fill="#45636a" font-size="14">True</text>
+<rect x="500" y="192" width="170" height="48" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="585.0" y="221.5" text-anchor="middle" fill="#0f2b33">Specialty</text>
+<path d="M230 240V274" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="242" y="262" text-anchor="start" fill="#45636a" font-size="14">False</text>
+<rect x="120" y="276" width="220" height="48" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="230.0" y="305.5" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace">else</text>
+<path d="M340 300H498" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="500" y="276" width="170" height="48" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="585.0" y="305.5" text-anchor="middle" fill="#0f2b33">Commercial</text>
+</svg>

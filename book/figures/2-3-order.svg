@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="254" rx="8" fill="#fbfdfd"/>
+<text x="60" y="32" text-anchor="start" fill="#0f2b33" font-weight="600">Tests 90, then 85, then 80</text>
+<rect x="60" y="46" width="220" height="46" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="170.0" y="74.5" text-anchor="middle" fill="#0f2b33">Commercial</text>
+<rect x="280" y="46" width="110" height="46" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="335.0" y="74.5" text-anchor="middle" fill="#0f2b33">Specialty</text>
+<rect x="390" y="46" width="110" height="46" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="445.0" y="74.5" text-anchor="middle" fill="#0f2b33">Excellent</text>
+<rect x="500" y="46" width="220" height="46" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="610.0" y="74.5" text-anchor="middle" fill="#0f2b33">Outstanding</text>
+<text x="60" y="112" text-anchor="middle" fill="#45636a" font-size="14">70</text>
+<text x="280" y="112" text-anchor="middle" fill="#45636a" font-size="14">80</text>
+<text x="390" y="112" text-anchor="middle" fill="#45636a" font-size="14">85</text>
+<text x="500" y="112" text-anchor="middle" fill="#45636a" font-size="14">90</text>
+<text x="720" y="112" text-anchor="middle" fill="#45636a" font-size="14">100</text>
+<text x="60" y="158" text-anchor="start" fill="#0f2b33" font-weight="600">Tests 80, then 85, then 90</text>
+<rect x="60" y="172" width="220" height="46" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="170.0" y="200.5" text-anchor="middle" fill="#0f2b33">Commercial</text>
+<rect x="280" y="172" width="440" height="46" fill="#fbe0d8" stroke="#c0432f" stroke-width="1.5"/>
+<text x="500.0" y="200.5" text-anchor="middle" fill="#0f2b33">Specialty</text>
+<text x="60" y="238" text-anchor="middle" fill="#45636a" font-size="14">70</text>
+<text x="280" y="238" text-anchor="middle" fill="#45636a" font-size="14">80</text>
+<text x="390" y="238" text-anchor="middle" fill="#45636a" font-size="14">85</text>
+<text x="500" y="238" text-anchor="middle" fill="#45636a" font-size="14">90</text>
+<text x="720" y="238" text-anchor="middle" fill="#45636a" font-size="14">100</text>
+</svg>

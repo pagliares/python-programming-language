@@ -1,0 +1,165 @@
+---
+pagetitle: "Module 2 · Lesson 2.1 · Comparisons and Boolean Logic"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Comparisons and Boolean Logic {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 2 · Lesson 2.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-1.pdf) · [Course website](../../index.html)
+:::
+
+## Questions with two answers
+
+:::: {.cards .three}
+::: {.card}
+### The weight
+Is it greater than zero?
+:::
+
+::: {.card}
+### The moisture
+Is it between 10% and 12%?
+:::
+
+::: {.card}
+### The score
+Did the lot reach 80 points?
+:::
+::::
+
+::: {.note}
+Before a program can decide, it must be able to **ask**.
+:::
+
+## A comparison produces a value
+
+```python
+score = 86.5
+is_specialty = score >= 80
+print(is_specialty)
+print(type(is_specialty))
+```
+
+```{.text .output}
+True
+<class 'bool'>
+```
+
+Six operators: `==`, `!=`, `<`, `<=`, `>` and `>=`.
+
+::: {.warn}
+`score = 80` gives a value. `score == 80` asks a question.
+:::
+
+## Combining answers
+
+| `a` | `b` | `a and b` | `a or b` | `not a` |
+|---|---|---|---|---|
+| `True` | `True` | `True` | `True` | `False` |
+| `True` | `False` | `False` | `True` | `False` |
+| `False` | `True` | `False` | `True` | `True` |
+| `False` | `False` | `False` | `False` | `True` |
+
+When `and` and `or` appear together, use parentheses.
+
+## Intervals
+
+![](../../book/figures/2-1-range.svg){.figure-wide alt="The interval from 80, included, to 85, not included."}
+
+```python
+moisture = 11.2
+print(10 <= moisture <= 12)
+```
+
+```{.text .output}
+True
+```
+
+## Python stops when it knows the answer
+
+```python
+bags = 0
+total_value = 0
+print(bags > 0 and total_value / bags > 2000)
+```
+
+```{.text .output}
+False
+```
+
+The left side is false, so the division by zero never happens.
+
+## The trap of "A or B" {.compact}
+
+```python
+variety = "Mundo Novo"
+print(variety == "Catuai" or "Bourbon")
+print(variety == "Catuai" or variety == "Bourbon")
+```
+
+```{.text .output}
+Bourbon
+False
+```
+
+::: {.warn}
+Each side of an `or` must be a **complete question**. The first line would accept every variety.
+:::
+
+## Predict before you run
+
+<!-- check: fresh prints=False\nTrue\nTrue -->
+```python
+typed = "5"
+print(typed == 5)
+print(int(typed) == 5.0)
+print(not 5 > 5)
+```
+
+::: {.note .fragment}
+`False`, `True` and `True`. A text is never equal to a number, and 5 is not greater than itself.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 2.1](../../book/2-1-comparisons-and-logic.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Continue with Lesson 2.2
+The program knows that the weight is wrong. How does it act?
+:::
+::::

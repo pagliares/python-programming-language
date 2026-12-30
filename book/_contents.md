@@ -1,7 +1,7 @@
 | Chapter | Title | Status |
 |:-:|---|:-:|
 | 1 | Values, Names and Expressions | [In progress]{.status .status-draft} |
-| 2 | Decisions | [Coming soon]{.status .status-soon} |
+| 2 | Decisions | [In progress]{.status .status-draft} |
 | 3 | Repetition | [Coming soon]{.status .status-soon} |
 | 4 | Text and Debugging | [Coming soon]{.status .status-soon} |
 | 5 | Functions | [Coming soon]{.status .status-soon} |

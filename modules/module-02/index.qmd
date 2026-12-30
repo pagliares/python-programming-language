@@ -1,22 +1,61 @@
 ---
 title: "Module 2 · Decisions"
 subtitle: "Part I · Python Foundations · Unit I · First Programs"
-toc: false
 ---
 
-[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+[In progress]{.status .status-draft} This module is complete and under review.
 
-## Planned lessons
+## About this module
 
-| # | Lesson |
-|:-:|---|
-| 2.1 | Comparisons and Boolean logic |
-| 2.2 | `if`, `elif` and `else` |
-| 2.3 | Ordering conditions and `match` |
-| 2.4 | Writing a first function |
+Your programs will begin to choose what to do. By the end of the module, you will be able to:
 
-: {tbl-colwidths="[10,90]"}
+- write a question that Python answers with `True` or `False`, and combine several of them;
+- run different lines in different cases, with `if`, `elif` and `else`;
+- put the conditions in the right order, and choose between `if` and `match`;
+- write a small function, call it, and test it with many values.
+
+**You need:** [Module 1](../module-01/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
+
+## Lessons
+
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 2.1 | Comparisons and Boolean Logic | [Read](../../book/2-1-comparisons-and-logic.qmd) | [Slides](slides-2-1.qmd) · [PDF](slides-2-1.pdf){download="python-lesson-2-1-slides.pdf"} | Planned |
+| 2.2 | `if`, `elif` and `else` | [Read](../../book/2-2-if-elif-else.qmd) | [Slides](slides-2-2.qmd) · [PDF](slides-2-2.pdf){download="python-lesson-2-2-slides.pdf"} | Planned |
+| 2.3 | Ordering Conditions and `match` | [Read](../../book/2-3-ordering-and-match.qmd) | [Slides](slides-2-3.qmd) · [PDF](slides-2-3.pdf){download="python-lesson-2-3-slides.pdf"} | Planned |
+| 2.4 | Writing a First Function | [Read](../../book/2-4-first-function.qmd) | [Slides](slides-2-4.qmd) · [PDF](slides-2-4.pdf){download="python-lesson-2-4-slides.pdf"} | Planned |
+
+: {tbl-colwidths="[8,44,12,22,14]"}
+
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
+
+## Notebook
+
+The notebook has the programs of the book and the short problems, with automatic checks.
+
+[Open in Colab](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-02/notebook.ipynb){.btn .btn-primary .book-button} [See the file on GitHub](https://github.com/pagliares/python-programming-language/blob/main/modules/module-02/notebook.ipynb)
+
+## Exercises
+
+- [Short problems](../../exercises/module-02-problems.qmd): ten small tasks, with solutions.
+- [Guided exercise](../../exercises/module-02-guided.qmd): the electricity bill.
+- [Quiz 2](../../exercises/module-02-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **classify a lot by its cupping score**.
+At the end of this module, the cooperative classifies each lot by its cupping score, and each class has its own price. The delivery note also refuses an impossible score or weight, and explains why.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the four sections, and write your predictions | 1h20 |
+| Run the notebook, and compare | 40 min |
+| Solve the short problems | 1h00 |
+| Do the guided exercise | 45 min |
+| Answer the quiz | 15 min |
+| **Total** | **4h00** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.
