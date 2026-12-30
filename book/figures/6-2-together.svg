@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="290" rx="8" fill="#fbfdfd"/>
+<text x="195" y="36" text-anchor="middle" fill="#0f2b33" font-size="16" font-weight="600">Two separate lists</text>
+<text x="585" y="36" text-anchor="middle" fill="#0f2b33" font-size="16" font-weight="600">One list of tuples</text>
+<text x="195" y="58" text-anchor="middle" fill="#45636a" font-size="14">after sorting the scores</text>
+<text x="585" y="58" text-anchor="middle" fill="#45636a" font-size="14">after sorting by the score</text>
+<path d="M390 24V252" stroke="#bdd3d7" stroke-width="1.5"/>
+<rect x="70" y="78" width="130" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="135" y="100" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-N-0147</text>
+<rect x="250" y="78" width="80" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="290" y="100" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">91</text>
+<rect x="70" y="120" width="130" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="135" y="142" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-W-0032</text>
+<rect x="250" y="120" width="80" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="290" y="142" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">86.5</text>
+<rect x="70" y="162" width="130" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="135" y="184" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-P-0201</text>
+<rect x="250" y="162" width="80" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="290" y="184" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">86.5</text>
+<rect x="70" y="204" width="130" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="135" y="226" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-N-0148</text>
+<rect x="250" y="204" width="80" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="290" y="226" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">78</text>
+<rect x="460" y="78" width="250" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="545" y="100" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-P-0201</text>
+<text x="665" y="100" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">91</text>
+<rect x="460" y="120" width="250" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="545" y="142" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-N-0147</text>
+<text x="665" y="142" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">86.5</text>
+<rect x="460" y="162" width="250" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="545" y="184" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-N-0148</text>
+<text x="665" y="184" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">86.5</text>
+<rect x="460" y="204" width="250" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="545" y="226" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">…-W-0032</text>
+<text x="665" y="226" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">78</text>
+<text x="195" y="272" text-anchor="middle" fill="#45636a" font-size="14">The codes stayed behind: 91 belongs to 0201</text>
+<text x="585" y="272" text-anchor="middle" fill="#45636a" font-size="14">Each score is still with its code</text>
+</svg>

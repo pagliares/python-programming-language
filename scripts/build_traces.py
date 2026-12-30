@@ -5,7 +5,8 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
 
 The steps come from Python itself, so the simulator cannot disagree with it.
 Programs may use only assignments, if/elif/else, while, for, break, continue, calls whose result
-is lost, and functions with simple parameters. PROGRAMS has one group for each section of the
+is lost, functions with simple parameters, and instructions that change a list, such as
+lots.append(60), lots[0] = 60 and del lots[0]. PROGRAMS has one group for each section of the
 book, and the list of a simulator shows only the programs of its group.
 """
 import ast
@@ -642,12 +643,168 @@ def portions(weight_g):
 
 total = portions(600)
 """),
+}, "lists": {
+    "day": ("The deliveries of a day", """\
+weights = [600, 480]
+weights.append(720)
+first = weights[0]
+weights[0] = 610
+size = len(weights)
+total = sum(weights)
+"""),
+    "both_ends": ("In and out", """\
+queue = ["Ana", "Rui"]
+queue.append("Lia")
+served = queue.pop(0)
+queue.insert(1, "Davi")
+last = queue[-1]
+size = len(queue)
+"""),
+    "list_slices": ("Slices of a list", """\
+scores = [82, 79, 91, 86]
+start = scores[:2]
+end = scores[2:]
+scores = end + start
+size = len(scores[1:3])
+"""),
+    "filter": ("Only the large ones", """\
+weights = [60, 45, 58]
+large = []
+for kg in weights:
+    if kg > 50:
+        large.append(kg)
+count = len(large)
+"""),
+    "parts": ("Cut and join", """\
+code = "SC-27-N"
+parts = code.split("-")
+year = parts[1]
+parts[2] = "W"
+code = "/".join(parts)
+"""),
+}, "sorting": {
+    "two_ways": ("A new list, or the same one", """\
+scores = [86, 79, 91]
+ranking = sorted(scores)
+best = ranking[-1]
+scores.sort(reverse=True)
+worst = scores[-1]
+"""),
+    "lost_list": ("The list that disappeared", """\
+scores = [86, 79, 91]
+ordered = sorted(scores)
+scores = scores.sort()
+is_lost = scores is None
+"""),
+    "as_texts": ("Numbers that are texts", """\
+typed = "9 10 8"
+parts = typed.split()
+parts.sort()
+first = parts[0]
+is_right = int(first) == 8
+"""),
+    "pairs_of": ("Pairs in order", """\
+lots = [(86, "B"), (91, "A"), (86, "A")]
+lots.sort()
+best = lots[-1]
+score = best[0]
+code = best[1]
+"""),
+    "champion": ("The first after sorting", """\
+words = ["harvest", "bag", "lot"]
+words.sort(key=len)
+shortest = words[0]
+words.sort()
+first = words[0]
+is_same = first == shortest
+"""),
+}, "aliasing": {
+    "two_names": ("Two names, one list", """\
+morning = [600, 480]
+day = morning
+day.append(720)
+size = len(morning)
+day = [100]
+is_same = day is morning
+"""),
+    "a_copy": ("A copy", """\
+morning = [600, 480]
+day = morning.copy()
+day.append(720)
+morning[0] = 0
+is_same = day is morning
+"""),
+    "in_function": ("A list as an argument", """\
+def receive(weights, kg):
+    weights.append(kg)
+    kg = 0
+
+day = [600]
+bag = 60
+receive(day, bag)
+receive(day, bag)
+"""),
+    "new_or_same": ("Change, or create?", """\
+a = [1, 2]
+b = a
+a += [3]
+a = a + [4]
+a.append(5)
+size = len(b)
+"""),
+    "old_list": ("The default that remembers", """\
+def register(kg, weights=[]):
+    weights.append(kg)
+    return weights
+
+monday = register(600)
+tuesday = register(480)
+other = register(60, [])
+"""),
+}, "tables": {
+    "yard_places": ("Two rows of the yard", """\
+yard = [[0, 0], [0, 0]]
+yard[0][1] = 60
+row = yard[1]
+row[0] = 45
+yard.append([30, 30])
+size = len(yard)
+"""),
+    "row_totals": ("The total of each row", """\
+yard = [[10, 20], [30, 40]]
+totals = []
+for row in yard:
+    totals.append(sum(row))
+last = yard[-1][-1]
+"""),
+    "same_row": ("The row that appears twice", """\
+row = [0, 0]
+yard = [row, row]
+yard[0][0] = 60
+yard[1] = [0, 0]
+yard[0][1] = 45
+"""),
+    "times": ("Three rows, or only one?", """\
+yard = [[0] * 2] * 3
+yard[0][1] = 60
+is_right = yard[2][1] == 0
+"""),
+    "outer_copy": ("A copy of the outer list", """\
+plan = [[1, 2], [3, 4]]
+other = plan.copy()
+other.append([5, 6])
+other[0][0] = 9
+other[1] = [0, 0]
+"""),
 }}
+
+# In these groups, the simulator shows which names and items are the same list.
+SHOW_LISTS = {"aliasing", "tables"}
 
 MAX_STEPS = 100  # a program that needs more is too long to follow, or never ends
 
 
-def trace(code):
+def trace(code, show_lists=False):
     """Returns the steps in the order Python runs them, with all names and their values.
 
     An assignment has the name assigned. An if or elif has its test and the answer.
@@ -662,10 +819,16 @@ def trace(code):
     "default" marks a parameter without an argument. The end of a call has the result in
     "returns", and "implicit" if no return was executed. In a program with functions, "frames"
     has one group of names for the program itself and one for each call that did not end.
+
+    A line that changes a list without an assignment to a name has its code in "change", and in
+    "name" one of the names that see the change: if there are several, one that the line does not
+    mention. "also" has the other names of the same group that changed. "items" marks a for over a
+    list. With show_lists, "lists" gives a letter to the list of each name, and to the lists inside.
     """
     program = ast.parse(code)
     names, steps, loops = {}, [], []
     frames = [{"title": "Program", "names": names, "own": set(), "line": 0}]
+    letters = []  # the lists that were already shown; the position gives the letter
     has_functions = any(isinstance(node, ast.FunctionDef) for node in program.body)
 
     class Jump(Exception):
@@ -677,6 +840,18 @@ def trace(code):
     def show(names):
         return {n: repr(v) for n, v in names.items() if n != "__builtins__" and not inspect.isfunction(v)}
 
+    def letter(value):
+        for i, known in enumerate(letters):
+            if known is value:
+                return chr(ord("A") + i)
+        letters.append(value)  # this also prevents Python from using its identity again
+        return letter(value)
+
+    def lists(names):
+        """Returns the letter of the list of each name, followed by the ones of the lists inside it."""
+        return {n: [letter(v)] + [letter(item) for item in v if isinstance(item, list)]
+                for n, v in names.items() if isinstance(v, list)}
+
     def record(node, **what):
         if len(steps) == MAX_STEPS:
             sys.exit(f"This program has more than {MAX_STEPS} steps:\n{code}")
@@ -685,8 +860,27 @@ def trace(code):
             **what,
             "names": show(frames[-1]["names"]),
         })
+        if show_lists:
+            steps[-1]["lists"] = lists(frames[-1]["names"])
         if has_functions:
-            steps[-1]["frames"] = [{"title": f["title"], "line": f["line"], "names": show(f["names"])} for f in frames]
+            steps[-1]["frames"] = [{"title": f["title"], "line": f["line"], "names": show(f["names"]),
+                                    **({"lists": lists(f["names"])} if show_lists else {})} for f in frames]
+
+    def changed(before, ignore=None):
+        """Returns the names of the current call that had another value before this line."""
+        now = show(frames[-1]["names"])
+        return [n for n in before if n in now and n != ignore and now[n] != before[n]]
+
+    def record_change(statement, before):
+        """Records a line that changed a list. Returns whether some name shows the change."""
+        others = changed(before)
+        if not others:
+            return False
+        mentioned = {n.id for n in ast.walk(statement) if isinstance(n, ast.Name)}
+        others.sort(key=lambda n: n in mentioned)
+        record(statement, name=others[0], change=ast.get_source_segment(code, statement),
+               **({"also": others[1:]} if others[1:] else {}))
+        return True
 
     def execute(tree, mode):
         """Runs a piece of the program with the names of the current call."""
@@ -755,12 +949,14 @@ def trace(code):
 
     def run_for(loop):
         iteration = 0
-        for iteration, value in enumerate(evaluate(loop.iter), 1):
+        values = evaluate(loop.iter)
+        items = {"items": True} if isinstance(values, list) else {}
+        for iteration, value in enumerate(values, 1):
             frames[-1]["names"][loop.target.id] = value
-            record(loop, name=loop.target.id, iteration=iteration, last=loop.end_lineno)
+            record(loop, name=loop.target.id, iteration=iteration, last=loop.end_lineno, **items)
             if run_block(loop):
                 return
-        record(loop, over=loop.target.id, iteration=iteration + 1, last=loop.end_lineno)
+        record(loop, over=loop.target.id, iteration=iteration + 1, last=loop.end_lineno, **items)
 
     def run(statements):
         for statement in statements:
@@ -782,11 +978,27 @@ def trace(code):
                 record(statement, jump=jump, loop=loops[-1])
                 raise Jump(jump)
             elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
-                record(statement, lost=repr(evaluate(statement.value)))
+                before = show(frames[-1]["names"])
+                value = evaluate(statement.value)
+                if isinstance(statement.value.func, ast.Name):
+                    # A function of the program. Its own steps already showed the changes.
+                    record(statement, lost=repr(value), **({"effect": True} if changed(before) else {}))
+                elif not record_change(statement, before):
+                    record(statement, lost=repr(value))
             elif isinstance(statement, (ast.Assign, ast.AugAssign)):
                 target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
+                before = show(frames[-1]["names"])
                 execute(ast.Module([statement], []), "exec")
-                record(statement, name=target.id)
+                if isinstance(target, ast.Name):
+                    also = changed(before, ignore=target.id)
+                    record(statement, name=target.id, **({"also": also} if also else {}))
+                elif not record_change(statement, before):
+                    sys.exit(f"Line {statement.lineno} changes nothing:\n{code}")
+            elif isinstance(statement, ast.Delete):
+                before = show(frames[-1]["names"])
+                execute(ast.Module([statement], []), "exec")
+                if not record_change(statement, before):
+                    sys.exit(f"The simulator can delete only an item of a list, in line {statement.lineno}:\n{code}")
             else:
                 sys.exit(f"The simulator does not support line {statement.lineno}: {ast.unparse(statement)}")
 
@@ -800,7 +1012,7 @@ def trace(code):
 
 
 def build():
-    data = {key: {"group": group, "title": title, "code": code.splitlines(), "steps": trace(code)}
+    data = {key: {"group": group, "title": title, "code": code.splitlines(), "steps": trace(code, group in SHOW_LISTS)}
             for group, programs in PROGRAMS.items()
             for key, (title, code) in programs.items()}
     return ("// Created by scripts/build_traces.py. Do not edit.\n"

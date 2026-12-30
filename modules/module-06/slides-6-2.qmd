@@ -1,0 +1,188 @@
+---
+pagetitle: "Module 6 · Lesson 6.2 · Sorting and Tuples"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Sorting and Tuples {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 6 · Lesson 6.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-2.pdf) · [Course website](../../index.html)
+:::
+
+## Which lot has 91 points?
+
+```python
+codes = ["SC-27-N-0147", "SC-27-W-0032", "SC-27-P-0201"]
+scores = [86.5, 78, 91]
+print(sorted(scores, reverse=True))
+```
+
+```{.text .output}
+[91, 86.5, 78]
+```
+
+The scores moved, and the codes stayed behind.
+
+::: {.note}
+To sort is easy. The real work is to keep together what belongs together.
+:::
+
+## Two ways to sort
+
+```python
+weights = [600, 480, 720]
+print(sorted(weights), weights)
+weights.sort()
+print(weights)
+```
+
+```{.text .output}
+[480, 600, 720] [600, 480, 720]
+[480, 600, 720]
+```
+
+:::: {.cards .two}
+::: {.card}
+### `sorted(items)`
+Creates a **new** list. The original does not change.
+:::
+
+::: {.card}
+### `items.sort()`
+Changes **the list itself**, and returns `None`.
+:::
+::::
+
+## A tuple: values that travel together
+
+```python
+lot = ("SC-27-N-0147", 86.5)
+code, score = lot
+print(score, len(lot))
+```
+
+```{.text .output}
+86.5 2
+```
+
+| | List | Tuple |
+|---|---|---|
+| How many items | It can change | Always the same |
+| Each position | The same meaning | A meaning of its own |
+| Can it change? | Yes | No |
+
+## Keep the pairs {.compact}
+
+![](../../book/figures/6-2-together.svg){.figure-wide alt="With two separate lists, the scores are sorted and the codes stay behind, so the pairs are wrong. With a list of tuples, each score is still with its code."}
+
+## Sort by what? {.compact}
+
+```python
+lots = [("N-0147", 86.5), ("W-0032", 78), ("P-0201", 91)]
+
+def score_of(lot):
+    return lot[1]
+
+for code, score in sorted(lots, key=score_of, reverse=True):
+    print(code, score)
+```
+
+```{.text .output}
+P-0201 91
+N-0147 86.5
+W-0032 78
+```
+
+Write `score_of` **without parentheses**. Python will call it once for each lot.
+
+## One goes down, the other goes up
+
+```python
+def ranking_key(lot):
+    code, score = lot
+    return -score, code
+
+tied = [("N-0148", 86.5), ("N-0147", 86.5), ("P-0201", 91)]
+for lot in sorted(tied, key=ranking_key):
+    print(lot)
+```
+
+```{.text .output}
+('P-0201', 91)
+('N-0147', 86.5)
+('N-0148', 86.5)
+```
+
+The best score first. If two are equal, the code decides.
+
+## A function that gives two results
+
+```python
+def limits_of(values):
+    return min(values), max(values)
+
+smallest, largest = limits_of([600, 480, 720])
+print(smallest, largest)
+```
+
+```{.text .output}
+480 720
+```
+
+It returns one tuple, and the assignment unpacks it.
+
+## Predict before you run
+
+<!-- check: fresh prints=[(1, 'c'), (2, 'a'), (2, 'b')] -->
+```python
+pairs = [(2, "b"), (1, "c"), (2, "a")]
+pairs.sort()
+print(pairs)
+```
+
+::: {.note .fragment}
+`[(1, 'c'), (2, 'a'), (2, 'b')]`. The first items decide, and then the second ones.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 6.2](../../book/6-2-sorting-and-tuples.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Change the key, and predict the new order.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "The list that disappeared", and continue with Lesson 6.3.
+:::
+::::

@@ -65,4 +65,11 @@ The contents show the status of each chapter:
 - [5.3 Decomposition, Docstrings and Type Hints](5-3-decomposition-docstrings-hints.qmd)
 - [5.4 A First Look at Recursion](5-4-recursion.qmd)
 
+### Chapter 6 sections
+
+- [6.1 List Operations and Slicing](6-1-list-operations-and-slicing.qmd)
+- [6.2 Sorting and Tuples](6-2-sorting-and-tuples.qmd)
+- [6.3 Mutability, Aliasing and Copies](6-3-mutability-aliasing-copies.qmd)
+- [6.4 Nested Lists](6-4-nested-lists.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

@@ -5,7 +5,7 @@
 | 3 | [Repetition](modules/module-03/index.qmd) | I. First Programs | — | [In progress]{.status .status-draft} |
 | 4 | [Text and Debugging](modules/module-04/index.qmd) | I. First Programs | — | [In progress]{.status .status-draft} |
 | 5 | [Functions](modules/module-05/index.qmd) | II. Functions and Data | [Milestone 1](project/index.qmd#milestones) | [In progress]{.status .status-draft} |
-| 6 | [Lists and Tuples](modules/module-06/index.qmd) | II. Functions and Data | — | [Coming soon]{.status .status-soon} |
+| 6 | [Lists and Tuples](modules/module-06/index.qmd) | II. Functions and Data | — | [In progress]{.status .status-draft} |
 | 7 | [Dictionaries and Sets](modules/module-07/index.qmd) | II. Functions and Data | — | [Coming soon]{.status .status-soon} |
 | 8 | [Idiomatic Python](modules/module-08/index.qmd) | II. Functions and Data | [Milestone 2](project/index.qmd#milestones) | [Coming soon]{.status .status-soon} |
 | 9 | [Projects and Version Control](modules/module-09/index.qmd) | III. Reliable Code | — | [Coming soon]{.status .status-soon} |

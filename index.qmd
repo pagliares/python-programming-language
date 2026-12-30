@@ -47,7 +47,7 @@ One example grows through all the modules. **Serra Coffee** is a fictional coope
 
 ::: {.callout-note}
 ## Course under construction
-Modules 1 to 5 are available. The other modules show their plan and will be published one by one.
+Modules 1 to 6 are available. The other modules show their plan and will be published one by one.
 :::
 
 ## Organization

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="240" rx="8" fill="#fbfdfd"/>
+<text x="195" y="38" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">original = weights</text>
+<text x="585" y="38" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">original = weights.copy()</text>
+<path d="M390 24V206" stroke="#bdd3d7" stroke-width="1.5"/>
+<rect x="24" y="66" width="110" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="79" y="93" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">weights</text>
+<rect x="24" y="142" width="110" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="79" y="169" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">original</text>
+<rect x="200" y="104" width="56" height="42" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="228.0" y="131.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">610</text>
+<rect x="256" y="104" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="284.0" y="131.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">480</text>
+<rect x="312" y="104" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="340.0" y="131.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">720</text>
+<path d="M134 87C165 87 165 116 198 118" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M134 163C165 163 165 134 198 132" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="412" y="66" width="110" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="467" y="93" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">weights</text>
+<rect x="412" y="142" width="110" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="467" y="169" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15">original</text>
+<rect x="588" y="66" width="56" height="42" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="616.0" y="93.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">610</text>
+<rect x="644" y="66" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="672.0" y="93.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">480</text>
+<rect x="700" y="66" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="728.0" y="93.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">720</text>
+<rect x="588" y="142" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="616.0" y="169.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">600</text>
+<rect x="644" y="142" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="672.0" y="169.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">480</text>
+<rect x="700" y="142" width="56" height="42" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="728.0" y="169.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="16">720</text>
+<path d="M522 87H586" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M522 163H586" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="195" y="222" text-anchor="middle" fill="#45636a" font-size="14">Two names, one list</text>
+<text x="585" y="222" text-anchor="middle" fill="#45636a" font-size="14">Two names, two lists</text>
+</svg>

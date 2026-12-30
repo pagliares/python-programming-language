@@ -5,7 +5,7 @@
 | 3 | Repetition | [In progress]{.status .status-draft} |
 | 4 | Text and Debugging | [In progress]{.status .status-draft} |
 | 5 | Functions | [In progress]{.status .status-draft} |
-| 6 | Lists and Tuples | [Coming soon]{.status .status-soon} |
+| 6 | Lists and Tuples | [In progress]{.status .status-draft} |
 | 7 | Dictionaries and Sets | [Coming soon]{.status .status-soon} |
 | 8 | Idiomatic Python | [Coming soon]{.status .status-soon} |
 | 9 | Projects and Version Control | [Coming soon]{.status .status-soon} |

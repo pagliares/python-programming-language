@@ -1,0 +1,606 @@
+---
+title: "6.4 Nested Lists"
+subtitle: "Chapter 6 · Lists and Tuples"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+The drying yard of Serra Coffee has 3 rows, with 4 places in each. In [Section 3.4](3-4-nested-loops.qmd), two loops wrote the signs of the places. Now the yard has coffee in it, and the employees ask: "How many kilograms are in row 2? Which place is free?"
+
+A single list with 12 numbers could keep the weights, but we would have to calculate where each row begins. The yard is not a line. It is a table, with rows and places, and we want data with the same form.
+
+The items of a list can be of any type. So they can also be lists.
+
+## 1. Concept
+
+### A list of rows
+
+Each row of the yard is a list with 4 weights. The yard is a list with 3 rows. We write one row in each line, so that the code looks like the yard:
+
+```python
+yard = [
+    [60, 45, 0, 30],
+    [0, 60, 60, 0],
+    [15, 0, 0, 90],
+]
+print(len(yard), len(yard[0]))
+```
+
+```{.text .output}
+3 4
+```
+
+`len(yard)` is the number of **rows**, and not of places. The list `yard` has only three items, and each of them is a list.
+
+### Two indexes
+
+The first index chooses a row. The result is a list, so a second index can choose a place in it:
+
+```python
+print(yard[1])
+print(yard[1][2])
+yard[1][3] = 25
+print(yard[1])
+```
+
+```{.text .output}
+[0, 60, 60, 0]
+60
+[0, 60, 60, 25]
+```
+
+Read `yard[1][2]` from the left to the right: take the yard, then its row 1, then the item 2 of this row. The row comes first, always. @fig-nested shows the path.
+
+![From the yard to one place](figures/6-4-nested.svg){#fig-nested fig-alt="The list yard has three arrows, one for each row. Row 0 is 60, 45, 0, 30. Row 1 is 0, 60, 60, 25. Row 2 is 15, 0, 0, 90. The path of yard[1][2] goes to row 1, and then to the item 2, which is 60."}
+
+Python counts from 0, and the signs in the yard count from 1. The place 2-3 of the sign is `yard[1][2]`. Make this conversion in one place of the program: when you read what a person typed, or when you show something.
+
+### Go through a table
+
+One loop gives the rows. A loop inside it gives the places of each row, as in Module 3:
+
+```python
+for row in yard:
+    for kg in row:
+        print(f"{kg:>4}", end="")
+    print()
+```
+
+```{.text .output}
+  60  45   0  30
+   0  60  60  25
+  15   0   0  90
+```
+
+Here the names `row` and `kg` are values. When you need the **position**, or when you want to **change** the places, go through the indexes:
+
+```python
+for r in range(len(yard)):
+    for p in range(len(yard[r])):
+        if yard[r][p] == 0:
+            print(f"{r + 1}-{p + 1} is free")
+```
+
+```{.text .output}
+1-3 is free
+2-1 is free
+3-2 is free
+3-3 is free
+```
+
+### By row, by column
+
+A row is a list, so `sum` and the other functions work with it immediately:
+
+```python
+print(sum(yard[0]))
+for row in yard:
+    print(sum(row), end=" ")
+print()
+```
+
+```{.text .output}
+135
+135 145 105 
+```
+
+A column does not exist as a list. To add it, take the same position from each row:
+
+```python
+def column_total(table: list[list[float]], p: int) -> float:
+    """Return the sum of the items in position p of all the rows."""
+    total = 0
+    for row in table:
+        total += row[p]
+    return total
+
+print(column_total(yard, 0), column_total(yard, 3))
+```
+
+```{.text .output}
+75 145
+```
+
+The hint `list[list[float]]` reads "a list of lists of numbers".
+
+### The row that appears three times
+
+How do we create an empty yard? `[0] * 4` gives a row with four zeros. It is natural to try the same with the rows:
+
+```python
+yard = [[0] * 4] * 3
+yard[0][1] = 60
+for row in yard:
+    print(row)
+```
+
+```{.text .output}
+[0, 60, 0, 0]
+[0, 60, 0, 0]
+[0, 60, 0, 0]
+```
+
+One assignment, and the three rows changed. The operator `*` did not create three rows. It repeated the **same** row three times, and the three items of `yard` are aliases, as in [Section 6.3](6-3-mutability-aliasing-copies.qmd).
+
+The solution is to create a new row at each iteration:
+
+```python
+yard = []
+for _ in range(3):
+    yard.append([0] * 4)
+yard[0][1] = 60
+for row in yard:
+    print(row)
+```
+
+```{.text .output}
+[0, 60, 0, 0]
+[0, 0, 0, 0]
+[0, 0, 0, 0]
+```
+
+The inner `[0] * 4` is safe, because the numbers never change. The danger is only in repeating something **mutable**.
+
+### A copy with only one level
+
+The method `copy` creates a new outer list. Its items are the same as before, and here the items are lists:
+
+```python
+plan = [[1, 2], [3, 4]]
+other = plan.copy()
+other.append([5, 6])      # changes only the outer list of other
+other[0][0] = 9           # changes a row that the two lists share
+print(plan)
+print(other)
+```
+
+```{.text .output}
+[[9, 2], [3, 4]]
+[[9, 2], [3, 4], [5, 6]]
+```
+
+The row `[5, 6]` did not appear in `plan`, because the outer lists are different. The 9 appeared, because the first row is shared. This is called a **shallow copy**. To have a table completely independent, copy each row:
+
+```python
+def copy_table(table: list[list[float]]) -> list[list[float]]:
+    """Return a new table with a copy of each row."""
+    result = []
+    for row in table:
+        result.append(row.copy())
+    return result
+
+plan = [[1, 2], [3, 4]]
+other = copy_table(plan)
+other[0][0] = 9
+print(plan, other)
+```
+
+```{.text .output}
+[[1, 2], [3, 4]] [[9, 2], [3, 4]]
+```
+
+::: {.callout-note}
+## Is there nothing ready for this?
+There is. Python has a function called `deepcopy`, which copies all the levels. It is in a module that must be imported, and `import` is the subject of Module 9. For a table, the three lines above are enough.
+:::
+
+### A list of lists, or a list of tuples?
+
+You now know two forms of nested data. They serve for different things:
+
+| | The yard | The harvest |
+|---|---|---|
+| Form | `list[list[float]]` | `list[tuple[str, float, float]]` |
+| The inner item is | A row, in which all the places have the same meaning | A lot, in which each position has a meaning |
+| We change | The value of a place | The whole lot, with a new tuple |
+| Copying the outer list | Shares the rows. Be careful | Is enough, because a lot never changes |
+
+: {tbl-colwidths="[24,38,38]"}
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+The simulator shows the letter of each list, and the letters of the lists inside it. In line 2, look at the letters inside `yard`, and predict what line 3 will do.
+
+```{=html}
+<div class="sim" data-program="same_row"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+After line 4, the second row is another list. Line 5 changes only the first.
+:::
+
+::: {.content-visible when-format="typst"}
+In this table, each list has a letter. On the [website](6-4-nested-lists.qmd#visualization), a simulator does the same step by step.
+
+```python
+row = [0, 0]
+yard = [row, row]
+yard[0][0] = 60
+yard[1] = [0, 0]
+yard[0][1] = 45
+```
+
+| Line | `yard` | The rows inside it |
+|:-:|---|---|
+| 2 | `[[0, 0], [0, 0]]` | A and A |
+| 3 | `[[60, 0], [60, 0]]` | A and A |
+| 4 | `[[60, 0], [0, 0]]` | A and C |
+| 5 | `[[60, 45], [0, 0]]` | A and C |
+
+: {tbl-colwidths="[12,48,40]"}
+
+The letter B belongs to the outer list. After line 4, the second row is another list, so line 5 changes only the first.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+One of the programs stops with an error. For it, write the type of the error.
+
+#### Program A
+
+<!-- check: fresh prints=6\n2\n[5, 6] -->
+```python
+table = [[1, 2], [3, 4], [5, 6]]
+print(table[2][1])
+print(len(table[0]))
+print(table[-1])
+```
+
+#### Program B
+
+<!-- check: fresh error prints=IndexError: list index out of range -->
+```python
+table = [[1, 2, 3], [4, 5, 6]]
+print(table[2][0])
+```
+
+#### Program C
+
+<!-- check: fresh prints=[1, 3, 6] -->
+```python
+rows = [[1], [1, 2], [1, 2, 3]]
+totals = []
+for row in rows:
+    totals.append(sum(row))
+print(totals)
+```
+
+#### Program D
+
+<!-- check: fresh prints=[['x', '.'], ['x', '.']] -->
+```python
+board = [["."] * 2] * 2
+board[1][0] = "x"
+print(board)
+```
+
+#### Program E
+
+<!-- check: fresh prints=[[1, 2], [3]]\n[[0], [3]] -->
+```python
+a = [[1, 2], [3]]
+b = a.copy()
+b[0] = [0]
+print(a)
+print(b)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Type the table in one line, such as `[[0, 60], [0, 0]]`.
+
+```{=html}
+<div class="sim" data-program="yard_places" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Leave "A copy of the outer list" for the end. In it, lines 4 and 5 look similar, and only one of the changes is seen by both names.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](6-4-nested-lists.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### The map of the yard
+
+The manager wants to know **which lot** is in each place. The items of the table are now texts: the code of the lot, or an empty text if the place is free.
+
+<!-- check: fresh -->
+```python
+ROWS = 3
+PLACES = 4
+
+def new_yard(rows: int = ROWS, places: int = PLACES) -> list[list[str]]:
+    """Return a yard in which every place is free."""
+    yard = []
+    for _ in range(rows):
+        yard.append([""] * places)
+    return yard
+
+def show_yard(yard: list[list[str]]) -> None:
+    """Show the last four digits of the lot in each place."""
+    for r in range(len(yard)):
+        line = f"Row {r + 1}:"
+        for code in yard[r]:
+            if code == "":
+                line += "    . "
+            else:
+                line += f" {code[-4:]} "
+        print(line)
+
+yard = new_yard()
+yard[1][2] = "SC-27-N-0147"
+show_yard(yard)
+```
+
+```{.text .output}
+Row 1:    .     .     .     . 
+Row 2:    .     .  0147     . 
+Row 3:    .     .     .     . 
+```
+
+The default values are numbers, and the yard is created inside the function. With a yard as a default value, all the days would share it.
+
+### The first free place
+
+When a lot arrives, it goes to the first free place. This is a search in two loops. As [Section 3.4](3-4-nested-loops.qmd) showed, a `return` leaves both at once. The answer has two numbers, so it is a tuple:
+
+```python
+def first_free(yard: list[list[str]]) -> tuple[int, int] | None:
+    """Return the row and the place of the first free place, or None if the yard is full."""
+    for r in range(len(yard)):
+        for p in range(len(yard[r])):
+            if yard[r][p] == "":
+                return r, p
+    return None
+
+print(first_free(yard))
+```
+
+```{.text .output}
+(0, 0)
+```
+
+### Put a lot in the yard, and find it
+
+`put_lot` changes the yard. It also says whether it was possible, because the yard may be full:
+
+```python
+def put_lot(yard: list[list[str]], code: str) -> bool:
+    """Put the lot in the first free place. Changes the yard.
+
+    Return False, and change nothing, if the yard is full.
+    """
+    position = first_free(yard)
+    if position is None:
+        return False
+    r, p = position
+    yard[r][p] = code
+    return True
+
+def sign_of(yard: list[list[str]], code: str) -> str | None:
+    """Return the sign of the place where the lot is, such as '2-3', or None."""
+    for r in range(len(yard)):
+        if code in yard[r]:
+            return f"{r + 1}-{yard[r].index(code) + 1}"
+    return None
+
+for code in ["SC-27-W-0032", "SC-27-P-0201", "SC-27-N-0148", "SC-27-N-0150", "SC-27-W-0033"]:
+    put_lot(yard, code)
+show_yard(yard)
+print(sign_of(yard, "SC-27-W-0033"), sign_of(yard, "SC-27-N-0147"), sign_of(yard, "SC-27-N-9999"))
+```
+
+```{.text .output}
+Row 1: 0032  0201  0148  0150 
+Row 2: 0033     .  0147     . 
+Row 3:    .     .     .     . 
+2-1 2-3 None
+```
+
+In `sign_of`, a single loop is enough. Each row is a list, so `in` and `index` look for the place. Notice also where the `+ 1` is: only in the function that creates the text for a person.
+
+### Lists inside lists inside lists
+
+The yard has exactly two levels, so two loops are enough. Some data do not say how many levels they have. This is a load of coffee: some bags are loose, some are in boxes, and some boxes are inside other boxes.
+
+```python
+load = [60, [30, 30], [15, [5, 5], 20]]
+```
+
+[Section 5.4](5-4-recursion.qmd) promised that recursion would return here. An item is a number, or it is a list with the same form as the whole. The function `isinstance` asks what it is:
+
+```python
+def total_weight(load: list) -> float:
+    """Return the total of a list of weights, in which an item may be another list."""
+    total = 0
+    for item in load:
+        if isinstance(item, list):
+            total += total_weight(item)
+        else:
+            total += item
+    return total
+
+print(total_weight(load))
+```
+
+```{.text .output}
+165
+```
+
+The base case is a list without any list inside: the function never calls itself. Try to write this with loops only, and you will see why recursion exists.
+
+## 5. Tests
+
+### Change one place, and look at the others
+
+The alias of the rows is invisible while the table is empty. A test must **change one place** and verify all the others:
+
+```python
+test_yard = new_yard(2, 2)
+test_yard[0][1] = "X"
+print(test_yard == [["", "X"], ["", ""]])
+```
+
+```{.text .output}
+True
+```
+
+If somebody exchanges the loop of `new_yard` for `[[""] * places] * rows`, this is the test that fails.
+
+### The full yard
+
+The limit of the yard is its size. With a small one, it is easy to arrive there:
+
+```python
+small = new_yard(1, 2)
+print(put_lot(small, "A"), put_lot(small, "B"), put_lot(small, "C"))
+print(small == [["A", "B"]])
+print(first_free(small) is None, first_free([]) is None)
+```
+
+```{.text .output}
+True True False
+True
+True True
+```
+
+This is why `new_yard` has parameters. The program uses 3 rows with 4 places, and the tests use what is most comfortable.
+
+### Tables that are not square
+
+If the number of rows is equal to the number of places, you can exchange `r` and `p` by mistake, and no error appears. Test with a table such as 2 × 3:
+
+```python
+wide = new_yard(2, 3)
+wide[1][2] = "A"
+print(sign_of(wide, "A") == "2-3", len(wide) == 2, len(wide[0]) == 3)
+```
+
+```{.text .output}
+True True True
+```
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `6`, `2` and `[5, 6]`. The index -1 gives the last item, which is a whole row.
+
+**Program B:** an `IndexError`. There are two rows, with the indexes 0 and 1. The first index is the row.
+
+**Program C:** `[1, 3, 6]`. The rows of a table do not need to have the same size.
+
+**Program D:** `[['x', '.'], ['x', '.']]`. The two rows are the same list.
+
+**Program E:** `[[1, 2], [3]]` and `[[0], [3]]`. The line `b[0] = [0]` exchanges an item of the outer list, and `b` has an outer list of its own. With `b[0][0] = 0`, the two would change.
+:::
+
+## 6. Practice and summary
+
+1. Write `count_free(yard)`, which returns how many places are free. Use the method `count` of the lists: `[1, 2, 1].count(1)` is 2.
+2. The game of tic-tac-toe is a table with 3 rows and 3 places. Write `wins_diagonal(board, player)`, which says whether the player has the three places of the diagonal that begins at the top left. One loop is enough.
+3. This program should create a multiplication table from 1 to 3, and all the rows are equal. Find the line in the wrong place.
+
+    <!-- check: fresh prints=[[1, 2, 3, 2, 4, 6, 3, 6, 9], [1, 2, 3, 2, 4, 6, 3, 6, 9], [1, 2, 3, 2, 4, 6, 3, 6, 9]] -->
+
+    ```python
+    table = []
+    row = []
+    for a in range(1, 4):
+        for b in range(1, 4):
+            row.append(a * b)
+        table.append(row)
+    print(table)
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+def count_free(yard):
+    free = 0
+    for row in yard:
+        free += row.count("")
+    return free
+
+print(count_free([["", "A"], ["", ""]]), count_free([["A"]]))
+```
+
+```{.text .output}
+3 0
+```
+
+**2.** In this diagonal, the row and the place have the same number:
+
+```python
+def wins_diagonal(board, player):
+    for i in range(3):
+        if board[i][i] != player:
+            return False
+    return True
+
+board = [["X", "O", "O"], [".", "X", "."], [".", ".", "X"]]
+print(wins_diagonal(board, "X"), wins_diagonal(board, "O"))
+```
+
+```{.text .output}
+True False
+```
+
+**3.** The line `row = []` must be inside the outer loop. In the wrong program, there is only one row, and the table has it three times:
+
+```python
+table = []
+for a in range(1, 4):
+    row = []
+    for b in range(1, 4):
+        row.append(a * b)
+    table.append(row)
+print(table)
+```
+
+```{.text .output}
+[[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+```
+:::
+
+You have completed the sixth chapter. Now do the [short problems](../exercises/module-06-problems.qmd), then the [guided exercise](../exercises/module-06-guided.qmd), and finish with the [quiz](../exercises/module-06-quiz.qmd).
+
+::: {.callout-important}
+## Summary
+- A table is a list of rows. `table[r][p]` chooses first the row, and then the place.
+- To read, go through the values. To change, or to know the position, go through the indexes.
+- `[[0] * 4] * 3` repeats one row three times. Create a new row at each iteration.
+- `copy` copies only the outer list. For a table, copy each row too.
+- Use a list for rows in which all the places have the same meaning, and a tuple for a record.
+- If you do not know how many levels there are, use recursion.
+:::

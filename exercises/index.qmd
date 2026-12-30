@@ -20,5 +20,6 @@ All of them have solutions on the page. They stay closed until you open them, so
 | 3 | [Ten short problems](module-03-problems.qmd) | [Paying off a debt](module-03-guided.qmd) | [Quiz 3](module-03-quiz.qmd) | [In progress]{.status .status-draft} |
 | 4 | [Ten short problems](module-04-problems.qmd) | [Is this ISBN correct?](module-04-guided.qmd) | [Quiz 4](module-04-quiz.qmd) | [In progress]{.status .status-draft} |
 | 5 | [Ten short problems](module-05-problems.qmd) | [A calendar for any month](module-05-guided.qmd) | [Quiz 5](module-05-quiz.qmd) | [In progress]{.status .status-draft} |
+| 6 | [Ten short problems](module-06-problems.qmd) | [The table of a championship](module-06-guided.qmd) | [Quiz 6](module-06-quiz.qmd) | [In progress]{.status .status-draft} |
 
 The exercises of the other modules will appear here together with their chapters.

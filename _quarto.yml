@@ -93,6 +93,12 @@ website:
             - book/5-2-scope.qmd
             - book/5-3-decomposition-docstrings-hints.qmd
             - book/5-4-recursion.qmd
+        - section: "Chapter 6 · Lists and Tuples"
+          contents:
+            - book/6-1-list-operations-and-slicing.qmd
+            - book/6-2-sorting-and-tuples.qmd
+            - book/6-3-mutability-aliasing-copies.qmd
+            - book/6-4-nested-lists.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(242,193,78,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[Python Programming Language]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 
