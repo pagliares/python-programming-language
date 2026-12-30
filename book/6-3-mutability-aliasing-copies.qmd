@@ -345,10 +345,11 @@ The program of [Section 5.3](5-3-decomposition-docstrings-hints.qmd) forgot each
 - show the lots in order of score;
 - calculate any total at the end.
 
-Most of the functions do not change. They are here, so that you can run the program. Open them only if you need to remember one.
+Most of the functions do not change. They are here, so that you can run the program. You do not need to read them again.
 
-::: {.callout-note collapse="true"}
-## The functions of Chapter 5, without changes
+```{=html}
+<details class="code-details"><summary>The functions of Chapter 5, without changes</summary>
+```
 
 <!-- check: fresh -->
 ```python
@@ -437,7 +438,9 @@ def read_lot() -> str:
             return code
         print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
 ```
-:::
+```{=html}
+</details>
+```
 
 ### Two functions that only look
 
