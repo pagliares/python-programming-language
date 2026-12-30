@@ -58,4 +58,11 @@ The contents show the status of each chapter:
 - [4.3 Unicode and Encodings](4-3-unicode-and-encodings.qmd)
 - [4.4 Tracebacks and the Debugger](4-4-tracebacks-and-the-debugger.qmd)
 
+### Chapter 5 sections
+
+- [5.1 Parameters, Defaults and Return Values](5-1-parameters-and-return.qmd)
+- [5.2 Scope](5-2-scope.qmd)
+- [5.3 Decomposition, Docstrings and Type Hints](5-3-decomposition-docstrings-hints.qmd)
+- [5.4 A First Look at Recursion](5-4-recursion.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

@@ -28,6 +28,12 @@ body.quarto-dark .sim {
 .sim-title { font-size: 0.85rem; font-weight: 600; color: var(--sim-soft); margin-bottom: 0.3rem; }
 .sim-names { border-collapse: collapse; min-width: 60%; font-size: 0.95rem; }
 .sim-names caption { caption-side: top; padding: 0; color: var(--sim-soft); }
+.sim-names.sim-frame { width: 100%; margin-bottom: 0.6rem; border: 1px solid var(--sim-line); border-collapse: separate; border-spacing: 0; border-radius: 6px; }
+.sim-names.sim-frame caption { text-align: left; padding: 0.15rem 0.1rem; font-size: 0.85rem; }
+.sim-names.sim-frame:not(:has(tr)) { border-color: transparent; margin-bottom: 0; }
+.sim-names.sim-active { background: var(--sim-paper); border-color: var(--sim-soft); }
+.sim-names.sim-active caption { color: var(--sim-ink); font-weight: 600; }
+.sim-frame tr:last-child :is(th, td) { border-bottom: 0; }
 .sim-names th { font-family: var(--bs-font-monospace); font-weight: 400; }
 .sim-names :is(th, td) { padding: 0.2rem 0.9rem 0.2rem 0.5rem; border-bottom: 1px solid var(--sim-line); }
 .sim-names tr.sim-changed { background: var(--sim-mark); }

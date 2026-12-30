@@ -4,7 +4,7 @@
 | 2 | Decisions | [In progress]{.status .status-draft} |
 | 3 | Repetition | [In progress]{.status .status-draft} |
 | 4 | Text and Debugging | [In progress]{.status .status-draft} |
-| 5 | Functions | [Coming soon]{.status .status-soon} |
+| 5 | Functions | [In progress]{.status .status-draft} |
 | 6 | Lists and Tuples | [Coming soon]{.status .status-soon} |
 | 7 | Dictionaries and Sets | [Coming soon]{.status .status-soon} |
 | 8 | Idiomatic Python | [Coming soon]{.status .status-soon} |

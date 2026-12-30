@@ -1,0 +1,660 @@
+---
+title: "5.3 Decomposition, Docstrings and Type Hints"
+subtitle: "Chapter 5 · Functions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+The manager of Serra Coffee asks for a small change: "From now on, the fee is 3% for lots below 80 points". You open the program and find this:
+
+<!-- check: input=82|600 -->
+```python
+while True:
+    s = float(input("Score: "))
+    if 0 <= s <= 100:
+        break
+    print("Invalid.")
+w = float(input("Weight in kg: "))
+if s >= 80:
+    p = 2200
+else:
+    p = 1850
+v = w / 60 * p
+v = v - v * 2 / 100
+print("-" * 24)
+print(f"{'Weight':<10}{w:>14,.0f}")
+print(f"{'Value':<10}{v:>14,.2f}")
+```
+
+```{.text .output}
+Score: 82
+Weight in kg: 600
+------------------------
+Weight               600
+Value          21,560.00
+```
+
+It works, and it has only fifteen lines. But to change the fee, you must read all of them. And to test the change, you must type a score and a weight each time.
+
+Now imagine the real program, with lot codes, classes, prices and a report. This section shows how to divide a program into functions, and how to write down what each one does.
+
+## 1. Concept
+
+### Decomposition: one job for each function
+
+To **decompose** a problem is to divide it into smaller ones, until each of them is easy. Begin without any code. Write what the program does, one action in each line:
+
+1. Ask for a valid score.
+2. Ask for a valid weight.
+3. Decide the price of the bag.
+4. Calculate the value, without the fee.
+5. Show the receipt.
+
+Each line is a candidate for a function. Two tests help you to decide where to cut:
+
+- **The sentence.** Describe the function in one sentence. If you need the word "and", there are probably two functions: "calculates the value **and** shows the receipt".
+- **The name.** If you cannot find a good name, the piece has no clear job.
+
+The number of lines matters less. A function with one line is good if its name explains something. A function with fifteen lines is good if they do only one job.
+
+### Separate the three kinds of work
+
+In Module 1 you met the path of a program: input, processing and output. The most useful cut follows it:
+
+| Kind | Example | Can we test it with `==`? |
+|---|---|---|
+| Asks the user | `read_number` | No, somebody must type |
+| Calculates or decides | `price_of`, `delivery_value` | **Yes** |
+| Shows | `show_receipt` | No, somebody must look |
+
+: {tbl-colwidths="[28,38,34]"}
+
+Put all the rules of the business in the second group, without any `input` or `print`. There, a test takes no time and needs nobody.
+
+### The main function
+
+After the cut, a small piece remains: the one that calls the others in the correct order. We put it in a function too, and the program ends with a single call:
+
+<!-- check: input=82|600 -->
+```python
+def read_number(prompt, minimum=0, maximum=15_000):
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def price_of(score):
+    if score >= 80:
+        return 2200
+    return 1850
+
+def delivery_value(weight_kg, price_per_bag, fee_percent=2):
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+
+def show_receipt(weight_kg, value):
+    print("-" * 24)
+    print(f"{'Weight':<10}{weight_kg:>14,.0f}")
+    print(f"{'Value':<10}{value:>14,.2f}")
+
+def main():
+    score = read_number("Score: ", maximum=100)
+    weight_kg = read_number("Weight in kg: ", minimum=1)
+    value = delivery_value(weight_kg, price_of(score))
+    show_receipt(weight_kg, value)
+
+main()
+```
+
+```{.text .output}
+Score: 82
+Weight in kg: 600
+------------------------
+Weight               600
+Value          21,560.00
+```
+
+The program became longer, and this is normal. What became shorter is the part that you must read to answer a question. To know what the program does, read the four lines of `main`. To change the fee, open only `delivery_value`.
+
+There is one more advantage. The names of `main` are local, so no function can read them by accident. The mistake of [Section 5.2](5-2-scope.qmd) becomes impossible.
+
+### The docstring: what the function promises
+
+The name says a lot, but not everything. Is the fee a percentage or a value in R$? What happens with a weight of zero? The answer goes in a text at the first line of the block, between three quotation marks. It is the **docstring**, the documentation of the function:
+
+```python
+def delivery_value(weight_kg, price_per_bag, fee_percent=2):
+    """Return the value of a delivery in R$, without the fee of the cooperative."""
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+```
+
+A comment is only for people who open the code. A docstring is also for people who **use** the function, because Python keeps it. The function `help` shows it, for your functions and for the ones of Python:
+
+<!-- check: skip -->
+```python
+help(delivery_value)
+```
+
+```{.text .output}
+Help on function delivery_value in module __main__:
+
+delivery_value(weight_kg, price_per_bag, fee_percent=2)
+    Return the value of a delivery in R$, without the fee of the cooperative.
+```
+
+Run also `help(round)`. In Colab, you can place the mouse over the name of a function to see the same text.
+
+If one line is not enough, leave an empty line and continue:
+
+```python
+def average_weight(total_kg, bags):
+    """Return the average weight of a bag, in kg.
+
+    Return None if there are no bags.
+    """
+    if bags == 0:
+        return None
+    return total_kg / bags
+```
+
+A good docstring says **what** the function gives, the units, and the special cases. It does not tell **how** it works. That is what the code is for.
+
+### Type hints: what goes in, and what comes out
+
+Is `score` a number or a text? A **type hint** answers in the definition. After each parameter comes a colon and its type. The type of the result comes after an arrow:
+
+```python
+def delivery_value(weight_kg: float, price_per_bag: float, fee_percent: float = 2) -> float:
+    """Return the value of a delivery in R$, without the fee of the cooperative."""
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+
+print(delivery_value(600, 2200))
+```
+
+```{.text .output}
+21560.0
+```
+
+These are the ones that you need now:
+
+| Hint | Meaning |
+|---|---|
+| `int`, `float`, `str`, `bool` | The types that you know. Where there is `float`, an integer is also accepted |
+| `-> None` | The function returns nothing. It only shows something, for example |
+| `-> float | None` | A `float`, or `None` when there is no answer |
+
+: {tbl-colwidths="[34,66]"}
+
+With a default value, we write spaces around the `=`: `fee_percent: float = 2`.
+
+### Python does not check the hints
+
+This surprises everybody. The hints are information for people and for tools. When the program runs, Python ignores them:
+
+```python
+def double(n: float) -> float:
+    return n * 2
+
+print(double("60"))
+```
+
+```{.text .output}
+6060
+```
+
+The hint asks for a number, and the call gave a text. There was no error, only a wrong answer. So hints do not replace the conversion of an `input`, and they do not replace the tests.
+
+Why write them, then? Because the editor uses them to suggest and to warn, and because a person understands the call without reading the block. In Module 29, you will use a tool that reads the hints of a whole program and finds mistakes like this one, before you run it.
+
+## 2. Visualization
+
+@fig-tree shows the program of the next step. Each arrow means "calls". Look at the colors: the functions that calculate never call the ones that ask or show.
+
+![Who calls whom](figures/5-3-tree.svg){#fig-tree fig-alt="At the top, main. It calls read_lot and read_number, which ask the user. It also calls classify, price_of and delivery_value, which calculate, and show_receipt, which shows. The function read_lot calls repair and has_lot_form, and has_lot_form calls only_digits. These three also calculate. The functions show_receipt and main call report_line, which calculates a text."}
+
+::: {.content-visible when-format="html"}
+In the simulator, a function calls another one. At the moment when `to_bags` runs, two groups of names wait.
+
+```{=html}
+<div class="sim" data-program="chain"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+When a function calls another, it waits for the result. On the [website](5-3-decomposition-docstrings-hints.qmd#visualization), a simulator runs this program step by step.
+
+```python
+def to_bags(weight_kg):
+    return weight_kg // 60
+
+def value(weight_kg, price):
+    bags = to_bags(weight_kg)
+    return bags * price
+
+total = value(300, 1000)
+```
+
+| Line | Who runs | Who waits |
+|:-:|---|---|
+| 8 | The program calls `value` | |
+| 5 | `value` calls `to_bags` | The program, at line 8 |
+| 2 | `to_bags` returns 5 | The program and `value`, at line 5 |
+| 5, 6 | `value` receives 5 and returns 5000 | The program, at line 8 |
+| 8 | The program receives 5000 | |
+
+: {tbl-colwidths="[12,44,44]"}
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+#### Program A
+
+<!-- check: fresh prints=14 -->
+```python
+def add_two(n):
+    return n + 2
+
+def double(n):
+    return n * 2
+
+print(double(add_two(5)))
+```
+
+#### Program B
+
+<!-- check: fresh prints=A\nB\nC -->
+```python
+def second():
+    print("B")
+
+def first():
+    print("A")
+    second()
+    print("C")
+
+first()
+```
+
+#### Program C
+
+<!-- check: fresh prints=33 -->
+```python
+def repeat(value: int, times: int) -> int:
+    """Return the value multiplied by times."""
+    return value * times
+
+print(repeat("3", 2))
+```
+
+#### Program D
+
+<!-- check: fresh prints=ready -->
+```python
+def report() -> None:
+    """Show the report of the day."""
+    print("report")
+
+print("ready")
+```
+
+#### Program E
+
+<!-- check: fresh prints=9\nNone -->
+```python
+def show_square(n: int) -> None:
+    print(n * n)
+
+print(show_square(3))
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+In "From the inside to the outside", decide which of the two functions runs first.
+
+```{=html}
+<div class="sim" data-program="inside_out" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](5-3-decomposition-docstrings-hints.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### The program of the cooperative, in functions
+
+The programs of the last three modules now become one. It asks for the code of each lot, repairs it, asks for the score and the weight, and shows a receipt. When the user presses **Enter** without a code, it shows the total of the day.
+
+Do not read it from the first line to the last. Begin with `main`, at the **end**, and go to another function only when its name leaves you with a question.
+
+<!-- check: fresh input=sc 27 n 147|86.5|600|SC-27-0032|sc-27-w-32|78|1200| -->
+```python
+KG_PER_BAG = 60
+WIDTH = 32
+
+# ---------- Codes of the lots ----------
+
+def only_digits(text: str) -> bool:
+    """Say whether every character is a digit from 0 to 9."""
+    for character in text:
+        if character not in "0123456789":
+            return False
+    return True
+
+def has_lot_form(code: str) -> bool:
+    """Say whether the code has the form SC-27-N-0147."""
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+def repair(typed: str) -> str:
+    """Return the code in the standard form. The result may still be invalid."""
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+
+# ---------- Rules of the cooperative ----------
+
+def classify(score: float) -> str:
+    """Return the class of a lot with this score, from 0 to 100."""
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+def price_of(grade: str) -> int:
+    """Return the price of a bag of this class, in R$."""
+    match grade:
+        case "Outstanding":
+            return 4000
+        case "Excellent":
+            return 2700
+        case "Specialty":
+            return 2200
+        case _:
+            return 1850
+
+def delivery_value(weight_kg: float, price_per_bag: float, fee_percent: float = 2) -> float:
+    """Return the value of a delivery in R$, without the fee of the cooperative."""
+    value = weight_kg / KG_PER_BAG * price_per_bag
+    return value - value * fee_percent / 100
+
+# ---------- Questions to the user ----------
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = 15_000) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def read_lot() -> str:
+    """Ask until the user types a valid code, and return it in the standard form.
+
+    Return an empty text if the user only presses Enter.
+    """
+    while True:
+        typed = input("Lot (Enter to finish): ")
+        if typed == "":
+            return ""
+        code = repair(typed)
+        if has_lot_form(code):
+            return code
+        print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
+
+# ---------- Receipts ----------
+
+def report_line(label: str, value: float, places: int = 2) -> str:
+    """Return a line with the label at the left and the value at the right."""
+    number = f"{value:,.{places}f}"
+    return f"{label:<14}{number:>{WIDTH - 14}}"
+
+def show_receipt(code: str, grade: str, weight_kg: float, value: float) -> None:
+    """Show the receipt of one delivery."""
+    print("-" * WIDTH)
+    print(f"{code:<16}{grade:>16}")
+    print(report_line("Weight (kg)", weight_kg, places=0))
+    print(report_line("Value (R$)", value))
+    print("-" * WIDTH)
+
+# ---------- The program ----------
+
+def main() -> None:
+    """Receive the deliveries of a day, and show the total."""
+    deliveries = 0
+    total = 0
+    while True:
+        code = read_lot()
+        if code == "":
+            break
+        score = read_number("Score: ", maximum=100)
+        weight_kg = read_number("Weight in kg: ", minimum=1)
+        grade = classify(score)
+        value = delivery_value(weight_kg, price_of(grade))
+        show_receipt(code, grade, weight_kg, value)
+        deliveries += 1
+        total += value
+    print(report_line("Deliveries", deliveries, places=0))
+    print(report_line("Total (R$)", total))
+
+main()
+```
+
+```{.text .output}
+Lot (Enter to finish): sc 27 n 147
+Score: 86.5
+Weight in kg: 600
+--------------------------------
+SC-27-N-0147           Excellent
+Weight (kg)                  600
+Value (R$)             26,460.00
+--------------------------------
+Lot (Enter to finish): SC-27-0032
+  Refused: 'SC-27-0032'. Use the form SC-27-N-0147.
+Lot (Enter to finish): sc-27-w-32
+Score: 78
+Weight in kg: 1200
+--------------------------------
+SC-27-W-0032          Commercial
+Weight (kg)                1,200
+Value (R$)             36,260.00
+--------------------------------
+Lot (Enter to finish): 
+Deliveries                     2
+Total (R$)             62,720.00
+```
+
+Did you understand `main` without reading `repair`? Then the decomposition is good. Look also at these details:
+
+- **`main` keeps the totals.** No other function knows that they exist.
+- **`report_line` returns a text.** It serves for the receipt and also for the total of the day.
+- **The definitions may be in any order**, provided that all of them come before the call `main()`. When `main` runs, Python already knows every name.
+
+### Now, the request of the manager
+
+"The fee is 3% for lots below 80 points." This is a new rule, so it receives a new function, and `main` uses it:
+
+```python
+def fee_of(grade: str) -> float:
+    """Return the fee of the cooperative for this class, as a percentage."""
+    if grade == "Commercial":
+        return 3
+    return 2
+
+print(delivery_value(1200, price_of("Commercial"), fee_percent=fee_of("Commercial")))
+```
+
+```{.text .output}
+35890.0
+```
+
+In `main`, only one line changes: `value = delivery_value(weight_kg, price_of(grade), fee_of(grade))`. The questions, the receipts and the codes are not even open on the screen.
+
+### In which order should I write?
+
+For a new program, this order works well:
+
+1. Write the list of actions, in sentences.
+2. Write one function that **calculates**, with its docstring. Test it immediately.
+3. Repeat for the other calculations.
+4. Write the functions that ask and show.
+5. Write `main`, which only connects the pieces.
+
+In every moment, you have something that works. This is much calmer than to write a hundred lines and to run them for the first time at the end.
+
+## 5. Tests
+
+### A group of tests for each rule
+
+We can test the rules without typing anything. Put these lines in a cell of their own, below the functions:
+
+```python
+print(classify(79.9) == "Commercial", classify(80) == "Specialty")
+print(price_of("Excellent") == 2700, price_of("Commercial") == 1850)
+print(delivery_value(600, 2700) == 26460)
+print(fee_of("Commercial") == 3, fee_of("Specialty") == 2)
+print(repair("sc 27 n 147") == "SC-27-N-0147", has_lot_form("SC-27-0147") == False)
+print(len(report_line("Total (R$)", 62720)) == WIDTH)
+```
+
+```{.text .output}
+True True
+True True
+True
+True True
+True True
+True
+```
+
+The limits of the fee are the limits of the classes, so `fee_of` needs only two tests. The point where 79.9 becomes 80 is already tested in `classify`. When each function has one job, each rule is tested in one place.
+
+### Change without fear
+
+To change the structure of a program without changing what it does is called **refactoring**. It has a simple procedure:
+
+1. Run the tests. All of them must pass.
+2. Make **one** small change, such as to give a better name or to separate a function.
+3. Run the tests again.
+
+If something fails, the cause is in the last change, and you know where it is. In the opening of this section, we changed the structure of a program with fifteen lines, and compared the two outputs. It was a refactoring.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `14`. The call inside runs first: `add_two(5)` gives 7, and `double(7)` gives 14.
+
+**Program B:** `A`, `B` and `C`. The function `first` waits while `second` runs, and then continues from the point where it was.
+
+**Program C:** `33`. The hint asks for an `int`, the call gives the text `"3"`, and Python does not complain. It repeats the text.
+
+**Program D:** `ready`. Nobody called `report`.
+
+**Program E:** `9` and `None`. The hint `-> None` had already told us that there is no result to show.
+:::
+
+## 6. Practice and summary
+
+1. Describe this function in one sentence. Do you need the word "and"? Divide it.
+
+    <!-- check: fresh prints=5.1 km -->
+
+    ```python
+    def distance(steps, step_cm):
+        km = steps * step_cm / 100_000
+        print(f"{km:.1f} km")
+
+    distance(7300, 70)
+    ```
+
+2. Write a docstring and type hints for this function. What does it do with the text `"ana"`? Say it in the docstring.
+
+    ```python
+    def last_name(name):
+        position = name.rfind(" ")
+        return name[position + 1:]
+    ```
+
+    The method `rfind` is like `find`, but it looks for the **last** occurrence.
+
+3. A program asks for the height and the weight of a person, calculates an index, decides in which group the person is, and shows a message. Write only the first line of each function, with the type hints.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** "It calculates the distance **and** shows it." With two functions, the calculation can be tested and used in other places:
+
+```python
+def distance_km(steps: int, step_cm: float) -> float:
+    """Return the distance of a walk, in km."""
+    return steps * step_cm / 100_000
+
+def show_distance(km: float) -> None:
+    """Show the distance with one decimal place."""
+    print(f"{km:.1f} km")
+
+show_distance(distance_km(7300, 70))
+```
+
+```{.text .output}
+5.1 km
+```
+
+**2.** Without any space, `rfind` gives -1, the slice begins at 0, and the result is the whole text. Here, this is a good behavior, and the docstring makes it official:
+
+```python
+def last_name(name: str) -> str:
+    """Return the last word of a name. If there is only one, return it."""
+    position = name.rfind(" ")
+    return name[position + 1:]
+
+print(last_name("Ana Prado"), last_name("ana"))
+```
+
+```{.text .output}
+Prado ana
+```
+
+**3.** One possible answer:
+
+```python
+def read_number(prompt: str, minimum: float, maximum: float) -> float: ...
+def index_of(weight_kg: float, height_m: float) -> float: ...
+def group_of(index: float) -> str: ...
+def show_result(index: float, group: str) -> None: ...
+def main() -> None: ...
+```
+
+The `...` is a block that does nothing. It is useful for drawing a program before you write it. Notice that a single `read_number` serves for the two questions.
+:::
+
+::: {.callout-important}
+## Summary
+- Give each function one job. If you need "and" to describe it, divide it.
+- Separate the functions that ask, the ones that calculate and the ones that show. Put the rules in the ones that calculate.
+- A small `main` connects the pieces and keeps the totals.
+- A docstring says what the function gives, the units and the special cases.
+- Type hints say what goes in and what comes out. Python does not check them.
+:::

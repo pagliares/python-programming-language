@@ -1,5 +1,5 @@
 /* Trace simulator: shows the names of a program after each line, the answer of each
- * test, and the iterations of each loop.
+ * test, the iterations of each loop, and the names of each call that did not end.
  * Load traces.js first (created by scripts/build_traces.py).
  *
  *   <div class="sim" data-program="delivery"></div>
@@ -27,10 +27,10 @@
 
   // The value that a step produces: of the name assigned, or of the test. A for that
   // has no more values gives "end".
-  const result = (step) => (step.test ? step.value : step.over ? "end" : step.names[step.name]);
+  const result = (step) => (step.test ? step.value : step.over ? "end" : step.returns || step.names[step.name]);
 
-  // Whether the step has no value to predict: a jump, or a call whose result is lost.
-  const isSilent = (step) => Boolean(step.jump || step.lost);
+  // Whether the step has no value to predict: a jump, a definition, or a call whose result is lost.
+  const isSilent = (step) => Boolean(step.jump || step.lost || step.defines);
 
   // Whether the step is the line of a for, in an iteration or at its end.
   const isFor = (step) => Boolean(step.last) && !step.test;
@@ -54,6 +54,13 @@
       if (/^["']?end["']?$/i.test(t)) return "There is still a value. Look at the end and at the step of the range.";
       return "Look at the range: where does it begin, and what is the step?";
     }
+    if (expected === "None") {
+      if (/^none$/i.test(t)) return "In Python, None begins with a capital letter.";
+      return step.implicit ? "The block ended, and no return was executed. What does Python give in this case?"
+        : "Which value means that there is nothing here?";
+    }
+    if (step.default) return "The call has no argument for this parameter, so look at the line of the def. The default was calculated when that line was executed.";
+    if (step.param && !/^'/.test(expected)) return `Look at the call, in line ${step.caller}. Which argument goes to ${step.name}?`;
     if (/^(True|False)$/.test(expected)) {
       if (/^(true|false)$/.test(t)) return "In Python, True and False begin with a capital letter.";
       if (!/^(True|False)$/.test(t)) return "The answer of a comparison is True or False, without quotation marks.";
@@ -70,6 +77,8 @@
       if (t.replace(/ /g, "") === expected.replace(/ /g, "")) return "Look at the spaces: there are too many, or too few.";
       if (t.toLowerCase() === expected.toLowerCase()) return "Look at the uppercase and lowercase letters.";
     }
+    if (step.returns) return "Calculate the expression of the return with the names of this call.";
+    if (step.param) return `Look at the call, in line ${step.caller}. Which argument goes to ${step.name}?`;
     return "Calculate the right side with the values that the names have now.";
   }
 
@@ -77,6 +86,13 @@
     if (step.jump) {
       return `Line ${step.line}: ${step.jump} ${step.jump === "break" ? "leaves" : "goes back to the top of"} the loop of line ${step.loop}.`;
     }
+    if (step.defines) return `Line ${step.line}: Python stored the function ${step.defines}. Its block did not run.`;
+    if (step.param) {
+      const call = step.first ? `Line ${step.caller} calls ${step.param}. ` : "";
+      return `${call}Line ${step.line}: ${step.name} received ${result(step)}${step.default ? ", its default value" : ""}.`;
+    }
+    if (step.implicit) return `Line ${step.line}: the block of ${step.function} ended without a return, so the call gives None.`;
+    if (step.returns) return `Line ${step.line}: ${step.function} returns ${step.returns}, and this call ends.`;
     if (step.lost) return `Line ${step.line}: the call gave ${step.lost}, and nobody kept it. No name changed.`;
     if (step.over) return `Line ${step.line}: there are no more values for ${step.over}, so the loop ends.`;
     if (isFor(step)) return `Line ${step.line}: ${step.name} received ${result(step)}. Iteration ${step.iteration} begins.`;
@@ -89,10 +105,24 @@
 
   // The lines that ran, counted from 0. Each iteration of a loop begins with a clean block,
   // so the lines that it skips become pale even if an earlier iteration ran them. When the
-  // loop ends, the lines that ran in any of its iterations return.
+  // loop ends, the lines that ran in any of its iterations return. A call also begins with
+  // a clean block. If a function called itself, the lines of the first call return at the end.
   function linesThatRan(steps) {
     const ran = new Set();
+    const calls = [];
     steps.forEach((step, i) => {
+      if (steps[i - 1] && steps[i - 1].returns) {
+        const ended = calls.pop();
+        if (calls.length && calls[calls.length - 1].line === ended.line) {
+          for (let line = ended.line; line < ended.end; line++) ran.delete(line);
+          ended.before.forEach((line) => ran.add(line));
+        }
+      }
+      if (step.first) {
+        const before = [...ran].filter((line) => line >= step.line && line < step.end);
+        calls.push({ line: step.line, end: step.end, before });
+        before.forEach((line) => ran.delete(line));
+      }
       if (step.last) {
         const inBlock = (line) => line > step.line && line <= step.last;
         if (step.over || step.value === "False") {
@@ -107,6 +137,29 @@
       ran.add(step.line - 1);
     });
     return ran;
+  }
+
+  // One table with the names, or one for the program and one for each call that did not end.
+  function tablesOf(step) {
+    const frames = step && step.frames ? step.frames : [{ names: step ? step.names : {} }];
+    return frames.map((frame, i) => {
+      const isNow = i === frames.length - 1;
+      const table = make("table", `sim-names${frames.length > 1 ? (isNow ? " sim-frame sim-active" : " sim-frame") : ""}`);
+      const rows = Object.entries(frame.names).map(([name, value]) => {
+        const row = make("tr", isNow && name === step.name ? "sim-changed" : "");
+        const head = make("th", "", name);
+        head.scope = "row";
+        const cell = make("td");
+        cell.append(make("code", "", value));
+        row.append(head, cell);
+        return row;
+      });
+      const title = frames.length === 1 ? "" : isNow ? frame.title : `${frame.title}, waiting at line ${frame.line}`;
+      if (title) table.append(make("caption", "", title));
+      else if (!rows.length) table.append(make("caption", "", "None yet"));
+      table.append(...rows);
+      return table;
+    });
   }
 
   let counter = 0;
@@ -138,9 +191,9 @@
 
     const stage = make("div", "sim-stage");
     const code = make("ol", "sim-code");
-    const table = make("table", "sim-names");
+    const names = make("div");
     const side = make("div");
-    side.append(make("div", "sim-title", "Names that exist now"), table);
+    side.append(make("div", "sim-title", "Names that exist now"), names);
     stage.append(code, side);
     const message = make("p", "sim-message");
     message.setAttribute("aria-live", "polite");
@@ -156,7 +209,7 @@
       const visited = linesThatRan(steps.slice(0, done));
       // A line above the current one that did not run was skipped. An else has no
       // step of its own: it was used if the line after it ran.
-      const skipped = (i) => !visited.has(i) && !(lines[i].trim() === "else:" && visited.has(i + 1))
+      const skipped = (i) => lines[i].trim() && !visited.has(i) && !(lines[i].trim() === "else:" && visited.has(i + 1))
         && (i < now || done === steps.length);
       code.replaceChildren(...lines.map((text, i) => {
         const li = make("li", i === now ? "sim-now" : skipped(i) ? "sim-skipped" : "");
@@ -166,17 +219,7 @@
         return li;
       }));
 
-      const names = step ? Object.entries(step.names) : [];
-      table.replaceChildren(...names.map(([name, value]) => {
-        const row = make("tr", name === step.name ? "sim-changed" : "");
-        const head = make("th", "", name);
-        head.scope = "row";
-        const cell = make("td");
-        cell.append(make("code", "", value));
-        row.append(head, cell);
-        return row;
-      }));
-      if (!names.length) table.append(make("caption", "", "None yet"));
+      names.replaceChildren(...tablesOf(step));
 
       const next = steps[done];
       if (!next) {
@@ -187,6 +230,13 @@
         message.textContent = `Line ${next.line}: ${next.jump}. There is no value here. Watch where Python goes.`;
       } else if (predict && next.lost) {
         message.textContent = `Line ${next.line}: a call without a name to receive its result. Watch what changes.`;
+      } else if (predict && next.defines) {
+        message.textContent = `Line ${next.line}: a definition. There is no value here. Watch which lines run.`;
+      } else if (predict && next.param) {
+        message.textContent = `${next.first ? `Line ${next.caller} calls ${next.param}. ` : ""}Line ${next.line}: which value will ${next.name} receive?`;
+      } else if (predict && next.returns) {
+        message.textContent = next.implicit ? `The block of ${next.function} ended. Which value does the call give?`
+          : `Line ${next.line}: which value does ${next.function} return?`;
       } else if (predict && isFor(next)) {
         message.textContent = `Line ${next.line}: which value will ${next.name || next.over} receive? If there are no more values, type end.`;
       } else if (predict) {
@@ -212,7 +262,7 @@
         input.autocomplete = "off";
         input.spellcheck = false;
         input.setAttribute("autocapitalize", "off");
-        input.setAttribute("aria-label", `Value of ${next.test || next.name || next.over}`);
+        input.setAttribute("aria-label", `Value of ${next.test || next.name || next.over || next.function}`);
         controls.append(input);
         button("Check", "sim-main");
         button("Show", "", () => { if (!missed) mistakes++; missed = false; done++; draw(true); });

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="400" rx="8" fill="#fbfdfd"/>
+<rect x="330" y="20" width="120" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="390.0" y="47" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">main</text>
+<rect x="20" y="126" width="110" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="75.0" y="153" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">read_lot</text>
+<path d="M349 62L75 124" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="142" y="126" width="124" height="42" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="204.0" y="153" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">read_number</text>
+<path d="M366 62L204 124" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="278" y="126" width="104" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="330.0" y="153" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">classify</text>
+<path d="M382 62L330 124" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="394" y="126" width="104" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="446.0" y="153" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">price_of</text>
+<path d="M397 62L446 124" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="510" y="126" width="138" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="579.0" y="153" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">delivery_value</text>
+<path d="M415 62L579 124" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="660" y="126" width="112" height="42" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="716.0" y="153" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">show_receipt</text>
+<path d="M432 62L716 124" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="20" y="226" width="84" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="62.0" y="253" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">repair</text>
+<rect x="118" y="226" width="124" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="180.0" y="253" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">has_lot_form</text>
+<rect x="118" y="318" width="124" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="180.0" y="345" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">only_digits</text>
+<rect x="668" y="226" width="104" height="42" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="720.0" y="253" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14">report_line</text>
+<path d="M66 168L62 224" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M96 168L160 224" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M180 268V316" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M720 168V224" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M450 46C600 56 654 90 654 130V247H666" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="330" y="240" width="30" height="22" rx="8" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="372" y="257" text-anchor="start" fill="#45636a" font-size="14">Asks the user, or connects</text>
+<rect x="330" y="274" width="30" height="22" rx="8" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="372" y="291" text-anchor="start" fill="#45636a" font-size="14">Calculates or decides</text>
+<rect x="330" y="308" width="30" height="22" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="372" y="325" text-anchor="start" fill="#45636a" font-size="14">Shows</text>
+</svg>

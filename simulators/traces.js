@@ -5782,5 +5782,5893 @@ window.TRACES = {
     }
    }
   ]
+ },
+ "usual_price": {
+  "group": "parameters",
+  "title": "The usual price",
+  "code": [
+   "def value(weight_kg, price=1800):",
+   "    bags = weight_kg // 60",
+   "    return bags * price",
+   "",
+   "usual = value(600)",
+   "special = value(120, 2000)",
+   "total = usual + special"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "value",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_kg",
+    "param": "value",
+    "caller": 5,
+    "first": true,
+    "end": 3,
+    "names": {
+     "weight_kg": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 1,
+      "names": {
+       "weight_kg": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "price",
+    "param": "value",
+    "caller": 5,
+    "default": true,
+    "end": 3,
+    "names": {
+     "weight_kg": "600",
+     "price": "1800"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 1,
+      "names": {
+       "weight_kg": "600",
+       "price": "1800"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "bags",
+    "names": {
+     "weight_kg": "600",
+     "price": "1800",
+     "bags": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 2,
+      "names": {
+       "weight_kg": "600",
+       "price": "1800",
+       "bags": "10"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "18000",
+    "function": "value",
+    "names": {
+     "weight_kg": "600",
+     "price": "1800",
+     "bags": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 3,
+      "names": {
+       "weight_kg": "600",
+       "price": "1800",
+       "bags": "10"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "usual",
+    "names": {
+     "usual": "18000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "usual": "18000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_kg",
+    "param": "value",
+    "caller": 6,
+    "first": true,
+    "end": 3,
+    "names": {
+     "weight_kg": "120"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "usual": "18000"
+      }
+     },
+     {
+      "title": "value",
+      "line": 1,
+      "names": {
+       "weight_kg": "120"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "price",
+    "param": "value",
+    "caller": 6,
+    "end": 3,
+    "names": {
+     "weight_kg": "120",
+     "price": "2000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "usual": "18000"
+      }
+     },
+     {
+      "title": "value",
+      "line": 1,
+      "names": {
+       "weight_kg": "120",
+       "price": "2000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "bags",
+    "names": {
+     "weight_kg": "120",
+     "price": "2000",
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "usual": "18000"
+      }
+     },
+     {
+      "title": "value",
+      "line": 2,
+      "names": {
+       "weight_kg": "120",
+       "price": "2000",
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "4000",
+    "function": "value",
+    "names": {
+     "weight_kg": "120",
+     "price": "2000",
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "usual": "18000"
+      }
+     },
+     {
+      "title": "value",
+      "line": 3,
+      "names": {
+       "weight_kg": "120",
+       "price": "2000",
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "special",
+    "names": {
+     "usual": "18000",
+     "special": "4000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "usual": "18000",
+       "special": "4000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "total",
+    "names": {
+     "usual": "18000",
+     "special": "4000",
+     "total": "22000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "usual": "18000",
+       "special": "4000",
+       "total": "22000"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "by_name": {
+  "group": "parameters",
+  "title": "Position or name?",
+  "code": [
+   "def difference(a, b):",
+   "    return a - b",
+   "",
+   "x = difference(9, 4)",
+   "y = difference(b=9, a=4)",
+   "z = difference(x, y)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "difference",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "a",
+    "param": "difference",
+    "caller": 4,
+    "first": true,
+    "end": 2,
+    "names": {
+     "a": "9"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {}
+     },
+     {
+      "title": "difference",
+      "line": 1,
+      "names": {
+       "a": "9"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "b",
+    "param": "difference",
+    "caller": 4,
+    "end": 2,
+    "names": {
+     "a": "9",
+     "b": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {}
+     },
+     {
+      "title": "difference",
+      "line": 1,
+      "names": {
+       "a": "9",
+       "b": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "5",
+    "function": "difference",
+    "names": {
+     "a": "9",
+     "b": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {}
+     },
+     {
+      "title": "difference",
+      "line": 2,
+      "names": {
+       "a": "9",
+       "b": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "x",
+    "names": {
+     "x": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {
+       "x": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "a",
+    "param": "difference",
+    "caller": 5,
+    "first": true,
+    "end": 2,
+    "names": {
+     "a": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "x": "5"
+      }
+     },
+     {
+      "title": "difference",
+      "line": 1,
+      "names": {
+       "a": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "b",
+    "param": "difference",
+    "caller": 5,
+    "end": 2,
+    "names": {
+     "a": "4",
+     "b": "9"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "x": "5"
+      }
+     },
+     {
+      "title": "difference",
+      "line": 1,
+      "names": {
+       "a": "4",
+       "b": "9"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "-5",
+    "function": "difference",
+    "names": {
+     "a": "4",
+     "b": "9"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "x": "5"
+      }
+     },
+     {
+      "title": "difference",
+      "line": 2,
+      "names": {
+       "a": "4",
+       "b": "9"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "y",
+    "names": {
+     "x": "5",
+     "y": "-5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "x": "5",
+       "y": "-5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "a",
+    "param": "difference",
+    "caller": 6,
+    "first": true,
+    "end": 2,
+    "names": {
+     "a": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "x": "5",
+       "y": "-5"
+      }
+     },
+     {
+      "title": "difference",
+      "line": 1,
+      "names": {
+       "a": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "b",
+    "param": "difference",
+    "caller": 6,
+    "end": 2,
+    "names": {
+     "a": "5",
+     "b": "-5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "x": "5",
+       "y": "-5"
+      }
+     },
+     {
+      "title": "difference",
+      "line": 1,
+      "names": {
+       "a": "5",
+       "b": "-5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "10",
+    "function": "difference",
+    "names": {
+     "a": "5",
+     "b": "-5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "x": "5",
+       "y": "-5"
+      }
+     },
+     {
+      "title": "difference",
+      "line": 2,
+      "names": {
+       "a": "5",
+       "b": "-5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "z",
+    "names": {
+     "x": "5",
+     "y": "-5",
+     "z": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "x": "5",
+       "y": "-5",
+       "z": "10"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "old_default": {
+  "group": "parameters",
+  "title": "When does the default receive its value?",
+  "code": [
+   "size = 60",
+   "def to_kg(bags, bag_kg=size):",
+   "    return bags * bag_kg",
+   "",
+   "size = 50",
+   "first = to_kg(2)",
+   "second = to_kg(2, size)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "size",
+    "names": {
+     "size": "60"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {
+       "size": "60"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "defines": "to_kg",
+    "names": {
+     "size": "60"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 2,
+      "names": {
+       "size": "60"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "size",
+    "names": {
+     "size": "50"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "size": "50"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "bags",
+    "param": "to_kg",
+    "caller": 6,
+    "first": true,
+    "end": 3,
+    "names": {
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "size": "50"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 2,
+      "names": {
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "bag_kg",
+    "param": "to_kg",
+    "caller": 6,
+    "default": true,
+    "end": 3,
+    "names": {
+     "bags": "2",
+     "bag_kg": "60"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "size": "50"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 2,
+      "names": {
+       "bags": "2",
+       "bag_kg": "60"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "120",
+    "function": "to_kg",
+    "names": {
+     "bags": "2",
+     "bag_kg": "60"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "size": "50"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 3,
+      "names": {
+       "bags": "2",
+       "bag_kg": "60"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "first",
+    "names": {
+     "size": "50",
+     "first": "120"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "size": "50",
+       "first": "120"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "bags",
+    "param": "to_kg",
+    "caller": 7,
+    "first": true,
+    "end": 3,
+    "names": {
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "size": "50",
+       "first": "120"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 2,
+      "names": {
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "bag_kg",
+    "param": "to_kg",
+    "caller": 7,
+    "end": 3,
+    "names": {
+     "bags": "2",
+     "bag_kg": "50"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "size": "50",
+       "first": "120"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 2,
+      "names": {
+       "bags": "2",
+       "bag_kg": "50"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "100",
+    "function": "to_kg",
+    "names": {
+     "bags": "2",
+     "bag_kg": "50"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "size": "50",
+       "first": "120"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 3,
+      "names": {
+       "bags": "2",
+       "bag_kg": "50"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "second",
+    "names": {
+     "size": "50",
+     "first": "120",
+     "second": "100"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "size": "50",
+       "first": "120",
+       "second": "100"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "two_exits": {
+  "group": "parameters",
+  "title": "Two exits",
+  "code": [
+   "def freight(weight_kg, limit_kg=1000):",
+   "    if weight_kg > limit_kg:",
+   "        return 50",
+   "    return 20",
+   "",
+   "small = freight(400)",
+   "large = freight(400, limit_kg=300)",
+   "total = small + large"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "freight",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_kg",
+    "param": "freight",
+    "caller": 6,
+    "first": true,
+    "end": 4,
+    "names": {
+     "weight_kg": "400"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "freight",
+      "line": 1,
+      "names": {
+       "weight_kg": "400"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "limit_kg",
+    "param": "freight",
+    "caller": 6,
+    "default": true,
+    "end": 4,
+    "names": {
+     "weight_kg": "400",
+     "limit_kg": "1000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "freight",
+      "line": 1,
+      "names": {
+       "weight_kg": "400",
+       "limit_kg": "1000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_kg > limit_kg",
+    "value": "False",
+    "names": {
+     "weight_kg": "400",
+     "limit_kg": "1000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "freight",
+      "line": 2,
+      "names": {
+       "weight_kg": "400",
+       "limit_kg": "1000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "returns": "20",
+    "function": "freight",
+    "names": {
+     "weight_kg": "400",
+     "limit_kg": "1000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "freight",
+      "line": 4,
+      "names": {
+       "weight_kg": "400",
+       "limit_kg": "1000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "small",
+    "names": {
+     "small": "20"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "small": "20"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_kg",
+    "param": "freight",
+    "caller": 7,
+    "first": true,
+    "end": 4,
+    "names": {
+     "weight_kg": "400"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "small": "20"
+      }
+     },
+     {
+      "title": "freight",
+      "line": 1,
+      "names": {
+       "weight_kg": "400"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "limit_kg",
+    "param": "freight",
+    "caller": 7,
+    "end": 4,
+    "names": {
+     "weight_kg": "400",
+     "limit_kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "small": "20"
+      }
+     },
+     {
+      "title": "freight",
+      "line": 1,
+      "names": {
+       "weight_kg": "400",
+       "limit_kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_kg > limit_kg",
+    "value": "True",
+    "names": {
+     "weight_kg": "400",
+     "limit_kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "small": "20"
+      }
+     },
+     {
+      "title": "freight",
+      "line": 2,
+      "names": {
+       "weight_kg": "400",
+       "limit_kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "50",
+    "function": "freight",
+    "names": {
+     "weight_kg": "400",
+     "limit_kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "small": "20"
+      }
+     },
+     {
+      "title": "freight",
+      "line": 3,
+      "names": {
+       "weight_kg": "400",
+       "limit_kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "large",
+    "names": {
+     "small": "20",
+     "large": "50"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "small": "20",
+       "large": "50"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "total",
+    "names": {
+     "small": "20",
+     "large": "50",
+     "total": "70"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "small": "20",
+       "large": "50",
+       "total": "70"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "no_return": {
+  "group": "parameters",
+  "title": "Where is the result?",
+  "code": [
+   "def add_fee(price):",
+   "    price += 20",
+   "",
+   "total = 100",
+   "result = add_fee(total)",
+   "is_lost = result is None"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "add_fee",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "total",
+    "names": {
+     "total": "100"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {
+       "total": "100"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "price",
+    "param": "add_fee",
+    "caller": 5,
+    "first": true,
+    "end": 2,
+    "names": {
+     "price": "100"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "total": "100"
+      }
+     },
+     {
+      "title": "add_fee",
+      "line": 1,
+      "names": {
+       "price": "100"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "price",
+    "names": {
+     "price": "120"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "total": "100"
+      }
+     },
+     {
+      "title": "add_fee",
+      "line": 2,
+      "names": {
+       "price": "120"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "None",
+    "function": "add_fee",
+    "implicit": true,
+    "names": {
+     "price": "120"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "total": "100"
+      }
+     },
+     {
+      "title": "add_fee",
+      "line": 2,
+      "names": {
+       "price": "120"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "result",
+    "names": {
+     "total": "100",
+     "result": "None"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "total": "100",
+       "result": "None"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "is_lost",
+    "names": {
+     "total": "100",
+     "result": "None",
+     "is_lost": "True"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "total": "100",
+       "result": "None",
+       "is_lost": "True"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "same_name": {
+  "group": "scope",
+  "title": "Two names called total",
+  "code": [
+   "def discount(price):",
+   "    total = price - 10",
+   "    return total",
+   "",
+   "total = 100",
+   "other = discount(50)",
+   "total = total + other"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "discount",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "total",
+    "names": {
+     "total": "100"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "total": "100"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "price",
+    "param": "discount",
+    "caller": 6,
+    "first": true,
+    "end": 3,
+    "names": {
+     "price": "50"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "total": "100"
+      }
+     },
+     {
+      "title": "discount",
+      "line": 1,
+      "names": {
+       "price": "50"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "total",
+    "names": {
+     "price": "50",
+     "total": "40"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "total": "100"
+      }
+     },
+     {
+      "title": "discount",
+      "line": 2,
+      "names": {
+       "price": "50",
+       "total": "40"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "40",
+    "function": "discount",
+    "names": {
+     "price": "50",
+     "total": "40"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "total": "100"
+      }
+     },
+     {
+      "title": "discount",
+      "line": 3,
+      "names": {
+       "price": "50",
+       "total": "40"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "other",
+    "names": {
+     "total": "100",
+     "other": "40"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "total": "100",
+       "other": "40"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "total",
+    "names": {
+     "total": "140",
+     "other": "40"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "total": "140",
+       "other": "40"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "reads": {
+  "group": "scope",
+  "title": "A name from outside",
+  "code": [
+   "KG_PER_BAG = 60",
+   "",
+   "def to_kg(bags):",
+   "    kg = bags * KG_PER_BAG",
+   "    return kg",
+   "",
+   "kg = 5",
+   "load = to_kg(kg)",
+   "is_same = kg == load"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "KG_PER_BAG",
+    "names": {
+     "KG_PER_BAG": "60"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {
+       "KG_PER_BAG": "60"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "defines": "to_kg",
+    "names": {
+     "KG_PER_BAG": "60"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 3,
+      "names": {
+       "KG_PER_BAG": "60"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "kg",
+    "names": {
+     "KG_PER_BAG": "60",
+     "kg": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "KG_PER_BAG": "60",
+       "kg": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "name": "bags",
+    "param": "to_kg",
+    "caller": 8,
+    "first": true,
+    "end": 5,
+    "names": {
+     "bags": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "KG_PER_BAG": "60",
+       "kg": "5"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 3,
+      "names": {
+       "bags": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "kg",
+    "names": {
+     "bags": "5",
+     "kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "KG_PER_BAG": "60",
+       "kg": "5"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 4,
+      "names": {
+       "bags": "5",
+       "kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "300",
+    "function": "to_kg",
+    "names": {
+     "bags": "5",
+     "kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "KG_PER_BAG": "60",
+       "kg": "5"
+      }
+     },
+     {
+      "title": "to_kg",
+      "line": 5,
+      "names": {
+       "bags": "5",
+       "kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "load",
+    "names": {
+     "KG_PER_BAG": "60",
+     "kg": "5",
+     "load": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "KG_PER_BAG": "60",
+       "kg": "5",
+       "load": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "name": "is_same",
+    "names": {
+     "KG_PER_BAG": "60",
+     "kg": "5",
+     "load": "300",
+     "is_same": "False"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {
+       "KG_PER_BAG": "60",
+       "kg": "5",
+       "load": "300",
+       "is_same": "False"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "crossed": {
+  "group": "scope",
+  "title": "Crossed names",
+  "code": [
+   "def half(b):",
+   "    a = b // 2",
+   "    return a",
+   "",
+   "a = 20",
+   "b = half(a)",
+   "a = half(b)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "half",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "a",
+    "names": {
+     "a": "20"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "a": "20"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "b",
+    "param": "half",
+    "caller": 6,
+    "first": true,
+    "end": 3,
+    "names": {
+     "b": "20"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "a": "20"
+      }
+     },
+     {
+      "title": "half",
+      "line": 1,
+      "names": {
+       "b": "20"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "a",
+    "names": {
+     "b": "20",
+     "a": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "a": "20"
+      }
+     },
+     {
+      "title": "half",
+      "line": 2,
+      "names": {
+       "b": "20",
+       "a": "10"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "10",
+    "function": "half",
+    "names": {
+     "b": "20",
+     "a": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "a": "20"
+      }
+     },
+     {
+      "title": "half",
+      "line": 3,
+      "names": {
+       "b": "20",
+       "a": "10"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "b",
+    "names": {
+     "a": "20",
+     "b": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "a": "20",
+       "b": "10"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "b",
+    "param": "half",
+    "caller": 7,
+    "first": true,
+    "end": 3,
+    "names": {
+     "b": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "a": "20",
+       "b": "10"
+      }
+     },
+     {
+      "title": "half",
+      "line": 1,
+      "names": {
+       "b": "10"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "a",
+    "names": {
+     "b": "10",
+     "a": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "a": "20",
+       "b": "10"
+      }
+     },
+     {
+      "title": "half",
+      "line": 2,
+      "names": {
+       "b": "10",
+       "a": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "5",
+    "function": "half",
+    "names": {
+     "b": "10",
+     "a": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "a": "20",
+       "b": "10"
+      }
+     },
+     {
+      "title": "half",
+      "line": 3,
+      "names": {
+       "b": "10",
+       "a": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "a",
+    "names": {
+     "a": "5",
+     "b": "10"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "a": "5",
+       "b": "10"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "forgets_calls": {
+  "group": "scope",
+  "title": "Does it remember?",
+  "code": [
+   "def count_one(bags):",
+   "    count = 0",
+   "    count += bags",
+   "    return count",
+   "",
+   "count = count_one(3)",
+   "count = count_one(4)",
+   "is_seven = count == 7"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "count_one",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "bags",
+    "param": "count_one",
+    "caller": 6,
+    "first": true,
+    "end": 4,
+    "names": {
+     "bags": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "count_one",
+      "line": 1,
+      "names": {
+       "bags": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "count",
+    "names": {
+     "bags": "3",
+     "count": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "count_one",
+      "line": 2,
+      "names": {
+       "bags": "3",
+       "count": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "name": "count",
+    "names": {
+     "bags": "3",
+     "count": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "count_one",
+      "line": 3,
+      "names": {
+       "bags": "3",
+       "count": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "returns": "3",
+    "function": "count_one",
+    "names": {
+     "bags": "3",
+     "count": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "count_one",
+      "line": 4,
+      "names": {
+       "bags": "3",
+       "count": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "count",
+    "names": {
+     "count": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "count": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "bags",
+    "param": "count_one",
+    "caller": 7,
+    "first": true,
+    "end": 4,
+    "names": {
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "count": "3"
+      }
+     },
+     {
+      "title": "count_one",
+      "line": 1,
+      "names": {
+       "bags": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "count",
+    "names": {
+     "bags": "4",
+     "count": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "count": "3"
+      }
+     },
+     {
+      "title": "count_one",
+      "line": 2,
+      "names": {
+       "bags": "4",
+       "count": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "name": "count",
+    "names": {
+     "bags": "4",
+     "count": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "count": "3"
+      }
+     },
+     {
+      "title": "count_one",
+      "line": 3,
+      "names": {
+       "bags": "4",
+       "count": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "returns": "4",
+    "function": "count_one",
+    "names": {
+     "bags": "4",
+     "count": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "count": "3"
+      }
+     },
+     {
+      "title": "count_one",
+      "line": 4,
+      "names": {
+       "bags": "4",
+       "count": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "count",
+    "names": {
+     "count": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "count": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "is_seven",
+    "names": {
+     "count": "4",
+     "is_seven": "False"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "count": "4",
+       "is_seven": "False"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "lost_change": {
+  "group": "scope",
+  "title": "The change that nobody sees",
+  "code": [
+   "def receive(stock):",
+   "    stock += 100",
+   "    return stock",
+   "",
+   "stock = 500",
+   "receive(stock)",
+   "stock = receive(stock)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "receive",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "stock",
+    "names": {
+     "stock": "500"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 5,
+      "names": {
+       "stock": "500"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "stock",
+    "param": "receive",
+    "caller": 6,
+    "first": true,
+    "end": 3,
+    "names": {
+     "stock": "500"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "stock": "500"
+      }
+     },
+     {
+      "title": "receive",
+      "line": 1,
+      "names": {
+       "stock": "500"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "stock",
+    "names": {
+     "stock": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "stock": "500"
+      }
+     },
+     {
+      "title": "receive",
+      "line": 2,
+      "names": {
+       "stock": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "600",
+    "function": "receive",
+    "names": {
+     "stock": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "stock": "500"
+      }
+     },
+     {
+      "title": "receive",
+      "line": 3,
+      "names": {
+       "stock": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "lost": "600",
+    "names": {
+     "stock": "500"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "stock": "500"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "stock",
+    "param": "receive",
+    "caller": 7,
+    "first": true,
+    "end": 3,
+    "names": {
+     "stock": "500"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "stock": "500"
+      }
+     },
+     {
+      "title": "receive",
+      "line": 1,
+      "names": {
+       "stock": "500"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "name": "stock",
+    "names": {
+     "stock": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "stock": "500"
+      }
+     },
+     {
+      "title": "receive",
+      "line": 2,
+      "names": {
+       "stock": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "600",
+    "function": "receive",
+    "names": {
+     "stock": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "stock": "500"
+      }
+     },
+     {
+      "title": "receive",
+      "line": 3,
+      "names": {
+       "stock": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "stock",
+    "names": {
+     "stock": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "stock": "600"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "chain": {
+  "group": "helpers",
+  "title": "A function that calls another",
+  "code": [
+   "def to_bags(weight_kg):",
+   "    return weight_kg // 60",
+   "",
+   "def value(weight_kg, price):",
+   "    bags = to_bags(weight_kg)",
+   "    return bags * price",
+   "",
+   "total = value(300, 1000)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "to_bags",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "defines": "value",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "weight_kg",
+    "param": "value",
+    "caller": 8,
+    "first": true,
+    "end": 6,
+    "names": {
+     "weight_kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 4,
+      "names": {
+       "weight_kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "price",
+    "param": "value",
+    "caller": 8,
+    "end": 6,
+    "names": {
+     "weight_kg": "300",
+     "price": "1000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 4,
+      "names": {
+       "weight_kg": "300",
+       "price": "1000"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_kg",
+    "param": "to_bags",
+    "caller": 5,
+    "first": true,
+    "end": 2,
+    "names": {
+     "weight_kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 5,
+      "names": {
+       "weight_kg": "300",
+       "price": "1000"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 1,
+      "names": {
+       "weight_kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "5",
+    "function": "to_bags",
+    "names": {
+     "weight_kg": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 5,
+      "names": {
+       "weight_kg": "300",
+       "price": "1000"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 2,
+      "names": {
+       "weight_kg": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "bags",
+    "names": {
+     "weight_kg": "300",
+     "price": "1000",
+     "bags": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 5,
+      "names": {
+       "weight_kg": "300",
+       "price": "1000",
+       "bags": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "returns": "5000",
+    "function": "value",
+    "names": {
+     "weight_kg": "300",
+     "price": "1000",
+     "bags": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {}
+     },
+     {
+      "title": "value",
+      "line": 6,
+      "names": {
+       "weight_kg": "300",
+       "price": "1000",
+       "bags": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "total",
+    "names": {
+     "total": "5000"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "5000"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "inside_out": {
+  "group": "helpers",
+  "title": "From the inside to the outside",
+  "code": [
+   "def double(n):",
+   "    return n * 2",
+   "",
+   "def add_one(n):",
+   "    return n + 1",
+   "",
+   "a = double(add_one(3))",
+   "b = add_one(double(3))"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "double",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "defines": "add_one",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "n",
+    "param": "add_one",
+    "caller": 7,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "add_one",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "4",
+    "function": "add_one",
+    "names": {
+     "n": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "add_one",
+      "line": 5,
+      "names": {
+       "n": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "double",
+    "caller": 7,
+    "first": true,
+    "end": 2,
+    "names": {
+     "n": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 1,
+      "names": {
+       "n": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "8",
+    "function": "double",
+    "names": {
+     "n": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 2,
+      "names": {
+       "n": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "a",
+    "names": {
+     "a": "8"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "a": "8"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "double",
+    "caller": 8,
+    "first": true,
+    "end": 2,
+    "names": {
+     "n": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "a": "8"
+      }
+     },
+     {
+      "title": "double",
+      "line": 1,
+      "names": {
+       "n": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "6",
+    "function": "double",
+    "names": {
+     "n": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "a": "8"
+      }
+     },
+     {
+      "title": "double",
+      "line": 2,
+      "names": {
+       "n": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "n",
+    "param": "add_one",
+    "caller": 8,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "6"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "a": "8"
+      }
+     },
+     {
+      "title": "add_one",
+      "line": 4,
+      "names": {
+       "n": "6"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "7",
+    "function": "add_one",
+    "names": {
+     "n": "6"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "a": "8"
+      }
+     },
+     {
+      "title": "add_one",
+      "line": 5,
+      "names": {
+       "n": "6"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "b",
+    "names": {
+     "a": "8",
+     "b": "7"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "a": "8",
+       "b": "7"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "yes_or_no": {
+  "group": "helpers",
+  "title": "A function that decides",
+  "code": [
+   "def is_valid(score):",
+   "    return 0 <= score <= 100",
+   "",
+   "def grade(score):",
+   "    if not is_valid(score):",
+   "        return \"?\"",
+   "    if score >= 80:",
+   "        return \"Specialty\"",
+   "    return \"Commercial\"",
+   "",
+   "first = grade(82)",
+   "second = grade(820)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "is_valid",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "defines": "grade",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 4,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "score",
+    "param": "grade",
+    "caller": 11,
+    "first": true,
+    "end": 9,
+    "names": {
+     "score": "82"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "grade",
+      "line": 4,
+      "names": {
+       "score": "82"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "score",
+    "param": "is_valid",
+    "caller": 5,
+    "first": true,
+    "end": 2,
+    "names": {
+     "score": "82"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "grade",
+      "line": 5,
+      "names": {
+       "score": "82"
+      }
+     },
+     {
+      "title": "is_valid",
+      "line": 1,
+      "names": {
+       "score": "82"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "True",
+    "function": "is_valid",
+    "names": {
+     "score": "82"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "grade",
+      "line": 5,
+      "names": {
+       "score": "82"
+      }
+     },
+     {
+      "title": "is_valid",
+      "line": 2,
+      "names": {
+       "score": "82"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "test": "not is_valid(score)",
+    "value": "False",
+    "names": {
+     "score": "82"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "grade",
+      "line": 5,
+      "names": {
+       "score": "82"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "test": "score >= 80",
+    "value": "True",
+    "names": {
+     "score": "82"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "grade",
+      "line": 7,
+      "names": {
+       "score": "82"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "returns": "'Specialty'",
+    "function": "grade",
+    "names": {
+     "score": "82"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "grade",
+      "line": 8,
+      "names": {
+       "score": "82"
+      }
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "name": "first",
+    "names": {
+     "first": "'Specialty'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {
+       "first": "'Specialty'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "score",
+    "param": "grade",
+    "caller": 12,
+    "first": true,
+    "end": 9,
+    "names": {
+     "score": "820"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "first": "'Specialty'"
+      }
+     },
+     {
+      "title": "grade",
+      "line": 4,
+      "names": {
+       "score": "820"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "score",
+    "param": "is_valid",
+    "caller": 5,
+    "first": true,
+    "end": 2,
+    "names": {
+     "score": "820"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "first": "'Specialty'"
+      }
+     },
+     {
+      "title": "grade",
+      "line": 5,
+      "names": {
+       "score": "820"
+      }
+     },
+     {
+      "title": "is_valid",
+      "line": 1,
+      "names": {
+       "score": "820"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "returns": "False",
+    "function": "is_valid",
+    "names": {
+     "score": "820"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "first": "'Specialty'"
+      }
+     },
+     {
+      "title": "grade",
+      "line": 5,
+      "names": {
+       "score": "820"
+      }
+     },
+     {
+      "title": "is_valid",
+      "line": 2,
+      "names": {
+       "score": "820"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "test": "not is_valid(score)",
+    "value": "True",
+    "names": {
+     "score": "820"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "first": "'Specialty'"
+      }
+     },
+     {
+      "title": "grade",
+      "line": 5,
+      "names": {
+       "score": "820"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "returns": "'?'",
+    "function": "grade",
+    "names": {
+     "score": "820"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "first": "'Specialty'"
+      }
+     },
+     {
+      "title": "grade",
+      "line": 6,
+      "names": {
+       "score": "820"
+      }
+     }
+    ]
+   },
+   {
+    "line": 12,
+    "name": "second",
+    "names": {
+     "first": "'Specialty'",
+     "second": "'?'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "first": "'Specialty'",
+       "second": "'?'"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "in_a_loop": {
+  "group": "helpers",
+  "title": "One call for each iteration",
+  "code": [
+   "def fee(bags):",
+   "    if bags >= 3:",
+   "        return 0",
+   "    return 10",
+   "",
+   "total = 0",
+   "for bags in range(2, 5):",
+   "    total += fee(bags)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "fee",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "total",
+    "names": {
+     "total": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "total": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "bags",
+    "iteration": 1,
+    "last": 8,
+    "names": {
+     "total": "0",
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "total": "0",
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "bags",
+    "param": "fee",
+    "caller": 8,
+    "first": true,
+    "end": 4,
+    "names": {
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "0",
+       "bags": "2"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 1,
+      "names": {
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "bags >= 3",
+    "value": "False",
+    "names": {
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "0",
+       "bags": "2"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 2,
+      "names": {
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "returns": "10",
+    "function": "fee",
+    "names": {
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "0",
+       "bags": "2"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 4,
+      "names": {
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "total",
+    "names": {
+     "total": "10",
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "bags",
+    "iteration": 2,
+    "last": 8,
+    "names": {
+     "total": "10",
+     "bags": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "bags",
+    "param": "fee",
+    "caller": 8,
+    "first": true,
+    "end": 4,
+    "names": {
+     "bags": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "3"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 1,
+      "names": {
+       "bags": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "bags >= 3",
+    "value": "True",
+    "names": {
+     "bags": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "3"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 2,
+      "names": {
+       "bags": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "0",
+    "function": "fee",
+    "names": {
+     "bags": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "3"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 3,
+      "names": {
+       "bags": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "total",
+    "names": {
+     "total": "10",
+     "bags": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "bags",
+    "iteration": 3,
+    "last": 8,
+    "names": {
+     "total": "10",
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "bags",
+    "param": "fee",
+    "caller": 8,
+    "first": true,
+    "end": 4,
+    "names": {
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "4"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 1,
+      "names": {
+       "bags": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "bags >= 3",
+    "value": "True",
+    "names": {
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "4"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 2,
+      "names": {
+       "bags": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "0",
+    "function": "fee",
+    "names": {
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "4"
+      }
+     },
+     {
+      "title": "fee",
+      "line": 3,
+      "names": {
+       "bags": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "total",
+    "names": {
+     "total": "10",
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "over": "bags",
+    "iteration": 4,
+    "last": 8,
+    "names": {
+     "total": "10",
+     "bags": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "total": "10",
+       "bags": "4"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "halvings": {
+  "group": "recursion",
+  "title": "How many halves?",
+  "code": [
+   "def halvings(weight_g):",
+   "    if weight_g <= 300:",
+   "        return 0",
+   "    rest = halvings(weight_g // 2)",
+   "    return 1 + rest",
+   "",
+   "times = halvings(1200)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "halvings",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_g",
+    "param": "halvings",
+    "caller": 7,
+    "first": true,
+    "end": 5,
+    "names": {
+     "weight_g": "1200"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 1,
+      "names": {
+       "weight_g": "1200"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_g <= 300",
+    "value": "False",
+    "names": {
+     "weight_g": "1200"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 2,
+      "names": {
+       "weight_g": "1200"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_g",
+    "param": "halvings",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "weight_g": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 1,
+      "names": {
+       "weight_g": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_g <= 300",
+    "value": "False",
+    "names": {
+     "weight_g": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 2,
+      "names": {
+       "weight_g": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_g",
+    "param": "halvings",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "600"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 1,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_g <= 300",
+    "value": "True",
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "600"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 2,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "0",
+    "function": "halvings",
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "600"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 3,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "weight_g": "600",
+     "rest": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "600",
+       "rest": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "1",
+    "function": "halvings",
+    "names": {
+     "weight_g": "600",
+     "rest": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200"
+      }
+     },
+     {
+      "title": "halvings",
+      "line": 5,
+      "names": {
+       "weight_g": "600",
+       "rest": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "weight_g": "1200",
+     "rest": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 4,
+      "names": {
+       "weight_g": "1200",
+       "rest": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "2",
+    "function": "halvings",
+    "names": {
+     "weight_g": "1200",
+     "rest": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "halvings",
+      "line": 5,
+      "names": {
+       "weight_g": "1200",
+       "rest": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "times",
+    "names": {
+     "times": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "times": "2"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "factorial": {
+  "group": "recursion",
+  "title": "The factorial",
+  "code": [
+   "def factorial(n):",
+   "    if n == 0:",
+   "        return 1",
+   "    smaller = factorial(n - 1)",
+   "    return n * smaller",
+   "",
+   "result = factorial(3)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "factorial",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "factorial",
+    "caller": 7,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 1,
+      "names": {
+       "n": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n == 0",
+    "value": "False",
+    "names": {
+     "n": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 2,
+      "names": {
+       "n": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "factorial",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 1,
+      "names": {
+       "n": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n == 0",
+    "value": "False",
+    "names": {
+     "n": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 2,
+      "names": {
+       "n": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "factorial",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 1,
+      "names": {
+       "n": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n == 0",
+    "value": "False",
+    "names": {
+     "n": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 2,
+      "names": {
+       "n": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "factorial",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "1"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 1,
+      "names": {
+       "n": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n == 0",
+    "value": "True",
+    "names": {
+     "n": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "1"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 2,
+      "names": {
+       "n": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "1",
+    "function": "factorial",
+    "names": {
+     "n": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "1"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 3,
+      "names": {
+       "n": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "smaller",
+    "names": {
+     "n": "1",
+     "smaller": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "1",
+       "smaller": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "1",
+    "function": "factorial",
+    "names": {
+     "n": "1",
+     "smaller": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 5,
+      "names": {
+       "n": "1",
+       "smaller": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "smaller",
+    "names": {
+     "n": "2",
+     "smaller": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "2",
+       "smaller": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "2",
+    "function": "factorial",
+    "names": {
+     "n": "2",
+     "smaller": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3"
+      }
+     },
+     {
+      "title": "factorial",
+      "line": 5,
+      "names": {
+       "n": "2",
+       "smaller": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "smaller",
+    "names": {
+     "n": "3",
+     "smaller": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 4,
+      "names": {
+       "n": "3",
+       "smaller": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "6",
+    "function": "factorial",
+    "names": {
+     "n": "3",
+     "smaller": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "factorial",
+      "line": 5,
+      "names": {
+       "n": "3",
+       "smaller": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "result",
+    "names": {
+     "result": "6"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "result": "6"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "reverse": {
+  "group": "recursion",
+  "title": "The end comes first",
+  "code": [
+   "def reverse(text):",
+   "    if text == \"\":",
+   "        return \"\"",
+   "    rest = reverse(text[1:])",
+   "    return rest + text[0]",
+   "",
+   "word = reverse(\"bag\")"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "reverse",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "text",
+    "param": "reverse",
+    "caller": 7,
+    "first": true,
+    "end": 5,
+    "names": {
+     "text": "'bag'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 1,
+      "names": {
+       "text": "'bag'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "text == \"\"",
+    "value": "False",
+    "names": {
+     "text": "'bag'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 2,
+      "names": {
+       "text": "'bag'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "text",
+    "param": "reverse",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "text": "'ag'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 1,
+      "names": {
+       "text": "'ag'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "text == \"\"",
+    "value": "False",
+    "names": {
+     "text": "'ag'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 2,
+      "names": {
+       "text": "'ag'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "text",
+    "param": "reverse",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "text": "'g'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 1,
+      "names": {
+       "text": "'g'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "text == \"\"",
+    "value": "False",
+    "names": {
+     "text": "'g'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 2,
+      "names": {
+       "text": "'g'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "text",
+    "param": "reverse",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "text": "''"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'g'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 1,
+      "names": {
+       "text": "''"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "text == \"\"",
+    "value": "True",
+    "names": {
+     "text": "''"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'g'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 2,
+      "names": {
+       "text": "''"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "''",
+    "function": "reverse",
+    "names": {
+     "text": "''"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'g'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 3,
+      "names": {
+       "text": "''"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "text": "'g'",
+     "rest": "''"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'g'",
+       "rest": "''"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "'g'",
+    "function": "reverse",
+    "names": {
+     "text": "'g'",
+     "rest": "''"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 5,
+      "names": {
+       "text": "'g'",
+       "rest": "''"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "text": "'ag'",
+     "rest": "'g'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'ag'",
+       "rest": "'g'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "'ga'",
+    "function": "reverse",
+    "names": {
+     "text": "'ag'",
+     "rest": "'g'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'"
+      }
+     },
+     {
+      "title": "reverse",
+      "line": 5,
+      "names": {
+       "text": "'ag'",
+       "rest": "'g'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "text": "'bag'",
+     "rest": "'ga'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 4,
+      "names": {
+       "text": "'bag'",
+       "rest": "'ga'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "'gab'",
+    "function": "reverse",
+    "names": {
+     "text": "'bag'",
+     "rest": "'ga'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "reverse",
+      "line": 5,
+      "names": {
+       "text": "'bag'",
+       "rest": "'ga'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "word",
+    "names": {
+     "word": "'gab'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "word": "'gab'"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "digits_total": {
+  "group": "recursion",
+  "title": "The sum of the digits",
+  "code": [
+   "def digit_sum(n):",
+   "    if n < 10:",
+   "        return n",
+   "    rest = digit_sum(n // 10)",
+   "    return rest + n % 10",
+   "",
+   "total = digit_sum(472)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "digit_sum",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "digit_sum",
+    "caller": 7,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "472"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 1,
+      "names": {
+       "n": "472"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n < 10",
+    "value": "False",
+    "names": {
+     "n": "472"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 2,
+      "names": {
+       "n": "472"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "digit_sum",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "47"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 1,
+      "names": {
+       "n": "47"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n < 10",
+    "value": "False",
+    "names": {
+     "n": "47"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 2,
+      "names": {
+       "n": "47"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "n",
+    "param": "digit_sum",
+    "caller": 4,
+    "first": true,
+    "end": 5,
+    "names": {
+     "n": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "47"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 1,
+      "names": {
+       "n": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "n < 10",
+    "value": "True",
+    "names": {
+     "n": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "47"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 2,
+      "names": {
+       "n": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "4",
+    "function": "digit_sum",
+    "names": {
+     "n": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "47"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 3,
+      "names": {
+       "n": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "n": "47",
+     "rest": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "47",
+       "rest": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "11",
+    "function": "digit_sum",
+    "names": {
+     "n": "47",
+     "rest": "4"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472"
+      }
+     },
+     {
+      "title": "digit_sum",
+      "line": 5,
+      "names": {
+       "n": "47",
+       "rest": "4"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "rest",
+    "names": {
+     "n": "472",
+     "rest": "11"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 4,
+      "names": {
+       "n": "472",
+       "rest": "11"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "13",
+    "function": "digit_sum",
+    "names": {
+     "n": "472",
+     "rest": "11"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "digit_sum",
+      "line": 5,
+      "names": {
+       "n": "472",
+       "rest": "11"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "total",
+    "names": {
+     "total": "13"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "total": "13"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "portions": {
+  "group": "recursion",
+  "title": "Two calls",
+  "code": [
+   "def portions(weight_g):",
+   "    if weight_g <= 300:",
+   "        return 1",
+   "    half = weight_g // 2",
+   "    left = portions(half)",
+   "    right = portions(half)",
+   "    return left + right",
+   "",
+   "total = portions(600)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "portions",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_g",
+    "param": "portions",
+    "caller": 9,
+    "first": true,
+    "end": 7,
+    "names": {
+     "weight_g": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 1,
+      "names": {
+       "weight_g": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_g <= 300",
+    "value": "False",
+    "names": {
+     "weight_g": "600"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 2,
+      "names": {
+       "weight_g": "600"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "half",
+    "names": {
+     "weight_g": "600",
+     "half": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 4,
+      "names": {
+       "weight_g": "600",
+       "half": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_g",
+    "param": "portions",
+    "caller": 5,
+    "first": true,
+    "end": 7,
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 5,
+      "names": {
+       "weight_g": "600",
+       "half": "300"
+      }
+     },
+     {
+      "title": "portions",
+      "line": 1,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_g <= 300",
+    "value": "True",
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 5,
+      "names": {
+       "weight_g": "600",
+       "half": "300"
+      }
+     },
+     {
+      "title": "portions",
+      "line": 2,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "1",
+    "function": "portions",
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 5,
+      "names": {
+       "weight_g": "600",
+       "half": "300"
+      }
+     },
+     {
+      "title": "portions",
+      "line": 3,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "name": "left",
+    "names": {
+     "weight_g": "600",
+     "half": "300",
+     "left": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 5,
+      "names": {
+       "weight_g": "600",
+       "half": "300",
+       "left": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "weight_g",
+    "param": "portions",
+    "caller": 6,
+    "first": true,
+    "end": 7,
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 6,
+      "names": {
+       "weight_g": "600",
+       "half": "300",
+       "left": "1"
+      }
+     },
+     {
+      "title": "portions",
+      "line": 1,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "weight_g <= 300",
+    "value": "True",
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 6,
+      "names": {
+       "weight_g": "600",
+       "half": "300",
+       "left": "1"
+      }
+     },
+     {
+      "title": "portions",
+      "line": 2,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "returns": "1",
+    "function": "portions",
+    "names": {
+     "weight_g": "300"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 6,
+      "names": {
+       "weight_g": "600",
+       "half": "300",
+       "left": "1"
+      }
+     },
+     {
+      "title": "portions",
+      "line": 3,
+      "names": {
+       "weight_g": "300"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "right",
+    "names": {
+     "weight_g": "600",
+     "half": "300",
+     "left": "1",
+     "right": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 6,
+      "names": {
+       "weight_g": "600",
+       "half": "300",
+       "left": "1",
+       "right": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "returns": "2",
+    "function": "portions",
+    "names": {
+     "weight_g": "600",
+     "half": "300",
+     "left": "1",
+     "right": "1"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "portions",
+      "line": 7,
+      "names": {
+       "weight_g": "600",
+       "half": "300",
+       "left": "1",
+       "right": "1"
+      }
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "name": "total",
+    "names": {
+     "total": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {
+       "total": "2"
+      }
+     }
+    ]
+   }
+  ]
  }
 };

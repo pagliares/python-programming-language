@@ -1,0 +1,306 @@
+---
+title: "Short problems · Module 5"
+subtitle: "Module 5 · Functions"
+---
+
+Ten small tasks about the four lessons of [Module 5](../modules/module-05/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-05/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the functions with the exact names that the statement asks for, and give the parameters the same names too. The notebook calls your functions in several ways, and also by the names of the parameters.
+
+## 1. The tip
+
+Write `total_with_tip(bill, percent=10)`, which returns the value of a restaurant bill with the tip. For a bill of 80, the answer is `88.0`. With a tip of 15%, it is `92.0`.
+
+Create: `total_with_tip`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def total_with_tip(bill, percent=10):
+    return bill + bill * percent / 100
+
+print(total_with_tip(80), total_with_tip(80, 15), total_with_tip(80, percent=0))
+```
+
+```{.text .output}
+88.0 92.0 80.0
+```
+
+If you wrote `bill * 1.1`, the function ignores its second parameter.
+:::
+
+## 2. Only the call
+
+This function is ready, and you must not change it. A bus travels 300 km at 80 km/h. It stops 3 times, and each stop takes the usual time. Create `trip` with **one call**, in which each number has the name of its parameter.
+
+```python
+def travel_minutes(distance_km, speed_kmh=60, stops=0, minutes_per_stop=15):
+    return distance_km / speed_kmh * 60 + stops * minutes_per_stop
+```
+
+Create: `trip`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+trip = travel_minutes(distance_km=300, speed_kmh=80, stops=3)
+print("trip =", trip)
+```
+
+```{.text .output}
+trip = 270.0
+```
+
+The parameter `minutes_per_stop` does not appear, because its default is what we want. Compare this with `travel_minutes(300, 80, 3)`. Both work, and only one explains itself.
+:::
+
+## 3. How many seconds?
+
+Write `to_seconds`, with three optional parameters: `hours`, `minutes` and `seconds`. It returns the total in seconds. For `to_seconds(minutes=2, seconds=5)`, the answer is 125.
+
+Create: `to_seconds`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def to_seconds(hours=0, minutes=0, seconds=0):
+    return hours * 3600 + minutes * 60 + seconds
+
+print(to_seconds(minutes=2, seconds=5), to_seconds(1), to_seconds())
+```
+
+```{.text .output}
+125 3600 0
+```
+
+The default value of each one is the value that changes nothing in the sum: zero.
+:::
+
+## 4. The first digit
+
+Write `first_digit(text)`, which returns the first digit of a text, as an integer. For `"Room 307"`, it is 3. If the text has no digits, return `None`.
+
+Create: `first_digit`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def first_digit(text):
+    for character in text:
+        if character in "0123456789":
+            return int(character)
+    return None
+
+print(first_digit("Room 307"), first_digit("0 K"), first_digit("Room"))
+```
+
+```{.text .output}
+3 0 None
+```
+
+It is a search, so "there is none" can be said only after the loop. Whoever uses this function must write `is None`: with a simple `if`, the digit 0 would seem to be an absence.
+:::
+
+## 5. A point for the team
+
+This function should give the new score of a team, and it stops with an error. Correct it. It must receive the current score and the points, in this order, and return the new score.
+
+<!-- check: error prints=UnboundLocalError: cannot access local variable 'score' where it is not associated with a value -->
+```python
+score = 10
+
+def add_points(points):
+    score = score + points
+
+add_points(3)
+```
+
+Create: `add_points`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def add_points(score, points):
+    return score + points
+
+score = 10
+score = add_points(score, 3)
+print(score)
+```
+
+```{.text .output}
+13
+```
+
+The assignment made `score` a local name, without a value. Now the value comes in as an argument and goes out with `return`, and the program decides what to do with it.
+:::
+
+## 6. A hidden dependence
+
+The function below gives the right answer, but only while nobody touches the name `rate`. Correct it, so that it receives the amount and the rate, and depends on nothing else.
+
+```python
+rate = 5
+
+def to_reais(dollars):
+    return dollars * rate
+
+print(to_reais(20))
+```
+
+```{.text .output}
+100
+```
+
+Create: `to_reais`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def to_reais(dollars, rate):
+    return dollars * rate
+
+rate = 999
+print(to_reais(20, 5), to_reais(dollars=20, rate=6))
+```
+
+```{.text .output}
+100 120
+```
+
+Should the rate have a default value? It changes every day, so a default would be wrong tomorrow, and nobody would notice. A required parameter forces the person to think about it.
+:::
+
+## 7. A strong password
+
+Decompose this rule: a password is strong if it has **at least 8 characters**, **one digit** and **one uppercase letter**. Write three functions, which return `True` or `False`: `has_digit(text)`, `has_uppercase(text)` and `is_strong(password)`. The last one must use the other two.
+
+Create: `has_digit`, `has_uppercase` and `is_strong`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def has_digit(text):
+    for character in text:
+        if character.isdigit():
+            return True
+    return False
+
+def has_uppercase(text):
+    for character in text:
+        if character.isupper():
+            return True
+    return False
+
+def is_strong(password):
+    return len(password) >= 8 and has_digit(password) and has_uppercase(password)
+
+print(is_strong("Harvest27"), is_strong("harvest27"), is_strong("Hv27"))
+```
+
+```{.text .output}
+True False False
+```
+
+The last function reads almost like the rule. If the rule asks for a symbol tomorrow, you will write one more small function and one more `and`.
+:::
+
+## 8. Document it
+
+This function works, but nobody knows what it does. Give it type hints and a docstring, without changing the calculation. The distance and the liters can have decimal places, and the result is always a `float`.
+
+```python
+def consumption(distance_km, liters):
+    return distance_km / liters
+```
+
+Create: `consumption`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def consumption(distance_km: float, liters: float) -> float:
+    """Return how many km a car travels with one liter."""
+    return distance_km / liters
+
+print(consumption(420, 35))
+```
+
+```{.text .output}
+12.0
+```
+
+The notebook checks the hints, and that there is a docstring. Only you can judge its text. Does it say the unit? Would a person who never saw the block understand the result?
+:::
+
+## 9. Powers, with recursion
+
+Write `power(base, exponent)`, which returns `base` to the power of `exponent`, for integers from 0 up. Do not use loops, `**` or `pow`. Remember that 2⁵ is 2 × 2⁴, and that any number to the power of 0 is 1.
+
+Create: `power`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def power(base, exponent):
+    if exponent == 0:
+        return 1
+    return base * power(base, exponent - 1)
+
+print(power(2, 5), power(7, 0), power(-3, 3))
+```
+
+```{.text .output}
+32 1 -27
+```
+
+Only the exponent becomes smaller. The base is the same in all the calls.
+:::
+
+## 10. A function that never ends
+
+This function should count the digits of an integer. For 472, the answer is 3. Find out what is missing, and correct it. It must also work for 0, which has one digit.
+
+<!-- check: error prints=RecursionError: maximum recursion depth exceeded -->
+```python
+def count_digits(n):
+    return 1 + count_digits(n // 10)
+
+print(count_digits(472))
+```
+
+Create: `count_digits`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def count_digits(n):
+    if n < 10:
+        return 1
+    return 1 + count_digits(n // 10)
+
+print(count_digits(472), count_digits(10), count_digits(0))
+```
+
+```{.text .output}
+3 2 1
+```
+
+The base case was missing. If you wrote `if n == 0: return 0`, the function is right for 472 and gives 0 for the number 0. The smallest problem here is a number with **one** digit.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-05-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 4 practice [Section 5.1](../book/5-1-parameters-and-return.qmd), problems 5 and 6 practice [Section 5.2](../book/5-2-scope.qmd), problems 7 and 8 practice [Section 5.3](../book/5-3-decomposition-docstrings-hints.qmd), and problems 9 and 10 practice [Section 5.4](../book/5-4-recursion.qmd).

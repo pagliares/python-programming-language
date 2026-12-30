@@ -1,0 +1,242 @@
+---
+title: "A Calendar for Any Month"
+subtitle: "Module 5 · Guided exercise"
+---
+
+Write a program that shows the calendar of any month, from January 1900 on. It seems difficult, until you divide it: on which day of the week does the month begin, and how many days does it have?
+
+**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 5](../modules/module-05/index.qmd).
+
+This is the result for February 2027:
+
+```{.text .output}
+          2027-02
+ Mon Tue Wed Thu Fri Sat Sun
+   1   2   3   4   5   6   7
+   8   9  10  11  12  13  14
+  15  16  17  18  19  20  21
+  22  23  24  25  26  27  28
+```
+
+You need three facts:
+
+1. January 1, 1900 was a **Monday**.
+2. A year is a leap year if it is a multiple of 4. The multiples of 100 are not, except the multiples of 400.
+3. The days of the week repeat every 7 days.
+
+## Steps
+
+### 1. Decompose on paper (8 min)
+
+Write the actions of the program, one in each line, and draw who calls whom. Then write the first line of each function, with its type hints and a docstring. This is a possible beginning:
+
+| Function | Gives | Uses |
+|---|---|---|
+| `is_leap(year)` | `True` or `False` | |
+| `days_in_month(year, month)` | From 28 to 31 | `is_leap` |
+| `days_before(year, month)` | How many days passed from January 1, 1900 until the first day of this month | |
+| `first_weekday(year, month)` | From 0, Monday, to 6, Sunday | |
+| `show_month(year, month)` | Nothing, it only shows | |
+
+: {tbl-colwidths="[34,46,20]"}
+
+Complete the last column. Which of these functions can you test with `==`?
+
+### 2. The two small rules (7 min)
+
+Write `is_leap` and `days_in_month`. Before you go on, test: 1900, 2000, 2026 and 2028 in the first one, and the months 1, 2, 4 and 12 in the second one.
+
+### 3. Count the days (10 min)
+
+Write `days_before(year, month)`. Add the days of all the complete years since 1900, and then the days of the complete months of this year. Calculate these answers by hand first:
+
+- January 1900
+- February 1900
+- January 1901
+
+Then write `first_weekday`, with a single line. If 0 days passed, it is Monday. And if 7 days passed? And 8?
+
+Test with dates that you know. Look at the calendar of your phone: on which day of the week did this month begin?
+
+### 4. Show the month (15 min)
+
+Write `show_month`. Each day uses 4 characters. Some questions to help you:
+
+- How many empty places come before the day 1?
+- After which days must you go to the next line? Use the weekday of the day 1 and the number of the day.
+- Where does the last `print()` go, so that the next output does not begin in the same line?
+
+### 5. The main program (5 min)
+
+Write `read_integer(prompt, minimum, maximum)`, which insists until the number is between the limits, and `main`, which asks for the year and the month and shows the calendar.
+
+```{.text .output}
+Year: 1500
+  Type a number from 1900 to 2100.
+Year: 2027
+Month: 2
+```
+
+## Before you finish
+
+- Each function has one job, a docstring and type hints.
+- No function reads a name of the program, except constants.
+- `show_month` does not calculate the number of days. It asks another function.
+- February 2027 has exactly four lines, without an empty line at the end.
+- The program still works after **Restart session and run all**.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+<!-- check: fresh input=1500|2027|2 -->
+```python
+FIRST_YEAR = 1900
+
+def is_leap(year: int) -> bool:
+    """Say whether the year has 366 days."""
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+def days_in_month(year: int, month: int) -> int:
+    """Return the number of days of the month, from 1 (January) to 12."""
+    if month == 2:
+        if is_leap(year):
+            return 29
+        return 28
+    if month == 4 or month == 6 or month == 9 or month == 11:
+        return 30
+    return 31
+
+def days_before(year: int, month: int) -> int:
+    """Return how many days there are from January 1, 1900 to the first day of the month."""
+    days = 0
+    for y in range(FIRST_YEAR, year):
+        days += 365
+        if is_leap(y):
+            days += 1
+    for m in range(1, month):
+        days += days_in_month(year, m)
+    return days
+
+def first_weekday(year: int, month: int) -> int:
+    """Return the weekday of the first day of the month, from 0 (Monday) to 6 (Sunday)."""
+    return days_before(year, month) % 7
+
+def show_month(year: int, month: int) -> None:
+    """Show the calendar of the month, with the weeks beginning on Monday."""
+    print(f"{f'{year}-{month:02}':^28}")
+    print(" Mon Tue Wed Thu Fri Sat Sun")
+    column = first_weekday(year, month)
+    print("    " * column, end="")
+    last_day = days_in_month(year, month)
+    for day in range(1, last_day + 1):
+        print(f"{day:>4}", end="")
+        column += 1
+        if column == 7 and day < last_day:
+            print()
+            column = 0
+    print()
+
+def read_integer(prompt: str, minimum: int, maximum: int) -> int:
+    """Ask until the user types an integer between the two limits, and return it."""
+    while True:
+        number = int(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  Type a number from {minimum} to {maximum}.")
+
+def main() -> None:
+    """Ask for a year and a month, and show the calendar."""
+    year = read_integer("Year: ", FIRST_YEAR, 2100)
+    month = read_integer("Month: ", 1, 12)
+    print()
+    show_month(year, month)
+
+main()
+```
+
+```{.text .output}
+Year: 1500
+  Type a number from 1900 to 2100.
+Year: 2027
+Month: 2
+
+          2027-02
+ Mon Tue Wed Thu Fri Sat Sun
+   1   2   3   4   5   6   7
+   8   9  10  11  12  13  14
+  15  16  17  18  19  20  21
+  22  23  24  25  26  27  28
+```
+
+**The answers by hand.** Until January 1900, 0 days passed. Until February 1900, 31. Until January 1901, 365, because 1900 was not a leap year.
+
+**The weekday.** After 7 days, it is Monday again, and after 8 it is Tuesday. This is the remainder of the division by 7.
+
+**The empty line.** When a month ends on a Sunday, like February 2027, the loop has already completed the line. Without the condition `day < last_day`, there would be one `print()` in the loop and another one after it.
+
+**The tests.** Only `show_month`, `read_integer` and `main` need a person:
+
+```python
+print(is_leap(1900) == False, is_leap(2000), is_leap(2026) == False, is_leap(2028))
+print(days_in_month(2026, 2) == 28, days_in_month(2028, 2) == 29, days_in_month(2026, 4) == 30)
+print(days_before(1900, 1) == 0, days_before(1900, 2) == 31, days_before(1901, 1) == 365)
+print(first_weekday(1900, 1) == 0, first_weekday(2000, 1) == 5, first_weekday(2027, 2) == 0)
+```
+
+```{.text .output}
+True True True True
+True True True
+True True True
+True True True
+```
+
+January 1, 2000 was a Saturday, so its number is 5.
+:::
+
+## If you want to go further
+
+In many countries, the week of the calendar begins on Sunday. Give `show_month` a parameter `sunday_first=False`, which changes the header and the position of the days. The calls that already exist must continue to work without any change.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+Only the header and the first column change. If Monday is the column 0 in the old calendar, it is the column 1 in the new one, and Sunday goes from 6 to 0:
+
+```python
+def show_month(year: int, month: int, sunday_first: bool = False) -> None:
+    """Show the calendar of the month. The weeks begin on Monday, or on Sunday."""
+    print(f"{f'{year}-{month:02}':^28}")
+    column = first_weekday(year, month)
+    if sunday_first:
+        print(" Sun Mon Tue Wed Thu Fri Sat")
+        column = (column + 1) % 7
+    else:
+        print(" Mon Tue Wed Thu Fri Sat Sun")
+    print("    " * column, end="")
+    last_day = days_in_month(year, month)
+    for day in range(1, last_day + 1):
+        print(f"{day:>4}", end="")
+        column += 1
+        if column == 7 and day < last_day:
+            print()
+            column = 0
+    print()
+
+show_month(2027, 5, sunday_first=True)
+```
+
+```{.text .output}
+          2027-05
+ Sun Mon Tue Wed Thu Fri Sat
+                           1
+   2   3   4   5   6   7   8
+   9  10  11  12  13  14  15
+  16  17  18  19  20  21  22
+  23  24  25  26  27  28  29
+  30  31
+```
+
+Thanks to the default value, `show_month(2027, 5)` still begins on Monday. This is the great advantage of an optional parameter: the function learns something new, and nobody needs to correct the old calls.
+:::
+
+[Module 5](../modules/module-05/index.qmd) · [Short problems](module-05-problems.qmd) · [Quiz](module-05-quiz.qmd)

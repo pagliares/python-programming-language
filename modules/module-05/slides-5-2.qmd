@@ -1,0 +1,178 @@
+---
+pagetitle: "Module 5 · Lesson 5.2 · Scope"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Scope {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 5 · Lesson 5.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-2.pdf) · [Course website](../../index.html)
+:::
+
+## Did Python forget the assignment?
+
+```python
+stock = 500
+
+def receive(bags):
+    stock = 0
+    stock += bags
+    print("Inside:", stock)
+
+receive(40)
+print("Outside:", stock)
+```
+
+```{.text .output}
+Inside: 40
+Outside: 500
+```
+
+There are **two** names here, and both are called `stock`.
+
+## Local and global
+
+:::: {.cards .two}
+::: {.card}
+### Local
+Receives a value inside a function. It is born during the call, and it disappears at the end.
+:::
+
+::: {.card}
+### Global
+Receives a value outside any function. The whole program can see it.
+:::
+::::
+
+Each **call** begins with clean names, so a function does not remember the previous call.
+
+## Where Python looks {.compact}
+
+![](../../book/figures/5-2-scope.svg){.figure-wide alt="The search for a name begins in the local names of the call, continues in the global names of the program, and ends in the built-in names."}
+
+The search goes only from the inside to the outside.
+
+## An assignment creates a local name
+
+<!-- check: error prints=UnboundLocalError: cannot access local variable 'stock' where it is not associated with a value -->
+```python
+stock = 500
+
+def receive(bags):
+    stock = stock + bags
+
+receive(40)
+```
+
+**`UnboundLocalError`**: cannot access local variable `stock` where it is not associated with a value
+
+::: {.warn}
+One assignment, in any line, makes the name local in the **whole** function.
+:::
+
+## Receive, and return
+
+```python
+def receive(stock, bags):
+    return stock + bags
+
+stock = 500
+stock = receive(stock, 40)
+print(stock)
+```
+
+```{.text .output}
+540
+```
+
+The function calculates, and the program changes its own name, in a line that everybody can see.
+
+## The function that worked yesterday
+
+```python
+price_per_bag = 1850
+
+def lot_value(weight_kg):
+    return weight_kg / 60 * price_per_bag
+
+print(lot_value(600))
+price_per_bag = 4000
+print(lot_value(600))
+```
+
+```{.text .output}
+18500.0
+40000.0
+```
+
+The same call, with another answer. What can change must be a **parameter**.
+
+## Where should the value come from?
+
+| What the function needs | Where it comes from |
+|---|---|
+| A value that changes from call to call | A parameter |
+| A value that is almost always the same | A parameter with a default |
+| A constant of the whole program | A global name, in uppercase |
+| A total that grows during the day | A parameter, and it goes back with `return` |
+
+## Predict before you run
+
+<!-- check: fresh prints=8\n4 -->
+```python
+def double(x):
+    y = x * 2
+    return y
+
+y = 4
+x = double(y)
+print(x)
+print(y)
+```
+
+::: {.note .fragment}
+`8`, and then `4`. The `y` of the function is another name.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 5.2](../../book/5-2-scope.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+At the end, restart the session and run everything.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "Crossed names", and continue with Lesson 5.3.
+:::
+::::

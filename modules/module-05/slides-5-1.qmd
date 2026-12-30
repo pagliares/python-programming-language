@@ -1,0 +1,190 @@
+---
+pagetitle: "Module 5 · Lesson 5.1 · Parameters, Defaults and Return Values"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Parameters, Defaults<br>and Return Values {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 5 · Lesson 5.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-1.pdf) · [Course website](../../index.html)
+:::
+
+## What is the 2?
+
+```python
+def delivery_value(weight_kg, price_per_bag, fee_percent):
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+
+print(delivery_value(600, 1850, 2))
+```
+
+```{.text .output}
+18130.0
+```
+
+- The call does not explain itself.
+- The fee is 2% for almost everybody, and we repeat it every time.
+
+## By position, or by name {.compact}
+
+```python
+print(delivery_value(600, 1850, 2))
+print(delivery_value(600, 1850, fee_percent=2))
+print(delivery_value(price_per_bag=1850, fee_percent=2, weight_kg=600))
+```
+
+```{.text .output}
+18130.0
+18130.0
+18130.0
+```
+
+A **parameter** is a name in the definition. An **argument** is a value in the call.
+
+::: {.note}
+Write the name when the value alone does not explain itself.
+:::
+
+## A default value
+
+```python
+def delivery_value(weight_kg, price_per_bag, fee_percent=2):
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+
+print(delivery_value(600, 1850))
+print(delivery_value(600, 1850, fee_percent=0))
+```
+
+```{.text .output}
+18130.0
+18500.0
+```
+
+The usual case is short, and the exception is visible.
+
+## How each parameter receives its value {.compact}
+
+![](../../book/figures/5-1-binding.svg){.figure-wide alt="In the call delivery_value(600, price_per_bag=1850), weight_kg receives 600 by position, price_per_bag receives 1850 by name, and fee_percent receives its default value, 2."}
+
+## The default is calculated once
+
+```python
+usual_fee = 2
+
+def fee_of(value, percent=usual_fee):
+    return value * percent / 100
+
+usual_fee = 5
+print(fee_of(1000))
+```
+
+```{.text .output}
+20.0
+```
+
+::: {.warn}
+Python calculates the default at the line of the `def`, and not at each call.
+:::
+
+## `None` means "no answer" {.compact}
+
+```python
+def average_weight(total_kg, bags):
+    if bags == 0:
+        return None
+    return total_kg / bags
+
+average = average_weight(0, 0)
+if average is None:
+    print("No bags were weighed.")
+else:
+    print(f"Average: {average:.1f} kg")
+```
+
+```{.text .output}
+No bags were weighed.
+```
+
+The first `if` is a **guard**. Test with `is None`, because 0 is a real answer.
+
+## A question that insists {.compact}
+
+<!-- check: input=865|86.5 -->
+```python
+def read_number(prompt, minimum=0, maximum=15_000):
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  Use a value from {minimum:,} to {maximum:,}.")
+
+score = read_number("Score: ", maximum=100)
+```
+
+```{.text .output}
+Score: 865
+  Use a value from 0 to 100.
+Score: 86.5
+```
+
+The `return` leaves the loop and the function.
+
+## Predict before you run
+
+<!-- check: fresh prints=6\n20 -->
+```python
+def area(width, height=3):
+    return width * height
+
+print(area(2))
+print(area(4, 5))
+```
+
+::: {.note .fragment}
+`6`, and then `20`. The first call uses the default height, and the second does not.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 5.1](../../book/5-1-parameters-and-return.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 5.2.
+:::
+::::
