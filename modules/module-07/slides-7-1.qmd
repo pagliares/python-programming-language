@@ -1,0 +1,186 @@
+---
+pagetitle: "Module 7 · Lesson 7.1 · Lookup and Counting"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Lookup and Counting {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 7 · Lesson 7.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-1.pdf) · [Course website](../../index.html)
+:::
+
+## The driver knows a code
+
+> "How many kilograms does the lot SC-27-P-0201 have?"
+
+- A list answers "What is in **position** 2?"
+- The driver does not know any position. The driver knows a **code**.
+
+::: {.note}
+We want to write the code in the place of the position. This is a **dictionary**.
+:::
+
+## From a key to a value
+
+```python
+weights = {"SC-27-N-0147": 600, "SC-27-W-0032": 1200,
+           "SC-27-P-0201": 300}
+print(weights["SC-27-P-0201"])
+print(len(weights))
+```
+
+```{.text .output}
+300
+3
+```
+
+Each pair has a **key**, to find it, and a **value**, which is what we want to know.
+
+## A search, or a lookup {.compact}
+
+![](../../book/figures/7-1-lookup.svg){.figure-wide alt="In a list, the program looks at the positions 0, 1 and 2 to find a code. In a dictionary, the key has an arrow directly to its value."}
+
+## Put, change and remove
+
+```python
+stock = {}
+stock["natural"] = 40      # a new key: the pair enters
+stock["washed"] = 25
+stock["natural"] = 38      # a key that exists: the value changes
+del stock["washed"]
+print(stock)
+```
+
+```{.text .output}
+{'natural': 38}
+```
+
+Each key appears **only once**. The old value is lost, without any message.
+
+## When the key does not exist {.compact}
+
+```python
+stock = {"natural": 38}
+print("pulped" in stock)
+print(stock.get("pulped", 0))
+```
+
+```{.text .output}
+False
+0
+```
+
+| Situation | Write |
+|---|---|
+| The key must exist, and its absence is a mistake | `stock[key]` |
+| There is a good value for an absent key | `stock.get(key, 0)` |
+| The two cases need different actions | `if key in stock:` |
+
+## Go through a dictionary
+
+```python
+stock = {"natural": 38, "washed": 30, "pulped": 12}
+for kind, bags in stock.items():
+    print(f"{kind:<8}{bags:>4}")
+print(sum(stock.values()))
+```
+
+```{.text .output}
+natural   38
+washed    30
+pulped    12
+80
+```
+
+A `for` over the dictionary itself gives only the **keys**.
+
+## Count with a dictionary
+
+```python
+grades = ["Excellent", "Commercial", "Excellent", "Outstanding"]
+counts = {}
+for grade in grades:
+    counts[grade] = counts.get(grade, 0) + 1
+print(counts)
+```
+
+```{.text .output}
+{'Excellent': 2, 'Commercial': 1, 'Outstanding': 1}
+```
+
+Take the count that it has now, or 0 if there is none. Add 1. Store the result.
+
+## A table in the place of a `match`
+
+```python
+PRICES = {"Outstanding": 4000, "Excellent": 2700,
+          "Specialty": 2200, "Commercial": 1850}
+
+def price_of(grade):
+    return PRICES[grade]
+
+print(price_of("Excellent"))
+```
+
+```{.text .output}
+2700
+```
+
+The classes and the prices are **data**. When they change, we change only the table.
+
+## Predict before you run
+
+<!-- check: fresh prints=True False\n0\n{'x': 1} -->
+```python
+d = {"x": 1}
+print("x" in d, 1 in d)
+print(d.get("y", 0))
+print(d)
+```
+
+::: {.note .fragment}
+`True False`, then `0`, and then `{'x': 1}`. The operator `in` looks at the keys, and `get` only reads.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 7.1](../../book/7-1-lookup-and-counting.html)
+Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Count something of your own, such as the letters of your name.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 7.2.
+:::
+::::

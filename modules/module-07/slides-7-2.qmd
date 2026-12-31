@@ -1,0 +1,184 @@
+---
+pagetitle: "Module 7 · Lesson 7.2 · Grouping"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Grouping {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 7 · Lesson 7.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-2.pdf) · [Course website](../../index.html)
+:::
+
+## The lot that disappeared
+
+```python
+lots = [("0147", "Helena"), ("0032", "Davi"), ("0201", "Helena")]
+by_producer = {}
+for code, producer in lots:
+    by_producer[producer] = code
+print(by_producer)
+```
+
+```{.text .output}
+{'Helena': '0201', 'Davi': '0032'}
+```
+
+::: {.warn}
+A key has only one value, and the second lot of Helena took the place of the first.
+:::
+
+## The value can be a list {.compact}
+
+![](../../book/figures/7-2-groups.svg){.figure-wide alt="Four lots in order of arrival become a dictionary in which each producer has a list with the codes of their lots."}
+
+## How to group
+
+```python
+lots = [("0147", "Helena"), ("0032", "Davi"), ("0201", "Helena")]
+groups = {}
+for code, producer in lots:
+    if producer not in groups:
+        groups[producer] = []         # the first time
+    groups[producer].append(code)     # always
+print(groups)
+```
+
+```{.text .output}
+{'Helena': ['0147', '0201'], 'Davi': ['0032']}
+```
+
+## Three relatives
+
+| | At the first time | Always |
+|---|---|---|
+| Count | `counts[key] = 0` | `counts[key] += 1` |
+| Add | `totals[key] = 0` | `totals[key] += value` |
+| Group | `groups[key] = []` | `groups[key].append(item)` |
+
+If you need only the total, do not keep the group.
+
+## Two mistakes without a message
+
+```python
+lots = [("0147", "Helena"), ("0032", "Davi"), ("0201", "Helena")]
+a, b = {}, {}
+for code, producer in lots:
+    a[producer] = []                      # a new list each time
+    a[producer].append(code)
+    b.get(producer, []).append(code)      # get only reads
+print(a)
+print(b)
+```
+
+```{.text .output}
+{'Helena': ['0201'], 'Davi': ['0032']}
+{}
+```
+
+## The key can be calculated
+
+```python
+by_size = {}
+for word in ["bag", "yard", "lot", "farm"]:
+    size = len(word)
+    if size not in by_size:
+        by_size[size] = []
+    by_size[size].append(word)
+print(by_size)
+```
+
+```{.text .output}
+{3: ['bag', 'lot'], 4: ['yard', 'farm']}
+```
+
+To choose the key is to choose the question.
+
+## The index by producer
+
+```python
+index = {"Helena Prado": ["SC-27-N-0147", "SC-27-P-0201"],
+         "Davi Rocha": ["SC-27-W-0032"]}
+typed = "  helena   PRADO "
+name = " ".join(typed.split()).title()
+print(index.get(name, []))
+```
+
+```{.text .output}
+['SC-27-N-0147', 'SC-27-P-0201']
+```
+
+- The index keeps only the **codes**, so the data stay in one place.
+- Clean a text **before** it becomes a key.
+
+## Nothing is lost
+
+```python
+groups = {"Helena": ["0147", "0201"], "Davi": ["0032"]}
+count = 0
+for codes in groups.values():
+    count += len(codes)
+print(count == 3)
+```
+
+```{.text .output}
+True
+```
+
+Count the papers before you put them in the folders, and count them again after.
+
+## Predict before you run
+
+<!-- check: fresh prints={'a': [1], 'b': [1]} -->
+```python
+empty = []
+groups = {"a": empty, "b": empty}
+groups["a"].append(1)
+print(groups)
+```
+
+::: {.note .fragment}
+`{'a': [1], 'b': [1]}`. The two keys have the same list. Each group needs its own `[]`.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 7.2](../../book/7-2-grouping.html)
+Watch where each empty list is created.
+:::
+
+::: {.item}
+### Run the notebook
+Group the lots by producer, and then by process.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "The group that forgets", and continue with Lesson 7.3.
+:::
+::::

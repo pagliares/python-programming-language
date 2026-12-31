@@ -5,9 +5,10 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
 
 The steps come from Python itself, so the simulator cannot disagree with it.
 Programs may use only assignments, if/elif/else, while, for, break, continue, calls whose result
-is lost, functions with simple parameters, and instructions that change a list, such as
-lots.append(60), lots[0] = 60 and del lots[0]. PROGRAMS has one group for each section of the
-book, and the list of a simulator shows only the programs of its group.
+is lost, functions with simple parameters, and instructions that change a list, a dictionary or a
+set, such as lots.append(60), lots[0] = 60 and del lots[0]. A set may have only small whole numbers:
+with texts, the order on the screen would be different each time. PROGRAMS has one group for each
+section of the book, and the list of a simulator shows only the programs of its group.
 """
 import ast
 import inspect
@@ -796,10 +797,163 @@ other.append([5, 6])
 other[0][0] = 9
 other[1] = [0, 0]
 """),
+}, "lookup": {
+    "stock_book": ("The stock of a store", """\
+stock = {"N": 5}
+stock["W"] = 2
+stock["N"] += 1
+bags = stock["N"]
+del stock["W"]
+size = len(stock)
+"""),
+    "counting": ("How many of each?", """\
+counts = {}
+for letter in "aba":
+    old = counts.get(letter, 0)
+    counts[letter] = old + 1
+total = sum(counts.values())
+"""),
+    "get_or_not": ("With and without get", """\
+prices = {"N": 20}
+first = prices.get("W")
+second = prices.get("W", 0)
+is_there = "W" in prices
+prices["W"] = 15
+third = prices.get("W", 0)
+"""),
+    "through_keys": ("What does the loop give?", """\
+stock = {"N": 5, "W": 2}
+total = 0
+for kind in stock:
+    total += stock[kind]
+is_there = 5 in stock
+"""),
+    "first_place": ("Only the first time", """\
+word = "noon"
+places = {}
+for i in range(len(word)):
+    if word[i] not in places:
+        places[word[i]] = i
+size = len(places)
+"""),
+}, "grouping": {
+    "by_length": ("Words by length", """\
+groups = {}
+for word in ["bag", "lot", "yard"]:
+    size = len(word)
+    if size not in groups:
+        groups[size] = []
+    groups[size].append(word)
+"""),
+    "group_total": ("A total for each name", """\
+lots = [("A", 6), ("B", 3), ("A", 1)]
+totals = {}
+for lot in lots:
+    name = lot[0]
+    old = totals.get(name, 0)
+    totals[name] = old + lot[1]
+"""),
+    "group_forgets": ("The group that forgets", """\
+groups = {}
+for n in [1, 2, 3]:
+    rest = n % 2
+    groups[rest] = []
+    groups[rest].append(n)
+is_right = groups[1] == [1, 3]
+"""),
+    "one_for_all": ("One list for all", """\
+empty = []
+groups = {"N": empty, "W": empty}
+groups["N"].append(7)
+groups["W"] = []
+groups["W"].append(8)
+size = len(empty)
+"""),
+    "inverted": ("From the lot to the name, and back", """\
+owner = {7: "Ana", 8: "Rui", 9: "Ana"}
+lots = {}
+for number in owner:
+    name = owner[number]
+    if name not in lots:
+        lots[name] = []
+    lots[name].append(number)
+"""),
+}, "records": {
+    "one_record": ("A record inside a dictionary", """\
+lot = {"kg": 60, "score": 86}
+harvest = {7: lot}
+harvest[7]["kg"] = 75
+weight_kg = lot["kg"]
+lot = {"kg": 30, "score": 91}
+harvest[8] = lot
+size = len(harvest)
+"""),
+    "lists_inside": ("Lists inside a dictionary", """\
+weights = {"Ana": [60, 30]}
+weights["Ana"].append(15)
+last = weights["Ana"][-1]
+weights["Rui"] = []
+size = len(weights["Ana"])
+"""),
+    "record_loop": ("A loop that changes the records", """\
+lots = [{"kg": 60}, {"kg": 45}]
+total = 0
+for lot in lots:
+    lot["kg"] -= 5
+    total += lot["kg"]
+"""),
+    "record_copy": ("A copy of the outer dictionary", """\
+harvest = {7: {"kg": 60}}
+other = harvest.copy()
+other[7]["kg"] = 75
+other[8] = {"kg": 20}
+size = len(harvest)
+"""),
+}, "sets": {
+    "two_days": ("Two days", """\
+monday = {1, 2, 3}
+tuesday = {3, 4}
+both = monday & tuesday
+all_lots = monday | tuesday
+only_monday = monday - tuesday
+only_one = monday ^ tuesday
+"""),
+    "no_repeats": ("Without repetitions", """\
+codes = [5, 3, 5, 3, 5]
+unique = set(codes)
+size = len(unique)
+has_repeats = size < len(codes)
+ordered = sorted(unique)
+"""),
+    "in_out": ("Put, and put again", """\
+ready = set()
+ready.add(4)
+ready.add(4)
+ready.add(2)
+ready.discard(9)
+size = len(ready)
+"""),
+    "first_repeated": ("The first that repeats", """\
+seen = set()
+found = None
+for n in [2, 5, 2, 7]:
+    if n in seen:
+        found = n
+        break
+    seen.add(n)
+"""),
+    "needed": ("Is anything missing?", """\
+needed = {1, 2, 3}
+done = {1, 3, 6}
+missing = needed - done
+is_ready = needed <= done
+done |= missing
+is_ready = needed <= done
+"""),
 }}
 
-# In these groups, the simulator shows which names and items are the same list.
-SHOW_LISTS = {"aliasing", "tables"}
+# In these groups, the simulator shows which names and items are the same list or dictionary.
+SHOW_LISTS = {"aliasing", "tables", "grouping", "records"}
 
 MAX_STEPS = 100  # a program that needs more is too long to follow, or never ends
 
@@ -820,10 +974,11 @@ def trace(code, show_lists=False):
     "returns", and "implicit" if no return was executed. In a program with functions, "frames"
     has one group of names for the program itself and one for each call that did not end.
 
-    A line that changes a list without an assignment to a name has its code in "change", and in
-    "name" one of the names that see the change: if there are several, one that the line does not
-    mention. "also" has the other names of the same group that changed. "items" marks a for over a
-    list. With show_lists, "lists" gives a letter to the list of each name, and to the lists inside.
+    A line that changes a list, a dictionary or a set without an assignment to a name has its code in
+    "change", and in "name" one of the names that see the change: if there are several, one that the
+    line does not mention. "also" has the other names of the same group that changed. "items" marks a
+    for over a list, and "keys" a for over a dictionary. With show_lists, "lists" gives a letter to the
+    list or dictionary of each name, and to the ones inside it.
     """
     program = ast.parse(code)
     names, steps, loops = {}, [], []
@@ -849,8 +1004,9 @@ def trace(code, show_lists=False):
 
     def lists(names):
         """Returns the letter of the list of each name, followed by the ones of the lists inside it."""
-        return {n: [letter(v)] + [letter(item) for item in v if isinstance(item, list)]
-                for n, v in names.items() if isinstance(v, list)}
+        return {n: [letter(v)] + [letter(item) for item in (v.values() if isinstance(v, dict) else v)
+                                  if isinstance(item, (list, dict))]
+                for n, v in names.items() if isinstance(v, (list, dict)) and n != "__builtins__"}
 
     def record(node, **what):
         if len(steps) == MAX_STEPS:
@@ -950,7 +1106,7 @@ def trace(code, show_lists=False):
     def run_for(loop):
         iteration = 0
         values = evaluate(loop.iter)
-        items = {"items": True} if isinstance(values, list) else {}
+        items = {"items": True} if isinstance(values, list) else {"keys": True} if isinstance(values, dict) else {}
         for iteration, value in enumerate(values, 1):
             frames[-1]["names"][loop.target.id] = value
             record(loop, name=loop.target.id, iteration=iteration, last=loop.end_lineno, **items)
@@ -998,7 +1154,7 @@ def trace(code, show_lists=False):
                 before = show(frames[-1]["names"])
                 execute(ast.Module([statement], []), "exec")
                 if not record_change(statement, before):
-                    sys.exit(f"The simulator can delete only an item of a list, in line {statement.lineno}:\n{code}")
+                    sys.exit(f"The simulator can delete only an item, in line {statement.lineno}:\n{code}")
             else:
                 sys.exit(f"The simulator does not support line {statement.lineno}: {ast.unparse(statement)}")
 

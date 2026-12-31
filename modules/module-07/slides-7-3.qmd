@@ -1,0 +1,175 @@
+---
+pagetitle: "Module 7 · Lesson 7.3 · Nested Data"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Nested Data {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 7 · Lesson 7.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-3.pdf) · [Course website](../../index.html)
+:::
+
+## What is `lot[2]`?
+
+```python
+lot = ("SC-27-N-0147", "Helena Prado", 86.5, 600)
+weight_kg = lot[2]
+print(f"{weight_kg} kg")
+```
+
+```{.text .output}
+86.5 kg
+```
+
+::: {.warn}
+There is no error, and the answer is wrong. A position does not say what it is.
+:::
+
+## A record with names
+
+```python
+lot = {"producer": "Helena Prado", "score": 86.5, "weight_kg": 600}
+print(lot["weight_kg"])
+lot["weight_kg"] = 660
+print(lot)
+```
+
+```{.text .output}
+600
+{'producer': 'Helena Prado', 'score': 86.5, 'weight_kg': 660}
+```
+
+Each key is the name of a **field**. All the records have the same fields.
+
+## One level for each pair of brackets {.compact}
+
+![](../../book/figures/7-3-path.svg){.figure-wide alt="The dictionary harvest goes from each code to a record. The path harvest, SC-27-W-0032, weight_kg goes to 1200."}
+
+## Go through the records
+
+```python
+harvest = {
+    "SC-27-N-0147": {"producer": "Helena Prado", "score": 86.5},
+    "SC-27-W-0032": {"producer": "Davi Rocha", "score": 78},
+}
+for code, lot in harvest.items():
+    print(code, lot["producer"], lot["score"])
+```
+
+```{.text .output}
+SC-27-N-0147 Helena Prado 86.5
+SC-27-W-0032 Davi Rocha 78
+```
+
+## A wrong name creates a field
+
+```python
+lot = {"producer": "Davi Rocha", "weight_kg": 1200}
+lot["wieght_kg"] = 1150
+print(lot)
+```
+
+```{.text .output}
+{'producer': 'Davi Rocha', 'weight_kg': 1200, 'wieght_kg': 1150}
+```
+
+To **read** a wrong name is a `KeyError`. To **write** one gives no message. Create all the records in one function.
+
+## The copy is shallow
+
+```python
+harvest = {"0147": {"weight_kg": 600}}
+backup = harvest.copy()
+harvest["0147"]["weight_kg"] = 0
+print(backup)
+```
+
+```{.text .output}
+{'0147': {'weight_kg': 0}}
+```
+
+::: {.warn}
+The outer dictionary is new, and the records are shared. Copy each record too.
+:::
+
+## The program became smaller
+
+<!-- check: skip -->
+```python
+if code in harvest:
+    harvest[code]["weight_kg"] = read_number("Correct weight in kg: ")
+else:
+    harvest[code] = new_lot(producer, score, weight_kg)
+```
+
+- `find_lot` and `correct_weight` disappeared.
+- The index goes from each producer to the **codes**, and each code goes back to the harvest.
+
+## Which form? {.compact}
+
+| The data | A good form |
+|---|---|
+| Two or three values that never change | A tuple |
+| A record with several fields | A dictionary with the names of the fields |
+| Many records, in order | A list of records |
+| Many records, and you look for a code | A dictionary from the code to the record |
+| Things that belong to other things | A dictionary from the owner to a list |
+
+Begin with the **questions** that the program must answer.
+
+## Predict before you run
+
+<!-- check: fresh prints=[{'n': 2}, {'n': 6}] -->
+```python
+records = [{"n": 1}, {"n": 3}]
+for record in records:
+    record["n"] *= 2
+print(records)
+```
+
+::: {.note .fragment}
+`[{'n': 2}, {'n': 6}]`. At each iteration, `record` is an alias of a dictionary of the list.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 7.3](../../book/7-3-nested-data.html)
+Say the path out loud, one level at a time.
+:::
+
+::: {.item}
+### Run the notebook
+Register two producers, and correct a weight.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "A copy of the outer dictionary", and continue with Lesson 7.4.
+:::
+::::

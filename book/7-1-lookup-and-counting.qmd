@@ -1,0 +1,565 @@
+---
+title: "7.1 Lookup and Counting"
+subtitle: "Chapter 7 · Dictionaries and Sets"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+A truck leaves Serra Coffee, and the driver asks: "How many kilograms does the lot SC-27-P-0201 have?"
+
+The program of [Section 6.3](6-3-mutability-aliasing-copies.qmd) knows the answer, but it must work to find it. The function `find_lot` looks at the first lot, then at the second one, and so on, until it finds the code. A list is good for the question "What is in position 2?" The driver does not know any position. The driver knows a **code**.
+
+We want to write the code between the square brackets, in the place of the position. This is a dictionary.
+
+## 1. Concept
+
+### From a key to a value
+
+A dictionary keeps **pairs**. Each pair has a **key**, which we use to find it, and a **value**, which is what we want to know. Write the pairs between curly brackets, with a colon between the key and the value:
+
+```python
+weights = {"SC-27-N-0147": 600, "SC-27-W-0032": 1200, "SC-27-P-0201": 300}
+print(weights["SC-27-P-0201"])
+print(len(weights))
+```
+
+```{.text .output}
+300
+3
+```
+
+There is no loop and no position. The key goes between the square brackets, and the value comes out, as @fig-lookup shows. A dictionary of paper works in the same way: you look for a word, and not for "the word number 5,214".
+
+![A search in a list, and a lookup in a dictionary](figures/7-1-lookup.svg){#fig-lookup fig-alt="At the left, a list with three tuples. To find the code SC-27-P-0201, the program looks at the positions 0 and 1, and finds it at the position 2. At the right, a dictionary. The key SC-27-P-0201 has an arrow directly to its value, 300."}
+
+This is also faster. In a list with 10,000 lots, a search may need 10,000 comparisons. A dictionary calculates from the key where the value is, and goes almost directly to it.
+
+### Put, change and remove
+
+A dictionary is **mutable**. The same line creates a pair or changes one:
+
+```python
+stock = {}
+stock["natural"] = 40      # a new key: the pair enters
+stock["washed"] = 25
+stock["natural"] = 38      # a key that exists: only the value changes
+stock["washed"] += 5
+print(stock)
+del stock["washed"]
+print(stock)
+```
+
+```{.text .output}
+{'natural': 38, 'washed': 30}
+{'natural': 38}
+```
+
+Each key appears **only once**. If you assign to it again, the old value is lost, without any message. The empty dictionary is written `{}`. There is no `append`, because a dictionary has no end: each value has the place of its key.
+
+### When the key does not exist
+
+To **read** a key that is not there is an error, and the message shows the key:
+
+<!-- check: error -->
+```python
+print(stock["pulped"])
+```
+
+```{.text .output}
+KeyError: 'pulped'
+```
+
+There are two ways to avoid it. The operator `in` asks whether the **key** exists, and the method `get` gives another value in the place of the error:
+
+```python
+print("pulped" in stock, "natural" in stock)
+print(stock.get("natural"), stock.get("pulped"), stock.get("pulped", 0))
+```
+
+```{.text .output}
+False True
+38 None 0
+```
+
+| Situation | Write |
+|---|---|
+| The key must exist, and its absence is a mistake | `stock[key]` |
+| The key may be absent, and there is a good value for this case | `stock.get(key, 0)` |
+| You need to do something different in the two cases | `if key in stock:` |
+
+: {tbl-colwidths="[66,34]"}
+
+Do not use `get` everywhere to escape from errors. If somebody types a wrong code and the program answers "0 kg", the mistake is still there, and now nobody sees it.
+
+### Go through a dictionary
+
+A `for` over a dictionary gives the **keys**, in the order in which they entered. With the method `items`, each iteration gives the pair, as a tuple that we can unpack:
+
+```python
+stock = {"natural": 38, "washed": 30, "pulped": 12}
+for kind in stock:
+    print(kind, end=" ")
+print()
+for kind, bags in stock.items():
+    print(f"{kind:<8}{bags:>4}")
+```
+
+```{.text .output}
+natural washed pulped 
+natural   38
+washed    30
+pulped    12
+```
+
+The method `values` gives only the values. It is useful with the functions that you know:
+
+```python
+print(sum(stock.values()), max(stock.values()))
+print(sorted(stock))
+print(12 in stock, 12 in stock.values())
+```
+
+```{.text .output}
+80 38
+['natural', 'pulped', 'washed']
+False True
+```
+
+Look at the last line. `in` looks only at the keys, and 12 is a value.
+
+::: {.callout-warning}
+## Do not put or remove keys inside the loop
+While a `for` goes through a dictionary, the program may change the **values**, but not the keys. If a key enters or leaves, Python stops with a `RuntimeError`:
+
+<!-- check: error -->
+```python
+for kind in stock:
+    if stock[kind] < 20:
+        del stock[kind]
+```
+
+```{.text .output}
+RuntimeError: dictionary changed size during iteration
+```
+
+As with lists, build a new dictionary with what you want to keep.
+:::
+
+### Count with a dictionary
+
+In [Section 3.3](3-3-counters-accumulators-searches.qmd), a counter was a name that began with 0. To count the lots of each class, you needed four names and four tests. And if you do not know the possible values before the program runs, you cannot even write the names.
+
+A dictionary solves this. The **key** is what we count, and the **value** is how many times it appeared:
+
+```python
+grades = ["Excellent", "Commercial", "Excellent", "Outstanding", "Excellent"]
+counts = {}
+for grade in grades:
+    if grade not in counts:
+        counts[grade] = 0
+    counts[grade] += 1
+print(counts)
+```
+
+```{.text .output}
+{'Excellent': 3, 'Commercial': 1, 'Outstanding': 1}
+```
+
+The test is necessary, because `+= 1` reads the old value first. At the first time, there is no old value, and there would be a `KeyError`. With `get`, the four lines of the loop become two:
+
+```python
+counts = {}
+for grade in grades:
+    counts[grade] = counts.get(grade, 0) + 1
+print(counts)
+```
+
+```{.text .output}
+{'Excellent': 3, 'Commercial': 1, 'Outstanding': 1}
+```
+
+Read the line from the right to the left: take the count that this class has now, or 0 if it has none, add 1, and store the result. This is one of the most useful lines of Python. Learn it well, because you will see it in many forms. In [Module 8](../modules/module-08/index.qmd), you will meet a tool of Python that already counts.
+
+### What can be a key?
+
+A value can be anything. A key must be **immutable**: a text, a number, or a tuple of these. A list cannot be a key:
+
+<!-- check: skip -->
+```python
+places = {[2, 3]: "SC-27-N-0147"}
+```
+
+```{.text .output}
+TypeError: unhashable type: 'list'
+```
+
+*Unhashable* means that Python cannot calculate the place of this key. If the list changed later, nobody would find the value again. With a tuple, it works, and `(2, 3)` is a good key for the row 2, place 3 of the drying yard. The new versions of Python write a longer message, with the same words at the end.
+
+The key must also be **exactly equal**. `"Natural"` and `"natural"` are two keys, and so are `"7"` and `7`. If a person types the key, repair the text before you use it.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+The program counts the letters of a word. The line of the counter is divided into two, so that you can see the old value. In line 3, watch the difference between a letter that is new and a letter that is already there.
+
+```{=html}
+<div class="sim" data-program="counting"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The third time, the letter `a` did not create another pair. Its value changed from 1 to 2.
+:::
+
+::: {.content-visible when-format="typst"}
+The program counts the letters of a word. The line of the counter is divided into two, so that you can see the old value. On the [website](7-1-lookup-and-counting.qmd#visualization), a simulator runs it step by step.
+
+```python
+counts = {}
+for letter in "aba":
+    old = counts.get(letter, 0)
+    counts[letter] = old + 1
+total = sum(counts.values())
+```
+
+| Iteration | `letter` | `old` | `counts` after line 4 |
+|:-:|:-:|:-:|---|
+| 1 | `'a'` | 0 | `{'a': 1}` |
+| 2 | `'b'` | 0 | `{'a': 1, 'b': 1}` |
+| 3 | `'a'` | 1 | `{'a': 2, 'b': 1}` |
+
+: {tbl-colwidths="[20,20,20,40]"}
+
+The third time, the letter `a` did not create another pair. Its value changed from 1 to 2.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+Write each dictionary with its brackets, colons and commas. One of the programs stops with an error.
+
+#### Program A
+
+<!-- check: fresh prints=2\n{'a': 9, 'b': 2} -->
+```python
+d = {"a": 1, "b": 2}
+d["a"] = 9
+print(len(d))
+print(d)
+```
+
+#### Program B
+
+<!-- check: fresh prints=True False -->
+```python
+ages = {"Ana": 31, "Rui": 28}
+print("Rui" in ages, 28 in ages)
+```
+
+#### Program C
+
+<!-- check: fresh prints=0\n{'x': 1} -->
+```python
+d = {"x": 1}
+print(d.get("y", 0))
+print(d)
+```
+
+#### Program D
+
+<!-- check: fresh error prints=KeyError: 'red' -->
+```python
+counts = {}
+for color in ["red", "blue", "red"]:
+    counts[color] += 1
+print(counts)
+```
+
+#### Program E
+
+<!-- check: fresh prints={'a': 5, 'b': 2} -->
+```python
+a = {"a": 1, "b": 2}
+b = a
+b["a"] = 5
+print(a)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Type a dictionary with its curly brackets, such as `{'N': 5, 'W': 2}`. The spaces do not matter.
+
+```{=html}
+<div class="sim" data-program="stock_book" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Compare "How many of each?" with "Only the first time". One of them writes to the key at every iteration, and the other one does not.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](7-1-lookup-and-counting.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### A table of prices
+
+The function `price_of` of [Section 5.3](5-3-decomposition-docstrings-hints.qmd) has a `match` with four cases. But the four cases do not say *what to do*. They are only **data**: a class and its price. Data go better in a dictionary:
+
+<!-- check: fresh -->
+```python
+PRICES = {"Outstanding": 4000, "Excellent": 2700, "Specialty": 2200, "Commercial": 1850}
+
+def price_of(grade: str) -> int:
+    """Return the price of a bag of this class, in R$."""
+    return PRICES[grade]
+
+print(price_of("Excellent"), price_of("Commercial"))
+```
+
+```{.text .output}
+2700 1850
+```
+
+When the prices change, we change only the table. The name is in uppercase because it is a constant: the functions read it, and nobody changes it.
+
+We wrote `PRICES[grade]`, and not `get`. The old function gave 1850 for any unknown text, even for `"Excelent"`, with a typing mistake. The new one stops with a `KeyError`, and this is better: a wrong class should not have a price.
+
+### The lots of each class
+
+The manager wants to know how many lots there are in each class. The function goes through the harvest, classifies each lot, and counts:
+
+```python
+Lot = tuple[str, float, float]    # code, score, weight in kg
+
+harvest = [
+    ("SC-27-N-0147", 86.5, 600),
+    ("SC-27-W-0032", 78, 1200),
+    ("SC-27-P-0201", 91, 300),
+    ("SC-27-N-0148", 86.5, 480),
+]
+
+def classify(score: float) -> str:
+    """Return the class of a lot with this score, from 0 to 100."""
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+def count_classes(lots: list[Lot]) -> dict[str, int]:
+    """Return how many lots there are in each class that appears."""
+    counts = {}
+    for _, score, _ in lots:
+        grade = classify(score)
+        counts[grade] = counts.get(grade, 0) + 1
+    return counts
+
+print(count_classes(harvest))
+```
+
+```{.text .output}
+{'Excellent': 2, 'Commercial': 1, 'Outstanding': 1}
+```
+
+The hint `dict[str, int]` has two types: first the one of the keys, and then the one of the values.
+
+### Show the counts in a useful order
+
+The dictionary has the order of arrival of the classes. For a report, there are two better orders. The first one is a **fixed** order. We go through the table of prices, which already goes from the best class to the worst, and we use `get`, because a class may have no lots:
+
+```python
+counts = count_classes(harvest)
+for grade in PRICES:
+    print(f"{grade:<12}{counts.get(grade, 0):>3}")
+```
+
+```{.text .output}
+Outstanding   1
+Excellent     2
+Specialty     0
+Commercial    1
+```
+
+Without this loop, nobody would notice that there is no lot of the class Specialty.
+
+The other order is **by the count**, from the largest to the smallest. The method `items` gives tuples, and you know how to sort tuples with a key. As in [Section 6.2](6-2-sorting-and-tuples.qmd), the minus sign puts the largest first, and the name decides if two counts are equal:
+
+```python
+def count_key(pair: tuple[str, int]) -> tuple[int, str]:
+    """Return a key that puts the largest count first, and then the names in order."""
+    name, count = pair
+    return -count, name
+
+for grade, count in sorted(counts.items(), key=count_key):
+    print(grade, count)
+```
+
+```{.text .output}
+Excellent 2
+Commercial 1
+Outstanding 1
+```
+
+### Search once, and look up many times
+
+The driver has ten codes, and the harvest is a list. With `find_lot`, the program would go through the list ten times. It is better to go through it once, and build a dictionary that has the code as its key:
+
+```python
+def by_code(lots: list[Lot]) -> dict[str, Lot]:
+    """Return a dictionary from the code of each lot to the whole lot."""
+    result = {}
+    for lot in lots:
+        result[lot[0]] = lot
+    return result
+
+lots = by_code(harvest)
+for code in ["SC-27-P-0201", "SC-27-N-9999"]:
+    if code in lots:
+        _, score, weight_kg = lots[code]
+        print(f"{code}: {weight_kg:,.0f} kg, {score} points")
+    else:
+        print(f"{code}: not in the harvest")
+```
+
+```{.text .output}
+SC-27-P-0201: 300 kg, 91 points
+SC-27-N-9999: not in the harvest
+```
+
+This works because the code identifies a lot, so it never repeats. If two lots had the same key, the second one would take the place of the first. When many lots share the key, we need another idea, and it is the subject of the next section.
+
+## 5. Tests
+
+### The total of the counts
+
+When you count, each item goes to exactly one place. So the sum of the counts is the number of items. This test needs no calculation by hand, and it finds a surprising number of mistakes:
+
+```python
+counts = count_classes(harvest)
+print(sum(counts.values()) == len(harvest))
+print(counts == {"Commercial": 1, "Outstanding": 1, "Excellent": 2})
+print(count_classes([]) == {})
+```
+
+```{.text .output}
+True
+True
+True
+```
+
+In the second line, the pairs are in another order, and the answer is `True`. For `==`, two dictionaries are equal if they have the same pairs. The order matters only when you show them.
+
+### Test the key that is not there
+
+Each function that receives a key has two cases: the key exists, or it does not. Decide what happens in the second one, and test it:
+
+```python
+print("SC-27-N-0147" in by_code(harvest), "SC-27-N-9999" in by_code(harvest))
+print(by_code([]) == {})
+print(len(by_code(harvest)) == len(harvest))
+```
+
+```{.text .output}
+True False
+True
+True
+```
+
+The last line would fail if a code were repeated. It verifies the promise that a code identifies only one lot.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `2` and `{'a': 9, 'b': 2}`. The key existed, so only its value changed, and it stays in its place.
+
+**Program B:** `True False`. The operator `in` looks at the keys, and 28 is a value.
+
+**Program C:** `0` and `{'x': 1}`. The method `get` only reads. It does not put the key in the dictionary.
+
+**Program D:** `KeyError: 'red'`. To add 1, Python must read the old value, and at the first time there is none.
+
+**Program E:** `{'a': 5, 'b': 2}`. A dictionary is mutable, and `b = a` does not copy it. The two names are aliases, as with lists. To have another dictionary, write `a.copy()`.
+:::
+
+## 6. Practice and summary
+
+1. A small shop has the prices `{"bread": 8, "milk": 6, "eggs": 12}`. Write `buy(items, prices)`, which receives a list of products, such as `["milk", "bread", "milk"]`, and returns the total. A product without a price costs nothing for now.
+2. This program should keep the **best** score of each person, and it keeps the last one. Correct it.
+
+    <!-- check: fresh prints={'Ana': 70, 'Rui': 80} -->
+
+    ```python
+    best = {}
+    for name, score in [("Ana", 90), ("Rui", 80), ("Ana", 70)]:
+        best[name] = score
+    print(best)
+    ```
+
+3. Write `word_lengths(sentence)`, which returns a dictionary that says how many words there are of each length. For `"to be or not to be"`, the answer is `{2: 5, 3: 1}`.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+def buy(items, prices):
+    total = 0
+    for item in items:
+        total += prices.get(item, 0)
+    return total
+
+prices = {"bread": 8, "milk": 6, "eggs": 12}
+print(buy(["milk", "bread", "milk"], prices), buy(["soap"], prices))
+```
+
+```{.text .output}
+20 0
+```
+
+**2.** Write only if the person is new, or if the score is better. The order of the two tests is important, because `best[name]` needs the key:
+
+```python
+best = {}
+for name, score in [("Ana", 90), ("Rui", 80), ("Ana", 70)]:
+    if name not in best or score > best[name]:
+        best[name] = score
+print(best)
+```
+
+```{.text .output}
+{'Ana': 90, 'Rui': 80}
+```
+
+**3.** The keys are numbers:
+
+```python
+def word_lengths(sentence):
+    counts = {}
+    for word in sentence.split():
+        counts[len(word)] = counts.get(len(word), 0) + 1
+    return counts
+
+print(word_lengths("to be or not to be"))
+```
+
+```{.text .output}
+{2: 5, 3: 1}
+```
+:::
+
+::: {.callout-important}
+## Summary
+- A dictionary goes from a key to a value. `d[key]` reads, and `d[key] = value` creates or changes the pair.
+- Each key appears once, and it must be immutable. A value can be anything.
+- A key that does not exist gives a `KeyError`. Ask with `in`, or use `get(key, default)`.
+- A `for` gives the keys. `items()` gives the pairs, and `values()` gives the values.
+- To count: `counts[x] = counts.get(x, 0) + 1`.
+- When a `match` only connects names to values, a dictionary does it better.
+:::

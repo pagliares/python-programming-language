@@ -1,0 +1,120 @@
+---
+title: "Quiz 7"
+subtitle: "Module 7 · Dictionaries and Sets"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** What does this program show?
+
+<!-- check: fresh prints=2 -->
+```python
+d = {"a": 1, "b": 2}
+d["b"] = 5
+print(len(d))
+```
+
+a) `2`
+b) `3`
+c) `5`
+
+**2.** What is the value of `5 in {"x": 5, "y": 7}`?
+
+a) `True`
+b) `False`
+c) There is a `KeyError`.
+
+**3.** The dictionary `stock` has no key `"tea"`. Which line stops the program?
+
+a) `print("tea" in stock)`
+b) `print(stock.get("tea"))`
+c) `print(stock["tea"])`
+
+**4.** Which line counts one more `x`, even at the first time?
+
+a) `counts[x] += 1`
+b) `counts[x] = counts.get(x, 0) + 1`
+c) `counts.get(x, 0) + 1`
+
+**5.** What does this program show?
+
+<!-- check: fresh prints={'N': [3]} -->
+```python
+groups = {}
+for n in [1, 2, 3]:
+    groups["N"] = []
+    groups["N"].append(n)
+print(groups)
+```
+
+a) `{'N': [1, 2, 3]}`
+b) `{'N': [3]}`
+c) `{}`
+
+**6.** The program must show, many times, all the lots of a producer. Which form makes this question the simplest?
+
+a) A dictionary from each producer to a list of codes
+b) A dictionary from each code to the producer
+c) A list of tuples with the code and the producer
+
+**7.** What does this program show?
+
+<!-- check: fresh prints=8 -->
+```python
+data = {"Ana": {"grades": [7, 8]}, "Rui": {"grades": [5]}}
+print(data["Ana"]["grades"][1])
+```
+
+a) `7`
+b) `8`
+c) `5`
+
+**8.** What does this program show?
+
+<!-- check: fresh prints=9 -->
+```python
+a = {"n": {"kg": 60}}
+b = a.copy()
+b["n"]["kg"] = 9
+print(a["n"]["kg"])
+```
+
+a) `60`
+b) `9`
+c) There is a `KeyError`.
+
+**9.** `invited` and `arrived` are sets. Which expression gives the people who were invited and did not arrive?
+
+a) `arrived - invited`
+b) `invited & arrived`
+c) `invited - arrived`
+
+**10.** How do you create an empty set?
+
+a) `{}`
+b) `set()`
+c) `[]`
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | a | The key `"b"` existed, so only its value changed | [7.1](../book/7-1-lookup-and-counting.qmd) |
+| 2 | b | The operator `in` looks at the keys, and 5 is a value | [7.1](../book/7-1-lookup-and-counting.qmd) |
+| 3 | c | To read an absent key with brackets is a `KeyError`. The first line gives `False`, and the second one gives `None` | [7.1](../book/7-1-lookup-and-counting.qmd) |
+| 4 | b | The first option needs an old value, and the third one does not store the result | [7.1](../book/7-1-lookup-and-counting.qmd) |
+| 5 | b | Each iteration exchanges the list for a new one. The `if` is missing | [7.2](../book/7-2-grouping.qmd) |
+| 6 | a | The key is what we know, the producer, and the value is what we want | [7.2](../book/7-2-grouping.qmd) |
+| 7 | b | The record of Ana, then the list of grades, and then the position 1 | [7.3](../book/7-3-nested-data.qmd) |
+| 8 | b | `copy` creates another outer dictionary, with the same record inside | [7.3](../book/7-3-nested-data.qmd) |
+| 9 | c | In the first set, and not in the second one | [7.4](../book/7-4-set-operations.qmd) |
+| 10 | b | The brackets `{}` create an empty dictionary | [7.4](../book/7-4-set-operations.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 7](../modules/module-07/index.qmd) · [All exercises](index.qmd)
