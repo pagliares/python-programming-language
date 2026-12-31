@@ -1,0 +1,332 @@
+---
+title: "Short problems · Module 9"
+subtitle: "Module 9 · Projects and Version Control"
+---
+
+Ten small tasks about the four lessons of [Module 9](../modules/module-09/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** your computer, prepared with the [setup page](../setup.qmd), and the [practice folder](../modules/module-09/practice.zip). Extract the file, and open the folder `module-09-practice` in the editor. It has a program that checks your answers. In the terminal, run it for one problem, or for all of them:
+
+```{.bash filename="Terminal · module-09-practice"}
+uv run check.py 1
+uv run check.py
+```
+
+Create each file **in this folder**, beside `check.py`, with the exact names that the statement asks for. A file must not show anything when another one imports it.
+
+## 1. The circle
+
+In the file `circle.py`, write `area(radius)` and `circumference(radius)`. The area is π times the square of the radius, and the circumference is 2 times π times the radius. Do not write the value of π: import it.
+
+Create: `circle.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="circle.py"}
+import math
+
+def area(radius):
+    return math.pi * radius ** 2
+
+def circumference(radius):
+    return 2 * math.pi * radius
+```
+
+```python
+from circle import area, circumference
+
+print(round(area(1), 4), round(circumference(10), 4))
+```
+
+```{.text .output}
+3.1416 62.8319
+```
+
+`math.pi` is a value, and not a function, so it has no parentheses.
+:::
+
+## 2. How many trips?
+
+A truck carries at most `capacity_kg`. In the file `travel.py`, write `trips(weight_kg, capacity_kg)`, which returns the number of trips, as a whole number. For 1000 kg and a capacity of 450 kg, the answer is 3. For 900 kg, it is 2.
+
+Create: `travel.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="travel.py"}
+from math import ceil
+
+def trips(weight_kg, capacity_kg):
+    return ceil(weight_kg / capacity_kg)
+```
+
+```python
+from travel import trips
+
+print(trips(1000, 450), trips(900, 450), trips(0, 450))
+```
+
+```{.text .output}
+3 2 0
+```
+
+A part of a trip is still a trip, so the function goes up. `round` would give 2 in the first case, and 100 kg would stay behind.
+:::
+
+## 3. A module that is also a program
+
+In the file `temperature.py`, write `to_fahrenheit(celsius)` and `to_celsius(fahrenheit)`. The first one multiplies by 9, divides by 5, and adds 32. The second one does the opposite. When you run the file, it shows two examples, one in each line. When another file imports it, it shows nothing.
+
+Create: `temperature.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="temperature.py"}
+"""Conversion of temperatures."""
+
+def to_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+def to_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+if __name__ == "__main__":
+    print("25 °C is", to_fahrenheit(25), "°F")
+    print("212 °F is", to_celsius(212), "°C")
+```
+
+```{.bash filename="Terminal"}
+uv run temperature.py
+```
+
+```{.text .output}
+25 °C is 77.0 °F
+212 °F is 100.0 °C
+```
+
+`__name__` is `"__main__"` only in the file that you ran.
+:::
+
+## 4. One file uses another
+
+In the file `weather.py`, write `describe(celsius)`, which returns a text with the two temperatures, without decimal places, such as `25 °C is 77 °F`. The calculation already exists in `temperature.py`, and it must stay only there.
+
+Create: `weather.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="weather.py"}
+from temperature import to_fahrenheit
+
+def describe(celsius):
+    return f"{celsius:.0f} °C is {to_fahrenheit(celsius):.0f} °F"
+```
+
+```python
+from weather import describe
+
+print(describe(25))
+print(describe(36.6))
+```
+
+```{.text .output}
+25 °C is 77 °F
+37 °C is 98 °F
+```
+
+The name of the module has no `.py`. The conversion uses the original value, 36.6, and only the text is rounded.
+:::
+
+## 5. The star that hides something
+
+The file `cube.py`, which is in the folder, calculates the volume of a cube. For the side 3, the answer should be the whole number `27`, and it is `27.0`. Find the cause, and correct **only the import**.
+
+Change: `cube.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="cube.py"}
+"""The volume of a cube. The result should be a whole number for a whole side."""
+
+from math import sqrt
+
+def volume(side):
+    """Return the volume of a cube with this side."""
+    return pow(side, 3)
+
+def diagonal(side):
+    """Return the diagonal of a cube with this side."""
+    return side * sqrt(3)
+```
+
+```python
+from cube import diagonal, volume
+
+print(volume(3), round(diagonal(2), 4))
+```
+
+```{.text .output}
+27 3.4641
+```
+
+`from math import *` replaced the `pow` of Python with the one of `math`, which always gives a `float`. The file needs only `sqrt`.
+:::
+
+## 6. Two centers
+
+In the file `summary.py`, write `summary(values)`, which returns a tuple with the mean and the median of a list of numbers. For an empty list, it returns `None`.
+
+Create: `summary.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="summary.py"}
+from statistics import mean, median
+
+def summary(values):
+    if not values:
+        return None
+    return mean(values), median(values)
+```
+
+```python
+from summary import summary
+
+print(summary([3, 4, 23]), summary([1.5, 2.5]), summary([]))
+```
+
+```{.text .output}
+(10, 4) (2.0, 2.0) None
+```
+
+Without the `if`, an empty list stops with a `StatisticsError`. The line `from summary import summary` has the name twice: the first one is the module, and the second one is the function.
+:::
+
+## 7. How many days are left?
+
+In the file `deadline.py`, write `days_left(today, deadline)`. The two parameters are texts in the form `2027-05-10`. The function returns the number of days from the first to the second, or 0 if the deadline has passed.
+
+Create: `deadline.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="deadline.py"}
+from datetime import date
+
+def days_left(today, deadline):
+    difference = date.fromisoformat(deadline) - date.fromisoformat(today)
+    return max(0, difference.days)
+```
+
+```python
+from deadline import days_left
+
+print(days_left("2027-02-26", "2027-03-02"), days_left("2027-05-11", "2027-05-10"))
+```
+
+```{.text .output}
+4 0
+```
+
+A date minus a date gives a duration, and `days` has its number. The current date is a parameter, so the answer is the same on any day that you test it.
+:::
+
+## 8. An honest raffle
+
+In the file `raffle.py`, write `draw_winners(names, size, seed)`, which returns a list with `size` different names, in alphabetical order. The same seed must always give the same names. The function must not change the list that it receives. The size is never larger than the list.
+
+Create: `raffle.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="raffle.py"}
+import random
+
+def draw_winners(names, size, seed):
+    generator = random.Random(seed)
+    return sorted(generator.sample(names, size))
+```
+
+```python
+from raffle import draw_winners
+
+names = ["Rui", "Ana", "Lia", "Davi", "Helena"]
+winners = draw_winners(names, 2, seed=7)
+print(len(winners), winners == draw_winners(names, 2, seed=7), set(winners) <= set(names))
+```
+
+```{.text .output}
+2 True True
+```
+
+`sample` never repeats an item, and creates a new list. With `choice`, two times, the same person could win twice.
+:::
+
+## 9. A project with color
+
+In the terminal, in the folder of the practice, create a project called `colors`, with the option `--no-package`. Add the package `rich` to it. Change its `main.py`, so that it shows your name in green.
+
+Create: the folder `colors`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.bash filename="Terminal · module-09-practice"}
+uv init colors --no-package
+cd colors
+uv add rich
+```
+
+```{.python filename="colors/main.py"}
+from rich import print
+
+print("[green]Ana Prado[/green]")
+```
+
+```{.bash filename="Terminal · module-09-practice/colors"}
+uv run main.py
+cd ..
+```
+
+The `cd ..` returns to the folder of `check.py`. If you ran `uv add rich` before the `cd colors`, there was an error, because that folder has no project.
+:::
+
+## 10. Two moments of a history
+
+In the folder `colors`, make a commit with the project as it is. Then change something in the program, or write the `README.md`, and make another commit. Each message must say what the commit does. At the end, `git status` has nothing to say.
+
+Create: two commits.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.bash filename="Terminal · module-09-practice/colors"}
+git status
+git add .
+git commit -m "Show a name in green"
+```
+
+Then change the `README.md`, and look at the change before you add it:
+
+```{.bash filename="Terminal · module-09-practice/colors"}
+git diff
+git add README.md
+git commit -m "Explain what the program shows"
+git status
+git log --oneline
+```
+
+The folder `.venv` does not enter, because `uv init` wrote it in the `.gitignore`. If Git asks who you are, see [Section 9.4](../book/9-4-git-and-github.qmd#before-the-first-time).
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-09-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 5 practice [Section 9.1](../book/9-1-modules-and-imports.qmd), problems 6 to 8 practice [Section 9.2](../book/9-2-standard-library.qmd), problem 9 practices [Section 9.3](../book/9-3-environments-and-packages.qmd), and problem 10 practices [Section 9.4](../book/9-4-git-and-github.qmd).

@@ -18,11 +18,104 @@ A notebook remembers everything that you ran, in the order you ran it. When the 
 
 ## From Module 9: your own computer
 
-From Module 9, you will work with projects of several files, an editor, and Git. The module will explain the installation. If you prefer to begin now:
+From Module 9, you work with projects of several files, an editor, and Git. You need three programs and one account, and all of them are free. Prepare everything at once, in this order. It takes about 30 minutes.
 
-1. Install [Python](https://www.python.org/downloads/), version 3.12 or newer.
-2. Install an editor, such as [Visual Studio Code](https://code.visualstudio.com/), with its Python extension.
-3. Create a file `hello.py` with the line `print("Hello, Serra!")`.
-4. In the terminal, in the folder of the file, run `python hello.py`. On macOS and Linux, the command may be `python3 hello.py`.
+The commands below go in a **terminal**: the program *PowerShell* on Windows, and *Terminal* on macOS and Linux.
+
+### 1. The editor
+
+1. Install [Visual Studio Code](https://code.visualstudio.com/).
+2. Open it, select **Extensions** at the left, look for `Python`, and install the one from Microsoft.
+
+Any other editor for Python also works. The course uses this one in its instructions.
+
+### 2. uv and Python
+
+[uv](https://docs.astral.sh/uv/) installs Python, runs your programs, and takes care of the packages of each project. Use the line of your system:
+
+| System | Command |
+|---|---|
+| Windows | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` |
+| macOS and Linux | `curl -LsSf https://astral.sh/uv/install.sh | sh` |
+
+: {tbl-colwidths="[24,76]"}
+
+**Close the terminal and open another one**, so that it finds the new program. Then install Python, and see its version:
+
+```{.bash filename="Terminal"}
+uv python install 3.14
+uv run python --version
+```
+
+The answer must begin with `Python 3.14`. You do not need to install Python in any other way. If you already have it, there is no problem: the two do not disturb each other.
+
+The [installation page](https://docs.astral.sh/uv/getting-started/installation/) has other options, such as WinGet and Homebrew.
+
+### 3. Git
+
+| System | How to install |
+|---|---|
+| Windows | Download it from [git-scm.com](https://git-scm.com/install/windows), and accept the suggestions of the installer |
+| macOS | Run `xcode-select --install`, or `brew install git` if you use Homebrew |
+| Linux | Use the packages of your system, such as `sudo apt install git` ([others](https://git-scm.com/install/linux)) |
+
+: {tbl-colwidths="[24,76]"}
+
+Open a new terminal, and tell Git who you are. Use your own name and email:
+
+```{.bash filename="Terminal"}
+git --version
+git config --global user.name "Ana Prado"
+git config --global user.email "ana@example.com"
+git config --global init.defaultBranch main
+```
+
+The email appears in the history of your public projects. [Section 9.4](book/9-4-git-and-github.qmd#before-the-first-time) shows how to hide it.
+
+### 4. An account on GitHub
+
+Create a free account at [github.com](https://github.com/signup). Choose a user name that you would show at work. GitHub may ask you to activate a second step in the login, and it is a good idea to do it even if it does not ask.
+
+### Connect Git to GitHub
+
+GitHub does not accept the password of your account in the terminal. A small program keeps the login for you:
+
+- **Windows:** there is nothing to install. The installer of Git includes the *Git Credential Manager*. The first time that you send something, it opens the browser, and you authorize it.
+- **macOS and Linux:** install the [GitHub CLI](https://cli.github.com/), and run `gh auth login`. Choose **GitHub.com**, then **HTTPS**, and answer **yes** when it asks whether to authenticate Git. It opens the browser, and you authorize it. It works on Windows too.
+
+You do this only once in each computer.
+
+### Test everything
+
+1. Create a folder called `practice`, in a place that is easy to find. Use a path without accents or spaces, and outside folders that are synchronized with the cloud, such as OneDrive and iCloud.
+2. In VS Code, select **File → Open Folder**, and choose it.
+3. Create the file `hello.py`, with the line `print("Hello, Serra!")`, and **save** it.
+4. Select **Terminal → New Terminal**. It opens in the folder of the project. Run:
+
+```{.bash filename="Terminal"}
+uv run hello.py
+```
+
+```{.text .output}
+Hello, Serra!
+```
+
+If you see the message, your computer is ready for [Module 9](modules/module-09/index.qmd).
+
+::: {.callout-tip}
+## If something fails
+
+| Message | What to do |
+|---|---|
+| `uv` or `git` is not recognized, or `command not found` | Close the terminal, and VS Code too, and open them again |
+| `No such file or directory: hello.py`, or `Failed to spawn` | The terminal is in another folder, or the file was not saved |
+| The program shows nothing | Save the file, with Ctrl+S or ⌘S, and run it again |
+
+: {tbl-colwidths="[46,54]"}
+:::
+
+### And the notebooks?
+
+They continue to be a good tool to explore data, and they return in Part II. For a program that you want to keep, use files.
 
 The course [Configurando Ambientes de Desenvolvimento](https://pagliares.github.io/configurando-ambientes-de-desenvolvimento-python/), in Portuguese, compares many ways to prepare a computer for Python.

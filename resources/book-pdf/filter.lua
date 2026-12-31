@@ -31,7 +31,15 @@ local function Span(el)
   end
 end
 
+-- The name of the file, or of the terminal, above a block of code.
+local function CodeBlock(el)
+  local name = el.attributes.filename
+  if not name then return nil end
+  el.attributes.filename = nil
+  return { pandoc.RawBlock("typst", "#code-name(" .. typst_string(name) .. ")"), el }
+end
+
 return {
   { Meta = function(m) site = pandoc.utils.stringify(m["site-address"]) end },
-  { Link = Link, Span = Span },
+  { Link = Link, Span = Span, CodeBlock = CodeBlock },
 }

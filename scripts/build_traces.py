@@ -5,7 +5,7 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
 
 The steps come from Python itself, so the simulator cannot disagree with it.
 Programs may use only assignments, if/elif/else, while, for, break, continue, calls whose result
-is lost, functions, "from module import name", and instructions that change a list, a dictionary or a
+is lost, functions, "import module", "from module import name", and instructions that change a list, a dictionary or a
 set, such as lots.append(60), lots[0] = 60 and del lots[0]. A set may have only small whole numbers:
 with texts, the order on the screen would be different each time. A name may receive a function of
 the program, but not a lambda. PROGRAMS has one group for each section of the book, and the list of a
@@ -1119,6 +1119,67 @@ for turn in range(2):
     circle.append(name)
 next_one = circle[0]
 """),
+}, "imports": {
+    "import_forms": ("Two ways to the same function", """\
+import math
+from math import sqrt
+a = math.sqrt(25)
+b = sqrt(16)
+sqrt = 7
+c = math.sqrt(36)
+"""),
+    "replaced_pow": ("The same line, two results", """\
+a = pow(2, 3)
+from math import pow
+b = pow(2, 3)
+is_equal = a == b
+text = str(a) + " " + str(b)
+"""),
+    "module_alias": ("A module with a short name", """\
+import math as m
+full = m.floor(1000 / 60)
+all_bags = m.ceil(1000 / 60)
+left_kg = 1000 - full * 60
+needs_box = all_bags > full
+"""),
+    "name_twice": ("The same name twice", """\
+from math import ceil
+trips = ceil(10 / 4)
+ceil = trips + 1
+total = trips * ceil
+"""),
+}, "library": {
+    "extreme": ("One different value", """\
+from statistics import mean, median
+scores = [80, 82, 84]
+a = mean(scores)
+scores.append(98)
+b = mean(scores)
+c = median(scores)
+"""),
+    "days": ("How many days?", """\
+from datetime import date
+days = (date(2027, 3, 2) - date(2027, 2, 26)).days
+back = (date(2027, 2, 26) - date(2027, 3, 2)).days
+place = date(2027, 2, 26).weekday()
+is_before = date(2027, 2, 26) < date(2027, 3, 2)
+"""),
+    "rounding": ("Up, down and nearest", """\
+from math import ceil, floor
+bags = 1190 / 100
+a = ceil(bags)
+b = floor(bags)
+c = round(bags)
+d = floor(-2.5)
+"""),
+    "modes": ("The most common", """\
+from statistics import mode, multimode
+classes = ["N", "W", "N"]
+a = mode(classes)
+classes.append("W")
+b = mode(classes)
+c = multimode(classes)
+"""),
 }}
 
 # In these groups, the simulator shows which names and items are the same list or dictionary.
@@ -1152,6 +1213,7 @@ def trace(code, show_lists=False):
     When one line gives values to several names, each name has its own step, and "unpacks" has the value
     that was divided. "star" marks a name that receives what is left. "collects" has the * or the ** of a
     parameter. An import has the names that it brought in "imports", and the module in "module".
+    When the whole module comes, it is in "whole", and "imports" has its name in the program.
     """
     program = ast.parse(code)
     names, steps, loops = {}, [], []
@@ -1174,6 +1236,8 @@ def trace(code, show_lists=False):
                     sys.exit(f"The simulator cannot show the lambda of {name}:\n{code}")
                 if value.__name__ != name:
                     shown[name] = f"function {value.__name__}"
+            elif inspect.isbuiltin(value) or inspect.ismodule(value):
+                shown[name] = f"{'module' if inspect.ismodule(value) else 'function'} {value.__name__}"
             elif name != "__builtins__" and not inspect.isclass(value):
                 shown[name] = repr(value)
         return shown
@@ -1355,6 +1419,10 @@ def trace(code, show_lists=False):
             elif isinstance(statement, ast.ImportFrom) and len(frames) == 1:
                 execute(ast.Module([statement], []), "exec")
                 record(statement, imports=", ".join(n.name for n in statement.names), module=statement.module)
+            elif isinstance(statement, ast.Import) and len(frames) == 1:
+                execute(ast.Module([statement], []), "exec")
+                record(statement, imports=statement.names[0].asname or statement.names[0].name,
+                       whole=statement.names[0].name)
             elif isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Tuple):
                 record_unpacking(statement, evaluate(statement.value))
             elif isinstance(statement, (ast.Assign, ast.AugAssign)):

@@ -7,7 +7,7 @@ tbl-colwidths: [10, 26, 28, 18, 18]
 
 Each module has three kinds of exercise. Do them in this order, after you read the chapter:
 
-1. **Short problems:** ten small tasks about the lessons. The notebook checks your answers.
+1. **Short problems:** ten small tasks about the lessons. The notebook checks your answers or, from Module 9, a program in the practice folder.
 2. **Guided exercise:** one small program, built in timed steps, with a final checklist.
 3. **Quiz:** ten questions, without looking at the book.
 
@@ -23,5 +23,6 @@ All of them have solutions on the page. They stay closed until you open them, so
 | 6 | [Ten short problems](module-06-problems.qmd) | [The table of a championship](module-06-guided.qmd) | [Quiz 6](module-06-quiz.qmd) | [In progress]{.status .status-draft} |
 | 7 | [Ten short problems](module-07-problems.qmd) | [Who owes what?](module-07-guided.qmd) | [Quiz 7](module-07-quiz.qmd) | [In progress]{.status .status-draft} |
 | 8 | [Ten short problems](module-08-problems.qmd) | [Ten days of weather](module-08-guided.qmd) | [Quiz 8](module-08-quiz.qmd) | [In progress]{.status .status-draft} |
+| 9 | [Ten short problems](module-09-problems.qmd) | [A study diary](module-09-guided.qmd) | [Quiz 9](module-09-quiz.qmd) | [In progress]{.status .status-draft} |
 
 The exercises of the other modules will appear here together with their chapters.

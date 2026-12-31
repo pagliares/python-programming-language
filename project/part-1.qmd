@@ -5,7 +5,7 @@ subtitle: "A command-line application that keeps records"
 
 During Part I, you will build one program of your own, about a subject that you choose. It begins small, in Module 5, and it grows until version 1.0, in Module 15.
 
-This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). The details of the other milestones will be published with their modules.
+This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). After Module 9, there is a short task: [from the notebook to a repository](#after-module-9-from-the-notebook-to-a-repository). The details of the other milestones will be published with their modules.
 
 ## What you will build
 
@@ -305,8 +305,30 @@ Then do three experiments:
 
 At the end of the notebook, answer in a text cell: Which function of Milestone 1 did you need to change most, and why? What is now easier than it was with separate values? What do you lose each time that the program ends?
 
+## After Module 9: from the notebook to a repository
+
+**When:** after Module 9. **Time:** about 1 hour. This is not a milestone. It is a change of house: the program does the same as before, in a place where it can grow. Milestone 3 begins from here.
+
+1. Create a project with `uv init`, with the name of your program and the option `--no-package`.
+2. In the notebook of Milestone 2, select **File → Download → Download .py**. This file has all the code, in one piece. It is only a source to copy from, so leave it outside the project.
+3. Divide the functions into files, each one with one subject, as in [Section 9.1](../book/9-1-modules-and-imports.qmd#which-functions-stay-together). Four or five files are enough: the rules, the records and searches, the questions to the user, the report, and `main.py`.
+4. Put the tests in `checks.py`, and run them. All of them must pass, **without any change** in the functions.
+5. Put the call `main()` inside `if __name__ == "__main__":`.
+6. Write the `README.md`: what the program does, for whom, how to run it, and the known limits. The text cell of the notebook has most of it.
+7. Make the first commit, and send it to a new repository in GitHub. Private is fine.
+8. Do the [test of the clone](../book/9-4-git-and-github.qmd#the-test-of-the-clone).
+
+You are ready when these four sentences are true:
+
+- Another person can run the program with only the README.
+- No module shows anything when it is imported.
+- The file with the rules does not import the file with the report.
+- In the repository, there is no `.venv`, no secret, and no real data of other people.
+
+An AI assistant may help you to divide the files. Make a commit before you ask, and confirm in the `git diff` that no function changed inside.
+
 ## Keep your work
 
-Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name, such as `project-milestone-2`. If something goes wrong, you can always return, and at the end you will see how far you came. In Module 9, Git will do this work for you.
+Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name, such as `project-milestone-2`. If something goes wrong, you can always return, and at the end you will see how far you came. From Module 9, [Git does this work for you](../book/9-4-git-and-github.qmd): each commit is a version that you can return to, and the copies are not necessary.
 
-[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd) · [Module 8](../modules/module-08/index.qmd)
+[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd) · [Module 8](../modules/module-08/index.qmd) · [Module 9](../modules/module-09/index.qmd)

@@ -1,0 +1,547 @@
+---
+title: "9.2 The Standard Library"
+subtitle: "Chapter 9 · Projects and Version Control"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+Serra Coffee pays the producers 30 days after the closing of the harvest. If this day is a Saturday or a Sunday, the payment is on the next Monday. The closing was on July 20. When is the payment?
+
+You could solve this with what you know: a list with the days of each month, a rule for the leap years, and a formula for the day of the week. It would take a morning, and probably have a mistake.
+
+Python already comes with it. The collection of modules that you receive together with the language is called the **standard library**. Experienced people do not know all of it by heart. They know **that it exists**, and how to look for something in it. This is what you will learn here.
+
+## 1. Concept
+
+### What is there?
+
+There are more than 200 modules. These are the ones that you will meet first:
+
+| When you need | Module | Example |
+|---|---|---|
+| Roots, rounding, π | `math` | `math.ceil(2.1)` |
+| Averages and other summaries | `statistics` | `statistics.median(scores)` |
+| Draws and simulations | `random` | `random.choice(names)` |
+| Dates and times | `datetime` | `date.today()` |
+| `Counter` and `deque` | `collections` | `Counter(grades)` |
+| Files and folders | `pathlib` | `Path("harvest.csv").exists()` |
+| Files with tables, or with nested data | `csv`, `json` | Module 10 |
+| Databases in a file | `sqlite3` | Module 19 |
+
+: {tbl-colwidths="[42,22,36]"}
+
+Before you write a function that seems common, ask: "did somebody need this before me?" If the answer is yes, spend five minutes looking.
+
+### How to read the documentation
+
+The page [The Python Standard Library](https://docs.python.org/3/library/) has one chapter for each module. You do not read a chapter as you read a book. You look for one function, and you read four things in it:
+
+1. **The first line**, which shows the parameters. In `random.sample(population, k, *, counts=None)`, the first two are necessary. The `*` alone means that the ones after it must have their names in the call. The `=None` shows a default.
+2. **The first sentence**, which says what it returns.
+3. **The errors**. Look for the word "raises" or "raised": it says when the function stops.
+4. **The example**, if there is one. Copy it, run it, and change it.
+
+Look also for a line such as "Added in version 3.8". If your Python is older, the function does not exist there.
+
+Without the internet, the same text is inside Python. `help` shows it, and `dir` gives a list of the names of a module:
+
+<!-- check: skip -->
+```python
+import statistics
+
+help(statistics.median)
+print(dir(statistics))
+```
+
+### `math`: numbers
+
+```python
+import math
+
+print(math.ceil(2.1), math.floor(2.9), math.sqrt(2))
+print(round(math.pi, 4), math.gcd(660, 480))
+print(0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3))
+```
+
+```{.text .output}
+3 2 1.4142135623730951
+3.1416 60
+False True
+```
+
+`ceil` goes up to the next whole number, and `floor` goes down. They answer different questions: "how many trips do I need?" and "how many full bags do I have?". `gcd` gives the largest number that divides the two. The last line has the solution to a problem of [Section 1.2](1-2-numbers-text-types.qmd): to compare two results with decimals, use `isclose`, and not `==`.
+
+### `statistics`: summaries
+
+```python
+from statistics import mean, median, multimode
+
+scores = [80, 82, 84, 98]
+print(mean(scores), median(scores))
+print(multimode(["N", "W", "N", "W", "P"]))
+```
+
+```{.text .output}
+86 83.0
+['N', 'W']
+```
+
+The **mean** adds everything and divides. The **median** is the value in the middle, when they are in order. With an even number of values, it is the mean of the two in the middle. One lot with 98 pulled the mean up, and almost did not move the median. When there are extreme values, show both.
+
+An empty list has no mean, and both functions stop with a `StatisticsError`. Test the list first.
+
+### `random`: draws
+
+```python
+import random
+
+generator = random.Random(27)
+print(generator.randint(1, 6), generator.randint(1, 6), generator.randint(1, 6))
+
+generator = random.Random(27)
+print(generator.randint(1, 6), generator.randint(1, 6), generator.randint(1, 6))
+```
+
+```{.text .output}
+6 4 6
+6 4 6
+```
+
+`randint(1, 6)` gives a whole number, and **both limits are included**. This is different from `range(1, 6)`.
+
+The two lines are equal, and this is not luck. The computer calculates the numbers from a first one, called the **seed**, which here is 27. The same seed always gives the same sequence. With a seed, you can test a program that has draws, and repeat an experiment. Without it, as in `random.randint(1, 6)`, each run is different.
+
+These are the most useful functions. All of them exist in the module and in a generator:
+
+| Function | What it gives |
+|---|---|
+| `randint(a, b)` | A whole number from `a` to `b`, with both included |
+| `random()` | A `float` from 0 to 1, without the 1 |
+| `choice(items)` | One item |
+| `sample(items, k)` | A new list with `k` different items |
+| `shuffle(items)` | `None`. It changes the order of the list itself |
+
+: {tbl-colwidths="[30,70]"}
+
+::: {.callout-warning}
+## Not for passwords
+Who discovers the seed discovers all the numbers. For passwords and codes of access, use the module `secrets`, which was made for this.
+:::
+
+### `datetime`: dates
+
+A date is a type of its own, and not a text. It knows the calendar:
+
+```python
+from datetime import date, timedelta
+
+closing = date(2027, 7, 20)
+payment = closing + timedelta(days=30)
+print(payment)
+print((payment - closing).days, payment > closing)
+print(payment.year, payment.month, payment.day)
+print(payment.weekday(), f"{payment:%A, %d/%m/%Y}")
+```
+
+```{.text .output}
+2027-08-19
+30 True
+2027 8 19
+3 Thursday, 19/08/2027
+```
+
+- `date(year, month, day)` creates a date. An impossible one, such as `date(2027, 2, 30)`, stops with a `ValueError`.
+- `timedelta` is a **duration**. A date plus a duration is another date. A date minus another date is a duration, and its field `days` has the number.
+- `weekday()` gives 0 for Monday and 6 for Sunday.
+- After the `:` of an f-string, codes such as `%d` and `%m` say how to write the date. The [documentation](https://docs.python.org/3/library/datetime.html#format-codes) has the table.
+
+`date.today()` gives the date of the computer. And a text becomes a date with `fromisoformat`, if it is in the order year, month and day:
+
+```python
+print(date.fromisoformat("2027-07-20") == closing)
+```
+
+```{.text .output}
+True
+```
+
+This order is an international standard, called ISO 8601. Use it in your data. A text such as `03/04/2027` is April 3 in Brazil, and March 4 in the United States.
+
+::: {.callout-tip}
+## The current date is an input
+A function that calls `date.today()` gives another answer tomorrow, and you cannot test it. Ask for the date in a **parameter**, and call `date.today()` only in `main`. The same is true for a random generator.
+:::
+
+## 2. Visualization
+
+The mean and the median are two ideas of "the center". @fig-center shows the four scores. The mean is the point of balance, so a distant value pulls it. The median only counts how many values are on each side.
+
+![The mean goes in the direction of the extreme value](figures/9-2-center.svg){#fig-center fig-alt="A line from 78 to 100 with four points, at 80, 82, 84 and 98. The median, 83, is between the two points in the middle. The mean, 86, is after three of the four points."}
+
+::: {.content-visible when-format="html"}
+Follow the two in the simulator. After the line with `append`, which one changes more?
+
+```{=html}
+<div class="sim" data-program="extreme"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The mean went from 82 to 86. The median of the first three scores was also 82, and it went only to 83.
+:::
+
+::: {.content-visible when-format="typst"}
+On the [website](9-2-standard-library.qmd#visualization), a simulator runs the program step by step.
+
+```python
+from statistics import mean, median
+scores = [80, 82, 84]
+a = mean(scores)
+scores.append(98)
+b = mean(scores)
+c = median(scores)
+```
+
+| | Mean | Median |
+|---|:-:|:-:|
+| `[80, 82, 84]` | 82 | 82 |
+| `[80, 82, 84, 98]` | 86 | 83 |
+
+: {tbl-colwidths="[50,25,25]"}
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+You need only the tables of this section. For an error, write its type.
+
+#### Program A
+
+<!-- check: fresh prints=5 4 -->
+```python
+import math
+
+boxes = 9 / 2
+print(math.ceil(boxes), math.floor(boxes))
+```
+
+#### Program B
+
+<!-- check: fresh prints=2027-03-01\n1 -->
+```python
+from datetime import date, timedelta
+
+day = date(2027, 2, 28) + timedelta(days=1)
+print(day)
+print((day - date(2027, 2, 28)).days)
+```
+
+#### Program C
+
+<!-- check: fresh prints=10 4 -->
+```python
+from statistics import mean, median
+
+times = [3, 4, 23]
+print(mean(times), median(times))
+```
+
+#### Program D
+
+<!-- check: fresh prints=None\n3 -->
+```python
+import random
+
+cards = [1, 2, 3]
+result = random.shuffle(cards)
+print(result)
+print(len(cards))
+```
+
+#### Program E
+
+<!-- check: fresh error prints=TypeError: unsupported operand type(s) for -: 'datetime.date' and 'str' -->
+```python
+from datetime import date
+
+print(date(2027, 7, 20) - "2027-07-01")
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="sim" data-program="days" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+February of 2027 has 28 days, and the 26th is a Friday. In "The most common", `mode` gives only one value, the first that reached the largest count, and `multimode` gives all of them.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](9-2-standard-library.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### The closing of the harvest
+
+The report of Serra Coffee will have a new part, with the date of the payment and a summary of the scores. It is a new subject, so it goes in a new file:
+
+```{.python filename="serra-coffee/season.py"}
+"""The closing of the harvest: dates and summary of the scores."""
+
+from datetime import date, timedelta
+from statistics import mean, median
+
+from harvest import Harvest
+
+def payment_date(closing: date, days: int = 30) -> date:
+    """Return the day of the payment. It is never on a Saturday or a Sunday."""
+    payment = closing + timedelta(days=days)
+    while payment.weekday() >= 5:
+        payment += timedelta(days=1)
+    return payment
+
+def show_closing(harvest: Harvest, closing: date) -> None:
+    """Show the dates, and the mean and the median of the scores."""
+    payment = payment_date(closing)
+    print(f"CLOSING OF {closing}")
+    print(f"Payment   {payment}, {payment:%A}")
+    if harvest:
+        scores = [lot["score"] for lot in harvest.values()]
+        print(f"Scores    mean {mean(scores):.1f}, median {median(scores):.1f}")
+```
+
+The rule of the weekend is one `while`: if the day is not good, try the next one. All the difficult parts, such as the size of the months, are in `datetime`.
+
+`main` is the only place that asks for the current date. Change `main.py`:
+
+```{.python filename="serra-coffee/main.py"}
+"""Receive a harvest, and show its report and its closing."""
+
+from datetime import date
+
+from prompts import read_harvest
+from report import show_classes, show_ranking, show_summary
+from season import show_closing
+
+def main() -> None:
+    """Receive a harvest, and show the report, and the closing with the date of today."""
+    harvest = read_harvest()
+    print()
+    show_ranking(harvest)
+    print()
+    show_classes(harvest)
+    print()
+    show_summary(harvest, "BY PRODUCER", key=lambda code: harvest[code]["producer"])
+    print()
+    show_summary(harvest, "BY PROCESS", key=lambda code: code[6])
+    print()
+    show_closing(harvest, date.today())
+
+if __name__ == "__main__":
+    main()
+```
+
+This is a session with only one lot, on July 20:
+
+<!-- check: today=2027-07-20 input=sc 27 n 147|helena prado|86.5|660| -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run main.py
+```
+
+```{.text .output}
+Lot (Enter to finish): sc 27 n 147
+Producer: helena prado
+Score: 86.5
+Weight in kg: 660
+Lot (Enter to finish):
+
+RANKING
+ 1. SC-27-N-0147  Helena Prado   86.5     660 kg
+
+CLASSES
+Outstanding     0
+Excellent       1 *
+Specialty       0
+Commercial      0
+
+BY PRODUCER         Lots        Kg        R$      Best
+Helena Prado           1       660    29,106      86.5
+Total                  1       660    29,106      86.5
+
+BY PROCESS          Lots        Kg        R$      Best
+N                      1       660    29,106      86.5
+Total                  1       660    29,106      86.5
+
+CLOSING OF 2027-07-20
+Payment   2027-08-19, Thursday
+Scores    mean 86.5, median 86.5
+```
+
+### Which lots will be inspected?
+
+Every week, a specialist tastes some lots again, to confirm their scores. Nobody may choose them, so the program draws. It is a tool for another person, and it has its own file:
+
+```{.python filename="serra-coffee/inspection.py"}
+"""The draw of the lots for a second evaluation."""
+
+import random
+
+def draw_lots(codes: list[str], size: int, seed: int) -> list[str]:
+    """Return different codes, in order. The same seed gives the same draw.
+
+    If there are fewer codes than the size, return all of them.
+    """
+    generator = random.Random(seed)
+    size = min(size, len(codes))
+    return sorted(generator.sample(sorted(codes), size))
+
+if __name__ == "__main__":
+    example = [f"SC-27-N-{number:04}" for number in range(1, 21)]
+    print(draw_lots(example, size=3, seed=29))
+```
+
+```{.bash filename="Terminal · serra-coffee"}
+uv run inspection.py
+```
+
+```{.text .output}
+['SC-27-N-0003', 'SC-27-N-0012', 'SC-27-N-0018']
+```
+
+The seed is the number of the week, and it is published on the wall. Any producer can repeat the draw, and see that it was honest. For this to work, the function first puts the codes in order: with the same seed, but in another order, the draw would be another one.
+
+### Which one do I use?
+
+You already have a function with the average of the last readings, a `Counter`, and now `mean`. When the library has what you need, use it, for three reasons. It was tested by millions of people. Its name says what it does to anyone who knows Python. And it has fewer lines for you to maintain.
+
+But do not change your program to fit the library. The function `payment_date` is ours, because the rule is of the cooperative. The library gives the pieces, and you write the rules.
+
+## 5. Tests
+
+### Dates at the limits
+
+A calendar has its own limits: the end of the month, the end of the year, February, and here also the weekend. Choose dates for them, with a calendar beside you:
+
+```python
+from datetime import date
+
+from season import payment_date
+
+print(payment_date(date(2027, 7, 20)) == date(2027, 8, 19))         # a Thursday
+print(payment_date(date(2027, 7, 22)) == date(2027, 8, 23))         # from Saturday to Monday
+print(payment_date(date(2027, 7, 23)) == date(2027, 8, 23))         # from Sunday to Monday
+print(payment_date(date(2027, 12, 31), days=1) == date(2028, 1, 3)) # another year
+print(payment_date(date(2028, 2, 28), days=1) == date(2028, 2, 29)) # a leap year
+```
+
+```{.text .output}
+True
+True
+True
+True
+True
+```
+
+These tests work on any day, because the date is a parameter.
+
+### A draw that you can test
+
+You cannot write the expected result of a draw without a seed. But there are things that must be true in **every** draw. They are called **properties**:
+
+```python
+from inspection import draw_lots
+
+codes = ["C", "A", "D", "B"]
+for seed in range(100):
+    drawn = draw_lots(codes, size=2, seed=seed)
+    if len(set(drawn)) != 2 or not set(drawn) <= set(codes):
+        print("Problem with the seed", seed)
+
+print(draw_lots(codes, 2, seed=5) == draw_lots(["A", "B", "C", "D"], 2, seed=5))
+print(draw_lots(codes, 9, seed=5) == ["A", "B", "C", "D"], draw_lots([], 2, seed=5) == [])
+print(codes == ["C", "A", "D", "B"])
+```
+
+```{.text .output}
+True
+True True
+True
+```
+
+The loop shows nothing, and this is the good result: in a hundred draws, there were always two different codes, and all of them were from the list.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `5 4`. The value is 4.5. One function goes up, and the other goes down.
+
+**Program B:** `2027-03-01` and `1`. The year 2027 is not a leap year.
+
+**Program C:** `10 4`. The sum is 30, and there are three values. The value in the middle is 4.
+
+**Program D:** `None` and `3`. `shuffle` changes the list itself, as `sort` does. The list continues with three items, in some order.
+
+**Program E:** a `TypeError`. A date and a text are different types. Use `date.fromisoformat("2027-07-01")`, and the result is a duration of 19 days.
+:::
+
+## 6. Practice and summary
+
+1. Look for the function `math.dist` in the [documentation](https://docs.python.org/3/library/math.html). What does it receive? Use it to calculate the distance between the points (0, 0) and (3, 4).
+2. Write `age_on(birth, day)`, which receives two dates and returns the age in complete years. Be careful with a birthday that has not arrived yet in that year.
+3. Without looking at the table: which module would you open first for each task? (a) To choose the winner of a raffle; (b) to know how many days are left until December 25; (c) to find the most frequent name; (d) to know whether a file exists.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** It receives two points, and each one is a sequence of coordinates, such as a tuple:
+
+```python
+import math
+
+print(math.dist((0, 0), (3, 4)))
+```
+
+```{.text .output}
+5.0
+```
+
+**2.** The difference between the years is the answer, or one more than it. A comparison of two tuples, the month and the day, decides:
+
+```python
+from datetime import date
+
+def age_on(birth: date, day: date) -> int:
+    """Return the age in complete years on a day."""
+    years = day.year - birth.year
+    if (day.month, day.day) < (birth.month, birth.day):
+        years -= 1
+    return years
+
+print(age_on(date(2000, 7, 20), date(2027, 7, 19)), age_on(date(2000, 7, 20), date(2027, 7, 20)))
+```
+
+```{.text .output}
+26 27
+```
+
+To divide the number of days by 365 seems simpler, but the leap years make it wrong near the birthday.
+
+**3.** (a) `random`; (b) `datetime`; (c) `collections`, for the `Counter`, or `statistics`, for `mode`; (d) `pathlib`.
+:::
+
+The standard library is large, but it does not have everything. The [next section](9-3-environments-and-packages.qmd) brings what other people wrote, without disturbing your computer.
+
+::: {.callout-important}
+## Summary
+- The standard library comes with Python. Look in it before you write a common function.
+- In the documentation, read the parameters, the first sentence, the errors and the example.
+- To compare results with decimals, use `math.isclose`.
+- The mean feels the extreme values, and the median almost does not.
+- The same seed gives the same draws, so you can test and repeat them.
+- A `date` knows the calendar. Date minus date gives a duration, and date plus `timedelta` gives a date.
+- The current date and the random generator are inputs. Receive them in parameters.
+:::

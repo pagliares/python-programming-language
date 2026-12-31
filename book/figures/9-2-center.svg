@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 166" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="166" rx="8" fill="#fbfdfd"/>
+<path d="M50 120H740" stroke="#45636a" stroke-width="1.8"/>
+<path d="M60 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="60" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">78</text>
+<path d="M120 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="120" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">80</text>
+<path d="M180 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="180" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">82</text>
+<path d="M240 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="240" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">84</text>
+<path d="M300 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="300" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">86</text>
+<path d="M360 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="360" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">88</text>
+<path d="M420 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="420" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">90</text>
+<path d="M480 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="480" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">92</text>
+<path d="M540 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="540" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">94</text>
+<path d="M600 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="600" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">96</text>
+<path d="M660 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="660" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">98</text>
+<path d="M720 115V125" stroke="#45636a" stroke-width="1.5"/>
+<text x="720" y="146" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">100</text>
+<circle cx="120" cy="104" r="9" fill="#0f5c6b"/>
+<circle cx="180" cy="104" r="9" fill="#0f5c6b"/>
+<circle cx="240" cy="104" r="9" fill="#0f5c6b"/>
+<circle cx="660" cy="104" r="9" fill="#0f5c6b"/>
+<path d="M210 56V112" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="218" y="44" text-anchor="end" fill="#0f2b33"  font-size="15" font-weight="600" xml:space="preserve">median 83</text>
+<path d="M300 56V112" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="292" y="44" text-anchor="start" fill="#0f2b33"  font-size="15" font-weight="600" xml:space="preserve">mean 86</text>
+<text x="660" y="80" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">the extreme value</text>
+</svg>

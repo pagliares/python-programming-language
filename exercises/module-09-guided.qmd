@@ -1,0 +1,258 @@
+---
+title: "A Study Diary"
+subtitle: "Module 9 · Guided exercise"
+---
+
+You register the days in which you study, and the minutes. Write a small project that reads this diary and answers: how much did I study, on which days of the week, and how many days in a row? The program has only four functions. The project around it is the real exercise: several files, one package, and a history with a commit for each step.
+
+**Time:** about 45 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd).
+
+This is the report, for the diary of the step 2:
+
+```{.text .output}
+Total: 270 minutes in 6 days
+Longest sequence: 3 days
+
+Monday      75  ■■■■■■■
+Tuesday     90  ■■■■■■■■■
+Wednesday   45  ■■■■
+Friday      60  ■■■■■■
+```
+
+## Steps
+
+### 1. The project (5 min)
+
+Outside the folders that you already have, create a project called `study-diary`, with the option `--no-package`. Open it in the editor, and run its `main.py`. Then make the first commit. Which files are in it?
+
+### 2. The data (5 min)
+
+Create the file `diary.py`, with this constant and nothing else. Each pair has a date and the minutes. On March 9, there were two sessions.
+
+```{.python filename="study-diary/diary.py"}
+"""The diary: the date and the minutes of each session."""
+
+SESSIONS = [
+    ("2027-03-01", 50),
+    ("2027-03-02", 30),
+    ("2027-03-03", 45),
+    ("2027-03-05", 60),
+    ("2027-03-08", 25),
+    ("2027-03-09", 40),
+    ("2027-03-09", 20),
+]
+```
+
+Look at a calendar of March 2027, and calculate by hand the total, the number of different days, and the longest sequence. Then make a commit.
+
+### 3. The calculations (15 min)
+
+Create the file `calculations.py`, with three functions. They receive the sessions as a parameter, and they do not import `diary`:
+
+- `minutes_by_day(sessions)` returns a `Counter` from each **date**, and not from its text, to the minutes of that day;
+- `minutes_by_weekday(sessions)` returns a list of tuples with the name of the day of the week and its minutes, from Monday to Sunday, without the days that have no minutes;
+- `longest_sequence(sessions)` returns the largest number of days in a row with some study, or 0 for an empty diary.
+
+The code `%A` gives the name of the day of the week. Two days are neighbors when their difference is one day. Make a commit.
+
+### 4. The checks (5 min)
+
+Create `checks.py`, with at least five comparisons that show `True`. Include an empty diary, two sessions on the same day, and a sequence that goes from one month to the next. Make a commit.
+
+### 5. The report (7 min)
+
+Change `main.py`, so that it shows the report. There is one square for every 10 complete minutes. Before the commit, read the whole `git diff`.
+
+### 6. A bit of color (4 min)
+
+Add the package `rich`, and make the squares green. Which files changed, besides `main.py`? All of them go in the same commit. Why?
+
+### 7. The test of the clone (4 min)
+
+Write in the `README.md` what the project does and how to run it, and make the last commit. Send the project to a new repository in GitHub. Then clone it in another folder, and run it with only the instructions of the README.
+
+## Before you finish
+
+- `git status` says that there is nothing to commit.
+- `git log --oneline` has at least six commits, and you understand each one without opening it.
+- The folder `.venv` is not in GitHub, and `uv.lock` is.
+- `import calculations` shows nothing on the screen.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+The commands of the steps 1 and 2:
+
+```{.bash filename="Terminal"}
+uv init study-diary --no-package
+cd study-diary
+uv run main.py
+git status
+git add .
+git commit -m "Create the project"
+```
+
+```{.bash filename="Terminal · study-diary"}
+git add diary.py
+git commit -m "Add the sessions of March"
+```
+
+The first commit has `.gitignore`, `.python-version`, `README.md`, `main.py`, `pyproject.toml` and `uv.lock`, which the `uv run` created.
+
+**By hand.** The total is 270 minutes, in 6 different days. The days 1, 2 and 3 are in a row. The 5th is alone, and the 8th and the 9th are another sequence, with two days. The longest one has 3.
+
+**The calculations:**
+
+```{.python filename="study-diary/calculations.py"}
+"""Calculations about the sessions of study."""
+
+from collections import Counter
+from datetime import date, timedelta
+
+Session = tuple[str, int]  # the date, as 2027-03-01, and the minutes
+
+def minutes_by_day(sessions: list[Session]) -> Counter:
+    """Return the total of minutes of each date."""
+    minutes = Counter()
+    for text, value in sessions:
+        minutes[date.fromisoformat(text)] += value
+    return minutes
+
+def minutes_by_weekday(sessions: list[Session]) -> list[tuple[str, int]]:
+    """Return the name and the minutes of each day of the week, from Monday."""
+    by_day = minutes_by_day(sessions)
+    totals = Counter()
+    names = {}
+    for day, value in by_day.items():
+        totals[day.weekday()] += value
+        names[day.weekday()] = f"{day:%A}"
+    return [(names[number], totals[number]) for number in sorted(totals)]
+
+def longest_sequence(sessions: list[Session]) -> int:
+    """Return the largest number of days in a row with some study."""
+    days = set(minutes_by_day(sessions))
+    longest = 0
+    for day in days:
+        size = 1
+        while day + timedelta(days=size) in days:
+            size += 1
+        longest = max(longest, size)
+    return longest
+```
+
+**The checks:**
+
+```{.python filename="study-diary/checks.py"}
+"""Quick checks of the calculations. Every line must show True."""
+
+from datetime import date
+
+from calculations import longest_sequence, minutes_by_day, minutes_by_weekday
+from diary import SESSIONS
+
+if __name__ == "__main__":
+    print(longest_sequence(SESSIONS) == 3, longest_sequence([]) == 0)
+    print(longest_sequence([("2027-02-28", 10), ("2027-03-01", 10)]) == 2)
+    print(minutes_by_day(SESSIONS)[date(2027, 3, 9)] == 60)
+    print(minutes_by_weekday([("2027-03-07", 5), ("2027-03-01", 9)]) == [("Monday", 9), ("Sunday", 5)])
+    print(sum(minutes_by_day(SESSIONS).values()) == 270, minutes_by_weekday([]) == [])
+```
+
+```{.bash filename="Terminal · study-diary"}
+uv run checks.py
+```
+
+```{.text .output}
+True True
+True
+True
+True
+True True
+```
+
+**The report:**
+
+```{.python filename="study-diary/main.py"}
+"""Show the report of the study diary."""
+
+from calculations import longest_sequence, minutes_by_day, minutes_by_weekday
+from diary import SESSIONS
+
+def main() -> None:
+    by_day = minutes_by_day(SESSIONS)
+    print(f"Total: {by_day.total()} minutes in {len(by_day)} days")
+    print(f"Longest sequence: {longest_sequence(SESSIONS)} days")
+    print()
+    for name, minutes in minutes_by_weekday(SESSIONS):
+        print(f"{name:<10}{minutes:>4}  {'■' * (minutes // 10)}")
+
+if __name__ == "__main__":
+    main()
+```
+
+```{.bash filename="Terminal · study-diary"}
+uv run main.py
+```
+
+```{.text .output}
+Total: 270 minutes in 6 days
+Longest sequence: 3 days
+
+Monday      75  ■■■■■■■
+Tuesday     90  ■■■■■■■■■
+Wednesday   45  ■■■■
+Friday      60  ■■■■■■
+```
+
+**The color.** After `uv add rich`, two lines of `main.py` change:
+
+```{.text .output}
++from rich import print
++
+ from calculations import longest_sequence, minutes_by_day, minutes_by_weekday
+...
+-        print(f"{name:<10}{minutes:>4}  {'■' * (minutes // 10)}")
++        print(f"{name:<10}{minutes:>4}  [green]{'■' * (minutes // 10)}[/green]")
+```
+
+`pyproject.toml` and `uv.lock` changed too. The three go in the same commit, because the new import does not work without the other two. Every commit should be a version that works.
+
+**Why a set of dates?** The question of the sequence is "is the next day there?", many times. For this question, [Section 8.4](../book/8-4-counter-deque-choosing.qmd) chose the set. And because they are dates, and not texts, the day after February 28 is a problem of the calendar, and not yours.
+
+**Why does `calculations.py` not import `diary`?** So that the checks can use other diaries, and so that next month, when the sessions come from a file, only `main.py` changes.
+:::
+
+## If you want to go further
+
+Use the project. Put your own sessions of this course in `diary.py`, and make a commit each week. After a month, `git log` is also a diary: it says when you worked, and on what.
+
+Another idea: add an option for the goal of the week. Write `missing_minutes(sessions, week_start, goal)`, which receives a Monday and returns how many minutes are missing in those seven days. If the goal was reached, it returns 0.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+```python
+from datetime import date, timedelta
+
+from calculations import minutes_by_day
+from diary import SESSIONS
+
+def missing_minutes(sessions, week_start: date, goal: int) -> int:
+    """Return how many minutes are missing in the seven days from week_start."""
+    by_day = minutes_by_day(sessions)
+    done = sum([by_day[week_start + timedelta(days=n)] for n in range(7)])
+    return max(0, goal - done)
+
+print(missing_minutes(SESSIONS, date(2027, 3, 1), 200))
+print(missing_minutes(SESSIONS, date(2027, 3, 8), 80))
+```
+
+```{.text .output}
+15
+0
+```
+
+The `Counter` gives 0 for the days without study, so there is no `if`.
+:::
+
+[Module 9](../modules/module-09/index.qmd) · [Short problems](module-09-problems.qmd) · [Quiz](module-09-quiz.qmd)

@@ -19,6 +19,8 @@ Every module follows the same five steps, in this order:
 
 : {tbl-colwidths="[10,72,18]"}
 
+From Module 9, you work on your own computer, in files. In step 2, you create the files of the book, and in step 3 a program in the practice folder checks your answers, in the place of the notebook.
+
 The times are estimates. The slides summarize each lesson, and they are useful for a review some days later.
 
 ## Studying alone
@@ -33,8 +35,10 @@ The times are estimates. The slides summarize each lesson, and they are useful f
 
 An assistant can solve all the exercises of the first modules, and that is the problem: the answer arrives, but the skill does not. Until Module 8, write the code yourself. You may ask an assistant to explain an error message or a concept, after you have tried.
 
-From Module 9 on, assistants are part of the work. Accept only what you can explain and test.
+From Module 9 on, assistants are part of the work. Accept only what you can explain and test. [Section 9.4](book/9-4-git-and-github.qmd#working-with-an-assistant) shows a safe way to do it, with Git: a commit before you ask, and a careful reading of each line after.
+
+The predictions, the short problems and the quiz are still for you alone. They exist to train you, and not to produce an answer.
 
 ## Videos
 
-Video lessons will be recorded in the future and will be free. When a video exists, its link will appear in the table of lessons of the module. The book and the notebook already cover each lesson in full, so you do not need to wait.
+Video lessons will be recorded in the future and will be free. When a video exists, its link will appear in the table of lessons of the module. The book and the practice already cover each lesson in full, so you do not need to wait.

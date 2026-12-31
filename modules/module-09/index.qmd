@@ -1,45 +1,68 @@
 ---
 title: "Module 9 · Projects and Version Control"
 subtitle: "Part I · Python Foundations · Unit III · Reliable Code"
-toc: false
 ---
 
-[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+[In progress]{.status .status-draft} This module is complete and under review.
 
-## Planned lessons
+## About this module
 
-| # | Lesson |
-|:-:|---|
-| 9.1 | Modules and imports |
-| 9.2 | The standard library |
-| 9.3 | Environments and packages with uv |
-| 9.4 | Git and GitHub |
+This module opens Unit III, *Reliable Code*. You leave the notebook, and begin to work as people who maintain programs do: in files, in a project, with a history. By the end of the module, you will be able to:
 
-: {tbl-colwidths="[10,90]"}
+- divide a program into modules, and choose the right form of `import`;
+- find what you need in the standard library, and use its dates, summaries and draws;
+- create a project with its own environment and packages, which works on another computer;
+- keep the history of a project with Git, and publish it on GitHub;
+- check what an AI assistant changed, before you accept it.
 
-## Notes for lesson 9.1
+**You need:** [Module 8](../module-08/index.qmd), and your computer prepared with the [setup page](../../setup.qmd). The preparation takes about 30 minutes, in addition to the 4 hours of the module, and you do it only once.
 
-Lesson 8.4 uses `import` for the first time, in a few lines. Lesson 9.1 will explain it in full, with `math` and `pathlib`, which come with Python. It will connect each form of import to the way you use the name:
+## Lessons
 
-| Import statement | Usage |
-|---|---|
-| `import math` | `math.sqrt(25)` |
-| `import math as m` | `m.sqrt(25)` |
-| `import os.path as osp` | `osp.exists("datasets")` |
-| `from pathlib import Path` | `Path("datasets")` |
-| `from math import sqrt` | `sqrt(25)` |
-| `from math import *` (not recommended) | `sqrt(25)`, `cos(0)` and all the other public names |
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 9.1 | Modules and Imports | [Read](../../book/9-1-modules-and-imports.qmd) | [Slides](slides-9-1.qmd) · [PDF](slides-9-1.pdf){download="python-lesson-9-1-slides.pdf"} | Planned |
+| 9.2 | The Standard Library | [Read](../../book/9-2-standard-library.qmd) | [Slides](slides-9-2.qmd) · [PDF](slides-9-2.pdf){download="python-lesson-9-2-slides.pdf"} | Planned |
+| 9.3 | Environments and Packages with uv | [Read](../../book/9-3-environments-and-packages.qmd) | [Slides](slides-9-3.qmd) · [PDF](slides-9-3.pdf){download="python-lesson-9-3-slides.pdf"} | Planned |
+| 9.4 | Git and GitHub | [Read](../../book/9-4-git-and-github.qmd) | [Slides](slides-9-4.qmd) · [PDF](slides-9-4.pdf){download="python-lesson-9-4-slides.pdf"} | Planned |
 
-: {tbl-colwidths="[50,50]"}
+: {tbl-colwidths="[8,44,12,22,14]"}
 
-The lesson will also cover:
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
 
-- **Conventional aliases.** `np`, `pd`, `plt` and `sns` are conventions, and not keywords. The lesson only mentions them. They return in Modules 20 to 23, with their libraries.
-- **The problem with `*`.** After `from math import *`, `pow(2, 3)` gives `8.0`, and not `8`, because the function of `math` replaces the built-in one.
-- **Your own modules.** How to import a `.py` file that you wrote, and what `if __name__ == "__main__"` is for.
-- **A dangerous file name.** A file of yours called `random.py` can hide the module `random` of Python.
-- **Good practice.** One import per line, the usual aliases for well-known libraries, explicit names for single functions and classes, and no `*`.
+## Practice folder
+
+There is no notebook in this module. Files, environments and Git do not fit in one, and to work without it is part of what you learn. In its place, there is a folder with a program that checks your answers to the short problems.
+
+[Download the practice folder](practice.zip){.btn .btn-primary .book-button} [Files of Serra Coffee](serra-coffee.zip)
+
+Extract the first file, open the folder in the editor, and run `uv run check.py` in the terminal. The second one has the files of the book, in case you want to compare them with yours.
+
+## Exercises
+
+- [Short problems](../../exercises/module-09-problems.qmd): ten small tasks, with solutions.
+- [Guided exercise](../../exercises/module-09-guided.qmd): a study diary, from the empty folder to GitHub.
+- [Quiz 9](../../exercises/module-09-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **turn the script into a repository**.
+At the end of this module, the script **is a repository**. Its functions are in files with one subject each, the report has the date of the payment, the reception has a board in colors, and the history says what changed and why. The rules and the results of Module 8 continue the same.
+
+## Project
+
+No milestone closes here. But this is the moment to [put your own program in a repository](../../project/part-1.qmd#after-module-9-from-the-notebook-to-a-repository). It takes about one hour, and Milestone 3 will begin from it.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the four sections, and write your predictions | 1h20 |
+| Create the files of the book, and compare | 40 min |
+| Solve the short problems | 1h00 |
+| Do the guided exercise | 45 min |
+| Answer the quiz | 15 min |
+| **Total** | **4h00** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.

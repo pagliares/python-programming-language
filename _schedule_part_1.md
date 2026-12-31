@@ -8,7 +8,7 @@
 | 6 | [Lists and Tuples](modules/module-06/index.qmd) | II. Functions and Data | — | [In progress]{.status .status-draft} |
 | 7 | [Dictionaries and Sets](modules/module-07/index.qmd) | II. Functions and Data | — | [In progress]{.status .status-draft} |
 | 8 | [Idiomatic Python](modules/module-08/index.qmd) | II. Functions and Data | [Milestone 2](project/index.qmd#milestones) | [In progress]{.status .status-draft} |
-| 9 | [Projects and Version Control](modules/module-09/index.qmd) | III. Reliable Code | — | [Coming soon]{.status .status-soon} |
+| 9 | [Projects and Version Control](modules/module-09/index.qmd) | III. Reliable Code | — | [In progress]{.status .status-draft} |
 | 10 | [Files and Exceptions](modules/module-10/index.qmd) | III. Reliable Code | — | [Coming soon]{.status .status-soon} |
 | 11 | [Automated Testing](modules/module-11/index.qmd) | III. Reliable Code | — | [Coming soon]{.status .status-soon} |
 | 12 | [Classes and Objects](modules/module-12/index.qmd) | IV. Objects and Design | [Milestone 3](project/index.qmd#milestones) | [Coming soon]{.status .status-soon} |
