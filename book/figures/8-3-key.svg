@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="250" rx="8" fill="#fbfdfd"/>
+<text x="390" y="32" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" font-weight="600" xml:space="preserve">sorted(words, key=len)</text>
+<text x="90" y="60" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the items</text>
+<text x="385" y="60" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the keys</text>
+<text x="655" y="60" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the result</text>
+<rect x="35" y="76" width="110" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="90.0" y="98.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">'yard'</text>
+<path d="M145 93H193" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="196" y="76" width="90" height="34" rx="17" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="241.0" y="98.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">len</text>
+<path d="M286 93H354" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="357" y="76" width="56" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="385.0" y="98.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">4</text>
+<rect x="600" y="76" width="110" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="655.0" y="98.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">'bag'</text>
+<rect x="35" y="122" width="110" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="90.0" y="144.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">'bag'</text>
+<path d="M145 139H193" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="196" y="122" width="90" height="34" rx="17" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="241.0" y="144.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">len</text>
+<path d="M286 139H354" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="357" y="122" width="56" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="385.0" y="144.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">3</text>
+<rect x="600" y="122" width="110" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="655.0" y="144.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">'yard'</text>
+<rect x="35" y="168" width="110" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="90.0" y="190.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">'Harvest'</text>
+<path d="M145 185H193" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="196" y="168" width="90" height="34" rx="17" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="241.0" y="190.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">len</text>
+<path d="M286 185H354" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="357" y="168" width="56" height="34" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="385.0" y="190.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">7</text>
+<rect x="600" y="168" width="110" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="655.0" y="190.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">'Harvest'</text>
+<path d="M413 93L596 137" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M413 139L596 95" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M413 185H596" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="241" y="236" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">one call for each item</text>
+<text x="505" y="236" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">Python orders the keys</text>
+</svg>

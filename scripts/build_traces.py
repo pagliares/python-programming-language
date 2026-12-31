@@ -5,10 +5,11 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
 
 The steps come from Python itself, so the simulator cannot disagree with it.
 Programs may use only assignments, if/elif/else, while, for, break, continue, calls whose result
-is lost, functions with simple parameters, and instructions that change a list, a dictionary or a
+is lost, functions, "from module import name", and instructions that change a list, a dictionary or a
 set, such as lots.append(60), lots[0] = 60 and del lots[0]. A set may have only small whole numbers:
-with texts, the order on the screen would be different each time. PROGRAMS has one group for each
-section of the book, and the list of a simulator shows only the programs of its group.
+with texts, the order on the screen would be different each time. A name may receive a function of
+the program, but not a lambda. PROGRAMS has one group for each section of the book, and the list of a
+simulator shows only the programs of its group.
 """
 import ast
 import inspect
@@ -950,6 +951,174 @@ is_ready = needed <= done
 done |= missing
 is_ready = needed <= done
 """),
+}, "comprehensions": {
+    "one_line": ("The same list, twice", """\
+weights = [600, 45, 480]
+bags = []
+for kg in weights:
+    if kg >= 60:
+        bags.append(kg // 60)
+same = [kg // 60 for kg in weights if kg >= 60]
+is_same = bags == same
+"""),
+    "numbered": ("The places of a letter", """\
+places = []
+for i, letter in enumerate("NWN"):
+    if letter == "N":
+        places.append(i)
+last = places[-1]
+"""),
+    "side_by_side": ("Two lists, side by side", """\
+names = ["Ana", "Rui", "Lia"]
+bags = [5, 2]
+total = 0
+for name, n in zip(names, bags):
+    total += n
+stock = dict(zip(names, bags))
+"""),
+    "choose_or_transform": ("Choose, or transform?", """\
+scores = [78, 91, 86]
+good = [s for s in scores if s >= 80]
+answers = [s >= 80 for s in scores]
+limited = [s if s < 90 else 90 for s in scores]
+size = len(good)
+"""),
+    "three_brackets": ("A list, a dictionary and a set", """\
+words = ["bag", "yard", "lot"]
+first = [w[0] for w in words]
+sizes = {w: len(w) for w in words}
+different = {len(w) for w in words}
+short = [w for w in sizes if sizes[w] == 3]
+"""),
+}, "stars": {
+    "collect": ("Any number of weights", """\
+def total_kg(*weights):
+    total = 0
+    for kg in weights:
+        total += kg
+    return total
+
+day = total_kg(60, 45)
+morning = [30, 30, 20]
+other = total_kg(*morning)
+"""),
+    "first_and_rest": ("The best, and the others", """\
+ranking = [91, 86, 83, 78]
+best, *others = ranking
+first, *middle, last = ranking
+size = len(middle)
+only, *nothing = [60]
+"""),
+    "one_or_many": ("One, or many?", """\
+def count(*items):
+    return len(items)
+
+lots = [7, 8, 9]
+a = count(lots)
+b = count(*lots)
+c = count(*lots, 10)
+"""),
+    "free_names": ("Names that the function does not know", """\
+def record(code, **fields):
+    fields["code"] = code
+    return fields
+
+lot = record("N-7", kg=60)
+other = record("W-2", kg=45, score=80)
+"""),
+    "last_wins": ("The last one wins", """\
+usual = {"fee": 2, "bag": 60}
+special = {"fee": 3}
+rules = {**usual, **special}
+contrary = {**special, **usual}
+fee = usual["fee"]
+"""),
+}, "functions": {
+    "apply": ("Twice", """\
+def double(n):
+    return n * 2
+
+def twice(action, n):
+    first = action(n)
+    return action(first)
+
+result = twice(double, 5)
+"""),
+    "a_name": ("Another name for a function", """\
+def to_bags(kg):
+    return kg // 60
+
+convert = to_bags
+bags = convert(180)
+other = to_bags(120)
+is_same = convert is to_bags
+"""),
+    "exchange_function": ("The name that changes its function", """\
+def double(n):
+    return n * 2
+
+def add_ten(n):
+    return n + 10
+
+step = double
+a = step(5)
+step = add_ten
+b = step(a)
+"""),
+    "last_digit": ("In the order of the last digit", """\
+numbers = [32, 11, 23]
+by_last = sorted(numbers, key=lambda n: n % 10)
+largest = max(numbers, key=lambda n: n % 10)
+down = sorted(numbers, key=lambda n: -n)
+first = down[0]
+"""),
+    "key_calls": ("Who calls the key?", """\
+def size_of(word):
+    return len(word)
+
+words = ["yard", "lot"]
+f = size_of
+ordered = sorted(words, key=f)
+"""),
+}, "collections": {
+    "gate": ("The trucks at the gate", """\
+from collections import deque
+queue = deque([7, 8])
+queue.append(9)
+first = queue.popleft()
+queue.appendleft(5)
+size = len(queue)
+"""),
+    "counter": ("The letters of a word", """\
+from collections import Counter
+counts = Counter("noon")
+absent = counts["x"]
+counts["o"] += 1
+best = counts.most_common(1)
+total = counts.total()
+"""),
+    "window": ("Only the last two", """\
+from collections import deque
+last = deque(maxlen=2)
+for n in [14, 13, 11]:
+    last.append(n)
+average = sum(last) / len(last)
+"""),
+    "two_mornings": ("Two mornings", """\
+from collections import Counter
+monday = Counter({"N": 2, "W": 1})
+tuesday = Counter({"W": 3})
+both = monday + tuesday
+best = both.most_common()[0]
+"""),
+    "around": ("Around the table", """\
+from collections import deque
+circle = deque(["Ana", "Rui", "Lia"])
+for turn in range(2):
+    name = circle.popleft()
+    circle.append(name)
+next_one = circle[0]
+"""),
 }}
 
 # In these groups, the simulator shows which names and items are the same list or dictionary.
@@ -977,8 +1146,12 @@ def trace(code, show_lists=False):
     A line that changes a list, a dictionary or a set without an assignment to a name has its code in
     "change", and in "name" one of the names that see the change: if there are several, one that the
     line does not mention. "also" has the other names of the same group that changed. "items" marks a
-    for over a list, and "keys" a for over a dictionary. With show_lists, "lists" gives a letter to the
-    list or dictionary of each name, and to the ones inside it.
+    for over a list or a tuple, and "keys" a for over a dictionary. With show_lists, "lists" gives a letter
+    to the list or dictionary of each name, and to the ones inside it.
+
+    When one line gives values to several names, each name has its own step, and "unpacks" has the value
+    that was divided. "star" marks a name that receives what is left. "collects" has the * or the ** of a
+    parameter. An import has the names that it brought in "imports", and the module in "module".
     """
     program = ast.parse(code)
     names, steps, loops = {}, [], []
@@ -993,7 +1166,17 @@ def trace(code, show_lists=False):
         """A result on its way to the call."""
 
     def show(names):
-        return {n: repr(v) for n, v in names.items() if n != "__builtins__" and not inspect.isfunction(v)}
+        """Returns the names and their values, without the functions and classes in their own names."""
+        shown = {}
+        for name, value in names.items():
+            if inspect.isfunction(value):
+                if value.__name__ == "<lambda>":
+                    sys.exit(f"The simulator cannot show the lambda of {name}:\n{code}")
+                if value.__name__ != name:
+                    shown[name] = f"function {value.__name__}"
+            elif name != "__builtins__" and not inspect.isclass(value):
+                shown[name] = repr(value)
+        return shown
 
     def letter(value):
         for i, known in enumerate(letters):
@@ -1038,6 +1221,14 @@ def trace(code, show_lists=False):
                **({"also": others[1:]} if others[1:] else {}))
         return True
 
+    def unpack(target, value):
+        """Returns [(name, value, whether it has a star)] for a target with several names."""
+        found = {}
+        tree = ast.Module([ast.Assign([target], ast.Name("_value", ast.Load()))], [])
+        exec(compile(ast.fix_missing_locations(tree), "<trace>", "exec"), {"_value": value}, found)
+        stars = {n.value.id for n in ast.walk(target) if isinstance(n, ast.Starred)}
+        return [(name, item, name in stars) for name, item in found.items()]
+
     def execute(tree, mode):
         """Runs a piece of the program with the names of the current call."""
         frame = frames[-1]
@@ -1057,6 +1248,8 @@ def trace(code, show_lists=False):
         header.body = [ast.Pass()]
         execute(ast.Module([ast.fix_missing_locations(header)], []), "exec")
         signature = inspect.signature(names[node.name])  # with the defaults already calculated
+        collects = {p.name: "*" if p.kind is p.VAR_POSITIONAL else "**" for p in signature.parameters.values()
+                    if p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD)}
 
         def call(*args, **kwargs):
             given = signature.bind(*args, **kwargs)
@@ -1068,7 +1261,9 @@ def trace(code, show_lists=False):
             for i, (name, value) in enumerate(values.arguments.items()):
                 frame["names"][name] = value
                 record(node, name=name, param=node.name, caller=caller, **({} if i else {"first": True}),
-                       **({} if name in given.arguments else {"default": True}), end=node.end_lineno)
+                       **({"collects": collects[name]} if name in collects else {}),
+                       **({} if name in given.arguments or name in collects else {"default": True}),
+                       end=node.end_lineno)
             try:
                 run(node.body)
                 result = None
@@ -1081,6 +1276,7 @@ def trace(code, show_lists=False):
 
         if not signature.parameters:
             sys.exit(f"The simulator needs at least one parameter in {node.name}:\n{code}")
+        call.__name__ = node.name
         names[node.name] = call
         record(node, defines=node.name)
 
@@ -1103,16 +1299,31 @@ def trace(code, show_lists=False):
             if not answer or run_block(loop):
                 return
 
+    def record_unpacking(statement, value, **what):
+        """Records one step for each name. The first one has also what the caller says."""
+        target = statement.target if isinstance(statement, ast.For) else statement.targets[0]
+        for name, item, star in unpack(target, value):
+            frames[-1]["names"][name] = item
+            record(statement, name=name, unpacks=repr(value), **({"star": True} if star else {}), **what)
+            what = {}
+
     def run_for(loop):
         iteration = 0
         values = evaluate(loop.iter)
-        items = {"items": True} if isinstance(values, list) else {"keys": True} if isinstance(values, dict) else {}
+        items = {"items": True} if isinstance(values, (list, tuple)) else {"keys": True} if isinstance(values, dict) else {}
+        if isinstance(loop.target, ast.Name):
+            first = loop.target.id
+        else:
+            first, items = next(n.id for n in ast.walk(loop.target) if isinstance(n, ast.Name)), {"groups": True}
         for iteration, value in enumerate(values, 1):
-            frames[-1]["names"][loop.target.id] = value
-            record(loop, name=loop.target.id, iteration=iteration, last=loop.end_lineno, **items)
+            if isinstance(loop.target, ast.Name):
+                frames[-1]["names"][first] = value
+                record(loop, name=first, iteration=iteration, last=loop.end_lineno, **items)
+            else:
+                record_unpacking(loop, value, iteration=iteration, last=loop.end_lineno, **items)
             if run_block(loop):
                 return
-        record(loop, over=loop.target.id, iteration=iteration + 1, last=loop.end_lineno, **items)
+        record(loop, over=first, iteration=iteration + 1, last=loop.end_lineno, **items)
 
     def run(statements):
         for statement in statements:
@@ -1141,6 +1352,11 @@ def trace(code, show_lists=False):
                     record(statement, lost=repr(value), **({"effect": True} if changed(before) else {}))
                 elif not record_change(statement, before):
                     record(statement, lost=repr(value))
+            elif isinstance(statement, ast.ImportFrom) and len(frames) == 1:
+                execute(ast.Module([statement], []), "exec")
+                record(statement, imports=", ".join(n.name for n in statement.names), module=statement.module)
+            elif isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Tuple):
+                record_unpacking(statement, evaluate(statement.value))
             elif isinstance(statement, (ast.Assign, ast.AugAssign)):
                 target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
                 before = show(frames[-1]["names"])

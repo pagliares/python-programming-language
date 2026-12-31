@@ -1,0 +1,120 @@
+---
+title: "Quiz 8"
+subtitle: "Module 8 · Idiomatic Python"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** What does this program show?
+
+<!-- check: fresh prints=3 -->
+```python
+for i, letter in enumerate("lot", start=1):
+    if letter == "t":
+        print(i)
+```
+
+a) `2`
+b) `3`
+c) `t`
+
+**2.** What is the value of `list(zip([1, 2, 3], ["a", "b"]))`?
+
+a) `[(1, 'a'), (2, 'b')]`
+b) `[(1, 'a'), (2, 'b'), (3, None)]`
+c) There is a `ValueError`.
+
+**3.** What does this program show?
+
+<!-- check: fresh prints=[6, 9] -->
+```python
+print([n + 1 for n in [5, 2, 8] if n > 4])
+```
+
+a) `[5, 8]`
+b) `[6, 3, 9]`
+c) `[6, 9]`
+
+**4.** For which task is a common `for` better than a comprehension?
+
+a) A list with the size of each word
+b) To show each word in one line
+c) A dictionary from each word to its size
+
+**5.** What does this program show?
+
+<!-- check: fresh prints=[] -->
+```python
+first, *others = [7]
+print(others)
+```
+
+a) `[]`
+b) `None`
+c) There is a `ValueError`.
+
+**6.** The function is `def total(*values): return sum(values)`, and `day = [10, 20]`. Which call gives 30?
+
+a) `total(day)`
+b) `total(*day)`
+c) `total(**day)`
+
+**7.** What does this program show?
+
+<!-- check: fresh prints={'x': 9, 'y': 2} -->
+```python
+a = {"x": 1, "y": 2}
+print({**a, "x": 9})
+```
+
+a) `{'x': 1, 'y': 2}`
+b) `{'x': 9, 'y': 2}`
+c) `{'x': 1, 'y': 2, 'x': 9}`
+
+**8.** `size_of` is a function with one parameter. Which line sorts the words by their size?
+
+a) `sorted(words, key=size_of)`
+b) `sorted(words, key=size_of())`
+c) `sorted(words, key=size_of(words))`
+
+**9.** What does this program show?
+
+<!-- check: fresh prints=('B', 95) -->
+```python
+lots = [("A", 80), ("B", 95), ("C", 88)]
+print(max(lots, key=lambda lot: lot[1]))
+```
+
+a) `95`
+b) `('B', 95)`
+c) `('C', 88)`
+
+**10.** A program shows only the last five commands of the user, all the time. Which collection makes this the simplest?
+
+a) A `Counter`
+b) A set
+c) A `deque` with `maxlen=5`
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | b | The count begins from 1, and `t` is the third letter | [8.1](../book/8-1-enumerate-zip-comprehensions.qmd) |
+| 2 | a | `zip` stops at the end of the shortest list. Only `strict=True` gives an error | [8.1](../book/8-1-enumerate-zip-comprehensions.qmd) |
+| 3 | c | The `if` looks at the old value, and the expression calculates the new one | [8.1](../book/8-1-enumerate-zip-comprehensions.qmd) |
+| 4 | b | A comprehension creates a collection. To do something with each item, use a `for` | [8.1](../book/8-1-enumerate-zip-comprehensions.qmd) |
+| 5 | a | Nothing is left for the name with the star, so it receives an empty list | [8.2](../book/8-2-unpacking-args-kwargs.qmd) |
+| 6 | b | The star spreads the list into two arguments. The first option gives one argument, a list, and `sum` stops | [8.2](../book/8-2-unpacking-args-kwargs.qmd) |
+| 7 | b | The last value of a repeated key wins, and the key keeps its place | [8.2](../book/8-2-unpacking-args-kwargs.qmd) |
+| 8 | a | We give the function, without calling it. `sorted` calls it once for each word | [8.3](../book/8-3-functions-as-values.qmd) |
+| 9 | b | The key is used only to compare. `max` returns the item | [8.3](../book/8-3-functions-as-values.qmd) |
+| 10 | c | When the sixth command enters, the oldest one leaves by itself | [8.4](../book/8-4-counter-deque-choosing.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 8](../modules/module-08/index.qmd) · [All exercises](index.qmd)

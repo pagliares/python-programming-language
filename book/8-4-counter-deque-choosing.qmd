@@ -1,0 +1,751 @@
+---
+title: "8.4 Counter, deque and Choosing a Collection"
+subtitle: "Chapter 8 · Idiomatic Python"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+In [Section 7.1](7-1-lookup-and-counting.qmd), you learned a line that counts anything:
+
+<!-- check: skip -->
+```python
+counts[grade] = counts.get(grade, 0) + 1
+```
+
+You have now written it many times. So have many other people, and Python has a collection that already does it. It also has another one, for something that a list does badly: a queue, in which things enter at one end and leave at the other.
+
+These two are not available when Python starts. We must first ask for them.
+
+## 1. Concept
+
+### Ask for a tool: `import`
+
+`print`, `len` and `sorted` are always ready. But Python comes with thousands of other functions and types, and it does not load all of them for each program. They are organized in **modules**. The two of this section are in the module `collections`. This line brings them:
+
+```python
+from collections import Counter, deque
+```
+
+Read it as it is written: "from `collections`, import `Counter` and `deque`". Nothing appears on the screen. From now on, the two names exist, as if we had created them. Without this line, there is a `NameError`.
+
+There is a second form. It brings the module, and each use says where the name comes from:
+
+```python
+import collections
+
+print(collections.Counter("noon"))
+```
+
+```{.text .output}
+Counter({'n': 2, 'o': 2})
+```
+
+The imports go in the **first lines** of the program, or in the first cell of the notebook, so that everybody sees what it needs. This is enough for this section. [Module 9](../modules/module-09/index.qmd) explains the modules in full, and shows how to create your own.
+
+### A dictionary that counts
+
+Give a collection to `Counter`, and it counts the items:
+
+```python
+grades = ["Excellent", "Commercial", "Excellent", "Outstanding", "Excellent"]
+counts = Counter(grades)
+print(counts)
+print(counts["Excellent"], counts["Specialty"])
+```
+
+```{.text .output}
+Counter({'Excellent': 3, 'Commercial': 1, 'Outstanding': 1})
+3 0
+```
+
+A `Counter` **is** a dictionary, so everything from Chapter 7 continues to work: `in`, `items`, a `for`, a comprehension. There is one important difference. A key that is not there has the value **0**, and there is no `KeyError`. For a count, this is the right answer. To read it does not create the key.
+
+Because of this zero, `+=` works at the first time, and a `Counter` is also a good place for **totals** of each key:
+
+```python
+kg = Counter()
+for grade, weight_kg in [("Excellent", 660), ("Commercial", 1200), ("Excellent", 480)]:
+    kg[grade] += weight_kg
+print(kg)
+```
+
+```{.text .output}
+Counter({'Commercial': 1200, 'Excellent': 1140})
+```
+
+Three more things come with it. `most_common` gives the pairs in order, from the largest count. `total` adds all the counts. And `+` joins two counters:
+
+```python
+print(counts.most_common(1))
+print(counts.most_common())
+print(counts.total())
+print(Counter("bag") + Counter("lab"))
+```
+
+```{.text .output}
+[('Excellent', 3)]
+[('Excellent', 3), ('Commercial', 1), ('Outstanding', 1)]
+5
+Counter({'b': 2, 'a': 2, 'g': 1, 'l': 1})
+```
+
+`most_common(1)` gives a **list** with one pair, and not only the name. To have the name, unpack it, or write `counts.most_common(1)[0][0]`. If two counts are equal, the first one that arrived comes first. When the order of equal counts matters, sort the items with your own key, as in [Section 8.3](8-3-functions-as-values.qmd).
+
+::: {.callout-note}
+## You may see `defaultdict`
+The same module has `defaultdict`, a dictionary that creates the first value by itself. With `groups = defaultdict(list)`, the line `groups[key].append(item)` works without the `if` of the groups. It is useful, but it creates a key even when you only read it. We already have `group_by`, so this book does not need it.
+:::
+
+### A queue with two ends
+
+At the gate of the cooperative, the trucks wait in a line. The first that arrives is the first that enters. With a list, `append` puts a truck at the end, and `pop(0)` removes the first one.
+
+But when the first item leaves a list, **all the others move** one position to the left. With ten trucks, nobody notices. With a hundred thousand items, each `pop(0)` moves a hundred thousand values. A `deque` (say "deck") is made to receive and to give items at **both ends**, and nothing else moves:
+
+```python
+gate = deque(["Davi", "Lia"])
+gate.append("Helena")          # arrives at the end
+print(gate)
+first = gate.popleft()         # leaves from the beginning
+print(first, len(gate))
+gate.appendleft("Rui")         # an urgent delivery goes to the front
+print(gate)
+```
+
+```{.text .output}
+deque(['Davi', 'Lia', 'Helena'])
+Davi 2
+deque(['Rui', 'Lia', 'Helena'])
+```
+
+@fig-ends shows the four methods. There is one for each end and each direction. `popleft` and `pop` on an empty deque give an `IndexError`, so test it first. As with any collection, `while gate:` means "while there is somebody".
+
+![The four movements of a deque](figures/8-4-deque.svg){#fig-ends fig-alt="A deque with three trucks, Davi, Lia and Helena. At the left end, appendleft puts an item and popleft removes one. At the right end, append puts an item and pop removes one."}
+
+A deque can also be read by position, as in `gate[0]`. But in the middle of a long one, this is slow. If you need positions, keep a list.
+
+### Only the last ones
+
+A deque may have a **maximum size**. When it is full and a new item enters at one end, the one at the other end leaves:
+
+```python
+last = deque(maxlen=3)
+for reading in [14.5, 13.0, 12.5, 12.0]:
+    last.append(reading)
+    print(list(last))
+```
+
+```{.text .output}
+[14.5]
+[14.5, 13.0]
+[14.5, 13.0, 12.5]
+[13.0, 12.5, 12.0]
+```
+
+This is a **window** that moves through the data. It answers questions such as "the average of the last three readings" or "the last ten commands of the user", and you do not need to remove anything by hand.
+
+### Which collection should I choose?
+
+You now know six collections. Do not begin with their names. Begin with the question that your program asks **most often**:
+
+| The most frequent question | Choose |
+|---|---|
+| What is the next one, in order? What is in position 3? | List |
+| Which values always travel together, and never change? | Tuple |
+| What do I know about this code, or about this name? | Dictionary |
+| Is it there? What do the two groups have in common? | Set |
+| How many of each? Which one appears most? | `Counter` |
+| Who arrived first? What were the last ones? | `deque` |
+
+: {tbl-colwidths="[70,30]"}
+
+If two of them seem right, choose the simplest, which is usually the list or the dictionary. A program can also have the same data in two forms: the harvest in a dictionary, for the lookups, and a list with the ranking, for the report. Keep only one of them as the **truth**, and create the other from it when you need it.
+
+A wrong choice has symptoms. When you see one of these in your code, look at the table again:
+
+| What you see | What it suggests |
+|---|---|
+| A loop that searches for a code in a list, again and again | A dictionary |
+| `if x not in items: items.append(x)` | A set, if the order does not matter |
+| `counts.get(x, 0) + 1` | A `Counter` |
+| `pop(0)` or `insert(0, x)` in a long list | A `deque` |
+| `lot[3]`, and you need to look for what it is | A dictionary with names |
+
+: {tbl-colwidths="[62,38]"}
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+The numbers are trucks in a queue. Before each line, say which end changes.
+
+```{=html}
+<div class="sim" data-program="gate"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The truck 9 arrived last, and it is still the last. Nobody in the middle moved.
+:::
+
+::: {.content-visible when-format="typst"}
+The numbers are trucks in a queue. On the [website](8-4-counter-deque-choosing.qmd#visualization), a simulator runs the program step by step.
+
+```python
+from collections import deque
+queue = deque([7, 8])
+queue.append(9)
+first = queue.popleft()
+queue.appendleft(5)
+size = len(queue)
+```
+
+| Line | Which end? | `queue` after the line |
+|:-:|---|---|
+| 2 | | `deque([7, 8])` |
+| 3 | The right one receives 9 | `deque([7, 8, 9])` |
+| 4 | The left one gives 7 | `deque([8, 9])` |
+| 5 | The left one receives 5 | `deque([5, 8, 9])` |
+
+: {tbl-colwidths="[12,44,44]"}
+
+The truck 9 arrived last, and it is still the last. Nobody in the middle moved.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+One of the programs stops with an error. For it, write the type of the error.
+
+#### Program A
+
+<!-- check: fresh prints=3 0\n2 5 -->
+```python
+from collections import Counter
+
+counts = Counter([3, 1, 3, 3, 1])
+print(counts[3], counts[2])
+print(len(counts), counts.total())
+```
+
+#### Program B
+
+<!-- check: fresh prints=[2, 3, 1] -->
+```python
+from collections import deque
+
+d = deque([1, 2, 3])
+d.append(d.popleft())
+print(list(d))
+```
+
+#### Program C
+
+<!-- check: fresh error prints=NameError: name 'Counter' is not defined -->
+```python
+import collections
+
+counts = Counter("bag")
+print(counts["b"])
+```
+
+#### Program D
+
+<!-- check: fresh prints=['r', 'd'] -->
+```python
+from collections import deque
+
+last = deque(maxlen=2)
+for letter in "yard":
+    last.append(letter)
+print(list(last))
+```
+
+#### Program E
+
+<!-- check: fresh prints=Rui 3 -->
+```python
+from collections import Counter
+
+votes = Counter(["Ana", "Rui", "Ana"])
+votes["Rui"] += 2
+name, count = votes.most_common(1)[0]
+print(name, count)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+You may type only the brackets, without the name of the type: `[7, 8]` for a deque, and `{'n': 2}` for a `Counter`.
+
+```{=html}
+<div class="sim" data-program="counter" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+In "Only the last two", say at which iteration the first number leaves.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](8-4-counter-deque-choosing.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Is the coffee dry?
+
+A lot can go to the store when its moisture is at most 12%. The meter in the yard is not perfect, and one low reading may be an accident. So the rule of Serra Coffee uses the **average of the last three** readings:
+
+<!-- check: fresh -->
+```python
+from collections import deque
+
+def dry_at(readings: list[float], limit: float = 12, size: int = 3) -> int | None:
+    """Return the number of the reading, from 1, at which the coffee is dry.
+
+    It is dry when the average of the last readings is at most the limit.
+    Return None if this never happens.
+    """
+    last = deque(maxlen=size)
+    for number, reading in enumerate(readings, start=1):
+        last.append(reading)
+        if len(last) == size and sum(last) / size <= limit:
+            return number
+    return None
+
+print(dry_at([14.5, 11.8, 13.0, 12.5, 11.7, 11.5]))
+print(dry_at([14.5, 14.0, 13.5]))
+```
+
+```{.text .output}
+6
+None
+```
+
+The second reading, 11.8, is under the limit, but the coffee is not dry yet. The function waits until the window is full, and then until its average is low enough.
+
+### Rank and summarize the harvest
+
+This is the last program of Unit II. It receives the lots, as in Chapter 7, and shows three things: the ranking, the lots of each class, and a summary for any criterion. The functions that check, read and calculate did not change. Those of this chapter are with them, exactly as in Sections 8.1 to 8.3:
+
+```{=html}
+<details class="code-details"><summary>The functions of the previous sections</summary>
+```
+
+```python
+KG_PER_BAG = 60
+PRICES = {"Outstanding": 4000, "Excellent": 2700, "Specialty": 2200, "Commercial": 1850}
+
+def only_digits(text: str) -> bool:
+    """Say whether every character is a digit from 0 to 9."""
+    return all([character in "0123456789" for character in text])
+
+def has_lot_form(code: str) -> bool:
+    """Say whether the code has the form SC-27-N-0147."""
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+def repair(typed: str) -> str:
+    """Return the code in the standard form. The result may still be invalid."""
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+
+def classify(score: float) -> str:
+    """Return the class of a lot with this score, from 0 to 100."""
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+
+def price_of(grade: str) -> int:
+    """Return the price of a bag of this class, in R$."""
+    return PRICES[grade]
+
+def fee_of(grade: str) -> float:
+    """Return the fee of the cooperative for this class, as a percentage."""
+    if grade == "Commercial":
+        return 3
+    return 2
+
+def delivery_value(weight_kg: float, price_per_bag: float, fee_percent: float = 2) -> float:
+    """Return the value of a delivery in R$, without the fee of the cooperative."""
+    value = weight_kg / KG_PER_BAG * price_per_bag
+    return value - value * fee_percent / 100
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = 15_000) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def read_lot() -> str:
+    """Ask until the user types a valid code, and return it in the standard form.
+
+    Return an empty text if the user only presses Enter.
+    """
+    while True:
+        typed = input("Lot (Enter to finish): ")
+        if typed == "":
+            return ""
+        code = repair(typed)
+        if has_lot_form(code):
+            return code
+        print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
+
+def clean_name(typed: str) -> str:
+    """Return the name with one space between the words, and with capital letters."""
+    return " ".join(typed.split()).title()
+
+Lot = dict[str, str | float]     # producer, score, weight_kg
+Harvest = dict[str, Lot]         # from the code to the lot
+
+def new_lot(producer: str, score: float, weight_kg: float) -> Lot:
+    """Return the record of a lot."""
+    return {"producer": producer, "score": score, "weight_kg": weight_kg}
+
+def lot_value(lot: Lot) -> float:
+    """Return the value of a lot in R$, without the fee of the cooperative."""
+    grade = classify(lot["score"])
+    return delivery_value(lot["weight_kg"], price_of(grade), fee_of(grade))
+
+def read_name(prompt: str) -> str:
+    """Ask until the user types a name, and return it in the standard form."""
+    while True:
+        name = clean_name(input(prompt))
+        if name != "":
+            return name
+        print("  The name cannot be empty.")
+
+def group_by(items, key) -> dict:
+    """Return a dictionary from each key to the list of its items.
+
+    key is a function that receives an item and returns the key of its group.
+    """
+    groups = {}
+    for item in items:
+        group = key(item)
+        if group not in groups:
+            groups[group] = []
+        groups[group].append(item)
+    return groups
+
+def ranking(harvest: Harvest) -> list[str]:
+    """Return the codes from the best score to the worst, and then in order."""
+    return sorted(harvest, key=lambda code: (-harvest[code]["score"], code))
+
+def cell_text(value: str | float) -> str:
+    """Return the text of a cell. Only a float has a decimal place."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, int):
+        return f"{value:,}"
+    return f"{value:,.1f}"
+
+def table_row(name: str, *values: str | float, width: int = 10) -> str:
+    """Return a line with the name at the left and the values aligned at the right."""
+    return f"{name:<14}" + "".join([f"{cell_text(value):>{width}}" for value in values])
+```
+```{=html}
+</details>
+```
+
+### The three parts of the report
+
+The first two parts use what is new. `enumerate` numbers the places, and a `Counter` counts the classes. `PRICES` has the classes from the best to the worst, and the counter gives 0 for a class without any lot:
+
+```python
+from collections import Counter
+
+def show_ranking(harvest: Harvest) -> None:
+    """Show the lots from the best score to the worst, with their places."""
+    print("RANKING")
+    for place, code in enumerate(ranking(harvest), start=1):
+        lot = harvest[code]
+        start = f"{place:>2}. {code}  {lot['producer']:<14}"
+        print(f"{start}{lot['score']:>5.1f}{lot['weight_kg']:>8,.0f} kg")
+
+def show_classes(harvest: Harvest) -> None:
+    """Show how many lots there are in each class, from the best class to the worst."""
+    counts = Counter([classify(lot["score"]) for lot in harvest.values()])
+    print("CLASSES")
+    for grade in PRICES:
+        print(f"{grade:<14}{counts[grade]:>3} {'*' * counts[grade]}")
+```
+
+The third part is `show_summary`, of [Section 8.3](8-3-functions-as-values.qmd). The manager asked for the value, so the table has one more measure. It is one function and one item of the dictionary:
+
+```python
+def total_kg(lots: list[Lot]) -> int:
+    """Return the weight of the lots, in kg, without decimals."""
+    return round(sum([lot["weight_kg"] for lot in lots]))
+
+def total_value(lots: list[Lot]) -> int:
+    """Return the value of the lots, in R$, without decimals."""
+    return round(sum([lot_value(lot) for lot in lots]))
+
+def best_score(lots: list[Lot]) -> float:
+    """Return the best score of a list of lots that is not empty."""
+    return max([lot["score"] for lot in lots])
+
+MEASURES = {"Lots": len, "Kg": total_kg, "R$": total_value, "Best": best_score}
+
+def show_summary(harvest: Harvest, title: str, key) -> None:
+    """Show the measures of each group. key gives the group of a code."""
+    print(table_row(title, *MEASURES))
+    groups = group_by(harvest, key)
+    for name in sorted(groups):
+        lots = [harvest[code] for code in groups[name]]
+        print(table_row(name, *[measure(lots) for measure in MEASURES.values()]))
+    if harvest:
+        lots = list(harvest.values())
+        print(table_row("Total", *[measure(lots) for measure in MEASURES.values()]))
+```
+
+The last two lines use the same measures for the whole harvest. The `if` protects `best_score`, because `max` of an empty list is an error.
+
+### The main function
+
+`read_harvest` has the loop that you know. `main` only connects the parts:
+
+<!-- check: input=sc 27 n 148|lia torres|86.5|480|sc 27 n 147|helena prado|86.5|660|sc 27 w 32|davi rocha|78|1200|sc 27 p 201|Helena Prado|91|300| -->
+```python
+def read_harvest() -> Harvest:
+    """Receive the lots until the user presses Enter, and return them."""
+    harvest = {}
+    while True:
+        code = read_lot()
+        if code == "":
+            return harvest
+        if code in harvest:
+            print(f"  This lot is already here, from {harvest[code]['producer']}.")
+            harvest[code]["weight_kg"] = read_number("Correct weight in kg: ", minimum=1)
+        else:
+            producer = read_name("Producer: ")
+            score = read_number("Score: ", maximum=100)
+            weight_kg = read_number("Weight in kg: ", minimum=1)
+            harvest[code] = new_lot(producer, score, weight_kg)
+
+def main() -> None:
+    """Receive a harvest, and show its ranking, its classes and its summaries."""
+    harvest = read_harvest()
+    print()
+    show_ranking(harvest)
+    print()
+    show_classes(harvest)
+    print()
+    show_summary(harvest, "BY PRODUCER", key=lambda code: harvest[code]["producer"])
+    print()
+    show_summary(harvest, "BY PROCESS", key=lambda code: code[6])
+
+main()
+```
+
+```{.text .output}
+Lot (Enter to finish): sc 27 n 148
+Producer: lia torres
+Score: 86.5
+Weight in kg: 480
+Lot (Enter to finish): sc 27 n 147
+Producer: helena prado
+Score: 86.5
+Weight in kg: 660
+Lot (Enter to finish): sc 27 w 32
+Producer: davi rocha
+Score: 78
+Weight in kg: 1200
+Lot (Enter to finish): sc 27 p 201
+Producer: Helena Prado
+Score: 91
+Weight in kg: 300
+Lot (Enter to finish):
+
+RANKING
+ 1. SC-27-P-0201  Helena Prado   91.0     300 kg
+ 2. SC-27-N-0147  Helena Prado   86.5     660 kg
+ 3. SC-27-N-0148  Lia Torres     86.5     480 kg
+ 4. SC-27-W-0032  Davi Rocha     78.0   1,200 kg
+
+CLASSES
+Outstanding     1 *
+Excellent       2 **
+Specialty       0
+Commercial      1 *
+
+BY PRODUCER         Lots        Kg        R$      Best
+Davi Rocha             1     1,200    35,890      78.0
+Helena Prado           2       960    48,706      91.0
+Lia Torres             1       480    21,168      86.5
+Total                  4     2,640   105,764      91.0
+
+BY PROCESS          Lots        Kg        R$      Best
+N                      2     1,140    50,274      86.5
+P                      1       300    19,600      91.0
+W                      1     1,200    35,890      78.0
+Total                  4     2,640   105,764      91.0
+```
+
+Helena Prado has the best lot, and Davi Rocha has the largest weight. The two answers come from the same table, and a third criterion needs only one more line in `main`.
+
+Go back for a moment to the first program of [Section 1.1](1-1-running-a-program.qmd), and compare it with this one. There is no line here that you cannot explain.
+
+## 5. Tests
+
+### A `Counter` is equal to a dictionary
+
+You can compare a `Counter` with a common dictionary, so the expected value is easy to write. The sum of the counts is still the number of items:
+
+```python
+grades = ["Excellent", "Commercial", "Excellent"]
+counts = Counter(grades)
+print(counts == {"Commercial": 1, "Excellent": 2})
+print(counts.total() == len(grades), Counter([]) == {})
+```
+
+```{.text .output}
+True
+True True
+```
+
+### The limits of the window
+
+The function `dry_at` has several limits: a window that is not full, an average that is exactly equal to the limit, and a list that ends too early:
+
+```python
+print(dry_at([10, 10]) is None)
+print(dry_at([12, 12, 12]) == 3)
+print(dry_at([20, 12, 12, 12]) == 4)
+print(dry_at([], limit=12) is None, dry_at([15, 11], size=1) == 2)
+```
+
+```{.text .output}
+True
+True
+True
+True True
+```
+
+### The parts and the whole
+
+The producers divide the harvest into groups, and the processes divide it in another way. The two divisions must have the same total:
+
+```python
+harvest = {
+    "SC-27-N-0001": new_lot("Lia Torres", 80, 60),
+    "SC-27-N-0002": new_lot("Davi Rocha", 90, 120),
+    "SC-27-W-0003": new_lot("Lia Torres", 70, 60),
+}
+everything = total_kg(list(harvest.values()))
+for key in [lambda code: harvest[code]["producer"], lambda code: code[6]]:
+    groups = group_by(harvest, key)
+    parts = [total_kg([harvest[code] for code in codes]) for codes in groups.values()]
+    print(sum(parts) == everything == 240)
+```
+
+```{.text .output}
+True
+True
+```
+
+And the report of an empty harvest must not stop. Functions that use `max` are the ones that usually forget this case:
+
+```python
+show_ranking({})
+show_summary({}, "BY PROCESS", key=lambda code: code[6])
+```
+
+```{.text .output}
+RANKING
+BY PROCESS          Lots        Kg        R$      Best
+```
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `3 0` and `2 5`. The number 2 never appeared, so its count is 0. There are two different numbers, and five items.
+
+**Program B:** `[2, 3, 1]`. The first one leaves, and enters again at the end. This is a turn around the table.
+
+**Program C:** a `NameError`. The line `import collections` brings the module, and not its names. Write `collections.Counter("bag")`, or change the import to `from collections import Counter`.
+
+**Program D:** `['r', 'd']`. The window has only the last two letters.
+
+**Program E:** `Rui 3`. `Rui` had one vote and received two more. `most_common(1)[0]` is a tuple, and the assignment unpacks it.
+:::
+
+## 6. Practice and summary
+
+1. Write `winner(votes)`, which receives a list of names and returns the one with the most votes. If there are no votes, it returns `None`. If two are equal, any of them is a good answer.
+2. In a game, some children are in a circle, and each one passes the ball. At each turn, the first one in the queue goes to the end. Write `after_turns(names, turns)`, which returns the list of the names after this number of turns.
+3. Choose a collection for each case, and say why: (a) the letters that a player has already tried in a word game; (b) the last five pages that a person visited; (c) the phone number of each student; (d) the times of a runner, one for each training.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** An empty list needs its own answer, because `most_common(1)` would be empty too:
+
+```python
+from collections import Counter
+
+def winner(votes):
+    if not votes:
+        return None
+    name, _ = Counter(votes).most_common(1)[0]
+    return name
+
+print(winner(["Ana", "Rui", "Ana"]), winner([]))
+```
+
+```{.text .output}
+Ana None
+```
+
+**2.** Each turn is one `popleft` and one `append`. The function creates its own deque, so the list of the call does not change:
+
+```python
+from collections import deque
+
+def after_turns(names, turns):
+    circle = deque(names)
+    for _ in range(turns):
+        circle.append(circle.popleft())
+    return list(circle)
+
+print(after_turns(["Ana", "Rui", "Lia"], 1), after_turns(["Ana", "Rui", "Lia"], 4))
+```
+
+```{.text .output}
+['Rui', 'Lia', 'Ana'] ['Rui', 'Lia', 'Ana']
+```
+
+With an empty list and one turn, `popleft` stops with an `IndexError`. Does the function need a guard? Decide, and write it in the docstring.
+
+**3.** (a) A **set**: the only question is "was it tried?", and nobody counts twice. (b) A **deque** with `maxlen=5`: the oldest page leaves by itself. (c) A **dictionary** from the student to the number. As a text, because a phone number is not something to add. (d) A **list**: the order matters, and the times may repeat.
+:::
+
+You have completed the eighth chapter, and with it Unit II. Now do the [short problems](../exercises/module-08-problems.qmd), then the [guided exercise](../exercises/module-08-guided.qmd), and finish with the [quiz](../exercises/module-08-quiz.qmd). After them, you have everything that you need for [Milestone 2](../project/part-1.qmd#milestone-2-records-in-collections-with-a-summary-report) of your project.
+
+::: {.callout-important}
+## Summary
+- `from collections import Counter, deque` brings the two names to your program. Write the imports in the first lines.
+- A `Counter` is a dictionary that counts. A key that is not there has the value 0, and `most_common` gives the pairs in order.
+- A `deque` receives and gives items at both ends: `append`, `pop`, `appendleft` and `popleft`.
+- With `maxlen`, a deque keeps only the last items.
+- Choose a collection by the question that the program asks most often.
+- Keep the data in one place, and create the other forms from it.
+:::

@@ -105,6 +105,12 @@ website:
             - book/7-2-grouping.qmd
             - book/7-3-nested-data.qmd
             - book/7-4-set-operations.qmd
+        - section: "Chapter 8 · Idiomatic Python"
+          contents:
+            - book/8-1-enumerate-zip-comprehensions.qmd
+            - book/8-2-unpacking-args-kwargs.qmd
+            - book/8-3-functions-as-values.qmd
+            - book/8-4-counter-deque-choosing.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(242,193,78,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[Python Programming Language]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 

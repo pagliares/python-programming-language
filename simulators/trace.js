@@ -1,6 +1,7 @@
 /* Trace simulator: shows the names of a program after each line, the answer of each
  * test, the iterations of each loop, the names of each call that did not end, and which
- * names are the same list or dictionary.
+ * names are the same list or dictionary. A line that gives values to several names has one
+ * step for each name.
  * Load traces.js first (created by scripts/build_traces.py).
  *
  *   <div class="sim" data-program="delivery"></div>
@@ -21,7 +22,8 @@
 
   // 'Python' and "Python" are the same text; 10.0 and 10 are not the same value.
   function normalize(typed) {
-    const t = typed.trim();
+    // The name of a Counter or of a deque, and the size limit of a deque, are optional.
+    const t = typed.trim().replace(/^(?:Counter|deque)\((.*?)(?:,\s*maxlen=\d+)?\)$/, "$1");
     // In a list, a tuple, a dictionary or a set, the spaces outside the texts do not matter.
     if (/^[[({]/.test(t)) {
       return t.replace(/'([^']*)'|"([^"]*)"|\s+/g, (piece, a, b) => (/^\s/.test(piece) ? "" : `'${a ?? b}'`))
@@ -33,6 +35,8 @@
 
   // What a value is, from the way in which Python writes it.
   function kindOf(value) {
+    const named = /^(Counter|deque|function)\b/.exec(value);
+    if (named) return named[1];
     if (/^\[/.test(value)) return "list";
     if (value === "set()") return "set";
     if (!/^\{/.test(value)) return "";
@@ -47,7 +51,7 @@
   const result = (step) => (step.test ? step.value : step.over ? "end" : step.returns || step.names[step.name]);
 
   // Whether the step has no value to predict: a jump, a definition, or a call whose result is lost.
-  const isSilent = (step) => Boolean(step.jump || step.lost || step.defines);
+  const isSilent = (step) => Boolean(step.jump || step.lost || step.defines || step.imports);
 
   // Whether the step is the line of a for, in an iteration or at its end.
   const isFor = (step) => Boolean(step.last) && !step.test;
@@ -55,6 +59,9 @@
   function isRight(typed, step) {
     if (isFor(step) && /^["']?end["']?$/i.test(typed.trim())) return Boolean(step.over);
     if (normalize(typed) === normalize(result(step))) return true;
+    if (kindOf(result(step)) === "function") return `function ${typed.trim()}` === result(step);
+    // The order of the pairs of a Counter does not matter.
+    if (kindOf(result(step)) === "Counter") return unordered(typed) === unordered(result(step));
     // A set has no order.
     return kindOf(result(step)) === "set" && kindOf(normalize(typed)) === "set" && unordered(typed) === unordered(result(step));
   }
@@ -65,11 +72,17 @@
   function hint(typed, step) {
     const t = normalize(typed);
     const expected = result(step);
+    if (step.groups) {
+      if (step.over) return "The loop has nothing more to give, so type end. If a zip has lists of different sizes, the shortest one decides.";
+      if (/^["']?end["']?$/i.test(t)) return "There is still an iteration.";
+      if (`'${t}'` === expected) return "The value is a text, so it needs quotation marks.";
+      return `Each iteration gives one value to each name, from the left to the right. Which one goes to ${step.name}?`;
+    }
     if (step.items) {
       if (step.over) return "The loop has already used the last item, so type end.";
       if (/^["']?end["']?$/i.test(t)) return "There is still an item. Find the last one that the loop used.";
       if (`'${t}'` === expected) return "The value is a text, so it needs quotation marks.";
-      return "The loop takes the items of the list one at a time, from the left to the right.";
+      return "The loop takes the items one at a time, from the left to the right.";
     }
     if (step.keys) {
       if (step.over) return "The loop has already used the last key, so type end.";
@@ -99,6 +112,15 @@
       return "Look at the quotation marks: which items are texts?";
     }
     const kind = kindOf(expected);
+    if (kind === "function") return "The value is a function. Write only its name, without parentheses and without quotation marks.";
+    if (kind === "Counter" && !/^\{/.test(t)) return "Write the pairs of the Counter between curly brackets, as in {'N': 2}.";
+    if (kind === "Counter") return "Count again. Each different item is a key, and its value is how many there are.";
+    if (kind === "deque" && !/^\[/.test(t)) return "Write the items of the deque between square brackets, as in [7, 8].";
+    if (kind === "deque" && !step.change) return "Write the items in order, from the left end to the right end.";
+    if (step.star) return `The other names are served first, from the two sides. ${step.name} receives a list with what is left. It may be empty.`;
+    if (step.unpacks && `'${t}'` !== expected) return `The line gives one value to each name, from the left to the right. Which one goes to ${step.name}?`;
+    if (step.collects === "*") return `The star collects, in a tuple, the arguments that no other parameter received. Look at the call, in line ${step.caller}. How many arguments does it have?`;
+    if (step.collects) return `The two stars collect, in a dictionary, the names and the values of the call, in line ${step.caller}. Leave out the ones of the other parameters.`;
     if (kind === "dictionary") {
       if (kindOf(t) !== kind) return "The value is a dictionary. Write all its pairs between curly brackets, as in {'N': 5}. An empty one is {}.";
       if (t.replace(/'/g, "") === normalize(expected).replace(/'/g, "")) return "Look at the quotation marks: which keys and values are texts?";
@@ -112,6 +134,7 @@
     }
     const target = step.change && (kindOf(step.names[step.name]) || "list");
     if (step.change && step.lists) return `This line changes a list or a dictionary. Look at the letters. Is it also the ${target} of ${step.name}, or is it inside it?`;
+    if (step.change && kind === "deque") return `Which end does this line change? Begin with the value that ${step.name} has now. A deque with maxlen loses an item at the other end when it is full.`;
     if (step.change) return `This line changes the ${target}. Begin with the value that ${step.name} has now, and change only what the line says.`;
     if (step.default && step.lists) return "The call has no argument for this parameter. The default is one list, created at the line of the def. Did somebody already change it?";
     if (step.default) return "The call has no argument for this parameter, so look at the line of the def. The default was calculated when that line was executed.";
@@ -142,6 +165,11 @@
       return `Line ${step.line}: ${step.jump} ${step.jump === "break" ? "leaves" : "goes back to the top of"} the loop of line ${step.loop}.`;
     }
     if (step.defines) return `Line ${step.line}: Python stored the function ${step.defines}. Its block did not run.`;
+    if (step.imports) return `Line ${step.line}: Python brought ${step.imports} from the module ${step.module}.`;
+    if (step.collects) {
+      const call = step.first ? `Line ${step.caller} calls ${step.param}. ` : "";
+      return `${call}Line ${step.line}: ${step.name} collected ${result(step)}.`;
+    }
     if (step.param) {
       const call = step.first ? `Line ${step.caller} calls ${step.param}. ` : "";
       return `${call}Line ${step.line}: ${step.name} received ${result(step)}${step.default ? ", its default value" : ""}.`;
@@ -156,6 +184,8 @@
     if (step.also) return `Line ${step.line}: ${step.name} received ${result(step)}. ${joined(step.also)} changed too.`;
     if (step.lost) return `Line ${step.line}: the call gave ${step.lost}, and nobody kept it. No name changed.`;
     if (step.over) return `Line ${step.line}: there are no more values for ${step.over}, so the loop ends.`;
+    if (step.groups) return `Line ${step.line}: the loop gives ${step.unpacks}. ${step.name} received ${result(step)}. Iteration ${step.iteration} begins.`;
+    if (step.unpacks) return `Line ${step.line}: ${step.name} received ${result(step)}${step.star ? ", the rest" : ""}, from ${step.unpacks}.`;
     if (isFor(step)) return `Line ${step.line}: ${step.name} received ${result(step)}. Iteration ${step.iteration} begins.`;
     if (step.last) {
       return `Line ${step.line}: ${step.test} is ${step.value}, so ${step.value === "True" ? `iteration ${step.iteration} begins` : "the loop ends"}.`;
@@ -297,6 +327,8 @@
         message.textContent = `Line ${next.line}: ${next.jump}. There is no value here. Watch where Python goes.`;
       } else if (predict && next.lost) {
         message.textContent = `Line ${next.line}: a call without a name to receive its result. Watch what changes.`;
+      } else if (predict && next.imports) {
+        message.textContent = `Line ${next.line}: an import. There is no value here. It brings a name to the program.`;
       } else if (predict && next.defines) {
         message.textContent = `Line ${next.line}: a definition. There is no value here. Watch which lines run.`;
       } else if (predict && next.param) {

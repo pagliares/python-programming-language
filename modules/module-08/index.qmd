@@ -1,30 +1,67 @@
 ---
 title: "Module 8 · Idiomatic Python"
 subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
-toc: false
 ---
 
-[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+[In progress]{.status .status-draft} This module is complete and under review.
 
-## Planned lessons
+## About this module
 
-| # | Lesson |
-|:-:|---|
-| 8.1 | `enumerate`, `zip` and comprehensions |
-| 8.2 | Unpacking, `*args` and `**kwargs` |
-| 8.3 | Functions as values and `lambda` |
-| 8.4 | `Counter`, `deque` and choosing a collection |
+You already know how to count, group, choose and sort. Now you will say the same things as Python programmers say them. By the end of the module, you will be able to:
 
-: {tbl-colwidths="[10,90]"}
+- number items, join lists side by side, and create a collection from another one in a single line;
+- write functions that accept any number of arguments, and give to a function the values of a list or of a dictionary;
+- give a function to another function, so that one piece of code serves many questions;
+- count with a `Counter`, organize a queue with a `deque`, and choose the right collection for a problem.
 
-## Notes for lesson 8.4
+**You need:** [Module 7](../module-07/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
 
-`Counter` and `deque` are not available until you import them. For this reason, the lesson will open with a few lines about `import` and `from ... import`, only enough to use the two collections. The full explanation comes in lesson 9.1, in [Module 9](../module-09/index.qmd).
+This module closes Unit II.
+
+## Lessons
+
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 8.1 | enumerate, zip and Comprehensions | [Read](../../book/8-1-enumerate-zip-comprehensions.qmd) | [Slides](slides-8-1.qmd) · [PDF](slides-8-1.pdf){download="python-lesson-8-1-slides.pdf"} | Planned |
+| 8.2 | Unpacking, `*args` and `**kwargs` | [Read](../../book/8-2-unpacking-args-kwargs.qmd) | [Slides](slides-8-2.qmd) · [PDF](slides-8-2.pdf){download="python-lesson-8-2-slides.pdf"} | Planned |
+| 8.3 | Functions as Values and lambda | [Read](../../book/8-3-functions-as-values.qmd) | [Slides](slides-8-3.qmd) · [PDF](slides-8-3.pdf){download="python-lesson-8-3-slides.pdf"} | Planned |
+| 8.4 | Counter, deque and Choosing a Collection | [Read](../../book/8-4-counter-deque-choosing.qmd) | [Slides](slides-8-4.qmd) · [PDF](slides-8-4.pdf){download="python-lesson-8-4-slides.pdf"} | Planned |
+
+: {tbl-colwidths="[8,44,12,22,14]"}
+
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
+
+## Notebook
+
+The notebook has the programs of the book and the short problems, with automatic checks.
+
+[Open in Colab](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-08/notebook.ipynb){.btn .btn-primary .book-button} [See the file on GitHub](https://github.com/pagliares/python-programming-language/blob/main/modules/module-08/notebook.ipynb)
+
+## Exercises
+
+- [Short problems](../../exercises/module-08-problems.qmd): ten small tasks, with solutions.
+- [Guided exercise](../../exercises/module-08-guided.qmd): the report of a weather station.
+- [Quiz 8](../../exercises/module-08-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **rank and summarize the harvest**.
+At the end of this module, the program **ranks and summarizes the harvest**. It numbers the lots from the best score to the worst, counts the lots of each class, and shows the lots, the weight, the value and the best score of each group. The same function makes the summary by producer, by process, or by any other criterion.
 
 ## Project
 
-This module closes [Milestone 2](../../project/index.qmd#milestones) of the project.
+This module closes [Milestone 2](../../project/part-1.qmd#milestone-2-records-in-collections-with-a-summary-report) of the project: the program remembers all the records, searches them, and shows a report. You will need the two answers that you wrote in Module 7: the field that identifies a record, and the field by which you group them. The milestone takes about 4 hours, in addition to the 4 hours of the module.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the four sections, and write your predictions | 1h20 |
+| Run the notebook, and compare | 40 min |
+| Solve the short problems | 1h00 |
+| Do the guided exercise | 45 min |
+| Answer the quiz | 15 min |
+| **Total** | **4h00** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.

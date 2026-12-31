@@ -1,0 +1,179 @@
+---
+pagetitle: "Module 8 · Lesson 8.2 · Unpacking, *args and **kwargs"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Unpacking, `*args` and `**kwargs` {.cover}
+
+::: {.subtitle}
+Python Programming Language · Module 8 · Lesson 8.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-2.pdf) · [Course website](../../index.html)
+:::
+
+## The best, and the others
+
+```python
+scores = [91, 86.5, 86.5, 83, 78]
+best, *others = scores
+first, *middle, last = scores
+print(best, others)
+print(first, last, middle)
+```
+
+```{.text .output}
+91 [86.5, 86.5, 83, 78]
+91 78 [86.5, 86.5, 83]
+```
+
+The names without a star are served first. The one with the star receives the rest, in a **list**.
+
+## One star, two directions {.compact}
+
+![](../../book/figures/8-2-stars.svg){.figure-wide alt="In a def, the star collects many arguments into one tuple. In a call, the star spreads one collection into many arguments."}
+
+## In a call: spread
+
+```python
+codes = ["0201", "0147", "0148"]
+print(codes)
+print(*codes)
+print(*codes, sep=", ")
+```
+
+```{.text .output}
+['0201', '0147', '0148']
+0201 0147 0148
+0201, 0147, 0148
+```
+
+The first line gives **one** argument. The second one gives **three**.
+
+## In a def: collect
+
+```python
+def total_kg(*weights):
+    return sum(weights)
+
+day = [600, 480]
+print(total_kg(600, 480, 720), total_kg(*day), total_kg())
+```
+
+```{.text .output}
+1800 1080 0
+```
+
+Inside the function, `weights` is a tuple, and it may be empty.
+
+## Two stars: names and values
+
+```python
+def new_record(code, **fields):
+    return {"code": code, **fields}
+
+print(new_record("0147", score=86.5, kg=660))
+extra = {"score": 91, "kg": 300}
+print(new_record("0201", **extra))
+```
+
+```{.text .output}
+{'code': '0147', 'score': 86.5, 'kg': 660}
+{'code': '0201', 'score': 91, 'kg': 300}
+```
+
+## The four uses
+
+| | In a `def`: collect | In a call: spread |
+|---|---|---|
+| `*` | Positional arguments become a tuple | A collection becomes positional arguments |
+| `**` | Keyword arguments become a dictionary | A dictionary becomes keyword arguments |
+
+## The last one wins
+
+```python
+usual = {"fee": 2, "bag_kg": 60}
+special = {"fee": 3}
+print({**usual, **special})
+print({**special, **usual})
+```
+
+```{.text .output}
+{'fee': 3, 'bag_kg': 60}
+{'fee': 2, 'bag_kg': 60}
+```
+
+First the usual values, and then what is special.
+
+## A parameter that needs its name
+
+```python
+def net_kg(*weights, loss_percent=0):
+    total = sum(weights)
+    return total - total * loss_percent / 100
+
+print(net_kg(600, 400), net_kg(600, 400, loss_percent=2))
+```
+
+```{.text .output}
+1000.0 980.0
+```
+
+::: {.warn}
+`**kwargs` also accepts typing mistakes. If you know the names, use common parameters.
+:::
+
+## Predict before you run
+
+<!-- check: fresh prints=1 3 -->
+```python
+def size(*items):
+    return len(items)
+
+numbers = [4, 5, 6]
+print(size(numbers), size(*numbers))
+```
+
+::: {.note .fragment}
+`1 3`. Without the star, the list is one argument.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 8.2](../../book/8-2-unpacking-args-kwargs.html)
+At each star, ask: does it collect, or does it spread?
+:::
+
+::: {.item}
+### Run the notebook
+Create a corrected lot without losing the old one.
+:::
+
+::: {.item}
+### Use the simulator of the section
+Try "One, or many?", and continue with Lesson 8.3.
+:::
+::::
