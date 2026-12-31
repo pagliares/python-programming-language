@@ -8,7 +8,7 @@ Each part of the course has one project. You choose the subject, and the program
 
 A program that keeps records of something you know, such as books, expenses, plants or training sessions. It reads and saves files, handles invalid data, and has tests.
 
-[Read the statement and begin Milestone 1](part-1.qmd){.btn .btn-primary .book-button}
+[Read the statement and the first two milestones](part-1.qmd){.btn .btn-primary .book-button}
 
 ## Part II: an application with data
 
@@ -25,7 +25,7 @@ Choose one path: an analysis of a public data set, or a web application with a d
 
 : {tbl-colwidths="[16,42,42]"}
 
-The [statement of Part I](part-1.qmd) helps you to choose a subject, and explains Milestone 1 in detail. The other milestones of Part I will be explained there, with their modules. The statement of Part II will be published with Module 20.
+The [statement of Part I](part-1.qmd) helps you to choose a subject, and explains Milestones 1 and 2 in detail. The other milestones of Part I will be explained there, with their modules. The statement of Part II will be published with Module 20.
 
 ## Do not use Serra Coffee
 

@@ -5,7 +5,7 @@ subtitle: "A command-line application that keeps records"
 
 During Part I, you will build one program of your own, about a subject that you choose. It begins small, in Module 5, and it grows until version 1.0, in Module 15.
 
-This page has the general statement and the details of **Milestone 1**. The details of the other milestones will be published with their modules.
+This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). The details of the other milestones will be published with their modules.
 
 ## What you will build
 
@@ -137,7 +137,7 @@ If the user types letters in the place of a number, the program may stop with a 
 
 If you are blocked in step 6, the problem is usually in step 3: a function has two jobs, or it does not return what `main` needs.
 
-## Judge your own work
+### Judge your work in Milestone 1
 
 There is no grade. The question is whether the next milestone will have a good base. Leave the program for one day, and then read it as if it were from another person. For each row, choose the column that describes it honestly:
 
@@ -154,7 +154,7 @@ There is no grade. The question is whether the next milestone will have a good b
 
 **You have completed the milestone** when no row is in "Not yet" and at least two are in "Solid". If a row is in "Not yet", it says what to do next.
 
-### Three experiments
+#### Three experiments
 
 They take ten minutes, and they find more problems than reading:
 
@@ -162,12 +162,151 @@ They take ten minutes, and they find more problems than reading:
 2. **The deliberate mistake.** In one function, exchange `>=` for `>`, and run the tests. If all of them pass, a test at the limit is missing. Then undo the change.
 3. **The new rule.** Change your rule, for example the value of a limit. How many functions did you need to open? If there was more than one, the rule is written twice.
 
-### Write three sentences
+#### Write three sentences
 
 At the end of the notebook, in a text cell, answer: What was the most difficult part? Which function do you like the most, and why? What do you want the program to do that it cannot do yet? The last answer is the beginning of Milestone 2.
 
+## Milestone 2: records in collections, with a summary report
+
+**When:** after Module 8. **Time:** about 4 hours, in three or four sessions, in addition to the 4 hours of the module.
+
+Before you begin, read again the three sentences that you wrote at the end of Milestone 1. What did you want the program to do that it could not do?
+
+### What the program does
+
+It now **remembers**. It begins with some example records, and waits for a command. The user adds records, lists all of them, searches for some, and asks for a report, in any order and as many times as they want.
+
+This is a session of the same program about training. **Yours will have another subject and another report:**
+
+```{.text .output}
+4 records
+
+Command (add, list, find, report, quit): add
+Activity: Running
+Minutes: 30
+Effort (1 to 5): 5
+Added: 5  running       30 min   load  150  hard
+
+Command (add, list, find, report, quit): find
+Text: run
+  1  running       45 min   load  180  hard
+  4  trail run     70 min   load  350  hard
+  5  running       30 min   load  150  hard
+3 of 5 records
+
+Command (add, list, find, report, quit): reprot
+  Unknown command: reprot
+
+Command (add, list, find, report, quit): report
+BY ACTIVITY      Times  Minutes  Load
+running              2       75   330
+swimming             1       40   120
+trail run            1       70   350
+yoga                 1       60    60
+
+HEAVIEST TRAININGS
+1.  4  trail run     70 min   load  350  hard
+2.  1  running       45 min   load  180  hard
+3.  5  running       30 min   load  150  hard
+
+Command (add, list, find, report, quit): quit
+```
+
+The session begins with only four records, to be short. Yours will begin with 20. When the program ends, the new records are lost. They will be in a file in Milestone 3. Until then, the example records make every run interesting.
+
+### Three decisions, before the code
+
+Write the answers in the text cell of the project. The first two are the ones that you prepared in Module 7:
+
+1. **Which field identifies a record?** It must be different in each one, and it must not change. If your subject has no such field, use a number that the program gives, as in the example.
+2. **By which field will you group the report?** Choose the field with only a few possible values.
+3. **Which collection keeps the records?** A dictionary from the identifier to the record is the usual answer. If yours is another one, write one sentence that says why. The table of [Section 8.4](../book/8-4-counter-deque-choosing.qmd) helps.
+
+### What you must have
+
+A notebook with the four parts of Milestone 1: the text cell, the functions, the tests and the call `main()`. The new work is this:
+
+| At least | Kind of function | In the example |
+|:-:|---|---|
+| 1 | **Create** a record. It is the only place that creates one | `new_training(activity, minutes, effort)` |
+| 1 | **Give examples**: return a collection with 20 records that you invented | `example_records()` |
+| 2 | **Search**: receive the records, and return the ones that satisfy a condition | `find_text(records, text)`, `at_least(records, load)` |
+| 1 | **Group or count** by a field | `group_by(...)`, or a `Counter` |
+| 1 | **Rank**: return the records in the order of a value, with a rule for equal values | `heaviest(records, size=3)` |
+| 1 | **Show the report**, with one line for each group and a ranking | `show_report(records)` |
+| 1 | `main()`, with the commands add, list, find, report and quit | `main()` |
+
+: {tbl-colwidths="[12,50,38]"}
+
+And in the tests, **at least 20**, with these cases among them:
+
+- an empty collection, for **each** function that searches, groups or ranks;
+- a search that finds nothing, and one that finds everything;
+- two records with the same value in the ranking;
+- the sizes of the groups add up to the number of records;
+- a search and a ranking do not change the records.
+
+Adapt your functions of Milestone 1, and do not write them again. Those that validate and clean probably stay as they were. If one of them received five separate values, it may now receive the record.
+
+### What you must not have
+
+- Files, classes or `try`. They come in the next modules. The only `import` that you may need is the one of `collections`.
+- `input` or `print` in the functions that create, search, group or rank.
+- The same loop, copied, for two searches or for two groups. The part that changes becomes a parameter, as in [Section 8.3](../book/8-3-functions-as-values.qmd).
+- A comprehension that you cannot read aloud. The style of Module 8 is a tool, and not a competition.
+- Code that you cannot explain. This is the last milestone that you [write entirely by yourself](../study.qmd#about-ai-assistants). From Module 9 on, an assistant may take part in the work, and you will be able to judge what it writes because you did this one without it.
+
+A letter in the place of a number still stops the program. Keep it in the list of known limits until Module 10.
+
+### A path for the four hours
+
+| Step | What you do | Time |
+|:-:|---|:-:|
+| 1 | Copy the notebook, and run all the tests of Milestone 1 | 10 min |
+| 2 | Write the three decisions, and draw the collection with two records | 20 min |
+| 3 | Write the function that creates a record, and the 20 examples. Include equal values, an accent and a value at each limit | 35 min |
+| 4 | Adapt the functions that calculate and format, and correct their tests | 30 min |
+| 5 | Write the functions that search, group and rank, each one **with its tests** | 60 min |
+| 6 | Write the report, first on paper and then in code | 30 min |
+| 7 | Write `main`. Begin with `list` and `quit`, and add one command at a time | 35 min |
+| 8 | Review your work, with the table below | 20 min |
+
+: {tbl-colwidths="[10,72,18]"}
+
+For step 7, a dictionary from the name of the command to its function takes the place of a long `if`. This works if all of them receive the same argument, which here is the collection of records.
+
+::: {.callout-tip}
+## Do you have time left?
+Version 1.0 will also **correct** and **remove** records. With a dictionary, each one is a short function, and you may write them now: `del records[number]`, and an assignment to a field. Before you remove something, show the record and ask for a confirmation.
+:::
+
+### Judge your work in Milestone 2
+
+As before, wait for one day, and then choose the column that describes your program honestly:
+
+| | Not yet | Works | Solid |
+|---|---|---|---|
+| **Collections** | I use positions, such as `record[3]`, and I need to look for their meaning | The records have names, and there is a reason for each collection | A frequent question is a short line, without any search by hand |
+| **Search** | It finds only the exact text | It ignores capital letters and extra spaces | It also says how many it found, and what happened when there is none |
+| **Report** | It repeats the records | It has groups, totals and a ranking | It answers the question that you chose at the beginning of the project |
+| **Repetition** | There are two almost equal functions | What changes is a parameter | A new column, or a new group, needs only one or two lines |
+| **Tests** | I tested the menu by typing | 20 tests pass, and some have an empty collection | When I break a function on purpose, a test fails |
+| **Commands** | A wrong command stops the program | The program says that it does not know the command | Another person used it without my help |
+
+: {tbl-colwidths="[17,26,27,30]"}
+
+**You have completed the milestone** when no row is in "Not yet" and at least three are in "Solid".
+
+Then do three experiments:
+
+1. **The empty program.** Exchange `example_records()` for an empty collection, and use every command. Did the report survive?
+2. **The secret change.** Show the list, then the report, and then the list again. If the order or a value changed, a function changed the records in the place of creating a new collection.
+3. **Another question.** Group the report by another field. How many lines did you change?
+
+At the end of the notebook, answer in a text cell: Which function of Milestone 1 did you need to change most, and why? What is now easier than it was with separate values? What do you lose each time that the program ends?
+
 ## Keep your work
 
-Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name. If something goes wrong, you can always return, and at the end you will see how far you came. In Module 9, Git will do this work for you.
+Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name, such as `project-milestone-2`. If something goes wrong, you can always return, and at the end you will see how far you came. In Module 9, Git will do this work for you.
 
-[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd)
+[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd) · [Module 8](../modules/module-08/index.qmd)

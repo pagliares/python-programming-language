@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="270" rx="8" fill="#fbfdfd"/>
+<text x="195" y="34" text-anchor="middle" fill="#0f2b33" font-size="16" font-weight="600" xml:space="preserve">In a def: collect</text>
+<text x="585" y="34" text-anchor="middle" fill="#0f2b33" font-size="16" font-weight="600" xml:space="preserve">In a call: spread</text>
+<path d="M390 24V246" stroke="#bdd3d7" stroke-width="1.5"/>
+<text x="195" y="68" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">total_kg(600, 480, 720)</text>
+<rect x="75" y="86" width="60" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="105.0" y="108.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">600</text>
+<path d="M105 120L165 164" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="165" y="86" width="60" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="195.0" y="108.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">480</text>
+<path d="M195 120L195 164" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="255" y="86" width="60" height="34" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="285.0" y="108.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">720</text>
+<path d="M285 120L225 164" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="105" y="168" width="60" height="36" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="135.0" y="191.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">600</text>
+<rect x="165" y="168" width="60" height="36" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="195.0" y="191.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">480</text>
+<rect x="225" y="168" width="60" height="36" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="255.0" y="191.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">720</text>
+<text x="195" y="232" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">def total_kg(*weights):</text>
+<text x="195" y="254" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">one tuple</text>
+<text x="585" y="68" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">total_kg(*day)</text>
+<rect x="525" y="86" width="60" height="34" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="555.0" y="108.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">600</text>
+<path d="M555 120L535 164" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="505" y="168" width="60" height="36" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="535.0" y="191.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">600</text>
+<rect x="585" y="86" width="60" height="34" rx="0" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="615.0" y="108.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">480</text>
+<path d="M615 120L635 164" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="605" y="168" width="60" height="36" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="635.0" y="191.0" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">480</text>
+<text x="585" y="232" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">total_kg(600, 480)</text>
+<text x="585" y="254" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">many arguments</text>
+</svg>

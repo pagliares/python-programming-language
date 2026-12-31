@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="210" rx="8" fill="#fbfdfd"/>
+<rect x="255" y="84" width="90" height="44" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="300.0" y="111.0" text-anchor="middle" fill="#0f2b33" font-size="15" xml:space="preserve">Davi</text>
+<rect x="345" y="84" width="90" height="44" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="390.0" y="111.0" text-anchor="middle" fill="#0f2b33" font-size="15" xml:space="preserve">Lia</text>
+<rect x="435" y="84" width="90" height="44" rx="0" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="480.0" y="111.0" text-anchor="middle" fill="#0f2b33" font-size="15" xml:space="preserve">Helena</text>
+<path d="M130 72C180 60 225 70 251 96" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M251 118C225 144 180 152 130 142" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M650 72C600 60 555 70 529 96" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M529 118C555 144 600 152 650 142" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="120" y="77" text-anchor="end" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">appendleft</text>
+<text x="120" y="147" text-anchor="end" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">popleft</text>
+<text x="660" y="77" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">append</text>
+<text x="660" y="147" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">pop</text>
+<text x="200" y="40" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the left end</text>
+<text x="580" y="40" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the right end</text>
+<text x="390" y="186" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">A queue uses two of them: append at the right, and popleft at the left</text>
+</svg>

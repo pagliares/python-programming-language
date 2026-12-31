@@ -79,4 +79,11 @@ The contents show the status of each chapter:
 - [7.3 Nested Data](7-3-nested-data.qmd)
 - [7.4 Set Operations](7-4-set-operations.qmd)
 
+### Chapter 8 sections
+
+- [8.1 enumerate, zip and Comprehensions](8-1-enumerate-zip-comprehensions.qmd)
+- [8.2 Unpacking, `*args` and `**kwargs`](8-2-unpacking-args-kwargs.qmd)
+- [8.3 Functions as Values and lambda](8-3-functions-as-values.qmd)
+- [8.4 Counter, deque and Choosing a Collection](8-4-counter-deque-choosing.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

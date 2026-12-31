@@ -1,0 +1,286 @@
+---
+title: "Short problems · Module 8"
+subtitle: "Module 8 · Idiomatic Python"
+---
+
+Ten small tasks about the four lessons of [Module 8](../modules/module-08/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-08/notebook.ipynb), which has the same problems and checks your answers.
+
+Create the functions with the exact names that the statement asks for, and give the parameters the same names too. A function must **not change** the collections that it receives. You already know how to solve most of these problems with a loop. If the short form does not come, write the loop first, and then look for the pieces of a comprehension in it.
+
+## 1. A numbered menu
+
+Write `numbered(options)`, which receives a list of texts and returns a new list, with the number of each one before it, from 1. For `["Tea", "Cake"]`, the answer is `["1. Tea", "2. Cake"]`.
+
+Create: `numbered`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def numbered(options):
+    return [f"{number}. {option}" for number, option in enumerate(options, start=1)]
+
+print(numbered(["Tea", "Cake"]), numbered([]))
+```
+
+```{.text .output}
+['1. Tea', '2. Cake'] []
+```
+
+`enumerate` gives the pair, and the comprehension unpacks it, as a `for` does.
+:::
+
+## 2. The products with a price
+
+A shop has a list of products and a list of prices, in the same order and with the same size. The price 0 means that nobody decided it yet. Write `price_list(products, prices)`, which returns a dictionary from each product to its price, without the ones that have the price 0.
+
+Create: `price_list`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def price_list(products, prices):
+    return {product: price for product, price in zip(products, prices, strict=True) if price > 0}
+
+print(price_list(["tea", "cake", "juice"], [5, 0, 7]))
+```
+
+```{.text .output}
+{'tea': 5, 'juice': 7}
+```
+
+The statement promises two lists with the same size. `strict=True` verifies the promise, and costs nothing.
+:::
+
+## 3. Is the password strong?
+
+Write `is_strong(password)`, which returns `True` if the password has at least 8 characters, at least one digit and at least one uppercase letter.
+
+Create: `is_strong`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def is_strong(password):
+    has_digit = any([character.isdigit() for character in password])
+    has_uppercase = any([character.isupper() for character in password])
+    return len(password) >= 8 and has_digit and has_uppercase
+
+print(is_strong("Coffee2027"), is_strong("coffee2027"), is_strong("Coff27"))
+```
+
+```{.text .output}
+True False False
+```
+
+"At least one" is the word for `any`. With `all`, the first line would ask for a password that has only digits.
+:::
+
+## 4. The smallest and the largest
+
+Write `limits(*numbers)`, which receives any number of arguments and returns a tuple with the smallest and the largest one. Without any argument, it returns `None`.
+
+Create: `limits`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def limits(*numbers):
+    if not numbers:
+        return None
+    return min(numbers), max(numbers)
+
+print(limits(7, 3, 9), limits(5), limits())
+```
+
+```{.text .output}
+(3, 9) (5, 5) None
+```
+
+Inside the function, `numbers` is a tuple. It can be empty, and `min` of an empty tuple is an error.
+:::
+
+## 5. Without the extremes
+
+In a competition, each jump receives several scores. The lowest and the highest ones do not count. Write `middle_scores(scores)`, which returns a list with the others, from the smallest to the largest. If a score is repeated, only one of the equal ones leaves. There are always at least two scores.
+
+Create: `middle_scores`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def middle_scores(scores):
+    _, *middle, _ = sorted(scores)
+    return middle
+
+print(middle_scores([8, 9.5, 7, 9, 7]), middle_scores([6, 8]))
+```
+
+```{.text .output}
+[7, 8, 9] []
+```
+
+The star receives what is left between the two ends. The slice `sorted(scores)[1:-1]` gives the same list.
+:::
+
+## 6. The settings of a game
+
+A game has its settings in a dictionary. Write `settings_with(settings, **changes)`, which returns a new dictionary with the changes. A change with a name that is not in the settings must be **ignored**. For the settings `{"sound": True, "level": 1}` and the call `settings_with(settings, level=3, color="blue")`, the answer is `{"sound": True, "level": 3}`.
+
+Create: `settings_with`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def settings_with(settings, **changes):
+    known = {name: value for name, value in changes.items() if name in settings}
+    return {**settings, **known}
+
+settings = {"sound": True, "level": 1}
+print(settings_with(settings, level=3, color="blue"))
+print(settings)
+```
+
+```{.text .output}
+{'sound': True, 'level': 3}
+{'sound': True, 'level': 1}
+```
+
+First we choose the good changes, and then we join. The changes come last, so they win.
+:::
+
+## 7. One step after another
+
+Write `apply_all(value, *steps)`. Each step is a function with one parameter. The first one receives the value, the second one receives the result of the first, and so on. The function returns the last result. For `apply_all("  Tea ", str.strip, str.upper, len)`, the answer is 3.
+
+Create: `apply_all`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def apply_all(value, *steps):
+    for step in steps:
+        value = step(value)
+    return value
+
+print(apply_all("  Tea ", str.strip, str.upper, len), apply_all(5))
+```
+
+```{.text .output}
+3 5
+```
+
+This is not a comprehension, because each iteration needs the result of the previous one. Without any step, the loop does not run, and the value returns as it came.
+:::
+
+## 8. From the most expensive
+
+This function should return the names of the products, from the highest price to the lowest. If two prices are equal, the names must be in alphabetical order. It gives the wrong order. Correct it.
+
+```python
+def by_price(prices):
+    return sorted(prices, reverse=True)
+
+print(by_price({"tea": 5, "cake": 9, "juice": 9, "water": 3}))
+```
+
+```{.text .output}
+['water', 'tea', 'juice', 'cake']
+```
+
+Create: `by_price`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def by_price(prices):
+    return sorted(prices, key=lambda name: (-prices[name], name))
+
+print(by_price({"tea": 5, "cake": 9, "juice": 9, "water": 3}))
+```
+
+```{.text .output}
+['cake', 'juice', 'tea', 'water']
+```
+
+The function sorted the names, because a dictionary gives its keys. The key of the solution looks at the price of each name. With `reverse=True`, the names with equal prices would also be in the contrary order, so we use the minus sign.
+:::
+
+## 9. The most frequent words
+
+Write `top_words(text, size=3)`, which returns a list with the most frequent words of a text. Each item is a tuple with the word, in lowercase, and its count. The largest count comes first, and equal counts are in alphabetical order. The words are separated by spaces, and there is no punctuation. For `"to be or not to be"` and the size 2, the answer is `[("be", 2), ("to", 2)]`.
+
+Create: `top_words`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+from collections import Counter
+
+def top_words(text, size=3):
+    counts = Counter(text.lower().split())
+    return sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:size]
+
+print(top_words("to be or not to be", 2))
+print(top_words("Tea tea cake"), top_words(""))
+```
+
+```{.text .output}
+[('be', 2), ('to', 2)]
+[('tea', 2), ('cake', 1)] []
+```
+
+`most_common(2)` would give `to` before `be`, because `to` appears first in the text. When the statement decides what happens with equal counts, sort the pairs yourself.
+:::
+
+## 10. The queue of the printer
+
+A printer receives several jobs. Each one is a tuple with a name and a number of pages, such as `("Ana", 25)`. So that nobody waits too long, the printer makes at most `limit` pages of the first job. If the job is ready, it leaves. If not, it goes to the **end** of the queue, with the pages that are left. Write `finish_order(jobs, limit=10)`, which returns the names in the order in which their jobs finish.
+
+For `[("Ana", 25), ("Rui", 8), ("Lia", 15)]`, the answer is `["Rui", "Lia", "Ana"]`.
+
+Create: `finish_order`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+from collections import deque
+
+def finish_order(jobs, limit=10):
+    queue = deque(jobs)
+    finished = []
+    while queue:
+        name, pages = queue.popleft()
+        if pages <= limit:
+            finished.append(name)
+        else:
+            queue.append((name, pages - limit))
+    return finished
+
+jobs = [("Ana", 25), ("Rui", 8), ("Lia", 15)]
+print(finish_order(jobs), finish_order(jobs, limit=30))
+print(jobs)
+```
+
+```{.text .output}
+['Rui', 'Lia', 'Ana'] ['Ana', 'Rui', 'Lia']
+[('Ana', 25), ('Rui', 8), ('Lia', 15)]
+```
+
+`deque(jobs)` creates a new queue, so the list of the call does not change. The loop ends because each turn removes a job, or makes it smaller.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-08-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 8.1](../book/8-1-enumerate-zip-comprehensions.qmd), problems 4 to 6 practice [Section 8.2](../book/8-2-unpacking-args-kwargs.qmd), problems 7 and 8 practice [Section 8.3](../book/8-3-functions-as-values.qmd), and problems 9 and 10 practice [Section 8.4](../book/8-4-counter-deque-choosing.qmd).

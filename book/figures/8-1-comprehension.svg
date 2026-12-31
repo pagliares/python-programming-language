@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="300" rx="8" fill="#fbfdfd"/>
+<text x="195" y="34" text-anchor="middle" fill="#0f2b33" font-size="16" font-weight="600" xml:space="preserve">The loop</text>
+<text x="570" y="34" text-anchor="middle" fill="#0f2b33" font-size="16" font-weight="600" xml:space="preserve">The comprehension</text>
+<path d="M385 24V218" stroke="#bdd3d7" stroke-width="1.5"/>
+<text x="40" y="74" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">bags = []</text>
+<rect x="41.5" y="91" width="148.31" height="25" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="44.0" y="108" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">for kg in weights</text>
+<text x="195.31" y="108" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">:</text>
+<rect x="75.5" y="125" width="97.72999999999999" height="25" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="78.0" y="142" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">if kg &gt;= 60</text>
+<text x="178.73" y="142" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">:</text>
+<text x="108" y="176" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">bags.append(</text>
+<rect x="210.66" y="159" width="72.44" height="25" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="213.16" y="176" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">kg // 60</text>
+<text x="288.6" y="176" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">)</text>
+<text x="414" y="74" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">bags = [</text>
+<rect x="449.5" y="91" width="72.44" height="25" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="452.0" y="108" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">kg // 60</text>
+<rect x="449.5" y="125" width="148.31" height="25" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="452.0" y="142" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">for kg in weights</text>
+<rect x="449.5" y="159" width="97.72999999999999" height="25" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="452.0" y="176" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">if kg &gt;= 60</text>
+<text x="414" y="206" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">]</text>
+<text x="700" y="108" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">what I want</text>
+<text x="700" y="142" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">from where</text>
+<text x="700" y="176" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">which ones</text>
+<path d="M24 236H756" stroke="#bdd3d7" stroke-width="1.5"/>
+<text x="112" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">bags = [</text>
+<rect x="180.94" y="253" width="72.44" height="25" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="183.44" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">kg // 60</text>
+<text x="258.88" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve"> </text>
+<rect x="268.81" y="253" width="148.31" height="25" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="271.31" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">for kg in weights</text>
+<text x="422.62" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve"> </text>
+<rect x="432.55" y="253" width="97.72999999999999" height="25" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="435.05" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">if kg &gt;= 60</text>
+<text x="535.78" y="270" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">]</text>
+</svg>
