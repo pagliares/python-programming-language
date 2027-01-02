@@ -1,0 +1,301 @@
+---
+title: "The Bank Statement"
+subtitle: "Module 10 · Guided exercise"
+---
+
+Your bank lets you download the statement of the month. The file has dates, descriptions and values, in the form that the bank likes, and this month some lines are damaged. Write a small project that reads it, says which lines it refused and why, puts each expense in a category, and saves a summary.
+
+**Time:** about 45 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd). The data is invented. If you use a real statement later, keep it out of the repository.
+
+This is the final result:
+
+```{.text .output}
+Entries: 7. Refused: 3.
+  line 6: '31/02/2027' is not a date
+  line 8: '-1O5,20' is not a value
+  line 10: '' is not a value
+
+food           -435.85
+health          -58.90
+income        3,350.00
+other           -44.00
+transport       -60.00
+Balance       2,751.25
+```
+
+## Steps
+
+### 1. The project and its data (5 min)
+
+Create a project called `bank-statement`, with the option `--no-package`. Inside it, create the folder `data` with these two files. The first one is the statement:
+
+```{.text filename="bank-statement/data/statement.csv"}
+date;description;value
+01/03/2027;SALARY;3.200,00
+02/03/2027;MARKET CENTRAL;-412,35
+05/03/2027;PHARMACY SANTA RITA;-58,90
+08/03/2027;BAKERY DO ZÉ;-23,50
+31/02/2027;MARKET CENTRAL;-88,10
+10/03/2027;BUS TICKETS;-60,00
+12/03/2027;MARKET CENTRAL;-1O5,20
+15/03/2027;CINEMA;-44,00
+18/03/2027;BAKERY DO ZÉ
+20/03/2027;TRANSFER FROM ANA;150,00
+```
+
+The second one says the category of each word:
+
+```{.json filename="bank-statement/data/rules.json"}
+{
+  "MARKET": "food",
+  "BAKERY": "food",
+  "PHARMACY": "health",
+  "BUS": "transport",
+  "SALARY": "income",
+  "TRANSFER": "income"
+}
+```
+
+Before you write any code, find the three damaged lines, and calculate by hand the total of the category `food`. Then make a commit.
+
+### 2. One date and one value (10 min)
+
+Create the file `convert.py`, with two functions. Each one returns the converted value, or raises a `ValueError` with the messages of the example above:
+
+- `to_day(text)` receives `05/03/2027`, and returns a `date`;
+- `to_value(text)` receives `3.200,00`, and returns `3200.0`. In this bank, the point separates the thousands, and every value has a comma and two decimal places. A text without this form is refused.
+
+`date(year, month, day)` already refuses a day that does not exist. Use this.
+
+### 3. The whole statement (10 min)
+
+Create the file `statement.py`, with `read_statement(file)`. It returns two lists: the entries, each one a dictionary with `date`, `description` and `value`, and the messages of the refused lines, with the number of each one.
+
+What should happen if the column `value` has another name? Decide before you look at the solution.
+
+### 4. The categories (5 min)
+
+In the same file, write `category_of(description, rules)`, which returns the category of the first word of the rules that is in the description, or `"other"`. Then write `totals_by_category(entries, rules)`, which returns a dictionary with two decimal places in each value.
+
+### 5. The report (10 min)
+
+In `main.py`, read the two files, show the report, and save the totals in `data/summary.json`. If one of the files does not exist, or if the rules are not valid JSON, show one sentence that helps the user, and no traceback.
+
+### 6. The checks (5 min)
+
+Create `checks.py`, with at least eight comparisons that show `True`. Half of them must be about data that the functions **refuse**. Make the last commit.
+
+## Before you finish
+
+- The total of `food` is the one that you calculated by hand.
+- Delete `statement.csv`, and run the program. Is the message good for a person who does not know Python? Then bring the file back.
+- Write `{` in `rules.json`, and run it again.
+- `summary.json` is not in the repository, because the program creates it.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+**By hand.** The damaged lines are the ones of February 31, of the value with the letter O, and of the bakery without a value. They are the lines 6, 8 and 10 of the file, because the line 1 has the names of the columns. The category `food` has −412.35 and −23.50, so the total is −435.85.
+
+**The conversions:**
+
+```{.python filename="bank-statement/convert.py"}
+"""The dates and the values of the bank, as values of Python."""
+
+from datetime import date
+
+def to_day(text: str) -> date:
+    """Return the date of a text such as 05/03/2027. Raise ValueError if it is not one."""
+    try:
+        day, month, year = text.split("/")
+        return date(int(year), int(month), int(day))
+    except ValueError:
+        raise ValueError(f"{text!r} is not a date") from None
+
+def to_value(text: str) -> float:
+    """Return the number of a text such as -3.200,00. Raise ValueError if it is not one."""
+    parts = text.split(",")
+    if len(parts) != 2 or len(parts[1]) != 2:
+        raise ValueError(f"{text!r} is not a value")
+    try:
+        return float(parts[0].replace(".", "") + "." + parts[1])
+    except ValueError:
+        raise ValueError(f"{text!r} is not a value") from None
+```
+
+Three different problems of a date arrive at the same `except`: a text without two bars, a part that is not a number, and a day that is not in the calendar. All of them are a `ValueError`.
+
+**The statement:**
+
+```{.python filename="bank-statement/statement.py"}
+"""The entries of a bank statement, and their categories."""
+
+import csv
+from collections import Counter
+from pathlib import Path
+
+from convert import to_day, to_value
+
+def read_statement(file: Path) -> tuple[list[dict], list[str]]:
+    """Return the valid entries, and a message for each refused line."""
+    entries, refused = [], []
+    with file.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source, delimiter=";", restval="")
+        for row in reader:
+            try:
+                entries.append({"date": to_day(row["date"]), "description": row["description"],
+                                "value": to_value(row["value"])})
+            except ValueError as error:
+                refused.append(f"line {reader.line_num}: {error}")
+    return entries, refused
+
+def category_of(description: str, rules: dict[str, str]) -> str:
+    """Return the category of the first word of the rules that is in the description."""
+    for word, category in rules.items():
+        if word in description.upper():
+            return category
+    return "other"
+
+def totals_by_category(entries: list[dict], rules: dict[str, str]) -> dict[str, float]:
+    """Return the total of each category, with two decimal places."""
+    totals = Counter()
+    for entry in entries:
+        totals[category_of(entry["description"], rules)] += entry["value"]
+    return {category: round(total, 2) for category, total in sorted(totals.items())}
+```
+
+**The report:**
+
+```{.python filename="bank-statement/main.py"}
+"""Show the summary of a bank statement, and save it."""
+
+import json
+from pathlib import Path
+
+from statement import read_statement, totals_by_category
+
+DATA = Path(__file__).resolve().parent / "data"
+
+def main() -> None:
+    try:
+        entries, refused = read_statement(DATA / "statement.csv")
+        rules = json.loads((DATA / "rules.json").read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        print(f"There is no file {Path(error.filename).name}. Put it in the folder data.")
+        return
+    except json.JSONDecodeError as error:
+        print(f"rules.json has a mistake in the line {error.lineno}: {error.msg}.")
+        return
+
+    print(f"Entries: {len(entries)}. Refused: {len(refused)}.")
+    for message in refused:
+        print("  " + message)
+    print()
+    totals = totals_by_category(entries, rules)
+    for category, total in totals.items():
+        print(f"{category:<12}{total:>10,.2f}")
+    print(f"{'Balance':<12}{sum(totals.values()):>10,.2f}")
+
+    text = json.dumps(totals, ensure_ascii=False, indent=2)
+    (DATA / "summary.json").write_text(text + "\n", encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
+```
+
+```{.bash filename="Terminal · bank-statement"}
+uv run main.py
+```
+
+```{.text .output}
+Entries: 7. Refused: 3.
+  line 6: '31/02/2027' is not a date
+  line 8: '-1O5,20' is not a value
+  line 10: '' is not a value
+
+food           -435.85
+health          -58.90
+income        3,350.00
+other           -44.00
+transport       -60.00
+Balance       2,751.25
+```
+
+An exception can have more than a message. A `FileNotFoundError` has the field `filename`, and a `JSONDecodeError` has `lineno` and `msg`. The documentation of each type says what there is.
+
+**The checks:**
+
+```{.python filename="bank-statement/checks.py"}
+"""Quick checks of the statement. Every line must show True."""
+
+from datetime import date
+
+from convert import to_day, to_value
+from statement import category_of, totals_by_category
+
+def refuses(function, text: str) -> bool:
+    """Say whether the function raises a ValueError for this text."""
+    try:
+        function(text)
+    except ValueError:
+        return True
+    return False
+
+if __name__ == "__main__":
+    print(to_day("05/03/2027") == date(2027, 3, 5), to_day("29/02/2028") == date(2028, 2, 29))
+    print(refuses(to_day, "29/02/2027"), refuses(to_day, "2027-03-05"), refuses(to_day, ""))
+    print(to_value("3.200,00") == 3200, to_value("-0,50") == -0.5)
+    print(refuses(to_value, "3200"), refuses(to_value, "1O5,20"), refuses(to_value, "1,2,30"))
+    print(category_of("Market Central", {"MARKET": "food"}) == "food", category_of("CINEMA", {}) == "other")
+    print(totals_by_category([], {}) == {})
+```
+
+```{.bash filename="Terminal · bank-statement"}
+uv run checks.py
+```
+
+```{.text .output}
+True True
+True True True
+True True
+True True True
+True True
+True
+```
+
+**And the column with another name?** `row["value"]` raises a `KeyError`, and the solution lets it stop the program. It is not a damaged line. It is another kind of file, and somebody has to look at it.
+
+**What stays out of the repository?** Write `data/summary.json` in the `.gitignore`. With a real statement, write `data/`.
+:::
+
+## If you want to go further
+
+One statement is a month. Put several of them in a folder `data/months`, and use `glob("*.csv")` to read all of them, in order. Show one line for each month, with its balance. Write `balances(folder)`, which returns a dictionary from the name of each file, without the ending, to its balance.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+```python
+from pathlib import Path
+
+from statement import read_statement
+
+def balances(folder: Path) -> dict[str, float]:
+    """Return the balance of each statement of the folder, in the order of the names."""
+    result = {}
+    for file in sorted(folder.glob("*.csv")):
+        entries, refused = read_statement(file)
+        result[file.stem] = round(sum([entry["value"] for entry in entries]), 2)
+    return result
+
+print(balances(Path("data")))
+```
+
+```{.text .output}
+{'statement': 2751.25}
+```
+
+`glob` does not promise any order, and this is why there is a `sorted`. If you call the files `2027-03.csv` and `2027-04.csv`, the order of the names is the order of the months.
+:::
+
+[Module 10](../modules/module-10/index.qmd) · [Short problems](module-10-problems.qmd) · [Quiz](module-10-quiz.qmd)

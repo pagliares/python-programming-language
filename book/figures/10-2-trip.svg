@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 302" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="302" rx="8" fill="#fbfdfd"/>
+<text x="115" y="40" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">In the program</text>
+<text x="390" y="40" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">In the file: a text</text>
+<text x="660" y="40" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">Back in the program</text>
+<rect x="24" y="120" width="182" height="76" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="115" y="152" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">{&#x27;name&#x27;: &#x27;Lia&#x27;,</text>
+<text x="115" y="176" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve"> &#x27;kg&#x27;: 60}</text>
+<rect x="282" y="60" width="216" height="76" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="390" y="82" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">JSON</text>
+<text x="390" y="112" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12.5" xml:space="preserve">{&quot;name&quot;: &quot;Lia&quot;, &quot;kg&quot;: 60}</text>
+<rect x="282" y="180" width="216" height="86" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="390" y="202" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">CSV</text>
+<text x="390" y="226" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">name,kg</text>
+<text x="390" y="248" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">Lia,60</text>
+<rect x="570" y="60" width="182" height="76" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="661" y="92" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">{&#x27;name&#x27;: &#x27;Lia&#x27;,</text>
+<text x="661" y="116" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve"> &#x27;kg&#x27;: 60}</text>
+<rect x="570" y="185" width="182" height="76" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="661" y="217" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">{&#x27;name&#x27;: &#x27;Lia&#x27;,</text>
+<text x="661" y="241" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve"> &#x27;kg&#x27;: &#x27;60&#x27;}</text>
+<path d="M206 142L278 102" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M206 176L278 218" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M498 98H566" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M498 223H566" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="661" y="156" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">the same value</text>
+<text x="661" y="282" text-anchor="middle" fill="#45636a" font-size="13" xml:space="preserve">60 is now a text</text>
+</svg>

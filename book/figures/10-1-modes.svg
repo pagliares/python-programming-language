@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="298" rx="8" fill="#fbfdfd"/>
+<text x="145" y="38" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="600" xml:space="preserve">&quot;r&quot;</text>
+<text x="145" y="60" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">read</text>
+<rect x="40" y="76" width="210" height="128" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="76" y="112" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve">N-7 10\n</text>
+<text x="76" y="146" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve">W-2 5\n</text>
+<path d="M64 96V118" stroke="#b87a08" stroke-width="4"/>
+<text x="145" y="230" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the first line comes next</text>
+<text x="390" y="38" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="600" xml:space="preserve">&quot;a&quot;</text>
+<text x="390" y="60" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">add</text>
+<rect x="285" y="76" width="210" height="128" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<text x="321" y="112" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve">N-7 10\n</text>
+<text x="321" y="146" text-anchor="start" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve">W-2 5\n</text>
+<path d="M309 164V186" stroke="#b87a08" stroke-width="4"/>
+<text x="390" y="230" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">new lines go after the end</text>
+<text x="635" y="38" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="18" font-weight="600" xml:space="preserve">&quot;w&quot;</text>
+<text x="635" y="60" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">write</text>
+<rect x="530" y="76" width="210" height="128" rx="4" fill="#ffffff" stroke="#45636a" stroke-width="1.5"/>
+<path d="M554 96V118" stroke="#b87a08" stroke-width="4"/>
+<text x="635" y="230" text-anchor="middle" fill="#45636a" font-size="14" xml:space="preserve">the old lines are gone</text>
+<path d="M270 262V280" stroke="#b87a08" stroke-width="4"/>
+<text x="284" y="276" text-anchor="start" fill="#45636a" font-size="14" xml:space="preserve">the position when the file opens</text>
+</svg>

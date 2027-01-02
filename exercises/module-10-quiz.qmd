@@ -1,0 +1,114 @@
+---
+title: "Quiz 10"
+subtitle: "Module 10 · Files and Exceptions"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** `Path("data") / "lots.csv"` was executed, and there was no error. What do you know?
+
+a) The file exists
+b) The folder `data` exists
+c) Nothing about the disk. A path is only an address
+
+**2.** The file `log.txt` has 100 lines. What does it have after this block?
+
+```{.text}
+with open("log.txt", "w", encoding="utf-8") as log:
+    print("Hello")
+```
+
+a) The 100 lines
+b) Nothing
+c) Only the line `Hello`
+
+**3.** Why do we use `with` to open a file?
+
+a) It closes the file, even if there is an error inside the block
+b) It creates the file if it does not exist
+c) It makes the reading faster
+
+**4.** What does this program show?
+
+<!-- check: fresh prints=73 -->
+```python
+import csv
+
+rows = list(csv.DictReader(["name,bags", "Ana,7", "Rui,3"]))
+print(rows[0]["bags"] + rows[1]["bags"])
+```
+
+a) `10`
+b) `73`
+c) There is a `TypeError`
+
+**5.** You save `{1: ("a", "b")}` with `json.dumps`, and read it with `json.loads`. What returns?
+
+a) `{1: ("a", "b")}`
+b) `{1: ["a", "b"]}`
+c) `{"1": ["a", "b"]}`
+
+**6.** What does this program show?
+
+<!-- check: fresh prints=1 3 4 -->
+```python
+try:
+    print(1, end=" ")
+    int("two")
+    print(2, end=" ")
+except ValueError:
+    print(3, end=" ")
+print(4)
+```
+
+a) `1 3 4`
+b) `1 3 2 4`
+c) `1 3`
+
+**7.** Why is `except Exception: pass` dangerous? (`pass` does nothing.)
+
+a) It is slower than a specific type
+b) It hides errors that you did not expect, including your own mistakes
+c) It does not accept a `ValueError`
+
+**8.** The file with the data of a program is damaged, and `json.loads` raises an error. What is the best plan?
+
+a) Begin with an empty dictionary, and go on
+b) Delete the file, so that the program works again
+c) Say what happened, and stop without saving anything
+
+**9.** A function calculates the price of a weight, and it receives `-50`. What should it do?
+
+a) Show a message, and return `0`
+b) Raise a `ValueError` that says which value arrived
+c) Return `-1`
+
+**10.** The function `main` calls `report`, which calls `price`. `price` raises an exception, and only `main` knows what to say to the user. What should `report` have?
+
+a) A `try` that shows the message
+b) A `try` that returns `None`
+c) Nothing about this exception
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | c | The operator `/` joins the parts of the address. To know whether the file exists, use `exists()` | [10.1](../book/10-1-paths-and-files.qmd) |
+| 2 | b | The mode `"w"` erases the file when it opens. `print` writes on the screen, and not in the file | [10.1](../book/10-1-paths-and-files.qmd) |
+| 3 | a | What you wrote is in the disk, and the file is free for other programs | [10.1](../book/10-1-paths-and-files.qmd) |
+| 4 | b | In a CSV, everything is a text, so `+` joins the two | [10.2](../book/10-2-csv-and-json.qmd) |
+| 5 | c | In JSON, the keys are texts, and there are no tuples | [10.2](../book/10-2-csv-and-json.qmd) |
+| 6 | a | The rest of the `try` does not run. After the `except`, the program continues below | [10.3](../book/10-3-handling-exceptions.qmd) |
+| 7 | b | A name with a typing mistake would also disappear in silence | [10.3](../book/10-3-handling-exceptions.qmd) |
+| 8 | c | The damaged file may still be recovered. If the program goes on and saves, it is lost | [10.3](../book/10-3-handling-exceptions.qmd) |
+| 9 | b | The function cannot do what its name promises. `0` and `-1` look like prices, and somebody will add them | [10.4](../book/10-4-raising-exceptions.qmd) |
+| 10 | c | The exception goes through the functions that have no plan, and arrives at `main` | [10.4](../book/10-4-raising-exceptions.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 10](../modules/module-10/index.qmd) · [All exercises](index.qmd)

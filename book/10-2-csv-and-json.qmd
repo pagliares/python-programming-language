@@ -1,0 +1,774 @@
+---
+title: "10.2 CSV and JSON"
+subtitle: "Chapter 10 · Files and Exceptions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+To save a lot, you could write its fields in a line, with a space between them, and divide the line with `split` when you read it. Try it with this producer:
+
+```python
+line = "SC-27-N-0147 Helena Prado 86.5 660"
+print(line.split())
+```
+
+```{.text .output}
+['SC-27-N-0147', 'Helena', 'Prado', '86.5', '660']
+```
+
+Four fields went in, and five came out. You could choose another separator, until the day when a name has it too. Then you would invent a rule for this case, and explain it to everybody who needs to read your file.
+
+Other people had this problem long ago, and they agreed on **formats**. With a known format, a spreadsheet, a site or a program in another language can read what you wrote. This section uses two of them: CSV, for tables, and JSON, for nested data.
+
+## 1. Concept
+
+### CSV: a table in a text
+
+CSV means *comma-separated values*. Each line is a row of the table, and the first one usually has the names of the columns:
+
+```{.text filename="producers.csv"}
+producer,city,bags
+Helena Prado,Alfenas,16
+"Rocha, Davi",Machado,29
+Lia Torres,"Poço Fundo, MG",8
+```
+
+Any spreadsheet opens this file. Look at the third line: the name has a comma, so it is between quotation marks. This is the rule that `split(",")` does not know:
+
+```python
+import csv
+
+print('"Rocha, Davi",Machado,29'.split(","))
+
+with open("producers.csv", encoding="utf-8", newline="") as source:
+    for row in csv.reader(source):
+        print(row)
+```
+
+```{.text .output}
+['"Rocha', ' Davi"', 'Machado', '29']
+['producer', 'city', 'bags']
+['Helena Prado', 'Alfenas', '16']
+['Rocha, Davi', 'Machado', '29']
+['Lia Torres', 'Poço Fundo, MG', '8']
+```
+
+`csv.reader` receives the open file, and gives a list for each row. The `newline=""` asks Python not to touch the ends of the lines, because the module takes care of them. Without it, a file written on Windows has an empty line after each row. Write it always, to read and to write.
+
+### Each row as a dictionary
+
+With `row[2]`, you need to remember what is in the position 2, and the program breaks if somebody adds a column. `DictReader` uses the first line as the keys:
+
+```python
+with open("producers.csv", encoding="utf-8", newline="") as source:
+    rows = list(csv.DictReader(source))
+
+print(rows[0])
+print(rows[0]["bags"] + rows[2]["bags"])
+```
+
+```{.text .output}
+{'producer': 'Helena Prado', 'city': 'Alfenas', 'bags': '16'}
+168
+```
+
+Did you expect 24? A CSV has **only texts**. It does not say that `16` is a number, so Python does not guess. You do the conversion, and you choose the type: `int(row["bags"])`.
+
+Here we used `list(...)` to keep the rows after the `with`. A reader takes the lines from the open file, one at a time, so it does not work after the door is closed.
+
+### Write a CSV
+
+`DictWriter` receives the names of the columns, and then the rows:
+
+```python
+rows = [{"producer": "Rocha, Davi", "bags": 29}, {"producer": "Lia Torres", "bags": 8}]
+
+with open("totals.csv", "w", encoding="utf-8", newline="") as target:
+    writer = csv.DictWriter(target, fieldnames=["producer", "bags"])
+    writer.writeheader()
+    writer.writerows(rows)
+```
+
+<!-- check: file -->
+```{.text filename="totals.csv"}
+producer,bags
+"Rocha, Davi",29
+Lia Torres,8
+```
+
+The module added the quotation marks where they were necessary. If a row has a key that is not in `fieldnames`, there is a `ValueError`. It protects you from a column with the wrong name.
+
+### The CSV of a Brazilian spreadsheet
+
+In Brazil, the comma separates the decimals, as in `86,5`. So a spreadsheet in Portuguese uses the **semicolon** between the columns:
+
+```{.text filename="scale.csv"}
+lot;score;weight_kg
+SC-27-N-0147;86,5;660
+SC-27-W-0032;78;1200,5
+```
+
+```python
+with open("scale.csv", encoding="utf-8-sig", newline="") as source:
+    for row in csv.DictReader(source, delimiter=";"):
+        weight_kg = float(row["weight_kg"].replace(",", "."))
+        print(row["lot"], weight_kg)
+```
+
+```{.text .output}
+SC-27-N-0147 660.0
+SC-27-W-0032 1200.5
+```
+
+There are two details here:
+
+- `delimiter=";"` says which character separates the columns.
+- `utf-8-sig` is UTF-8 with a mark at the beginning of the file. Excel writes this mark, and uses it to recognize the encoding. If you read such a file with `utf-8`, the first column is called `\ufefflot`, and `row["lot"]` stops with a `KeyError`. With `utf-8-sig`, you read both kinds. To **write** a file that Excel will open, use it too, and the accents will be right.
+
+::: {.callout-tip}
+## Open it in the editor first
+When a CSV does not behave, do not guess. Open it in VS Code, and not in the spreadsheet, which hides the details. You will see the separator, the quotation marks and the names of the columns.
+:::
+
+### JSON: nested data in a text
+
+A table has rows and columns, and nothing inside a cell. Our harvest has another form: a dictionary of dictionaries. For this, there is **JSON**. You saw it announced in [Section 7.3](7-3-nested-data.qmd), and it does look like Python:
+
+```python
+import json
+
+lot = {"producer": "José Conceição", "scores": [86, 88.5], "paid": False, "note": None}
+text = json.dumps(lot, ensure_ascii=False)
+print(text)
+print(type(text))
+```
+
+```{.text .output}
+{"producer": "José Conceição", "scores": [86, 88.5], "paid": false, "note": null}
+<class 'str'>
+```
+
+`dumps` transforms a value into a **text**. The `s` at the end is of *string*. Then you write this text in a file, as any other. In the opposite direction, `loads` reads a text and gives the value:
+
+```python
+copy = json.loads(text)
+print(copy["scores"][1] + 1)
+print(copy == lot, copy is lot)
+```
+
+```{.text .output}
+89.5
+True False
+```
+
+The numbers are numbers, and nothing needed a conversion. This is the great advantage over the CSV.
+
+Without `ensure_ascii=False`, the accents appear as `\u00e9`. The data is right, but people cannot read it. With `indent=2`, each field has its line, which is good for a file that somebody will open.
+
+### What changes on the way
+
+JSON has fewer types than Python:
+
+| In Python | In JSON | When it returns |
+|---|---|---|
+| `dict` | `{"kg": 60}` | `dict`, but **every key is a text** |
+| `list` and `tuple` | `[1, 2]` | `list` |
+| `str` | `"text"`, always with double quotation marks | `str` |
+| `int` and `float` | `60` and `60.0` | `int` and `float` |
+| `True`, `False`, `None` | `true`, `false`, `null` | The same |
+| `date`, `set`, and others | They do not exist | `TypeError` when you call `dumps` |
+
+: {tbl-colwidths="[30,38,32]"}
+
+```python
+bags = {7: ("N", 10)}
+print(json.loads(json.dumps(bags)))
+```
+
+```{.text .output}
+{'7': ['N', 10]}
+```
+
+Nobody gave a message, but the key 7 is now the text `'7'`, and the tuple is a list. For a date, save its text with `isoformat()`, and read it with `date.fromisoformat`. For a set, save `sorted(the_set)`.
+
+### Which one should you choose?
+
+| | CSV | JSON |
+|---|---|---|
+| Form of the data | A table, with the same columns in all the rows | Anything nested |
+| Types | Only texts | Texts, numbers, true or false, null |
+| Who opens it | Any spreadsheet | Almost any program, and sites |
+| Good for | To exchange tables with people | To save the state of a program, and to talk to other programs |
+
+: {tbl-colwidths="[22,38,40]"}
+
+::: {.callout-note}
+## And pickle?
+Python has another module, `pickle`, which saves almost any value. Only Python can read its files and, more important, to open one can **run any code** that somebody put in it. Never open a pickle that came from another person. For the data of this course, JSON is enough.
+:::
+
+## 2. Visualization
+
+@fig-trip shows the way of a record. In the memory there is a dictionary, and in the file there are only characters. On the way back, JSON knows the types, and CSV does not.
+
+![The same lot goes to a file, and returns](figures/10-2-trip.svg){#fig-trip fig-alt="At the left, a dictionary with name Lia and kg 60, a number. Two arrows leave it. The upper one goes to a JSON file with the text name Lia, kg 60, and returns as the same dictionary, with the number 60. The lower one goes to a CSV file with the lines name,kg and Lia,60, and returns as a dictionary in which 60 is a text."}
+
+::: {.content-visible when-format="html"}
+Follow the two directions of JSON. Which line creates a text, and which one creates a new dictionary?
+
+```{=html}
+<div class="sim" data-program="there_and_back"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The last two lines are different questions. The copy has the same content, but it is another dictionary.
+:::
+
+::: {.content-visible when-format="typst"}
+On the [website](10-2-csv-and-json.qmd#visualization), a simulator runs this program step by step.
+
+```python
+import json
+lot = {"kg": 60, "paid": True}
+text = json.dumps(lot)
+size = len(lot)
+copy = json.loads(text)
+is_equal = copy == lot
+is_same = copy is lot
+```
+
+| Name | Value |
+|---|---|
+| `text` | `'{"kg": 60, "paid": true}'` |
+| `size` | `2` |
+| `copy` | `{'kg': 60, 'paid': True}` |
+| `is_equal` and `is_same` | `True` and `False` |
+
+: {tbl-colwidths="[40,60]"}
+
+The copy has the same content, but it is another dictionary.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+For an error, write its type.
+
+#### Program A
+
+<!-- check: fresh prints=105\n15 -->
+```python
+import csv
+
+lines = ["lot,bags", "N-7,10", "W-2,5"]
+rows = list(csv.DictReader(lines))
+print(rows[0]["bags"] + rows[1]["bags"])
+print(int(rows[0]["bags"]) + int(rows[1]["bags"]))
+```
+
+#### Program B
+
+<!-- check: fresh prints=[true, null, "N"] -->
+```python
+import json
+
+print(json.dumps([True, None, "N"]))
+```
+
+#### Program C
+
+<!-- check: fresh prints=False\n10 -->
+```python
+import json
+
+stock = json.loads(json.dumps({7: 10}))
+print(7 in stock)
+print(stock["7"])
+```
+
+#### Program D
+
+<!-- check: fresh prints=2 -->
+```python
+import csv
+
+row = list(csv.reader(['"Prado, Helena",16']))[0]
+print(len(row))
+```
+
+#### Program E
+
+<!-- check: fresh error prints=TypeError: Object of type date is not JSON serializable -->
+```python
+import json
+from datetime import date
+
+print(json.dumps({"day": date(2027, 7, 20)}))
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+A text in JSON has double quotation marks inside, so write it between single ones: `'{"kg": 60}'`.
+
+```{=html}
+<div class="sim" data-program="csv_rows" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+"What changes on the way?" is the most important one. Each line there is a bug that somebody had in a real program.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](10-2-csv-and-json.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Which format for the harvest?
+
+The harvest is a dictionary of dictionaries, and only our program will read it back. So it goes to JSON. The accountant works with a spreadsheet, and receives a CSV. First, two more addresses:
+
+```{.python filename="serra-coffee/places.py"}
+"""Where the program keeps its files."""
+
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data"
+JOURNAL = DATA / "journal.txt"
+HARVEST = DATA / "harvest.json"
+TABLE = DATA / "harvest.csv"
+```
+
+Then a file whose only subject is to put the harvest in files, and to bring it back:
+
+```{.python filename="serra-coffee/storage.py"}
+"""The harvest in files: JSON for the program, and CSV for a spreadsheet."""
+
+import csv
+import json
+from pathlib import Path
+
+from harvest import Harvest, ranking
+from lots import lot_value
+from pricing import classify
+
+COLUMNS = ["lot", "producer", "score", "weight_kg", "class", "value"]
+
+def save_harvest(harvest: Harvest, file: Path) -> None:
+    """Write the harvest in a JSON file, in the place of the old one."""
+    text = json.dumps(harvest, ensure_ascii=False, indent=2)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text + "\n", encoding="utf-8")
+
+def load_harvest(file: Path) -> Harvest:
+    """Return the harvest of a JSON file, or an empty one if the file does not exist."""
+    if not file.exists():
+        return {}
+    return json.loads(file.read_text(encoding="utf-8"))
+
+def export_table(harvest: Harvest, file: Path) -> None:
+    """Write a CSV for a spreadsheet, from the best score to the worst."""
+    file.parent.mkdir(parents=True, exist_ok=True)
+    with file.open("w", encoding="utf-8-sig", newline="") as target:
+        writer = csv.DictWriter(target, fieldnames=COLUMNS)
+        writer.writeheader()
+        for code in ranking(harvest):
+            lot = harvest[code]
+            writer.writerow({"lot": code, **lot, "class": classify(lot["score"]),
+                             "value": round(lot_value(lot), 2)})
+```
+
+Read `save_harvest` again. The text is ready **before** the file is opened. If `dumps` stops with a `TypeError`, the old file is still whole.
+
+`load_harvest` has a decision too. On the first day there is no file, and this is not a problem: it is an empty harvest.
+
+In the table, the class and the value are calculated. They are not in the JSON, because what can be calculated should not be saved. If the price of a class changes, a saved value would be old, and nobody would notice.
+
+### The questions now continue a harvest
+
+The function `read_harvest`, in `prompts.py`, always began with an empty dictionary. Now it must **receive** the harvest of yesterday, and add the new lots to it. Its name changes too, because its work is another one. These are all the changes:
+
+```{.text .output}
+-def read_harvest() -> Harvest:
+-    """Receive the lots until the user presses Enter, and return them."""
+-    harvest = {}
++def add_lots(harvest: Harvest) -> None:
++    """Receive lots until the user presses Enter, and put them in the harvest."""
+     while True:
+         code = read_lot()
+         if code == "":
+-            return harvest
++            return
+```
+
+```{=html}
+<details class="code-details"><summary>The whole prompts.py</summary>
+```
+
+```{.python filename="serra-coffee/prompts.py"}
+"""The questions to the user."""
+
+from harvest import Harvest
+from lots import has_lot_form, new_lot, repair
+
+def clean_name(typed: str) -> str:
+    """Return the name with one space between the words, and with capital letters."""
+    return " ".join(typed.split()).title()
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = 15_000) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def read_lot() -> str:
+    """Ask until the user types a valid code, and return it in the standard form.
+
+    Return an empty text if the user only presses Enter.
+    """
+    while True:
+        typed = input("Lot (Enter to finish): ")
+        if typed == "":
+            return ""
+        code = repair(typed)
+        if has_lot_form(code):
+            return code
+        print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
+
+def read_name(prompt: str) -> str:
+    """Ask until the user types a name, and return it in the standard form."""
+    while True:
+        name = clean_name(input(prompt))
+        if name != "":
+            return name
+        print("  The name cannot be empty.")
+
+def add_lots(harvest: Harvest) -> None:
+    """Receive lots until the user presses Enter, and put them in the harvest."""
+    while True:
+        code = read_lot()
+        if code == "":
+            return
+        if code in harvest:
+            print(f"  This lot is already here, from {harvest[code]['producer']}.")
+            harvest[code]["weight_kg"] = read_number("Correct weight in kg: ", minimum=1)
+        else:
+            producer = read_name("Producer: ")
+            score = read_number("Score: ", maximum=100)
+            weight_kg = read_number("Weight in kg: ", minimum=1)
+            harvest[code] = new_lot(producer, score, weight_kg)
+```
+
+```{=html}
+</details>
+```
+
+### One program became two
+
+Until now, the same program had to receive the lots **and** show the report, because the lots died with it. With a file, each person can have a program of their own. At the reception, `main.py` loads, receives and saves:
+
+```{.python filename="serra-coffee/main.py"}
+"""Receive the lots of the day, and save them."""
+
+from places import HARVEST, TABLE
+from prompts import add_lots
+from storage import export_table, load_harvest, save_harvest
+
+def main() -> None:
+    """Load the harvest, receive more lots, and save everything."""
+    harvest = load_harvest(HARVEST)
+    print("Lots in the file:", len(harvest))
+    add_lots(harvest)
+    save_harvest(harvest, HARVEST)
+    export_table(harvest, TABLE)
+    print("Lots saved:", len(harvest))
+
+if __name__ == "__main__":
+    main()
+```
+
+In the office, the manager wants only the report. Its code comes from the old `main.py`, and the harvest comes from the file:
+
+```{.python filename="serra-coffee/show_harvest.py"}
+"""Show the report of the harvest that is in the file."""
+
+from datetime import date
+
+from places import HARVEST
+from report import show_classes, show_ranking, show_summary
+from season import show_closing
+from storage import load_harvest
+
+def main() -> None:
+    """Show the ranking, the classes, the summaries and the closing."""
+    harvest = load_harvest(HARVEST)
+    show_ranking(harvest)
+    print()
+    show_classes(harvest)
+    print()
+    show_summary(harvest, "BY PRODUCER", key=lambda code: harvest[code]["producer"])
+    print()
+    show_summary(harvest, "BY PROCESS", key=lambda code: code[6])
+    print()
+    show_closing(harvest, date.today())
+
+if __name__ == "__main__":
+    main()
+```
+
+In the morning, two lots arrive:
+
+<!-- check: input=sc 27 n 147|helena prado|86.5|660|sc 27 w 32|josé conceição|78|1200| -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run main.py
+```
+
+```{.text .output}
+Lots in the file: 0
+Lot (Enter to finish): sc 27 n 147
+Producer: helena prado
+Score: 86.5
+Weight in kg: 660
+Lot (Enter to finish): sc 27 w 32
+Producer: josé conceição
+Score: 78
+Weight in kg: 1200
+Lot (Enter to finish):
+Lots saved: 2
+```
+
+The terminal is closed. In the afternoon, a truck returns with a correction for the lot 32, and another one arrives:
+
+<!-- check: input=sc 27 w 32|1150|sc 27 p 201|lia torres|91|300| -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run main.py
+```
+
+```{.text .output}
+Lots in the file: 2
+Lot (Enter to finish): sc 27 w 32
+  This lot is already here, from José Conceição.
+Correct weight in kg: 1150
+Lot (Enter to finish): sc 27 p 201
+Producer: lia torres
+Score: 91
+Weight in kg: 300
+Lot (Enter to finish):
+Lots saved: 3
+```
+
+And the office sees the three:
+
+<!-- check: today=2027-07-20 -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run show_harvest.py
+```
+
+```{.text .output}
+RANKING
+ 1. SC-27-P-0201  Lia Torres     91.0     300 kg
+ 2. SC-27-N-0147  Helena Prado   86.5     660 kg
+ 3. SC-27-W-0032  José Conceição 78.0   1,150 kg
+
+CLASSES
+Outstanding     1 *
+Excellent       1 *
+Specialty       0
+Commercial      1 *
+
+BY PRODUCER         Lots        Kg        R$      Best
+Helena Prado           1       660    29,106      86.5
+José Conceição         1     1,150    34,395      78.0
+Lia Torres             1       300    19,600      91.0
+Total                  3     2,110    83,101      91.0
+
+BY PROCESS          Lots        Kg        R$      Best
+N                      1       660    29,106      86.5
+P                      1       300    19,600      91.0
+W                      1     1,150    34,395      78.0
+Total                  3     2,110    83,101      91.0
+
+CLOSING OF 2027-07-20
+Payment   2027-08-19, Thursday
+Scores    mean 85.2, median 86.5
+```
+
+The records survive. Open the two files in the editor, and see what is in them:
+
+<!-- check: file -->
+```{.json filename="serra-coffee/data/harvest.json"}
+{
+  "SC-27-N-0147": {
+    "producer": "Helena Prado",
+    "score": 86.5,
+    "weight_kg": 660.0
+  },
+  "SC-27-W-0032": {
+    "producer": "José Conceição",
+    "score": 78.0,
+    "weight_kg": 1150.0
+  },
+  "SC-27-P-0201": {
+    "producer": "Lia Torres",
+    "score": 91.0,
+    "weight_kg": 300.0
+  }
+}
+```
+
+<!-- check: file -->
+```{.text filename="serra-coffee/data/harvest.csv"}
+lot,producer,score,weight_kg,class,value
+SC-27-P-0201,Lia Torres,91.0,300.0,Outstanding,19600.0
+SC-27-N-0147,Helena Prado,86.5,660.0,Excellent,29106.0
+SC-27-W-0032,José Conceição,78.0,1150.0,Commercial,34394.58
+```
+
+::: {.callout-note}
+## Two programs at the same time
+If two people run `main.py` together, each one loads the same harvest, and the last one to save erases the lots of the other. A file does not solve this. In Module 19, a **database** will.
+:::
+
+Run `checks.py` too. The rules did not change, and all the lines must still show `True`. Then make a commit, and update the `README.md` with the new program, `show_harvest.py`.
+
+## 5. Tests
+
+### Save, load and compare
+
+What should be true of a good storage? What comes back is equal to what went in. This is a **round trip**, and it is a strong test, because one comparison verifies two functions and all the fields:
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from lots import new_lot
+from storage import export_table, load_harvest, save_harvest
+
+harvest = {
+    "SC-27-N-0147": new_lot("José Conceição", 86.5, 660),
+    "SC-27-W-0032": new_lot('Rocha, "Davi"', 78, 1200),
+}
+with TemporaryDirectory() as folder:
+    file = Path(folder) / "data" / "harvest.json"
+    print(load_harvest(file) == {})
+
+    save_harvest(harvest, file)
+    print(load_harvest(file) == harvest)
+    print("José" in file.read_text(encoding="utf-8"))
+
+    save_harvest({}, file)
+    print(load_harvest(file) == {})
+```
+
+```{.text .output}
+True
+True
+True
+True
+```
+
+The names were chosen to cause trouble: accents, a comma, quotation marks. The third line confirms that a person can read the file.
+
+### A round trip that fails
+
+The same test shows where CSV loses something:
+
+```python
+import csv
+
+with TemporaryDirectory() as folder:
+    table = Path(folder) / "harvest.csv"
+    export_table(harvest, table)
+    with table.open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+
+print(rows[1]["producer"] == 'Rocha, "Davi"')
+print(rows[1]["score"] == 78, rows[1]["score"])
+```
+
+```{.text .output}
+True
+False 78
+```
+
+The name arrived whole, with its comma and its marks. The score arrived as a text. This is not a defect of `export_table`. It is the format, and who reads a CSV must convert the numbers.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `105`, and then `15`. The first one joins two texts.
+
+**Program B:** `[true, null, "N"]`. This is JSON, and not Python: `true` in lowercase, `null`, and double quotation marks.
+
+**Program C:** `False`, and then `10`. The key returned as the text `"7"`.
+
+**Program D:** `2`. The comma between the quotation marks belongs to the name.
+
+**Program E:** a `TypeError`. JSON has no dates. Use `date(2027, 7, 20).isoformat()`.
+:::
+
+## 6. Practice and summary
+
+1. CSV or JSON? (a) The list of the students of a class, which the secretary will open in a spreadsheet; (b) the settings of a game, with a list of players and the options of each one; (c) the temperature of each hour of a year.
+2. In the project, `board.py` still shows three invented lots. Change only its last block, so that the board shows the harvest of the file.
+3. A program saves `{"closing": date(2027, 7, 20), "processes": {"N", "W"}}`. Write the two functions, `to_text(settings)` and `from_text(text)`, so that the round trip is right.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** (a) CSV. (b) JSON, because there is something inside something. (c) CSV: one row for each hour, always with the same columns.
+
+**2.** Import `HARVEST` from `places` and `load_harvest` from `storage`, take out the import of `new_lot`, and write:
+
+```{.text .output}
+if __name__ == "__main__":
+    Console().print(board(load_harvest(HARVEST)))
+```
+
+The function `board` did not change. It receives a harvest, and it does not care where it came from.
+
+**3.** Each type that JSON does not know needs a conversion in each direction:
+
+<!-- check: fresh -->
+```python
+import json
+from datetime import date
+
+def to_text(settings: dict) -> str:
+    """Return the settings as JSON."""
+    return json.dumps({"closing": settings["closing"].isoformat(),
+                       "processes": sorted(settings["processes"])})
+
+def from_text(text: str) -> dict:
+    """Return the settings of a JSON text, with their original types."""
+    data = json.loads(text)
+    return {"closing": date.fromisoformat(data["closing"]), "processes": set(data["processes"])}
+
+settings = {"closing": date(2027, 7, 20), "processes": {"N", "W"}}
+print(to_text(settings))
+print(from_text(to_text(settings)) == settings)
+```
+
+```{.text .output}
+{"closing": "2027-07-20", "processes": ["N", "W"]}
+True
+```
+:::
+
+The program now trusts a file, and it still trusts the user to type only numbers. Both can fail. In the [next section](10-3-handling-exceptions.qmd), an error stops being the end of the program.
+
+::: {.callout-important}
+## Summary
+- Do not invent a format, and do not read a CSV with `split(",")`.
+- `csv.DictReader` gives a dictionary for each row, and all its values are texts.
+- Open a CSV with `newline=""`. For Excel, write it with `utf-8-sig`. A Brazilian spreadsheet uses `;` and a comma for the decimals.
+- `json.dumps` gives a text, and `json.loads` gives the value. Use `ensure_ascii=False`, and `indent=2` for people.
+- In JSON, the keys return as texts, and a tuple returns as a list. Dates and sets need a conversion.
+- Do not save what can be calculated.
+- Test a storage with a round trip: save, load and compare.
+:::

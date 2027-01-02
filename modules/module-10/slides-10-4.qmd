@@ -1,0 +1,162 @@
+---
+pagetitle: "Module 10 · Lesson 10.4 · Raising Your Own Exceptions"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Raising Your Own Exceptions {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 10 · Lesson 10.4
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-10-4.pdf) · [Course website](../../index.html)
+:::
+
+## A score of 865
+
+- Every Friday, the scale sends a file. Nobody types it, and nobody sees it.
+- One line has the score `865`, without the comma.
+- `classify(865)` gives `Outstanding`, and the cooperative pays.
+
+The rule must be in the function that **creates** a lot. But how does a function refuse?
+
+## `raise`
+
+```python
+def to_bags(weight_kg):
+    if weight_kg < 0:
+        raise ValueError(f"negative weight: {weight_kg}")
+    return int(weight_kg // 60)
+
+try:
+    print(to_bags(660))
+    print(to_bags(-50))
+except ValueError as error:
+    print("Refused,", error)
+```
+
+```{.text .output}
+11
+Refused, negative weight: -50
+```
+
+The function stops, and there is no result. The message says what arrived.
+
+## Why not another way?
+
+| The function... | The problem |
+|---|---|
+| prints a message | The program continues, and who called does not know |
+| returns `-1` or `0` | It looks like a good answer, and enters in a sum |
+| returns `None` | Somebody has to remember to test it |
+| **raises an exception** | It cannot be ignored by accident |
+
+`None` is right when the absence is a **normal** answer, as in a search.
+
+## The rule and the plan {.compact}
+
+![](../../book/figures/10-4-climb.svg){.figure-wide alt="The program calls value_of, which calls to_bags. The exception leaves to_bags, goes through value_of, and arrives at the program, which has the except."}
+
+Raise where the **rule** is. Accept where the **plan** is. The functions in the middle do nothing.
+
+## A type of your own
+
+```python
+class LotError(ValueError):
+    """The data of a lot breaks a rule of the cooperative."""
+
+try:
+    raise LotError("the producer has no name")
+except ValueError as error:
+    print(type(error).__name__, "-", error)
+```
+
+```{.text .output}
+LotError - the producer has no name
+```
+
+A `LotError` **is** a `ValueError`. Create a type when somebody will write an `except` for it.
+
+## Translate an exception
+
+```{.text}
+try:
+    data = json.loads(file.read_text(encoding="utf-8"))
+    return {valid_code(code): new_lot(**lot)
+            for code, lot in data.items()}
+except FileNotFoundError:
+    return {}
+except (ValueError, TypeError, AttributeError) as error:
+    raise StorageError(f"damaged file: {error}") from error
+```
+
+`main` needs only one `except`, and it does not need to know that the file is JSON.
+
+## Accept the good lines, and list the others
+
+```{.text .output}
+New: 2. Already in the harvest: 0. Refused: 5.
+  line 4: the score must be between 0 and 100, and not 865.0
+  line 5: 'SC-27-X-0009' is not a code such as SC-27-N-0147
+  line 6: '1.200' has more than two decimal places. ...
+  line 7: the producer has no name
+  line 8: '' is not a number
+```
+
+- To stop at the first bad line would punish everybody.
+- To skip it in silence would lose a delivery.
+
+## Predict before you run
+
+<!-- check: fresh prints=None -->
+```python
+def check_score(score):
+    if score > 100:
+        return ValueError("too high")
+
+print(check_score(90))
+```
+
+::: {.note .fragment}
+`None`. And for 101, the function would **return** an exception, as a common value, and nothing would stop. To refuse, use `raise`.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 10.4](../../book/10-4-raising-exceptions.html)
+In the simulator, follow an error through two functions.
+:::
+
+::: {.item}
+### Receive the file of the scale
+Find the five bad lines before the program does.
+:::
+
+::: {.item}
+### Finish the module
+Do the exercises, and close the [known limit of your project](../../project/part-1.html#after-module-10-close-the-known-limit).
+:::
+::::

@@ -17,6 +17,13 @@ The course does not adopt a textbook. The main material is the [course book](boo
 - CHACON, Scott; STRAUB, Ben. *Pro Git*. 2nd ed. Apress, 2014. <https://git-scm.com/book/en/v2>
 - GITHUB. *GitHub Docs: Get Started*. <https://docs.github.com/en/get-started>
 
+## Files and formats
+
+- PYTHON SOFTWARE FOUNDATION. *pathlib: Object-oriented Filesystem Paths*. <https://docs.python.org/3/library/pathlib.html>
+- PYTHON SOFTWARE FOUNDATION. *csv: CSV File Reading and Writing*. <https://docs.python.org/3/library/csv.html>
+- PYTHON SOFTWARE FOUNDATION. *json: JSON Encoder and Decoder*. <https://docs.python.org/3/library/json.html>
+- PYTHON SOFTWARE FOUNDATION. *Built-in Exceptions*, with the families of errors. <https://docs.python.org/3/library/exceptions.html>
+
 ## Books
 
 - DOWNEY, Allen B. *Think Python: How to Think Like a Computer Scientist*. 3rd ed. O'Reilly Media, 2024. <https://allendowney.github.io/ThinkPython/>
