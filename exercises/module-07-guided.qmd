@@ -1,208 +1,179 @@
 ---
-title: "Who Owes What?"
+title: "The Table of a Championship"
 subtitle: "Module 7 · Guided exercise"
 ---
 
-Four friends travelled together. During the trip, each expense was paid by one person, and it was not always for everybody. Write a program that says how much each one must pay or receive, and who gives money to whom.
+Write a program that receives the results of the matches of a championship, and shows the table with the position of each team. The table must be right even when two teams have the same number of points.
 
-**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 7](../modules/module-07/index.qmd).
+**Time:** about 40 minutes. If you have 5 more, step 6 is optional. **You need:** a new notebook, or the last cell of the notebook of [Module 7](../modules/module-07/index.qmd).
 
-Each expense is a record. The field `people` has the names of the ones who share it, in equal parts:
+Four towns played six matches. Each match is a tuple with the home team, its goals, the goals of the visitor, and the visitor:
 
 ```python
-expenses = [
-    {"payer": "Ana", "value": 240, "category": "food", "people": ["Ana", "Rui", "Lia", "Davi"]},
-    {"payer": "Rui", "value": 180, "category": "fuel", "people": ["Ana", "Rui", "Lia", "Davi"]},
-    {"payer": "Ana", "value": 90, "category": "food", "people": ["Ana", "Rui", "Lia"]},
-    {"payer": "Lia", "value": 60, "category": "tickets", "people": ["Lia", "Davi"]},
+matches = [
+    ("Hills", 2, 1, "Lakes"),
+    ("Pines", 0, 0, "Rivers"),
+    ("Hills", 1, 1, "Pines"),
+    ("Lakes", 3, 1, "Rivers"),
+    ("Rivers", 0, 2, "Hills"),
+    ("Pines", 1, 2, "Lakes"),
 ]
 ```
 
-And this is the report:
+And this is the table:
 
 ```{.text .output}
-Total: R$ 570.00
-  food        330.00
-  fuel        180.00
-  tickets      60.00
-
-Name       Paid    Share  Balance
-Ana      330.00   135.00  +195.00
-Davi       0.00   135.00  -135.00
-Lia       60.00   165.00  -105.00
-Rui      180.00   135.00   +45.00
-
-Davi gives R$ 135.00 to Ana
-Lia gives R$ 60.00 to Ana
-Lia gives R$ 45.00 to Rui
+   Team      Pts  Pl  Goals  Diff
+1. Hills       7   3    5:2    +3
+2. Lakes       6   3    6:4    +2
+3. Pines       2   3    2:3    -1
+4. Rivers      1   3    1:5    -4
 ```
+
+The rules are:
+
+1. A win gives 3 points, and a draw gives 1 point to each team.
+2. The team with more points comes first.
+3. If the points are equal, the larger goal difference decides. Then, the larger number of goals scored. Then, the name, in alphabetical order.
 
 ## Steps
 
 ### 1. By hand (5 min)
 
-Calculate the line of Lia. What did she pay? What is her part of each expense? A positive balance means that the person receives money. Why is hers negative?
+Calculate the line of the Pines with a pencil: points, matches played, goals scored and conceded. You have just discovered what the program must do for each team.
 
-### 2. The people (6 min)
+### 2. The teams (7 min)
 
-Write `people_of(expenses)`, which returns a **set** with the name of everybody who paid or shared something. Notice that Davi paid nothing, and must be there.
+Write `teams_of(matches)`, which returns a list with the name of each team, **without repeating any**. The names appear in the matches, sometimes at home and sometimes as visitors. For each name, ask whether it is already in the list.
 
-### 3. The total of each category (6 min)
+Which answer do you expect for an empty list of matches?
 
-Write `total_by(expenses, field)`, which returns the total value for each different value of a field. With `"category"`, it gives the second part of the report. With `"payer"`, it gives how much each person paid. One function answers the two questions, because the name of a field is a text, and a text can be an argument.
+### 3. The record of one team (13 min)
 
-### 4. The share of each person (8 min)
+Write `record_of(team, matches)`, which returns a tuple with five values: the name, the points, the number of matches, the goals scored and the goals conceded.
 
-Write `shares_of(expenses)`, which returns a dictionary from each person to the sum of their parts. You need two loops: one through the expenses, and one through the people of each expense.
+Go through all the matches. If the team played at home, the first number is its own. If it was the visitor, the second one is. To avoid writing the rule of the points twice, use two names, `own` and `other`, and only then compare them.
 
-### 5. The balance (5 min)
+Test it with the Pines before you go on.
 
-Write `balances_of(expenses)`: for each person, what they paid minus their share. Who is missing in the dictionary of the payers? Which method solves it?
+### 4. The order (8 min)
 
-### 6. The payments (10 min)
+Write `table_key(record)`, which returns the tuple for the comparison, and `table_of(matches)`, which returns the list of records in order. Three of the criteria go down, and one goes up.
 
-Write `payments_of(balances)`, which returns a list of tuples with who gives, how much, and who receives. Repeat this until everybody is at zero:
+The championship above has no equal points. Invent a small list of matches in which two teams have the same points, and test the second rule.
 
-- find the person with the **smallest** balance and the one with the **largest**;
-- the first gives money to the second. How much? The smaller of the two values, without the sign;
-- change the two balances.
+### 5. Show the table (7 min)
 
-The function changes the balances while it works. What must it do first, to leave the dictionary of the program in peace?
+Write `show_table(table)`. The format `+` shows the sign of a number: `f"{3:+}"` gives `+3`. To align `5:2`, create the text first, and then align it.
 
-### 7. The report (5 min)
+### 6. Results in one line (5 min, optional)
 
-Write `show_report(expenses)`. The names and the categories are in alphabetical order.
+Write `to_match(typed)`, which receives a text such as `"Hills 2 x 1 Lakes"` and returns the tuple. The names have only one word. Which method separates the parts? Which parts need a conversion?
 
 ## Before you finish
 
-- The sum of all the balances is zero: the money only changes hands.
-- The sum of the categories, the sum of the payers and the sum of the shares are all equal to the total.
-- `payments_of` does not change the balances that it receives.
-- With an empty list of expenses, there are no people, no payments and no error.
+- Each match appears in the records of two teams, so the total of matches played is twice the number of matches.
+- The total of goals scored is equal to the total of goals conceded.
+- `table_of` does not change the list of matches.
+- The functions that calculate have no `print`.
+- The program shows a header, and no error, for an empty list of matches.
 
 ::: {.callout-tip collapse="true"}
 ## One possible solution
 
 ```python
-Expense = dict[str, str | float | list[str]]    # payer, value, category, people
-Payment = tuple[str, float, str]                # who gives, how much, who receives
+Match = tuple[str, int, int, str]            # home, goals, goals, visitor
+Record = tuple[str, int, int, int, int]      # team, points, played, scored, conceded
 
-def people_of(expenses: list[Expense]) -> set[str]:
-    """Return everybody who paid or shared an expense."""
-    people = set()
-    for expense in expenses:
-        people.add(expense["payer"])
-        people |= set(expense["people"])
-    return people
+def teams_of(matches: list[Match]) -> list[str]:
+    """Return the name of each team once, in the order in which they appear."""
+    teams = []
+    for home, _, _, visitor in matches:
+        for team in [home, visitor]:
+            if team not in teams:
+                teams.append(team)
+    return teams
 
-def total_by(expenses: list[Expense], field: str) -> dict[str, float]:
-    """Return the total value of the expenses for each value of the field."""
-    totals = {}
-    for expense in expenses:
-        key = expense[field]
-        totals[key] = totals.get(key, 0) + expense["value"]
-    return totals
+def record_of(team: str, matches: list[Match]) -> Record:
+    """Return the team, its points, the matches played, and the goals scored and conceded."""
+    points = 0
+    played = 0
+    scored = 0
+    conceded = 0
+    for home, home_goals, visitor_goals, visitor in matches:
+        if team == home:
+            own, other = home_goals, visitor_goals
+        elif team == visitor:
+            own, other = visitor_goals, home_goals
+        else:
+            continue
+        played += 1
+        scored += own
+        conceded += other
+        if own > other:
+            points += 3
+        elif own == other:
+            points += 1
+    return team, points, played, scored, conceded
 
-def shares_of(expenses: list[Expense]) -> dict[str, float]:
-    """Return how much each person should pay."""
-    shares = {}
-    for expense in expenses:
-        part = expense["value"] / len(expense["people"])
-        for person in expense["people"]:
-            shares[person] = shares.get(person, 0) + part
-    return shares
+def table_key(record: Record) -> tuple[int, int, int, str]:
+    """Return a key that puts the best team first."""
+    team, points, _, scored, conceded = record
+    return -points, conceded - scored, -scored, team
 
-def balances_of(expenses: list[Expense]) -> dict[str, float]:
-    """Return what each person paid minus their share. Positive: receives money."""
-    paid = total_by(expenses, "payer")
-    shares = shares_of(expenses)
-    balances = {}
-    for person in people_of(expenses):
-        balances[person] = paid.get(person, 0) - shares.get(person, 0)
-    return balances
+def table_of(matches: list[Match]) -> list[Record]:
+    """Return the records of all the teams, from the first to the last."""
+    records = []
+    for team in teams_of(matches):
+        records.append(record_of(team, matches))
+    return sorted(records, key=table_key)
 
-def payments_of(balances: dict[str, float]) -> list[Payment]:
-    """Return the payments that bring all the balances to zero."""
-    left = balances.copy()
-    payments = []
-    while True:
-        giver, receiver = None, None
-        for person in sorted(left):
-            if giver is None or left[person] < left[giver]:
-                giver = person
-            if receiver is None or left[person] > left[receiver]:
-                receiver = person
-        if giver is None or left[receiver] < 0.01 or left[giver] > -0.01:
-            return payments
-        value = min([left[receiver], -left[giver]])
-        payments.append((giver, value, receiver))
-        left[giver] += value
-        left[receiver] -= value
+def show_table(table: list[Record]) -> None:
+    """Show one line for each team, with its position."""
+    print(f"   {'Team':<9}{'Pts':>4}{'Pl':>4}{'Goals':>7}{'Diff':>6}")
+    for i in range(len(table)):
+        team, points, played, scored, conceded = table[i]
+        goals = f"{scored}:{conceded}"
+        print(f"{i + 1}. {team:<9}{points:>4}{played:>4}{goals:>7}{scored - conceded:>+6}")
 
-def show_report(expenses: list[Expense]) -> None:
-    """Show the totals, the balance of each person, and the payments."""
-    categories = total_by(expenses, "category")
-    print(f"Total: R$ {sum(categories.values()):,.2f}")
-    for category in sorted(categories):
-        print(f"  {category:<9}{categories[category]:>9,.2f}")
-    paid = total_by(expenses, "payer")
-    shares = shares_of(expenses)
-    balances = balances_of(expenses)
-    print(f"\n{'Name':<6}{'Paid':>9}{'Share':>9}{'Balance':>9}")
-    for person in sorted(balances):
-        line = f"{person:<6}{paid.get(person, 0):>9,.2f}{shares.get(person, 0):>9,.2f}"
-        print(f"{line}{balances[person]:>+9,.2f}")
-    print()
-    for giver, value, receiver in payments_of(balances):
-        print(f"{giver} gives R$ {value:,.2f} to {receiver}")
+def to_match(typed: str) -> Match:
+    """Return the match of a text such as 'Hills 2 x 1 Lakes'."""
+    home, home_goals, _, visitor_goals, visitor = typed.split()
+    return home, int(home_goals), int(visitor_goals), visitor
 
-show_report(expenses)
+show_table(table_of(matches))
 ```
 
 ```{.text .output}
-Total: R$ 570.00
-  food        330.00
-  fuel        180.00
-  tickets      60.00
-
-Name       Paid    Share  Balance
-Ana      330.00   135.00  +195.00
-Davi       0.00   135.00  -135.00
-Lia       60.00   165.00  -105.00
-Rui      180.00   135.00   +45.00
-
-Davi gives R$ 135.00 to Ana
-Lia gives R$ 60.00 to Ana
-Lia gives R$ 45.00 to Rui
+   Team      Pts  Pl  Goals  Diff
+1. Hills       7   3    5:2    +3
+2. Lakes       6   3    6:4    +2
+3. Pines       2   3    2:3    -1
+4. Rivers      1   3    1:5    -4
 ```
 
-**The line of Lia.** She paid 60. Her parts are 60 of the first expense, 45 of the fuel, 30 of the second food and 30 of the tickets, which makes 165. She paid 105 less than her share, so she gives 105.
+**The line of the Pines.** They drew 0–0 and 1–1, and lost 1–2. This gives 2 points in 3 matches, with 2 goals scored and 3 conceded.
 
-**The `get`.** Davi never paid, so he is not a key of `paid`. With `paid[person]`, there would be a `KeyError`. Somebody can also pay for others without sharing anything, so the shares need `get` too.
+**The key.** `conceded - scored` is the goal difference with the contrary sign, so the largest difference comes first. The name has no sign, and goes up.
 
-**The set, and then `sorted`.** `people_of` gives a set, and its order may change each time. The report and the payments go through `sorted(...)`, so the output is always the same.
+**The `continue`.** If the team did not play this match, there is nothing to add. Without this line, the program would use the `own` and the `other` of the previous match.
 
-**The 0.01.** If three people share R$ 100, the parts are not exact, and the balances may end at 0.0000001 in the place of 0. As in [Section 2.1](../book/2-1-comparisons-and-logic.qmd), we do not compare such a number with zero. Less than one cent is nothing.
-
-**The end of the loop.** After each payment, at least one of the two people arrives at zero. So, with four people, there are three payments at most.
-
-**The tests:**
+**The tests.** The last line verifies the second rule: A and B have 3 points each, and B has the larger difference.
 
 ```python
-balances = balances_of(expenses)
-print(people_of(expenses) == {"Ana", "Rui", "Lia", "Davi"}, people_of([]) == set())
-print(balances == {"Ana": 195, "Rui": 45, "Lia": -105, "Davi": -135})
-print(abs(sum(balances.values())) < 0.01)
+print(teams_of(matches) == ["Hills", "Lakes", "Pines", "Rivers"], teams_of([]) == [])
+print(record_of("Pines", matches) == ("Pines", 2, 3, 2, 3))
+print(to_match("Hills 2 x 1 Lakes") == matches[0])
 
-total = sum(total_by(expenses, "category").values())
-print(total == sum(total_by(expenses, "payer").values()), abs(total - sum(shares_of(expenses).values())) < 0.01)
+total_played = 0
+balance = 0
+for _, _, played, scored, conceded in table_of(matches):
+    total_played += played
+    balance += scored - conceded
+print(total_played == 2 * len(matches), balance == 0)
 
-before = balances.copy()
-payments = payments_of(balances)
-print(balances == before, len(payments) < len(balances), payments_of({}) == [])
-
-dinner = [{"payer": "Ana", "value": 100, "category": "food", "people": ["Ana", "Rui", "Lia"]}]
-print(len(payments_of(balances_of(dinner))) == 2)
+small = [("A", 1, 0, "C"), ("B", 4, 0, "C")]
+print(table_of(small)[0][0] == "B", table_of(small)[1][0] == "A")
 ```
 
 ```{.text .output}
@@ -210,44 +181,54 @@ True True
 True
 True
 True True
-True True True
-True
+True True
 ```
 :::
 
 ## If you want to go further
 
-The friends want to know what each person spent in each category. Write `share_table(expenses)`, which returns a dictionary from each person to another dictionary, from the category to the value. For Davi, it is `{"food": 60.0, "fuel": 45.0, "tickets": 30.0}`.
+This extension uses nested lists, the subject of [Section 8.1](../book/8-1-nested-lists.qmd). Keep it for after that section.
+
+Newspapers also show a square table of results, with one row for the home team and one column for the visitor. Write `grid_of(matches)`, which returns this table as a nested list. The places without a match have a hyphen. Then show it.
 
 ::: {.callout-tip collapse="true"}
 ## Answer
 
-At the first time that a person appears, create their dictionary. Then count inside it:
+The position of each name in the list of teams is its row, and also its column:
 
 ```python
-def share_table(expenses: list[Expense]) -> dict[str, dict[str, float]]:
-    """Return the share of each person in each category."""
-    table = {}
-    for expense in expenses:
-        category = expense["category"]
-        part = expense["value"] / len(expense["people"])
-        for person in expense["people"]:
-            if person not in table:
-                table[person] = {}
-            table[person][category] = table[person].get(category, 0) + part
-    return table
+def grid_of(matches: list[Match]) -> list[list[str]]:
+    """Return a table with the result of each match: the row is the home team."""
+    teams = teams_of(matches)
+    grid = []
+    for _ in teams:
+        grid.append(["-"] * len(teams))
+    for home, home_goals, visitor_goals, visitor in matches:
+        grid[teams.index(home)][teams.index(visitor)] = f"{home_goals}:{visitor_goals}"
+    return grid
 
-table = share_table(expenses)
-print(table["Davi"])
-print(table["Rui"])
+teams = teams_of(matches)
+grid = grid_of(matches)
+print(" " * 8, end="")
+for team in teams:
+    print(f"{team:>8}", end="")
+print()
+for i in range(len(teams)):
+    print(f"{teams[i]:<8}", end="")
+    for result in grid[i]:
+        print(f"{result:>8}", end="")
+    print()
 ```
 
 ```{.text .output}
-{'food': 60.0, 'fuel': 45.0, 'tickets': 30.0}
-{'food': 90.0, 'fuel': 45.0}
+           Hills   Lakes   Pines  Rivers
+Hills          -     2:1     1:1       -
+Lakes          -       -       -     3:1
+Pines          -     1:2       -     0:0
+Rivers       0:2       -       -       -
 ```
 
-It is a group and an accumulator at the same time. The outer key chooses the person, and the inner key chooses the category.
+Each row is created inside the loop. With `[["-"] * 4] * 4`, all the teams would have the results of all the others.
 :::
 
 [Module 7](../modules/module-07/index.qmd) · [Short problems](module-07-problems.qmd) · [Quiz](module-07-quiz.qmd)

@@ -1,5 +1,5 @@
 ---
-title: "Module 19 · Relational Databases"
+title: "Module 19 · Automation"
 subtitle: "Part II · Applied Python · Unit V · Outside Data"
 toc: false
 ---
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 19.1 | Tables and keys |
-| 19.2 | SQL queries and joins |
-| 19.3 | `sqlite3` and safe parameters |
-| 19.4 | Transactions |
+| 19.1 | Command-line arguments |
+| 19.2 | Dates and times |
+| 19.3 | Regular expressions |
+| 19.4 | Scheduled runs with GitHub Actions |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **move the records from files to SQLite**.
+In the running example, this module will take one step: **produce the weekly report automatically**.

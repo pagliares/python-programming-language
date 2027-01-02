@@ -1,5 +1,5 @@
 ---
-title: "Module 7 · Dictionaries and Sets"
+title: "Module 7 · Lists and Tuples"
 subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
 ---
 
@@ -7,12 +7,11 @@ subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
 
 ## About this module
 
-A list finds a value by its position. Now you will find it by what you know about it: a code, a name, a word. By the end of the module, you will be able to:
+Until now, your programs kept totals and forgot the values. Now they will remember. By the end of the module, you will be able to:
 
-- go from a key to its value with a dictionary, and count any kind of thing with a single line;
-- group data by a criterion that you choose, without losing any item;
-- represent records inside records, and find your way to any value in them;
-- compare groups with sets, and answer who is in both, and who is in only one.
+- keep many values in a list, change them, and choose some of them with slices and loops;
+- sort a list by the criterion that you need, and keep the values of a record together in a tuple;
+- predict when two names share the same list, and make a copy when they should not.
 
 **You need:** [Module 6](../module-06/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
 
@@ -20,10 +19,9 @@ A list finds a value by its position. Now you will find it by what you know abou
 
 | # | Lesson | Book | Slides | Video |
 |:-:|---|:-:|:-:|:-:|
-| 7.1 | Lookup and Counting | [Read](../../book/7-1-lookup-and-counting.qmd) | [Slides](slides-7-1.qmd) · [PDF](slides-7-1.pdf){download="python-lesson-7-1-slides.pdf"} | Planned |
-| 7.2 | Grouping | [Read](../../book/7-2-grouping.qmd) | [Slides](slides-7-2.qmd) · [PDF](slides-7-2.pdf){download="python-lesson-7-2-slides.pdf"} | Planned |
-| 7.3 | Nested Data | [Read](../../book/7-3-nested-data.qmd) | [Slides](slides-7-3.qmd) · [PDF](slides-7-3.pdf){download="python-lesson-7-3-slides.pdf"} | Planned |
-| 7.4 | Set Operations | [Read](../../book/7-4-set-operations.qmd) | [Slides](slides-7-4.qmd) · [PDF](slides-7-4.pdf){download="python-lesson-7-4-slides.pdf"} | Planned |
+| 7.1 | List Operations and Slicing | [Read](../../book/7-1-list-operations-and-slicing.qmd) | [Slides](slides-7-1.qmd) · [PDF](slides-7-1.pdf){download="python-lesson-7-1-slides.pdf"} | Planned |
+| 7.2 | Sorting and Tuples | [Read](../../book/7-2-sorting-and-tuples.qmd) | [Slides](slides-7-2.qmd) · [PDF](slides-7-2.pdf){download="python-lesson-7-2-slides.pdf"} | Planned |
+| 7.3 | Mutability, Aliasing and Copies | [Read](../../book/7-3-mutability-aliasing-copies.qmd) | [Slides](slides-7-3.qmd) · [PDF](slides-7-3.pdf){download="python-lesson-7-3-slides.pdf"} | Planned |
 
 : {tbl-colwidths="[8,44,12,22,14]"}
 
@@ -37,28 +35,28 @@ The notebook has the programs of the book and the short problems, with automatic
 
 ## Exercises
 
-- [Short problems](../../exercises/module-07-problems.qmd): ten small tasks, with solutions.
-- [Guided exercise](../../exercises/module-07-guided.qmd): who owes what after a trip with friends.
+- [Short problems](../../exercises/module-07-problems.qmd): eight small tasks, with solutions.
+- [Guided exercise](../../exercises/module-07-guided.qmd): the table of a championship.
 - [Quiz 7](../../exercises/module-07-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-At the end of this module, the program has an **index of the lots by producer**. It finds a lot by its code without any search, and its report has one part for each producer, with their lots, their values and their totals. A second program compares two harvests, and says which producers came back, which ones are new, and which ones left.
+At the end of this module, the program keeps **all the lots of a harvest**. It notices a code that was already registered and corrects its weight, and it shows the lots from the best score to the worst, with the totals.
 
 ## Project
 
-Look at the records of your [project](../../project/part-1.qmd). Which field identifies a record? By which field would you group them in the report? Write the two answers, because you will need them in Milestone 2. It closes with Module 8, so you do not need to deliver anything now.
+The program of [Milestone 1](../../project/part-1.qmd#milestone-1-subject-chosen-first-functions-working) forgets each record when the next one arrives. You now have the tool to keep them, in a list of tuples. Milestone 2 closes with Module 10, so you do not need to deliver anything now.
 
 ## Weekly study
 
 | Activity | Time |
 |---|:-:|
-| Read the four sections, and write your predictions | 1h20 |
-| Run the notebook, and compare | 40 min |
-| Solve the short problems | 1h00 |
-| Do the guided exercise | 45 min |
+| Read the three sections, and write your predictions | 1h05 |
+| Run the notebook, and compare | 30 min |
+| Solve the short problems | 50 min |
+| Do the guided exercise | 40 min |
 | Answer the quiz | 15 min |
-| **Total** | **4h00** |
+| **Total** | **3h20** |
 
 : {tbl-colwidths="[75,25]"}
 

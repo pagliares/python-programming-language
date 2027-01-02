@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 4 · Lesson 4.3 · Unicode and Encodings"
+pagetitle: "Module 4 · Lesson 4.3 · Counters, Accumulators and Searches"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Unicode and Encodings {.cover}
+## Counters, Accumulators<br>and Searches {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 4 · Lesson 4.3
@@ -33,127 +33,187 @@ The Python Programming Language · Module 4 · Lesson 4.3
 [← Module page](index.html) · [Slides in PDF](slides-4-3.pdf) · [Course website](../../index.html)
 :::
 
-## What happened to José?
+## The loop forgets
 
-::: {.big}
-JosÃ© ConceiÃ§Ã£o
-:::
-
-Nobody typed this. The simple letters are right, and each letter with an accent became **two** strange characters.
-
-This is not a random defect. We can produce it, explain it and repair it.
-
-## Every character has a number
-
+<!-- check: input=750|1200|600 -->
 ```python
-print(ord("A"), ord("B"), ord("a"))
-print(ord("0"), ord("é"))
-print(chr(65), chr(233))
+for truck in range(1, 4):
+    weight_kg = float(input(f"Truck {truck} (kg): "))
+print("At the end:", weight_kg)
 ```
 
 ```{.text .output}
-65 66 97
-48 233
-A é
+Truck 1 (kg): 750
+Truck 2 (kg): 1200
+Truck 3 (kg): 600
+At the end: 600.0
 ```
 
-**Unicode** is the table. The number of a character is its **code point**.
+How many kilograms arrived? Each truck erased the previous one.
 
-## The order follows the numbers
+## The accumulator {.compact}
+
+![](../../book/figures/4-3-moments.svg){.figure-wide alt="Before the loop, once: total_kg = 0. Inside, for each truck: total_kg += weight_kg. After, once: print(total_kg)."}
+
+:::: {.cards .three}
+::: {.card}
+### Sum
+Begins at **0**.
+:::
+
+::: {.card}
+### Product
+Begins at **1**.
+:::
+
+::: {.card}
+### Largest value
+Begins with the **first value**.
+:::
+::::
+
+## Counting some of the values
 
 ```python
-print("Zeca" < "ana")
-print("Érica" < "Zeca")
+count = 0
+for n in range(1, 101):
+    if n % 7 == 0:
+        count += 1
+print(count)
+```
+
+```{.text .output}
+14
+```
+
+A counter is an accumulator that adds 1.
+
+## The search stops at the first success {.compact}
+
+```python
+order_kg = 340
+found = False
+for bags in range(order_kg // 60 + 1):
+    left_kg = order_kg - bags * 60
+    if left_kg % 25 == 0:
+        found = True
+        break
+if found:
+    print(bags, "bags and", left_kg // 25, "boxes")
+else:
+    print("There is no exact combination.")
+```
+
+```{.text .output}
+4 bags and 4 boxes
+```
+
+## "Not found" comes at the end {.compact}
+
+:::: {.split}
+::: {.side}
+```python
+def has_seven(n):
+    for i in range(n):
+        if i == 7:
+            return True
+        else:
+            return False
+
+print(has_seven(10))
+```
+
+```{.text .output}
+False
+```
+:::
+
+::: {.side}
+```python
+def has_seven(n):
+    for i in range(n):
+        if i == 7:
+            return True
+    return False
+
+
+print(has_seven(10))
 ```
 
 ```{.text .output}
 True
-False
 ```
+:::
+::::
 
-Uppercase letters come first, then the lowercase ones, and then the letters with accents.
-
-::: {.note}
-To ignore uppercase and lowercase, compare `a.lower()` with `b.lower()`.
+::: {.warn}
+One success is enough to say "yes". To say "no", you must have tried everything.
 :::
 
-## From the text to the bytes {.compact}
+## A day of deliveries {.compact}
 
-![](../../book/figures/4-3-encoding.svg){.figure-wide alt="The characters of José, their code points 74, 111, 115 and 233, and their bytes in UTF-8. The letter é takes two bytes, c3 and a9."}
-
-An **encoding** is the rule that writes each character as bytes. Today, almost everybody uses **UTF-8**.
-
-## The wrong key
-
+<!-- check: input=750|18000|0 -->
 ```python
-data = "José".encode("utf-8")
-print(data)
-print(data.decode("utf-8"))
-print(data.decode("latin-1"))
+total_kg = 0
+while True:
+    weight_kg = float(input("Weight in kg (0 to finish): "))
+    if weight_kg == 0:
+        break
+    if weight_kg < 0 or weight_kg > 15_000:
+        continue
+    total_kg += weight_kg
+print("Total:", total_kg)
 ```
 
 ```{.text .output}
-b'Jos\xc3\xa9'
-José
-JosÃ©
+Weight in kg (0 to finish): 750
+Weight in kg (0 to finish): 18000
+Weight in kg (0 to finish): 0
+Total: 750.0
 ```
 
-The bytes were correct. Somebody read them with the wrong encoding.
+## Two ways to leave an iteration
 
-## Characters that nobody can see
+:::: {.cards .two}
+::: {.card}
+### `break`
+Ends the **loop**.
 
-```python
-code = "SC-27\u200b"
-print(code == "SC-27", len(code))
-print(f"{code!r}")
-```
+The day is over.
+:::
 
-```{.text .output}
-False 6
-'SC-27\u200b'
-```
+::: {.card}
+### `continue`
+Ends only this **iteration**, and goes back to the top.
 
-A space of width zero came from a web page. `!r` shows it.
+This truck was refused.
+:::
 
-## Names without accents {.compact}
-
-```python
-ACCENTED = "áâãéêíóôõúç"
-PLAIN    = "aaaeeiooouc"
-
-result = ""
-for character in "José Conceição":
-    position = ACCENTED.find(character)
-    if position != -1:
-        character = PLAIN[position]
-    result += character
-print(result)
-```
-
-```{.text .output}
-Jose Conceicao
-```
-
-Two texts in parallel: the same index gives the substitute.
+::: {.card .wide}
+### Sentinel
+A value that means "no more data". It must never be real data: no truck weighs 0 kg.
+:::
+::::
 
 ## Predict before you run
 
-<!-- check: fresh prints=4 5\nD -->
+<!-- check: fresh prints=3 -->
 ```python
-word = "café"
-print(len(word), len(word.encode("utf-8")))
-print(chr(ord("A") + 3))
+for n in range(1, 4):
+    total = 0
+    total += n
+print(total)
 ```
 
 ::: {.note .fragment}
-`4 5`, because the `é` takes two bytes, and then `D`, three letters after `A`.
+`3`, and not 6. The total returns to zero in each iteration. The first line belongs **before** the loop.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 4.3](../../book/4-3-unicode-and-encodings.html)
+### Read [Section 4.3](../../book/4-3-counters-accumulators-searches.html)
 Write your predictions before you run anything.
 :::
 
@@ -164,6 +224,6 @@ Compare each result with your prediction.
 
 ::: {.item}
 ### Use the simulator of the section
-Move letters with ord and chr, and continue with Lesson 4.4.
+Find the moment when the total is lost, and continue with Lesson 4.4.
 :::
 ::::

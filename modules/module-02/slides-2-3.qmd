@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 2 · Lesson 2.3 · Ordering Conditions and match"
+pagetitle: "Module 2 · Lesson 2.3 · Names and Assignment"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Ordering Conditions<br>and match {.cover}
+## Names and Assignment {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 2 · Lesson 2.3
@@ -33,121 +33,141 @@ The Python Programming Language · Module 2 · Lesson 2.3
 [← Module page](index.html) · [Slides in PDF](slides-2-3.pdf) · [Course website](../../index.html)
 :::
 
-## The right conditions, the wrong result
+## Two problems, one idea
 
 ```python
-score = 92
-if score >= 80:
-    grade = "Specialty"
-elif score >= 85:
-    grade = "Excellent"
-elif score >= 90:
-    grade = "Outstanding"
-else:
-    grade = "Commercial"
-print(grade)
+print("Full bags:", 1000 // 60)
+print("Left over:", 1000 % 60, "kg")
+print("Value:", round(1000 / 60 * 1850, 2))
 ```
 
 ```{.text .output}
-Specialty
+Full bags: 16
+Left over: 40 kg
+Value: 30833.33
 ```
 
-The best lot of the harvest was sold as an ordinary one.
-
-## The first true condition wins
-
-![](../../book/figures/2-3-order.svg){.figure-wide alt="Testing 90 first gives four classes. Testing 80 first makes everything from 80 to 100 Specialty."}
-
-::: {.note}
-Test the **most demanding** condition first.
+:::: {.cards .two}
+::: {.card}
+### The weight is repeated
+Somebody will forget to change one of them.
 :::
 
-## Three mistakes to avoid
-
-:::: {.steps}
-::: {.item}
-### Wrong order
-Some blocks can never run.
-:::
-
-::: {.item}
-### Holes
-`<= 84` and `>= 85` leave 84.5 without a class. Write each limit only once.
-:::
-
-::: {.item}
-### An `else` that accepts everything
-A typed 865 becomes "Outstanding". Validate first, and then classify.
+::: {.card}
+### What is 1850?
+Next month, nobody will remember.
 :::
 ::::
 
-## `match`: one value, fixed options {.compact}
+## Assignment
 
 ```python
-code = "w"
-match code:
-    case "N" | "n":
-        process = "Natural"
-    case "W" | "w":
-        process = "Washed"
-    case "P" | "p":
-        process = "Pulped natural"
-    case _:
-        process = "Unknown"
-print(process)
+weight_kg = 1000
+```
+
+:::: {.steps}
+::: {.item}
+### Calculate the right side
+:::
+
+::: {.item}
+### Associate the name on the left with the result
+:::
+::::
+
+::: {.note}
+Read: "`weight_kg` **receives** 1000". It is an action, and not an equation.
+:::
+
+## The same name, another value
+
+```python
+stock_kg = 5000
+stock_kg = stock_kg + 750
+print(stock_kg)
 ```
 
 ```{.text .output}
-Washed
+5750
 ```
 
-`|` joins options, and `_` accepts the rest.
+First, 5000 + 750 with the **current** value. Then the name receives 5750.
 
-## `if` or `match`?
+The short form is `stock_kg += 750`.
 
-| Situation | Use |
-|---|---|
-| Intervals, such as `score >= 85` | `if` and `elif` |
-| Several names, with `and` and `or` | `if` and `elif` |
-| One value and a list of fixed options | `match` |
+## A name keeps a value, not a formula {.compact}
 
-In the program of the cooperative, `if` finds the class, and `match` finds its price.
+```python
+weight_kg = 600
+bags = weight_kg / 60
+weight_kg = 1200
+print(bags)
+```
+
+```{.text .output}
+10.0
+```
+
+![](../../book/figures/2-3-names.svg){.figure-wide style="width:70%;display:block;margin:0 auto" alt="After the change, weight_kg refers to 1200 and bags still refers to 10.0."}
+
+## Names for people
+
+:::: {.cards .two}
+::: {.card}
+### Accepted by Python
+`x`, `y`, `z`
+:::
+
+::: {.card}
+### Useful to a person
+`weight_kg`, `price_per_bag`, `bags`
+:::
+::::
+
+- Letters, digits and `_`, without a digit at the beginning.
+- `Weight` and `weight` are different names.
+- Include the unit when there is one.
 
 ## Predict before you run
 
-<!-- check: fresh prints=done -->
+<!-- check: fresh prints=7 3 -->
 ```python
-option = "1"
-match option:
-    case 1:
-        print("one")
-    case 2:
-        print("two")
-print("done")
+a = 3
+b = 7
+a = b
+b = 3
+print(a, b)
 ```
 
 ::: {.note .fragment}
-Only `done`. The text `"1"` is not the number 1, and there is no `case _`.
+`7 3`. The first value of `a` was lost when `a` received 7.
 :::
 
-## What to test
+## Data, calculation, output
 
-| Score | Why |
-|---|---|
-| 70, 82, 86, 92 | One value inside each class |
-| 79.9 and 80, 84.9 and 85, 89.9 and 90 | Both sides of each limit |
-| 0 and 100 | Extreme valid values |
-| -0.1 and 100.1 | Just outside |
+```python
+# Data
+weight_kg = 1000
+price_per_bag = 1850
 
-::: {.note}
-Fourteen tests, typed by hand? The next lesson has a better way.
-:::
+# Calculation
+total_value = weight_kg / 60 * price_per_bag
+
+# Output
+print("Value: R$", round(total_value, 2))
+```
+
+```{.text .output}
+Value: R$ 30833.33
+```
+
+For the next truck, only the data changes.
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 2.3](../../book/2-3-ordering-and-match.html)
+### Read [Section 2.3](../../book/2-3-names-and-assignment.html)
 Write your predictions before you run anything.
 :::
 
@@ -157,7 +177,7 @@ Compare each result with your prediction.
 :::
 
 ::: {.item}
-### Continue with Lesson 2.4
-Two lots in the same truck. Do we copy the whole chain?
+### Use the simulator of the section
+Complete one program without any mistake, and continue with Lesson 2.4.
 :::
 ::::

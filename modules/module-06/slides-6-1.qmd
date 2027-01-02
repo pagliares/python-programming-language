@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 6 · Lesson 6.1 · List Operations and Slicing"
+pagetitle: "Module 6 · Lesson 6.1 · Parameters, Defaults and Return Values"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## List Operations<br>and Slicing {.cover}
+## Parameters, Defaults<br>and Return Values {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 6 · Lesson 6.1
@@ -33,126 +33,148 @@ The Python Programming Language · Module 6 · Lesson 6.1
 [← Module page](index.html) · [Slides in PDF](slides-6-1.pdf) · [Course website](../../index.html)
 :::
 
-## The question we could not answer
+## What is the 2?
 
-> "Which deliveries were below the average?"
+```python
+def delivery_value(weight_kg, price_per_bag, fee_percent):
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
 
-- The program knows the average only at the end.
-- At this moment, it has already forgotten the deliveries.
+print(delivery_value(600, 1850, 2))
+```
+
+```{.text .output}
+18130.0
+```
+
+- The call does not explain itself.
+- The fee is 2% for almost everybody, and we repeat it every time.
+
+## By position, or by name {.compact}
+
+```python
+print(delivery_value(600, 1850, 2))
+print(delivery_value(600, 1850, fee_percent=2))
+print(delivery_value(price_per_bag=1850, fee_percent=2, weight_kg=600))
+```
+
+```{.text .output}
+18130.0
+18130.0
+18130.0
+```
+
+A **parameter** is a name in the definition. An **argument** is a value in the call.
 
 ::: {.note}
-We need **one** name for **many** values: a list.
+Write the name when the value alone does not explain itself.
 :::
 
-## A list works like a text
+## A default value
 
 ```python
-weights = [600, 480, 720, 1200, 540]
-print(weights[0], weights[-1], len(weights))
-print(weights[1:3], 720 in weights)
+def delivery_value(weight_kg, price_per_bag, fee_percent=2):
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+
+print(delivery_value(600, 1850))
+print(delivery_value(600, 1850, fee_percent=0))
 ```
 
 ```{.text .output}
-600 540 5
-[480, 720] True
+18130.0
+18500.0
 ```
 
-The same indexes, the same slices, the same `in` and the same `for`. A slice is a **new list**.
+The usual case is short, and the exception is visible.
 
-## The indexes of a list {.compact}
+## How each parameter receives its value {.compact}
 
-![](../../book/figures/6-1-list.svg){.figure-wide alt="The five items of the list weights, with the indexes from 0 to 4 and the negative indexes from -5 to -1. The slice from 1 to 3 contains 480 and 720. A sixth place, after the last item, is where append puts a new item."}
+![](../../book/figures/6-1-binding.svg){.figure-wide alt="In the call delivery_value(600, price_per_bag=1850), weight_kg receives 600 by position, price_per_bag receives 1850 by name, and fee_percent receives its default value, 2."}
 
-## But a list can change {.compact}
+## The default is calculated once
 
 ```python
-queue = ["Ana", "Rui"]
-queue[1] = "Eva"
-queue.append("Lia")
-first = queue.pop(0)
-print(first, queue)
+usual_fee = 2
+
+def fee_of(value, percent=usual_fee):
+    return value * percent / 100
+
+usual_fee = 5
+print(fee_of(1000))
 ```
 
 ```{.text .output}
-Ana ['Eva', 'Lia']
-```
-
-| You know | Write |
-|---|---|
-| The position, and you want the item | `queue.pop(0)` |
-| The position | `del queue[0]` |
-| The value | `queue.remove("Lia")` |
-
-## With `append`, write no `=`
-
-```python
-queue = ["Ana", "Rui"]
-queue = queue.append("Lia")
-print(queue)
-```
-
-```{.text .output}
-None
+20.0
 ```
 
 ::: {.warn}
-`append` changes the list and returns `None`. The assignment loses the list.
+Python calculates the default at the line of the `def`, and not at each call.
 :::
 
-## Answer the manager
+## `None` means "no answer" {.compact}
 
 ```python
-weights = [600, 480, 720, 1200, 540]
-average = sum(weights) / len(weights)
-below = []
-for kg in weights:
-    if kg < average:
-        below.append(kg)
-print(average, below)
+def average_weight(total_kg, bags):
+    if bags == 0:
+        return None
+    return total_kg / bags
+
+average = average_weight(0, 0)
+if average is None:
+    print("No bags were weighed.")
+else:
+    print(f"Average: {average:.1f} kg")
 ```
 
 ```{.text .output}
-708.0 [600, 480, 540]
+No bags were weighed.
 ```
 
-Build a **new** list. Never remove items from the list of the loop.
+The first `if` is a **guard**. Test with `is None`, because 0 is a real answer.
 
-## From a text to a list, and back
+## A question that insists {.compact}
 
+<!-- check: input=865|86.5 -->
 ```python
-parts = "SC-27-N-0147".split("-")
-print(parts)
-print("/".join(parts))
-print("600  480 720".split())
+def read_number(prompt, minimum=0, maximum=15_000):
+    while True:
+        number = float(input(prompt))
+        if minimum <= number <= maximum:
+            return number
+        print(f"  Use a value from {minimum:,} to {maximum:,}.")
+
+score = read_number("Score: ", maximum=100)
 ```
 
 ```{.text .output}
-['SC', '27', 'N', '0147']
-SC/27/N/0147
-['600', '480', '720']
+Score: 865
+  Use a value from 0 to 100.
+Score: 86.5
 ```
 
-The parts are always **texts**. To add them, convert each one.
+The `return` leaves the loop and the function.
 
 ## Predict before you run
 
-<!-- check: fresh prints=[1, 2, [3, 4]]\n3 -->
+<!-- check: fresh prints=6\n20 -->
 ```python
-numbers = [1, 2]
-numbers.append([3, 4])
-print(numbers)
-print(len(numbers))
+def area(width, height=3):
+    return width * height
+
+print(area(2))
+print(area(4, 5))
 ```
 
 ::: {.note .fragment}
-`[1, 2, [3, 4]]`, and then `3`. `append` always puts one item, and here it is a list.
+`6`, and then `20`. The first call uses the default height, and the second does not.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 6.1](../../book/6-1-list-operations-and-slicing.html)
+### Read [Section 6.1](../../book/6-1-parameters-and-return.html)
 Write your predictions before you run anything.
 :::
 

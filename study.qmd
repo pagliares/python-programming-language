@@ -2,7 +2,7 @@
 title: "Weekly study"
 ---
 
-Each module takes **about 4 hours**. You can study it in one week, or spread it over more days. Short sessions on several days work better than one long session.
+Each module takes **about 3 hours and 20 minutes**. You can study it in one week, or spread it over more days. Short sessions on several days work better than one long session.
 
 ## The cycle of a module
 
@@ -10,18 +10,20 @@ Every module follows the same five steps, in this order:
 
 | Step | What you do | Time |
 |:-:|---|:-:|
-| 1 | **Read** the book, one section at a time. Before you run a program, write down what you think it will print | 1h20 |
-| 2 | **Run** the notebook and compare the results with your predictions | 40 min |
-| 3 | **Solve** the short problems. The notebook checks your answers | 1h00 |
-| 4 | **Build** the guided exercise | 45 min |
+| 1 | **Read** the book, one section at a time. Before you run a program, write down what you think it will print | 1h10 |
+| 2 | **Run** the notebook and compare the results with your predictions | 30 min |
+| 3 | **Solve** the short problems. The notebook checks your answers | 50 min |
+| 4 | **Build** the guided exercise | 35 min |
 | 5 | **Review** with the quiz | 15 min |
-| | **Total** | **4h00** |
+| | **Total** | **3h20** |
 
 : {tbl-colwidths="[10,72,18]"}
 
-From Module 9, you work on your own computer, in files. In step 2, you create the files of the book, and in step 3 a program in the practice folder checks your answers, in the place of the notebook.
+[Module 1](modules/module-01/index.qmd) is different: it has no short problems, and it shows each of these steps for the first time.
 
-The times are estimates. The slides summarize each lesson, and they are useful for a review some days later.
+From Module 11, you work on your own computer, in files. In step 2, you create the files of the book, and in step 3 a program in the practice folder checks your answers, in the place of the notebook.
+
+The times are estimates, and they change a little from one module to another. Some problems are marked *extra*, and some guided exercises have an optional step. They are not in this table. The slides summarize each lesson, and they are useful for a review some days later.
 
 ## Studying alone
 
@@ -33,9 +35,9 @@ The times are estimates. The slides summarize each lesson, and they are useful f
 
 ## About AI assistants
 
-An assistant can solve all the exercises of the first modules, and that is the problem: the answer arrives, but the skill does not. Until Module 8, write the code yourself. You may ask an assistant to explain an error message or a concept, after you have tried.
+An assistant can solve all the exercises of the first modules, and that is the problem: the answer arrives, but the skill does not. Until Module 10, write the code yourself. You may ask an assistant to explain an error message or a concept, after you have tried.
 
-From Module 9 on, assistants are part of the work. Accept only what you can explain and test. [Section 9.4](book/9-4-git-and-github.qmd#working-with-an-assistant) shows a safe way to do it, with Git: a commit before you ask, and a careful reading of each line after.
+From Module 11 on, assistants may take part in the work. Accept only what you can explain and test. [Section 12.1](book/12-1-git-and-github.qmd#working-with-an-assistant) shows a safe way to do it, with Git: a commit before you ask, and a careful reading of each line after.
 
 The predictions, the short problems and the quiz are still for you alone. They exist to train you, and not to produce an answer.
 

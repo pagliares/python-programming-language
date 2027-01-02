@@ -1,6 +1,6 @@
 ---
-title: "Module 25 · Forms and Persistence"
-subtitle: "Part II · Applied Python · Unit VII · Web Applications"
+title: "Module 25 · pandas: Questions"
+subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 25.1 | Forms and validation |
-| 25.2 | SQLAlchemy models |
-| 25.3 | Create, read, update and delete |
-| 25.4 | Testing a web application |
+| 25.1 | Grouping |
+| 25.2 | Joining tables |
+| 25.3 | Reshaping |
+| 25.4 | Time series |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **register and edit lots**.
+In the running example, this module will take one step: **compare producers and seasons**.

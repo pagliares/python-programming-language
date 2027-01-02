@@ -1,235 +1,199 @@
 ---
-title: "Ten Days of Weather"
+title: "The Seats of a Cinema"
 subtitle: "Module 8 · Guided exercise"
 ---
 
-A small weather station measures the highest temperature and the rain of each day, and an observer writes how the sky was. Write a program that joins the three lists and shows a report.
+A small cinema has three rows, A, B and C, with four seats in each. People ask for seats by their code, such as `B2`, and sometimes two people want the same one. Write a program that keeps the map of the room, refuses a seat that is taken, and says where each person sits.
 
-**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 8](../modules/module-08/index.qmd).
+**Time:** about 35 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 8](../modules/module-08/index.qmd).
 
-The data come in three lists, one value for each day, from day 1 to day 10:
+Each request is a tuple, with the person and the code of the seat, in the order of arrival:
 
 ```python
-highs = [27, 29, 31, 30, 24, 22, 23, 26, 28, 30]
-rain_mm = [0, 0, 0, 4, 18, 25, 6, 0, 0, 0]
-skies = ["sunny", "sunny", "cloudy", "rainy", "rainy",
-         "rainy", "cloudy", "cloudy", "sunny", "sunny"]
+requests = [("Ana", "A1"), ("Rui", "B2"), ("Ana", "A2"),
+            ("Lia", "C4"), ("Davi", "B2"), ("Rui", "B3")]
 ```
 
-And this is the report. The last column of the table is the average of the high temperatures of the last three days:
+And this is the result:
 
 ```{.text .output}
-Day  High  Rain  Sky      3 days
-  1    27     0  sunny         -
-  2    29     0  sunny         -
-  3    31     0  cloudy     29.0
-  4    30     4  rainy      30.0
-  5    24    18  rainy      28.3
-  6    22    25  rainy      25.3
-  7    23     6  cloudy     23.0
-  8    26     0  cloudy     23.7
-  9    28     0  sunny      25.7
- 10    30     0  sunny      28.0
+Refused: B2, for Davi
 
-Days with rain: 4, 5, 6, 7
-Hottest: day 3 (31), day 4 (30), day 10 (30)
-Wettest: day 6 (25), day 5 (18), day 7 (6)
+   1 2 3 4
+A  X X . .
+B  . X X .
+C  . . . X
+Free: 7
 
-Sky      Days  Average high
-sunny       4          28.5
-cloudy      3          26.7
-rainy       3          25.3
+Ana: A1, A2
+Rui: B2, B3
+Lia: C4
 ```
 
 ## Steps
 
 ### 1. By hand (4 min)
 
-Calculate the last column for the days 3 and 4. Which temperature leaves the calculation, and which one enters? Why do the days 1 and 2 have a hyphen?
+Draw the room on paper, and put the name of each person in their seat. In the program, the room will be a list of rows. Which two indexes lead to the seat `B2`?
 
-### 2. From three lists to one (6 min)
+### 2. The empty room (5 min)
 
-Write `days_of(highs, rain_mm, skies)`, which returns a list of records with the fields `day`, `high`, `rain` and `sky`. You need the position of each item, and the items of three lists side by side. If one list is shorter, the program must stop.
+Write `new_room(rows, places)`, which returns a nested list. A free seat has an empty text, `""`. Put a name in one seat, and look at the whole room. Did only one seat change?
 
-### 3. The days with rain (4 min)
+### 3. From the code to the position (5 min)
 
-Write `rainy_days(days, minimum=1)`, which returns the **numbers** of the days with at least this rain, in mm.
+Write `position_of(seat)`, which returns a tuple with the two indexes. For `"A1"`, the answer is `(0, 0)`, and for `"C4"`, it is `(2, 3)`. Use the constant `ROWS = "ABC"`, and a method that says where a character is in a text.
 
-### 4. The top of any list (8 min)
+### 4. The reservation (7 min)
 
-Write `top(days, field, size=3)`, which returns the records with the largest values of a field. If two values are equal, the earliest day comes first. The same function gives the hottest days and the wettest ones.
+Write `reserve(room, person, seat)`. If the seat is free, the function puts the name there and returns `True`. If not, it changes nothing and returns `False`. Then go through the requests, and show the ones that were refused.
 
-### 5. The average that moves (8 min)
+### 5. Who sits where? (7 min)
 
-Write `moving_averages(values, size=3)`, which returns a list with **one item for each value**: the average of the last `size` values, or `None` while there are not enough. Which collection forgets the oldest value by itself?
+Write `seats_by_person(room)`, which returns a dictionary from each person to the **list** of their seats. Go through the room, and not through the requests. Why? And what is the text of the code, when you know the two indexes?
 
-### 6. The summary of the sky (8 min)
+### 6. The map (7 min)
 
-Use the function `group_by` of [Section 8.3](../book/8-3-functions-as-values.qmd). Copy it to your notebook. Then write `sky_summary(days)`, which returns a list of tuples with the sky, the number of days, and the average of the high temperatures. The sky with the most days comes first, and equal numbers of days are in alphabetical order.
-
-### 7. The report (7 min)
-
-Write `show_report(highs, rain_mm, skies)`. For each line of the table, you need a record and its average, side by side again.
+Write `free_seats(room)`, which counts the empty ones, and `show_room(room)`, with an `X` for each seat that is taken. Put the parts together, and compare with the result above.
 
 ## Before you finish
 
-- The three lists did not change.
-- `moving_averages` returns as many items as it receives, also for an empty list and for a list with only one value.
-- The numbers of days in the summary add up to 10.
-- With three empty lists, the report has only titles, and there is no error.
+- The free seats and the taken ones add up to 12.
+- Davi does not appear in the last part, and the name in `B2` is still Rui.
+- `seats_by_person` of an empty room is an empty dictionary.
+- A reservation in one row does not appear in the others.
 
 ::: {.callout-tip collapse="true"}
 ## One possible solution
 
 ```python
-from collections import deque
+ROWS = "ABC"
 
-Day = dict[str, int | float | str]    # day, high, rain, sky
+def new_room(rows: int, places: int) -> list[list[str]]:
+    """Return a room in which every seat is free."""
+    room = []
+    for _ in range(rows):
+        room.append([""] * places)
+    return room
 
-def days_of(highs: list[float], rain_mm: list[float], skies: list[str]) -> list[Day]:
-    """Return one record for each day. The three lists must have the same size."""
-    rows = zip(highs, rain_mm, skies, strict=True)
-    return [{"day": day, "high": high, "rain": rain, "sky": sky}
-            for day, (high, rain, sky) in enumerate(rows, start=1)]
+def position_of(seat: str) -> tuple[int, int]:
+    """Return the two indexes of a seat such as B2."""
+    return ROWS.find(seat[0]), int(seat[1:]) - 1
 
-def rainy_days(days: list[Day], minimum: float = 1) -> list[int]:
-    """Return the numbers of the days with at least this rain, in mm."""
-    return [day["day"] for day in days if day["rain"] >= minimum]
+def reserve(room: list[list[str]], person: str, seat: str) -> bool:
+    """Put the person in the seat. Return False if it is taken."""
+    row, place = position_of(seat)
+    if room[row][place] != "":
+        return False
+    room[row][place] = person
+    return True
 
-def top(days: list[Day], field: str, size: int = 3) -> list[Day]:
-    """Return the days with the largest values of a field. The earliest day comes first."""
-    return sorted(days, key=lambda day: (-day[field], day["day"]))[:size]
+def seats_by_person(room: list[list[str]]) -> dict[str, list[str]]:
+    """Return the seats of each person, in the order of the room."""
+    seats = {}
+    for row in range(len(room)):
+        for place in range(len(room[row])):
+            person = room[row][place]
+            if person == "":
+                continue
+            if person not in seats:
+                seats[person] = []
+            seats[person].append(f"{ROWS[row]}{place + 1}")
+    return seats
 
-def moving_averages(values: list[float], size: int = 3) -> list[float | None]:
-    """Return the average of the last values at each position, or None if there are not enough."""
-    last = deque(maxlen=size)
-    averages = []
-    for value in values:
-        last.append(value)
-        averages.append(sum(last) / size if len(last) == size else None)
-    return averages
+def free_seats(room: list[list[str]]) -> int:
+    """Return how many seats are free."""
+    free = 0
+    for row in room:
+        free += row.count("")
+    return free
 
-def group_by(items, key) -> dict:
-    """Return a dictionary from each key to the list of its items."""
-    groups = {}
-    for item in items:
-        group = key(item)
-        if group not in groups:
-            groups[group] = []
-        groups[group].append(item)
-    return groups
+def show_room(room: list[list[str]]) -> None:
+    """Show the map, with an X in each seat that is taken."""
+    print("   1 2 3 4")
+    for row in range(len(room)):
+        line = ROWS[row] + " "
+        for person in room[row]:
+            if person == "":
+                line += " ."
+            else:
+                line += " X"
+        print(line)
 
-def sky_summary(days: list[Day]) -> list[tuple[str, int, float]]:
-    """Return the sky, the number of days and the average high, from the most frequent sky."""
-    groups = group_by(days, key=lambda day: day["sky"])
-    rows = [(sky, len(group), sum([day["high"] for day in group]) / len(group))
-            for sky, group in groups.items()]
-    return sorted(rows, key=lambda row: (-row[1], row[0]))
-
-def show_report(highs: list[float], rain_mm: list[float], skies: list[str]) -> None:
-    """Show the table of the days, the most important ones, and the summary of the sky."""
-    days = days_of(highs, rain_mm, skies)
-    print("Day  High  Rain  Sky      3 days")
-    for day, average in zip(days, moving_averages(highs)):
-        text = "-" if average is None else f"{average:.1f}"
-        print(f"{day['day']:>3}{day['high']:>6}{day['rain']:>6}  {day['sky']:<8}{text:>7}")
-    print("\nDays with rain:", ", ".join([str(number) for number in rainy_days(days)]))
-    for title, field in [("Hottest", "high"), ("Wettest", "rain")]:
-        texts = [f"day {day['day']} ({day[field]})" for day in top(days, field)]
-        print(f"{title}:", ", ".join(texts))
-    print("\nSky      Days  Average high")
-    for sky, count, average in sky_summary(days):
-        print(f"{sky:<8}{count:>5}{average:>14.1f}")
-
-show_report(highs, rain_mm, skies)
+room = new_room(3, 4)
+for person, seat in requests:
+    if not reserve(room, person, seat):
+        print(f"Refused: {seat}, for {person}")
+print()
+show_room(room)
+print("Free:", free_seats(room))
+print()
+for person, seats in seats_by_person(room).items():
+    print(f"{person}: {', '.join(seats)}")
 ```
 
 ```{.text .output}
-Day  High  Rain  Sky      3 days
-  1    27     0  sunny         -
-  2    29     0  sunny         -
-  3    31     0  cloudy     29.0
-  4    30     4  rainy      30.0
-  5    24    18  rainy      28.3
-  6    22    25  rainy      25.3
-  7    23     6  cloudy     23.0
-  8    26     0  cloudy     23.7
-  9    28     0  sunny      25.7
- 10    30     0  sunny      28.0
+Refused: B2, for Davi
 
-Days with rain: 4, 5, 6, 7
-Hottest: day 3 (31), day 4 (30), day 10 (30)
-Wettest: day 6 (25), day 5 (18), day 7 (6)
+   1 2 3 4
+A  X X . .
+B  . X X .
+C  . . . X
+Free: 7
 
-Sky      Days  Average high
-sunny       4          28.5
-cloudy      3          26.7
-rainy       3          25.3
+Ana: A1, A2
+Rui: B2, B3
+Lia: C4
 ```
 
-**By hand.** For the day 3, the average of 27, 29 and 31 is 29. For the day 4, the 27 leaves and the 30 enters, and the average of 29, 31 and 30 is 30. The days 1 and 2 do not have three days yet.
+**The indexes.** `B2` is in the row 1 and in the place 1. People count from 1, and Python counts from 0, so the function subtracts 1, and the report adds it again.
 
-**The two levels of the `for`.** `enumerate` gives a number and a tuple with three values, so the names are `day, (high, rain, sky)`. The form of the names is the form of the data.
+**The empty room.** With `[[""] * places] * rows`, the three rows would be the same list, and Ana would sit in A1, B1 and C1 at the same time.
 
-**The loop of the moving average.** It is not a comprehension, because the deque remembers the previous values. It is a good example of the limit: this loop has a memory. The short form with `if` and `else` chooses between two values, and `None` says "not enough data". A 0 there would be a very cold day.
+**Why go through the room?** The requests say what people wanted. The room says what they have. Davi asked for a seat and did not receive it.
 
-**One name for two questions.** The function `top` receives the name of the field, as `total_by` did in the exercise of Module 7. It could receive a function in the place of the field. When the only difference is which field to read, the name is simpler.
-
-**The table.** In the last `zip`, the two lists were created from the same data, so they have the same size.
-
-**The tests:**
+**The tests.**
 
 ```python
-days = days_of(highs, rain_mm, skies)
-print(days[0] == {"day": 1, "high": 27, "rain": 0, "sky": "sunny"}, days_of([], [], []) == [])
-print(rainy_days(days) == [4, 5, 6, 7], rainy_days(days, minimum=18) == [5, 6], rainy_days([]) == [])
-print([day["day"] for day in top(days, "high")] == [3, 4, 10], top(days, "rain", size=1) == [days[5]])
-print(moving_averages([1, 2, 3, 6], size=2) == [None, 1.5, 2.5, 4.5])
-print(moving_averages([]) == [], moving_averages([5]) == [None], moving_averages([5], size=1) == [5])
-print(sum([count for _, count, _ in sky_summary(days)]) == len(days))
+empty = new_room(3, 4)
+print(position_of("A1") == (0, 0), position_of("C4") == (2, 3))
+print(free_seats(empty) == 12, seats_by_person(empty) == {})
+print(reserve(empty, "Ana", "A1"), reserve(empty, "Rui", "A1"))
+print(free_seats(empty) == 11, seats_by_person(empty) == {"Ana": ["A1"]})
 ```
 
 ```{.text .output}
 True True
-True True True
 True True
-True
-True True True
-True
+True False
+True True
 ```
 :::
 
 ## If you want to go further
 
-The farmers want to know how long the longest dry period was. Write `longest_run(items, test)`, which returns the size of the longest sequence of **neighbors** for which the function `test` returns `True`. For the days without rain, the answer is 3: from the day 1 to the day 3, and again from the day 8 to the day 10. Then use the same function for the days with at least 28 degrees.
+A group of friends wants to sit together. Write `together(room, size)`, which returns the code of the first seat of a free sequence with this size, all in the same row. If there is none, it returns `None`.
 
 ::: {.callout-tip collapse="true"}
 ## Answer
 
-The count grows while the test is true, and returns to zero when it is false:
-
 ```python
-def longest_run(items, test) -> int:
-    """Return the size of the longest sequence of neighbors that pass the test."""
-    longest = 0
-    current = 0
-    for item in items:
-        current = current + 1 if test(item) else 0
-        longest = max([longest, current])
-    return longest
+def together(room: list[list[str]], size: int) -> str | None:
+    """Return the first seat of a free sequence in one row, or None."""
+    for row in range(len(room)):
+        for place in range(len(room[row]) - size + 1):
+            if room[row][place:place + size] == [""] * size:
+                return f"{ROWS[row]}{place + 1}"
+    return None
 
-print(longest_run(days, lambda day: day["rain"] == 0))
-print(longest_run(days, lambda day: day["high"] >= 28))
-print(longest_run([], lambda day: True))
+print(together(room, 2), together(room, 3), together(room, 4))
 ```
 
 ```{.text .output}
-3
-3
-0
+A3 C1 None
 ```
 
-The function does not know anything about the weather. It also finds the longest sequence of victories of a team, or of days in which you studied.
+The slice takes the next seats, and the comparison asks whether all of them are free. The `+ 1` in the `range` allows the sequence that ends in the last seat.
 :::
 
 [Module 8](../modules/module-08/index.qmd) · [Short problems](module-08-problems.qmd) · [Quiz](module-08-quiz.qmd)

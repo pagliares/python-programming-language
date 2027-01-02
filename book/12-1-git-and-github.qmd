@@ -1,0 +1,467 @@
+---
+title: "12.1 Git and GitHub"
+subtitle: "Chapter 12 · Git and Data Files"
+aliases:
+  - 9-4-git-and-github.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+Look at the folder of someone who has worked on a program for a month: `main.py`, `main2.py`, `main_final.py`, `main_final_ok.py`. Which one is in use? What changed from one to the other? Which one worked last Tuesday?
+
+Until now, you saved a copy of the notebook before each milestone. The idea is good: never lose a version that works. But the copies do not say what changed, or why, and nobody remembers to make them.
+
+**Git** is a program that keeps the history of a folder. You decide the moments that deserve to be remembered, and write one sentence about each one. Everything else is its work.
+
+## 1. Concept
+
+### Git is not GitHub
+
+- **Git** is a program in your computer. It works without the internet, and without any account.
+- **GitHub** is a web site that keeps copies of repositories, so that you can use them on another computer, show them, and work with other people. There are other sites like it.
+
+A **repository** is a folder with a history. In the folder there is a hidden one, `.git`, where the history lives. If Git was installed when you ran `uv init`, it already created a repository for you. In a folder without one, the command is `git init`.
+
+### Before the first time
+
+Git signs each moment of the history with your name and your email. Tell it who you are. You do this only once in each computer. If you did it with the [setup page](../setup.qmd), you do not need to repeat it:
+
+```{.bash filename="Terminal"}
+git config --global user.name "Ana Prado"
+git config --global user.email "ana@example.com"
+git config --global init.defaultBranch main
+```
+
+The last line gives the name `main` to the main line of the history, as GitHub does. Some versions of Git still use another name.
+
+::: {.callout-note}
+## Your email will be in the history
+In a public repository, anyone can see it. If you prefer to hide it, GitHub gives you another address, which ends with `@users.noreply.github.com`. It is on the page [Emails](https://github.com/settings/emails) of your settings, after you mark **Keep my email addresses private**. Use it in the second line.
+:::
+
+### Four places
+
+A change goes through four places, and each step is a command that **you** give:
+
+| Place | What is there | How a change arrives |
+|---|---|---|
+| **Folder** | Your files, as the editor shows them | You save the file |
+| **Staging area** | What will be in the next commit | `git add` |
+| **History** | The commits, in your computer | `git commit` |
+| **GitHub** | A copy of the history | `git push` |
+
+: {tbl-colwidths="[22,46,32]"}
+
+A **commit** is a photograph of the project at one moment, with the author, the date, a message, and the commit that came before. The history is a chain of commits.
+
+Why is there a staging area, and not only a commit? Because you often change three things and want to register one. You choose what enters the photograph, and then you take it.
+
+### What is happening? `git status`
+
+This is the command that you will use most. It changes nothing, and it even suggests the next command. In a new project, all the files are unknown:
+
+```{.bash filename="Terminal · serra-coffee"}
+git status --short
+```
+
+```{.text .output}
+?? .gitignore
+?? .python-version
+?? README.md
+?? board.py
+?? checks.py
+?? harvest.py
+?? inspection.py
+?? lots.py
+?? main.py
+?? pricing.py
+?? prompts.py
+?? pyproject.toml
+?? report.py
+?? season.py
+?? uv.lock
+```
+
+`--short` gives one line for each file, with two columns before the name. The first one is about the staging area, and the second one about the folder:
+
+| Letters | Meaning |
+|:-:|---|
+| `??` | Git does not know this file yet |
+| `A` in the first column | A new file, ready for the commit |
+| `M` in the first column | A change, ready for the commit |
+| `M` in the second column | A change that is only in the folder |
+
+: {tbl-colwidths="[34,66]"}
+
+### What does not enter the history
+
+The folder `.venv` has thousands of files, and it is not in the list. The reason is the file `.gitignore`, which `uv init` created. Each line is something that Git must not see:
+
+```{.text filename=".gitignore"}
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+```
+
+A line with `/` at the end is a folder, and `*` means "any text". Leave out three kinds of things: what can be made again, what belongs only to your computer, and what is **secret**.
+
+::: {.callout-warning}
+## Never put a password in a commit
+To delete the line in the next commit does not help. The old commit still has it, and everybody who has the repository has the old commit. If it happens, consider the password lost: change it at once, in the service where it is used. The same is true for real data of other people.
+:::
+
+### `git add` and `git commit`
+
+```{.bash filename="Terminal · serra-coffee"}
+git add .
+git commit -m "Create the project with the report of the harvest"
+```
+
+```{.text .output}
+[main (root-commit) 4bfcc07] Create the project with the report of the harvest
+ 15 files changed, 390 insertions(+)
+```
+
+The dot means "everything in this folder". You can also give the names of files, as in `git add pricing.py`. After the text above, Git shows a list of the new files, which we left out here.
+
+`4bfcc07` is the beginning of the **identifier** of the commit. It is calculated from its content, so yours will be different.
+
+::: {.callout-tip}
+## The terminal opened a strange screen
+If you forget `-m` and the message, Git opens an editor to receive it. It is often one called Vim, and it does not have a visible way out. Press **Esc**, type `:q!` and press **Enter**. Then write the command again, with `-m`.
+:::
+
+### Good messages, small commits
+
+Some months from now, the messages will be the index of your work. Complete this sentence: "this commit will...". Then write it without the beginning:
+
+| Poor | Good |
+|---|---|
+| `changes` | `Refuse a lot with a negative weight` |
+| `final version now` | `Show the date of the payment in the report` |
+| `fixed bug, new prices, README` | Three commits, one for each thing |
+
+: {tbl-colwidths="[40,60]"}
+
+Make a commit when **one** thing is ready and the program works. Two hours without a commit is usually too long.
+
+### See the past
+
+```{.bash filename="Terminal · serra-coffee"}
+git log --oneline
+```
+
+```{.text .output}
+36fe366 Explain how to run the program
+4bfcc07 Create the project with the report of the harvest
+```
+
+The most recent one comes first. Without `--oneline`, each commit appears with its author and date. If the list is long, press **q** to leave it. To see what one of them changed, use `git show 36fe366`.
+
+### See the present: `git diff`
+
+`git diff` compares the folder with the staging area, line by line:
+
+```{.bash filename="Terminal · serra-coffee"}
+git diff
+```
+
+```{.text .output}
+diff --git a/pricing.py b/pricing.py
+index 5150b88..a5583a6 100644
+--- a/pricing.py
++++ b/pricing.py
+@@ -1,7 +1,7 @@
+ """Classes of coffee, prices, fees and the value of a delivery."""
+ 
+ KG_PER_BAG = 60
+-PRICES = {"Outstanding": 4000, "Excellent": 2700, "Specialty": 2200, "Commercial": 1850}
++PRICES = {"Outstanding": 4000, "Excellent": 270, "Specialty": 2200, "Commercial": 1850}
+ 
+ def classify(score: float) -> str:
+     """Return the class of a lot with this score, from 0 to 100."""
+```
+
+A line with `-` left, and a line with `+` arrived. The others are there only to show the place. The text after `@@` has the line numbers. Look at the price of `Excellent`: somebody lost a zero.
+
+After `git add`, this command shows nothing, because the two places are equal. To see what is ready for the commit, use `git diff --staged`.
+
+### Go back
+
+| I want to | Command |
+|---|---|
+| Throw away the changes of a file, which I did not add | `git restore pricing.py` |
+| Take a file out of the staging area, and keep the change | `git restore --staged pricing.py` |
+| Undo a commit, with a new commit that does the opposite | `git revert 36fe366` |
+
+: {tbl-colwidths="[58,42]"}
+
+Be careful with the first one. It is one of the few commands that **lose** something: the change was never in a commit, so Git cannot bring it back. The third one loses nothing. The history has the mistake, and also its correction.
+
+What is in a commit is almost impossible to lose. This is why you can be brave: make a commit, and then try the crazy idea.
+
+::: {.callout-note}
+## And the branches?
+In other materials, you will see **branches**, which are parallel lines of the history. They are essential in a team. For one person who learns, one line is enough, and this course will use only `main` for now.
+:::
+
+## 2. Visualization
+
+@fig-places shows the way of a change, and the ways back.
+
+![The four places of a change, and the commands that move it](figures/12-1-places.svg){#fig-places fig-alt="Four boxes from the left to the right: folder, staging area, history and GitHub. Above, git add goes from the folder to the staging area, git commit from the staging area to the history, and git push from the history to GitHub. Below, git restore goes from the staging area to the folder, git restore --staged from the history to the staging area, and git pull from GitHub to the history and to the folder."}
+
+::: {.content-visible when-format="html"}
+In the simulator, each place has a version of the file `pricing.py`. In this story, someone changes the file **again**, after the `git add`. Before the first commit, say which version will enter the history.
+
+```{=html}
+<div class="git-sim" data-story="twice"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The first commit received version 2, although the folder already had version 3. A commit takes what is in the staging area, and nothing else.
+:::
+
+::: {.content-visible when-format="typst"}
+Each place has a version of the file `pricing.py`. In this story, someone changes the file **again**, after the `git add`. On the [website](12-1-git-and-github.qmd#visualization), a simulator shows it step by step.
+
+| Command | Folder | Staging area | Last commit |
+|---|:-:|:-:|:-:|
+| At the beginning | 1 | 1 | 1 |
+| Change and save the file | 2 | 1 | 1 |
+| `git add pricing.py` | 2 | 2 | 1 |
+| Change and save the file | 3 | 2 | 1 |
+| `git commit` | 3 | 2 | **2** |
+| `git add pricing.py` | 3 | 3 | 2 |
+| `git commit` | 3 | 3 | 3 |
+
+: {tbl-colwidths="[43,17,22,18]"}
+
+The first commit received version 2, although the folder already had version 3. A commit takes what is in the staging area, and nothing else.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+#### Situation A
+
+You changed `lots.py` and `report.py`, and saved both. Then you ran `git add lots.py` and `git commit -m "Accept codes in lowercase"`. What does `git status --short` show?
+
+#### Situation B
+
+You changed `pricing.py`, ran `git add pricing.py`, and then `git diff`. What appears?
+
+#### Situation C
+
+You created `notes.txt` and wrote in it for an hour. Without any other command, you ran `git commit -m "Add my notes"`. Are the notes in the history?
+
+#### Situation D
+
+You made three commits on the bus, without the internet. At home, you run `git push` once. How many commits arrive at GitHub?
+
+#### Situation E
+
+You changed a line of `report.py`, ran the program, and hated the result. You did not run any command of Git. How do you return to the version of the last commit?
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Before each command, mark the places that will have **another version**. Some commands change nothing.
+
+```{=html}
+<div class="git-sim" data-story="day" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/git.js"></script>
+```
+
+Do all the six stories. In "Back to the version that was added", many people miss the `git restore`: it copies from the staging area, and not from the last commit.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](12-1-git-and-github.qmd#then-in-the-simulator) and try to complete one story without any mistake.
+:::
+
+## 4. Implementation
+
+### The first two commits
+
+The project of Serra Coffee is in a folder with 15 files. Before the first commit, look at the list of `git status`. Is there something that should not be there? If `.venv` appears, the file `.gitignore` is missing. Then make the commit, as in the previous step.
+
+Now the `README.md`, which is empty. It is the first thing that a person sees, and it needs to answer three questions: what is this, what do I need, and how do I run it?
+
+````{.markdown filename="serra-coffee/README.md"}
+# Serra Coffee
+
+Report of the harvest of a fictional coffee cooperative.
+All the names and prices are invented.
+
+## How to run
+
+Install [uv](https://docs.astral.sh/uv/). Then, in this folder:
+
+```
+uv run main.py      # receives the lots and shows the report
+uv run board.py     # shows an example of the board
+uv run checks.py    # verifies the rules
+```
+````
+
+```{.bash filename="Terminal · serra-coffee"}
+git add README.md
+git commit -m "Explain how to run the program"
+```
+
+### A mistake, found in time
+
+Someone changes a price in `pricing.py` and, without noticing, deletes a zero. The checks of [Section 11.1](11-1-modules-and-imports.qmd) still show `True` in all the lines, because none of them uses the price of `Excellent`. The program works, and it pays ten times less.
+
+The `git diff` that you saw in step 1 shows the mistake in two lines. Make it a habit, always in this order:
+
+1. `git status`: which files changed? Is there one that I did not expect?
+2. `git diff`: do I want **each one** of these lines?
+3. Run the program and the checks.
+4. `git add`, with the files of one subject.
+5. `git commit`, with a sentence that says what it does.
+
+Here, the answer to the second question is no. `git restore pricing.py` brings back the good version, and `git status` says that there is nothing left to do:
+
+```{.text .output}
+On branch main
+nothing to commit, working tree clean
+```
+
+### Send it to GitHub
+
+You need an account, which is free, and the login that you prepared in the [setup page](../setup.qmd#connect-git-to-github).
+
+1. Open [github.com/new](https://github.com/new). Write the name `serra-coffee`, and choose **Private** or **Public**. You can change this later.
+2. Do **not** add a README, a `.gitignore` or a license. The repository must be empty, because yours already has a history.
+3. Create it, and copy the address that appears, which ends with `.git`.
+4. In the terminal, connect the two and send the history. Put your user name in the place of `YOUR-USER`:
+
+```{.bash filename="Terminal · serra-coffee"}
+git remote add origin https://github.com/YOUR-USER/serra-coffee.git
+git push -u origin main
+```
+
+```{.text .output}
+To https://github.com/YOUR-USER/serra-coffee.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+`origin` is only a short name for the address. `-u` makes Git remember the connection, so from now on you write only `git push`. Reload the page: your files are there, and the README appears below them.
+
+::: {.callout-warning}
+## GitHub does not accept your password here
+If the terminal asks for a password, the one of your account will be refused. Return to the [setup page](../setup.qmd#connect-git-to-github), connect Git to GitHub, and run the `git push` again.
+:::
+
+### Another computer
+
+On another computer, or in another folder, `git clone` brings the files **and** the whole history:
+
+```{.bash filename="Terminal"}
+git clone https://github.com/YOUR-USER/serra-coffee.git
+cd serra-coffee
+uv run checks.py
+```
+
+Three commands, and the program runs, with the same versions of the packages. This is the work of the two sections together. If you work on two computers, begin the day with `git pull`, which brings the new commits, and end it with `git push`.
+
+### The same commands in the editor
+
+VS Code has the same actions in the **Source Control** view, at the left. It shows the list of `git status`, and a click on a file shows its `git diff`, with the two versions side by side. This is the most comfortable way to read a change. Use the terminal until the four places are clear in your mind, and then use whichever you prefer.
+
+### Working with an assistant
+
+From this module on, an AI assistant [may take part in your work](../study.qmd#about-ai-assistants). Git is what makes this safe. The assistant can change many lines in a second, and you are still the author, and the person who answers for them:
+
+1. **Make a commit before you ask.** If the result is bad, `git restore .` returns everything. The dot means all the files. Files that the assistant created continue there, and `git status` shows them with `??`.
+2. **Ask for one small thing**, with the rule and an example of the result.
+3. **Read the whole `git diff`.** For each line, ask: can I explain it? Did I ask for it? A change that you did not ask for, in another function, is the most common surprise.
+4. **Run the checks**, and add one for the new rule. Calculate the expected value yourself, and do not ask the assistant for it.
+5. **Only then make the commit.** Your name is on it.
+
+If you cannot explain a line, you have three good options: ask what it does and confirm it in the documentation, write it in a way that you understand, or throw it away.
+
+## 5. Tests
+
+### The test of the clone
+
+Does your repository have everything that it needs? You cannot see this in your own folder, because there everything exists. Make a clone in another folder, and follow **only** the README:
+
+```{.text .output}
+$ git clone https://github.com/YOUR-USER/serra-coffee.git test-of-the-clone
+$ cd test-of-the-clone
+$ uv run checks.py
+Creating virtual environment at: .venv
+Installed 4 packages in 4ms
+True True
+True True
+True
+True True
+True
+True True
+True
+```
+
+If a file is missing, you forgot a `git add`. If you needed to do something that is not in the README, write it there. Then delete the folder of the test.
+
+### Three questions about the history
+
+Run `git log --oneline`, and read it as if it were from another person:
+
+- Can I understand what was done, without opening any file?
+- Does each commit have only one subject?
+- If I needed to undo one of them, would it disturb the others?
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Situation A:** only ` M report.py`, with a space before the `M`. `lots.py` is in the commit, and it has no more differences. `report.py` continues changed, only in the folder.
+
+**Situation B:** nothing. The folder and the staging area are equal now. `git diff --staged` shows the change.
+
+**Situation C:** no. Git does not know the file, because there was no `git add`. The answer is a message that says that nothing was added, with `notes.txt` in the list of unknown files.
+
+**Situation D:** three. `git push` sends all the commits that GitHub does not have, and each one continues separate.
+
+**Situation E:** `git restore report.py`. The change is lost, and here this is what you want.
+:::
+
+## 6. Practice and summary
+
+1. Write a good message for each commit: (a) you corrected the function that counts the leap years; (b) you added a file with the birthdays of the family; (c) you changed the names of three variables, and the program does the same as before.
+2. A classmate has in the repository: `main.py`, `.venv`, `uv.lock`, `password.txt`, `__pycache__`, `README.md`. What should not be there? Is it enough to delete it now?
+3. Put in the correct order: `git push`, `git diff`, `git add .`, `git commit -m "..."`, change the file, `git status`.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** For example: (a) `Correct the count of leap years`; (b) `Add the birthdays of the family`. If the repository is public, think again: is this data yours to publish? (c) `Give clearer names to the variables of the report`.
+
+**2.** `.venv` and `__pycache__`, which are made again, and `password.txt`, which is a secret. For the first two, it is enough to write them in `.gitignore`, and to run `git rm -r --cached .venv __pycache__` before the next commit. `--cached` takes them out of Git and leaves them in the folder. For the password, it is not enough, because it is in the history. It must be changed in the service.
+
+**3.** Change the file, `git status`, `git diff`, `git add .`, `git commit -m "..."`, `git push`. A second `git status` before the commit is a good idea too.
+:::
+
+The history of the program is now safe. What about its data? They still disappear when the program ends, and the [next section](12-2-paths-and-files.qmd) gives them a place. You may already [put your own project in a repository](../project/part-1.qmd#after-module-12-from-the-notebook-to-a-repository).
+
+::: {.callout-important}
+## Summary
+- Git keeps the history of a folder, in your computer. GitHub keeps a copy of it.
+- A change goes from the folder to the staging area with `git add`, to the history with `git commit`, and to GitHub with `git push`.
+- A commit takes what is in the staging area.
+- `git status` and `git diff` change nothing. Use them before each commit.
+- `git restore` throws away a change that is not in a commit. `git revert` undoes a commit without losing the history.
+- Keep out of the repository what can be made again, and what is secret.
+- Small commits, one subject in each, with a message that says what it does.
+:::

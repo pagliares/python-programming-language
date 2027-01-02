@@ -28,7 +28,7 @@ One example grows through all the modules. **Serra Coffee** is a fictional coope
 | | |
 |---|---|
 | Instructor | Rodrigo Martins Pagliares |
-| Workload | 120 hours: two parts of 60 hours, with 15 modules of about 4 hours in each |
+| Workload | 120 hours: two parts of 60 hours, with 18 modules of about 3 hours and 20 minutes in each |
 | Format | Self-study, at your own pace. Free video lessons are planned for the future |
 | Audience | Anyone who wants to learn Python |
 | Prerequisites | None for Part I. Part II requires Part I or equivalent knowledge |
@@ -41,27 +41,27 @@ One example grows through all the modules. **Serra Coffee** is a fictional coope
 ## Where to start
 
 1. Open the [schedule](schedule.qmd) to see the path of the course.
-2. Prepare your [environment](setup.qmd). The first eight modules need only a browser.
+2. Prepare your [environment](setup.qmd). The first ten modules need only a browser.
 3. Read [how to study each week](study.qmd).
-4. Begin with [Module 1](modules/module-01/index.qmd).
+4. Begin with [Module 1](modules/module-01/index.qmd). It shows how the course works, and runs your first program.
 
 ::: {.callout-note}
 ## Course under construction
-Modules 1 to 10 are available. The other modules show their plan and will be published one by one.
+Modules 1 to 13 are available. The other modules show their plan and will be published one by one.
 :::
 
 ## Organization
 
 | Part | Unit | Modules |
 |---|---|:-:|
-| I. Python Foundations | I. First Programs | 1–4 |
-| | II. Functions and Data | 5–8 |
-| | III. Reliable Code | 9–11 |
-| | IV. Objects and Design | 12–15 |
-| II. Applied Python | V. Outside Data | 16–19 |
-| | VI. Data Analysis | 20–23 |
-| | VII. Web Applications | 24–27 |
-| | VIII. Delivery | 28–30 |
+| I. Python Foundations | I. First Programs | 1–5 |
+| | II. Functions and Data | 6–10 |
+| | III. Reliable Code | 11–14 |
+| | IV. Objects and Design | 15–18 |
+| II. Applied Python | V. Outside Data | 19–22 |
+| | VI. Data Analysis | 23–27 |
+| | VII. Web Applications | 28–32 |
+| | VIII. Delivery | 33–36 |
 
 : {tbl-colwidths="[40,42,18]"}
 

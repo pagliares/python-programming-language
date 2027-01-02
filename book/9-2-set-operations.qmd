@@ -1,0 +1,526 @@
+---
+title: "9.2 Set Operations"
+subtitle: "Chapter 9 · Nested Data, Sets and Comprehensions"
+aliases:
+  - 7-4-set-operations.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+Before the new harvest, the manager of Serra Coffee compares two lists of producers: the ones who delivered last year, and the ones who delivered this year. "Who came back? Who is new? Who left?"
+
+With lists, each question is a loop with an `in` inside it. It works, but the code speaks about positions and items, and not about the question.
+
+These questions have something in common. The order does not matter, and nobody counts twice. What matters is only **who is in the group**. This is a set.
+
+## 1. Concept
+
+### A group without order and without repetition
+
+Write the items between curly brackets, without colons. If an item is repeated, it enters only once:
+
+```python
+days = {3, 1, 3, 2, 1}
+print(days)
+print(len(days), 2 in days, 7 in days)
+```
+
+```{.text .output}
+{1, 2, 3}
+3 True False
+```
+
+You can also create a set from a list, from a text or from any other thing that a `for` can go through. The shortest way to know how many **different** values there are is this one:
+
+```python
+codes = ["0147", "0032", "0147", "0201"]
+print(len(codes), len(set(codes)))
+```
+
+```{.text .output}
+4 3
+```
+
+::: {.callout-warning}
+## `{}` is not an empty set
+The empty curly brackets were already in use: `{}` is an empty **dictionary**. Write an empty set as `set()`. This is also how Python shows it.
+:::
+
+### There are no positions
+
+A set does not remember the order in which the items entered. It has no indexes, so `days[0]` is a `TypeError`. When you print a set of texts, the order can even be different each time that the program runs.
+
+So, to show a set to a person, or to compare the output with an expected one, use `sorted`. It gives a list, in order:
+
+```python
+producers = {"Lia Torres", "Davi Rocha", "Helena Prado"}
+print(sorted(producers))
+```
+
+```{.text .output}
+['Davi Rocha', 'Helena Prado', 'Lia Torres']
+```
+
+### Change a set
+
+A set is mutable. The method `add` puts an item, and `discard` removes it. Neither of them complains: to add what is already there, or to discard what is not there, changes nothing:
+
+```python
+ready = set()
+ready.add("0147")
+ready.add("0147")
+ready.add("0032")
+ready.discard("9999")
+print(len(ready))
+ready.discard("0032")
+print(ready)
+```
+
+```{.text .output}
+2
+{'0147'}
+```
+
+There is also `remove`, which stops with a `KeyError` if the item is not there. The items follow the same rule as the keys of a dictionary: they must be immutable. A text, a number or a tuple can enter, and a list cannot.
+
+### The four operations
+
+The operations between two sets answer the questions of the manager. @fig-sets shows them.
+
+```python
+last = {"Helena", "Davi", "Rui"}
+this = {"Helena", "Davi", "Lia"}
+print(sorted(last & this))    # who came back
+print(sorted(this - last))    # who is new
+print(sorted(last - this))    # who left
+print(sorted(last | this))    # everybody
+print(sorted(last ^ this))    # who came in only one of the years
+```
+
+```{.text .output}
+['Davi', 'Helena']
+['Lia']
+['Rui']
+['Davi', 'Helena', 'Lia', 'Rui']
+['Lia', 'Rui']
+```
+
+![The operations between two sets](figures/9-2-sets.svg){#fig-sets fig-alt="Four pairs of circles, called last and this. The union, last | this, has everything in the two circles. The intersection, last & this, has only the part in common. The difference, last - this, has the part of last that is not in this. The symmetric difference, last ^ this, has everything except the part in common."}
+
+| Operator | Name | Read it as |
+|:-:|---|---|
+| `a & b` | Intersection | In `a` **and** in `b` |
+| `a | b` | Union | In `a` **or** in `b` |
+| `a - b` | Difference | In `a`, and **not** in `b` |
+| `a ^ b` | Symmetric difference | In **only one** of them |
+
+: {tbl-colwidths="[18,32,50]"}
+
+The result is always a **new** set. In the difference, the order of the two names matters: `this - last` and `last - this` are different questions. In the other three, it does not.
+
+### Is one set inside the other?
+
+With numbers, `<=` means "smaller or equal". With sets, it means "all the items of this one are in the other". This is the **subset**:
+
+```python
+needed = {"contract", "analysis", "invoice"}
+received = {"invoice", "contract"}
+print(needed <= received)
+print(needed - received)
+```
+
+```{.text .output}
+False
+{'analysis'}
+```
+
+The first line answers "Can the truck leave?", and the second one says **why not**. For a person, the second answer is much more useful.
+
+### Which collection?
+
+You now know the four collections of Python:
+
+| | Order | Repetition | We find an item by |
+|---|:-:|:-:|---|
+| List `[...]` | Yes | Yes | Its position |
+| Tuple `(...)` | Yes | Yes | Its position, which has a meaning |
+| Dictionary `{k: v}` | The one of arrival | Not in the keys | Its key |
+| Set `{...}` | No | No | We only ask whether it is there |
+
+: {tbl-colwidths="[24,22,22,32]"}
+
+As in a dictionary, `in` is very fast in a set, because Python does not go through the items. If a program asks thousands of times whether something is in a group, use a set for the group.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+The numbers are lots that were tasted on two days. Before each line, find the answer in the circles of the figure above.
+
+```{=html}
+<div class="sim" data-program="two_days"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The names `monday` and `tuesday` never changed. Each operation created another set.
+:::
+
+::: {.content-visible when-format="typst"}
+The numbers are lots that were tasted on two days. On the [website](9-2-set-operations.qmd#visualization), a simulator runs the program step by step.
+
+```python
+monday = {1, 2, 3}
+tuesday = {3, 4}
+both = monday & tuesday
+all_lots = monday | tuesday
+only_monday = monday - tuesday
+only_one = monday ^ tuesday
+```
+
+| Line | Question | Result |
+|:-:|---|---|
+| 3 | Which lots were tasted on the two days? | `{3}` |
+| 4 | Which lots were tasted? | `{1, 2, 3, 4}` |
+| 5 | Which ones only on Monday? | `{1, 2}` |
+| 6 | Which ones on only one day? | `{1, 2, 4}` |
+
+: {tbl-colwidths="[12,54,34]"}
+
+The names `monday` and `tuesday` never changed. Each operation created another set.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+One of the programs stops with an error. For it, write the type of the error.
+
+#### Program A
+
+<!-- check: fresh prints=3\n[1, 4, 9] -->
+```python
+numbers = {4, 1, 4, 9, 1}
+print(len(numbers))
+print(sorted(numbers))
+```
+
+#### Program B
+
+<!-- check: fresh prints=[2]\n[1]\n[3] -->
+```python
+a = {1, 2}
+b = {2, 3}
+print(sorted(a & b))
+print(sorted(a - b))
+print(sorted(b - a))
+```
+
+#### Program C
+
+<!-- check: fresh error prints=AttributeError: 'dict' object has no attribute 'add' -->
+```python
+seen = {}
+seen.add("Ana")
+print(len(seen))
+```
+
+#### Program D
+
+<!-- check: fresh prints=True False True -->
+```python
+a = {1, 2}
+b = {2, 1, 2}
+print(a == b, [1, 2] == [2, 1, 2], a <= b)
+```
+
+#### Program E
+
+<!-- check: fresh prints=[1, 2, 3]\n[1, 2] -->
+```python
+a = {1, 2}
+b = a
+c = a | set()
+b.add(3)
+print(sorted(a))
+print(sorted(c))
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Type a set with its curly brackets, such as `{1, 2}`. Any order is right. The empty set is `set()`.
+
+```{=html}
+<div class="sim" data-program="needed" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+In "Put, and put again", two lines change nothing. Find them before the simulator does.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](9-2-set-operations.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Who came back, who is new, who left
+
+The harvest has the form of [Section 9.1](9-1-nested-data.qmd), a dictionary from the code to the record. A producer with three lots appears three times in it, and only once in the set:
+
+<!-- check: fresh -->
+```python
+Harvest = dict[str, dict]    # from the code to the record of the lot
+
+last_harvest = {
+    "SC-26-N-0088": {"producer": "Helena Prado", "score": 84, "weight_kg": 540},
+    "SC-26-W-0091": {"producer": "Rui Costa", "score": 79, "weight_kg": 900},
+    "SC-26-N-0102": {"producer": "Davi Rocha", "score": 81, "weight_kg": 660},
+}
+this_harvest = {
+    "SC-27-N-0147": {"producer": "Helena Prado", "score": 86.5, "weight_kg": 660},
+    "SC-27-W-0032": {"producer": "Davi Rocha", "score": 78, "weight_kg": 1200},
+    "SC-27-P-0201": {"producer": "Helena Prado", "score": 91, "weight_kg": 300},
+    "SC-27-N-0148": {"producer": "Lia Torres", "score": 86.5, "weight_kg": 480},
+}
+
+def producers_of(harvest: Harvest) -> set[str]:
+    """Return the set of the producers with at least one lot."""
+    producers = set()
+    for lot in harvest.values():
+        producers.add(lot["producer"])
+    return producers
+
+last = producers_of(last_harvest)
+this = producers_of(this_harvest)
+print("Came back:", ", ".join(sorted(last & this)))
+print("New:      ", ", ".join(sorted(this - last)))
+print("Left:     ", ", ".join(sorted(last - this)))
+```
+
+```{.text .output}
+Came back: Davi Rocha, Helena Prado
+New:       Lia Torres
+Left:      Rui Costa
+```
+
+After the sets are ready, each question of the manager is one operator. The method `join` accepts the list that `sorted` gives, and the output has no brackets.
+
+### The codes that were typed twice
+
+An employee typed the codes of the day in a list, and some of them may be repeated. `len(set(codes)) < len(codes)` says **whether** there is a repetition. To know **which** codes are repeated, keep a set with what the loop has already seen:
+
+```python
+def repeated(codes: list[str]) -> list[str]:
+    """Return the codes that appear more than once, in alphabetical order."""
+    seen = set()
+    twice = set()
+    for code in codes:
+        if code in seen:
+            twice.add(code)
+        seen.add(code)
+    return sorted(twice)
+
+typed = ["SC-27-N-0147", "SC-27-W-0032", "SC-27-N-0147", "SC-27-P-0201", "SC-27-N-0147"]
+print(repeated(typed))
+```
+
+```{.text .output}
+['SC-27-N-0147']
+```
+
+The set `seen` appears in many programs. It is the memory of a loop. And because `twice` is also a set, a code that appears three times is in the answer only once.
+
+### Without repetitions, and in the same order
+
+`list(set(codes))` removes the repetitions, but the order is lost. If the order of arrival matters, the set `seen` helps again. It decides what enters the list, and the list keeps the order:
+
+```python
+def without_repetitions(codes: list[str]) -> list[str]:
+    """Return a new list with each code once, in the order of the first appearance."""
+    seen = set()
+    result = []
+    for code in codes:
+        if code not in seen:
+            result.append(code)
+            seen.add(code)
+    return result
+
+print(without_repetitions(typed))
+```
+
+```{.text .output}
+['SC-27-N-0147', 'SC-27-W-0032', 'SC-27-P-0201']
+```
+
+### Can the truck leave?
+
+A load needs three documents. The function returns what is missing, and an empty set means that everything is there:
+
+```python
+NEEDED = {"contract", "analysis", "invoice"}
+
+def missing_documents(received: set[str]) -> set[str]:
+    """Return the documents that a load still needs."""
+    return NEEDED - received
+
+missing = missing_documents({"invoice", "photo"})
+if missing:
+    print("The truck waits for:", ", ".join(sorted(missing)))
+else:
+    print("The truck can leave.")
+```
+
+```{.text .output}
+The truck waits for: analysis, contract
+```
+
+Two things here are new. `"photo"` is not in `NEEDED`, and the difference simply ignores it. And `if missing:` has no comparison: Python considers an **empty** collection as false, and any other one as true. This is the same for lists, texts, dictionaries and sets. You may write `len(missing) > 0`, and the meaning is the same.
+
+### The keys are almost a set
+
+The codes that are in the two harvests should not exist, because the year is part of the code. The method `keys` of a dictionary accepts the operators of the sets, without any conversion:
+
+```python
+print(last_harvest.keys() & this_harvest.keys())
+```
+
+```{.text .output}
+set()
+```
+
+The empty set is the answer that we wanted.
+
+## 5. Tests
+
+### Compare sets with sets
+
+For `==`, the order of a set does not matter, so the expected value is easy to write. Do not compare what `print` shows, because the order may change:
+
+```python
+print(producers_of(last_harvest) == {"Rui Costa", "Davi Rocha", "Helena Prado"})
+print(producers_of({}) == set())
+print(missing_documents(set()) == NEEDED, missing_documents(NEEDED) == set())
+```
+
+```{.text .output}
+True
+True
+True True
+```
+
+### The parts must rebuild the whole
+
+Each producer of the two years is in exactly one of the three groups: came back, new or left. So the three sizes add up to the size of the union:
+
+```python
+back, new, left = last & this, this - last, last - this
+print(back | new | left == last | this)
+print(len(back) + len(new) + len(left) == len(last | this))
+```
+
+```{.text .output}
+True
+True
+```
+
+### One, two and three times
+
+For the repetitions, a good list has an item of each kind. Test also that the original list is still the same:
+
+```python
+codes = ["b", "a", "b", "c", "b", "a"]
+print(repeated(codes) == ["a", "b"], repeated([]) == [], repeated(["a"]) == [])
+print(without_repetitions(codes) == ["b", "a", "c"])
+print(codes == ["b", "a", "b", "c", "b", "a"])
+```
+
+```{.text .output}
+True True True
+True
+True
+```
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `3` and `[1, 4, 9]`. The repeated numbers enter only once.
+
+**Program B:** `[2]`, `[1]` and `[3]`. The two differences are not the same.
+
+**Program C:** an `AttributeError`. The brackets `{}` create a dictionary, and a dictionary has no `add`. Write `seen = set()`.
+
+**Program D:** `True False True`. Two sets with the same items are equal. The two lists are different. And a set is always a subset of an equal one.
+
+**Program E:** `[1, 2, 3]` and `[1, 2]`. The names `a` and `b` are aliases. The operator `|` created another set, so `c` did not see the 3.
+:::
+
+## 6. Practice and summary
+
+1. Write `common_letters(a, b)`, which returns a text with the letters that two words have in common, in alphabetical order and without repetitions. For `"harvest"` and `"water"`, the answer is `"aert"`.
+2. Ana can work on the days `{1, 2, 4}`, Rui on `{2, 4, 5}` and Lia on `{2, 3, 4}`. On which days can the three meet? On which days can nobody work, from 1 to 7?
+3. This program should say which guests did not answer. It shows an empty set. Correct it.
+
+    <!-- check: fresh prints=set() -->
+
+    ```python
+    guests = {"Ana", "Rui", "Lia"}
+    answered = {"Ana", "Lia"}
+    print(answered - guests)
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** `set` of a text has its characters:
+
+```python
+def common_letters(a, b):
+    return "".join(sorted(set(a) & set(b)))
+
+print(common_letters("harvest", "water"))
+```
+
+```{.text .output}
+aert
+```
+
+**2.** `set(range(1, 8))` is the week:
+
+```python
+ana, rui, lia = {1, 2, 4}, {2, 4, 5}, {2, 3, 4}
+print(sorted(ana & rui & lia))
+print(sorted(set(range(1, 8)) - (ana | rui | lia)))
+```
+
+```{.text .output}
+[2, 4]
+[6, 7]
+```
+
+**3.** The difference is in the wrong order. The question is "who is in the guests, and not in the answers?":
+
+```python
+guests = {"Ana", "Rui", "Lia"}
+answered = {"Ana", "Lia"}
+print(guests - answered)
+```
+
+```{.text .output}
+{'Rui'}
+```
+
+The wrong version is also useful. If it is not empty, somebody answered without being invited.
+:::
+
+You now know the four collections of Python. The [next section](9-3-enumerate-zip-comprehensions.qmd) shows how to build each one of them in a single line.
+
+::: {.callout-important}
+## Summary
+- A set keeps items without order and without repetition. The empty one is `set()`.
+- `&` is "in the two", `|` is "in one or in the other", `-` is "in the first, and not in the second", and `^` is "in only one".
+- `a <= b` asks whether everything in `a` is in `b`, and `a - b` says what is missing.
+- To show a set, use `sorted`. The order of a set may change each time.
+- A set called `seen` is the memory of a loop, and finds repetitions.
+- An empty collection counts as false in an `if`.
+:::

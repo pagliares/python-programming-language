@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 1 · Lesson 1.4 · Input, Conversion and f-Strings"
+pagetitle: "Module 1 · Lesson 1.4 · Your Own Computer"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Input, Conversion<br>and f-Strings {.cover}
+## Your Own Computer {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 1 · Lesson 1.4
@@ -33,125 +33,75 @@ The Python Programming Language · Module 1 · Lesson 1.4
 [← Module page](index.html) · [Slides in PDF](slides-1-4.pdf) · [Course website](../../index.html)
 :::
 
-## The program should ask
-
-<!-- check: input=Helena -->
-```python
-producer = input("Producer: ")
-print("Good morning,", producer)
-```
-
-```{.text .output}
-Producer: Helena
-Good morning, Helena
-```
-
-`input` shows a message, waits for **Enter**, and gives the typed text to the program.
-
-## Everything that arrives is text
-
-<!-- check: error input=750 -->
-```python
-weight_kg = input("Weight in kg: ")
-print(weight_kg / 60)
-```
-
-```{.text .output}
-Weight in kg: 750
-TypeError: unsupported operand type(s) for /: 'str' and 'int'
-```
-
-The name received `"750"`, and not `750`.
-
-## Convert at the entrance
-
-<!-- check: input=750 -->
-```python
-weight_kg = float(input("Weight in kg: "))
-print(weight_kg / 60)
-```
-
-```{.text .output}
-Weight in kg: 750
-12.5
-```
-
-::: {.warn}
-`int("12.5")` and `float("12,5")` cause a `ValueError`.
-:::
-
-## The path of the data
-
-![](../../book/figures/1-4-path.svg){.figure-wide alt="The text 750 becomes the number 750.0, the calculation gives 12.5, and the f-string produces a text."}
-
-Text, number, text: almost every program that talks to a person follows this path.
-
-## f-strings
-
-```python
-producer = "Helena"
-value = 30833.33333
-print(f"{producer} receives R$ {value:,.2f}")
-```
-
-```{.text .output}
-Helena receives R$ 30,833.33
-```
-
-| Format | Effect |
-|---|---|
-| `:.2f` | Two decimal places |
-| `:,.2f` | The same, with separated thousands |
-| `:>8` and `:<8` | Right or left, in 8 characters |
-
-## Predict before you run
-
-The user types `20`.
-
-<!-- check: input=20 prints=Number: 20\n2020 -->
-```python
-number = input("Number: ")
-print(number * 2)
-```
-
-::: {.note .fragment}
-`2020`. The text was repeated, **and there was no error**. This is the dangerous case.
-:::
-
-## The program still trusts the user
+## This lesson is optional now
 
 :::: {.cards .two}
 ::: {.card}
-### Weight: `abc`
-The program stops with a `ValueError`.
+### Modules 2 to 10
+Need only a browser.
 :::
 
 ::: {.card}
-### Weight: `-50`
-It calculates a negative value and does not complain.
+### From Module 11 on
+Need the tools of this lesson.
 :::
 
 ::: {.card .wide}
-### Module 2
-To refuse a wrong weight, the program has to make a **decision**.
+### Do it now if...
+You like to have everything ready, your internet is not good, or you do not want a Google account.
 :::
 ::::
+
+## Four tools, one job for each
+
+![](../../book/figures/1-4-tools.svg){.figure-wide alt="You write files in the editor, and give commands in the terminal. uv runs Python, Git keeps the history, and GitHub keeps a copy."}
+
+::: {.note}
+The editor writes, the terminal commands, uv runs, and Git remembers.
+:::
+
+## Files, and not cells
+
+```{.python filename="hello.py"}
+print("Hello, Serra!")
+print("Bags:", 750 / 60)
+```
+
+```{.bash filename="Terminal"}
+uv run hello.py
+```
+
+```{.text .output}
+Hello, Serra!
+Bags: 12.5
+```
+
+Save the file **before** you run it.
+
+## The errors of the first day
+
+| What you see | What happened |
+|---|---|
+| `command not found` | The terminal is old. Open another one |
+| The file is not found | The terminal is in another folder |
+| The old result | You did not save the file |
+| A `SyntaxError` in `uv run` | You wrote the command inside the file |
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 1.4](../../book/1-4-input-and-output.html)
-Write your predictions before you run anything.
+### Follow the [setup page](../../setup.html)
+It has the commands for Windows, macOS and Linux.
 :::
 
 ::: {.item}
-### Run the notebook
-Compare each result with your prediction.
+### Ask each tool for its version
+If the three answer, you are ready.
 :::
 
 ::: {.item}
-### Do the exercises of the module
-Short problems, guided exercise and quiz.
+### Finish the module
+Do the guided exercise and the quiz.
 :::
 ::::

@@ -1,22 +1,61 @@
 ---
-title: "Module 11 · Automated Testing"
+title: "Module 11 · Modules and Environments"
 subtitle: "Part I · Python Foundations · Unit III · Reliable Code"
-toc: false
 ---
 
-[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+[In progress]{.status .status-draft} This module is complete and under review.
 
-## Planned lessons
+## About this module
 
-| # | Lesson |
-|:-:|---|
-| 11.1 | What a test proves |
-| 11.2 | pytest |
-| 11.3 | Boundary values and fixtures |
-| 11.4 | Test-driven repair of a bug |
+This module opens Unit III, *Reliable Code*. You leave the notebook, and begin to work as people who maintain programs do: in files, inside a project. By the end of the module, you will be able to:
 
-: {tbl-colwidths="[10,90]"}
+- divide a program into modules, and choose the right form of `import`;
+- find what you need in the standard library, and use its dates, summaries and draws;
+- create a project with its own environment and packages, which works on another computer.
+
+**You need:** [Module 10](../module-10/index.qmd), and your computer prepared, as in [Section 1.4](../../book/1-4-your-own-computer.qmd). If you did not do that section in Module 1, do it now. It takes about one hour.
+
+## Lessons
+
+| # | Lesson | Book | Slides | Video |
+|:-:|---|:-:|:-:|:-:|
+| 11.1 | Modules and Imports | [Read](../../book/11-1-modules-and-imports.qmd) | [Slides](slides-11-1.qmd) · [PDF](slides-11-1.pdf){download="python-lesson-11-1-slides.pdf"} | Planned |
+| 11.2 | The Standard Library | [Read](../../book/11-2-standard-library.qmd) | [Slides](slides-11-2.qmd) · [PDF](slides-11-2.pdf){download="python-lesson-11-2-slides.pdf"} | Planned |
+| 11.3 | Environments and Packages with uv | [Read](../../book/11-3-environments-and-packages.qmd) | [Slides](slides-11-3.qmd) · [PDF](slides-11-3.pdf){download="python-lesson-11-3-slides.pdf"} | Planned |
+
+: {tbl-colwidths="[8,44,12,22,14]"}
+
+The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
+
+## Practice folder
+
+There is no notebook in this module. Files and environments do not fit in one, and to work without it is part of what you learn. In its place, there is a folder with a program that checks your answers to the short problems.
+
+[Download the practice folder](practice.zip){.btn .btn-primary .book-button} [Files of Serra Coffee](serra-coffee.zip)
+
+Extract the first file, open the folder in the editor, and run `uv run check.py` in the terminal. The second one has the files of the book, as they are at the end of this module, in case you want to compare them with yours.
+
+## Exercises
+
+- [Short problems](../../exercises/module-11-problems.qmd): nine small tasks, with solutions.
+- [Guided exercise](../../exercises/module-11-guided.qmd): a reading plan, in a project of its own.
+- [Quiz 11](../../exercises/module-11-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **protect the pricing rules with tests**.
+At the end of this module, the program of the harvest is a **project**. Its functions are in files with one subject each, the report has the date of the payment, and the reception has a board in colors. The rules and the results of Module 10 continue the same.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Read the three sections, and write your predictions | 1h10 |
+| Create the files of the book, and compare | 30 min |
+| Solve the main short problems | 50 min |
+| Do the guided exercise | 35 min |
+| Answer the quiz | 15 min |
+| **Total** | **3h20** |
+
+: {tbl-colwidths="[75,25]"}
+
+See [Weekly study](../../study.qmd) for advice on studying alone.

@@ -1,0 +1,592 @@
+---
+title: "10.2 Functions as Values and lambda"
+subtitle: "Chapter 10 · Idiomatic Python"
+aliases:
+  - 8-3-functions-as-values.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+In [Section 8.3](8-3-grouping.qmd), we wrote a function that groups the lots by producer, and another one that groups them by process. They were equal, except in one line:
+
+<!-- check: skip -->
+```python
+producer = lot[1]         # in group_by_producer
+process = lot[0][6]       # in group_by_process
+```
+
+Now the manager wants the groups by class. We could copy the function a third time, and change the line again. But the third copy also copies any mistake of the first.
+
+When two functions differ in a **value**, we create a parameter. Here, they differ in a **calculation**. Can a calculation be an argument? You have already seen the answer, in `sorted(lots, key=score_of)`.
+
+## 1. Concept
+
+### A function is a value
+
+A `def` does two things: it creates a function, and it gives it a name. After this, the function is a value like a number or a list. It can receive another name:
+
+```python
+def to_bags(kg):
+    """Return how many full bags of 60 kg there are."""
+    return kg // 60
+
+convert = to_bags
+print(convert(660))
+print(convert is to_bags)
+```
+
+```{.text .output}
+11
+True
+```
+
+The important detail is the parentheses:
+
+- `to_bags` is **the function**. Nothing runs.
+- `to_bags(660)` is **a call**. The function runs, and the value is its result, 11.
+
+### A function as an argument
+
+If a function is a value, it can enter another function by a parameter. Inside it, we call the parameter, as any other function:
+
+```python
+def show_table(values, convert):
+    """Show each value beside its conversion."""
+    for value in values:
+        print(value, "->", convert(value))
+
+def to_tonnes(kg):
+    """Return the weight in tonnes."""
+    return kg / 1000
+
+show_table([660, 1200], to_bags)
+show_table([660, 1200], to_tonnes)
+```
+
+```{.text .output}
+660 -> 11
+1200 -> 20
+660 -> 0.66
+1200 -> 1.2
+```
+
+`show_table` knows how to go through the values and how to show them. It does not know what the conversion is, and it does not need to know. The two jobs are now separate, and we can create new conversions without opening `show_table`.
+
+The functions of Python enter in the same way: `show_table(["bag", "yard"], len)`.
+
+### The parameter `key`
+
+This is what `sorted`, `min`, `max` and the method `sort` do with `key`. They call your function **once for each item**, and compare the results in the place of the items. The items themselves do not change, as @fig-key shows:
+
+```python
+words = ["yard", "bag", "Harvest"]
+print(sorted(words))
+print(sorted(words, key=len))
+print(max(words, key=len))
+```
+
+```{.text .output}
+['Harvest', 'bag', 'yard']
+['bag', 'yard', 'Harvest']
+Harvest
+```
+
+![What sorted does with a key](figures/10-2-key.svg){#fig-key fig-alt="Three words, yard, bag and Harvest, go through the function len, which gives 4, 3 and 7. Python orders the numbers 3, 4 and 7. The result is the list with the words bag, yard and Harvest."}
+
+Two mistakes come from the parentheses. `key=len()` calls `len` without an argument, and stops. `key=len("bag")` gives the number 3 to `sorted`, and Python complains that a number is not **callable**, which means that it cannot be called:
+
+<!-- check: error -->
+```python
+print(sorted(words, key=len("bag")))
+```
+
+```{.text .output}
+TypeError: 'int' object is not callable
+```
+
+### A function without a name
+
+The function of a key is often very small, and we use it only once. A **lambda** creates it in the place where it is needed:
+
+```python
+lots = [("0147", 86.5), ("0032", 78), ("0201", 91)]
+print(sorted(lots, key=lambda lot: lot[1]))
+```
+
+```{.text .output}
+[('0032', 78), ('0147', 86.5), ('0201', 91)]
+```
+
+Before the colon are the parameters. After it, there is **one expression**, and its value is the result. There is no `return`, because it is not necessary. These two are the same function, and only one of them has a name:
+
+| With `def` | With `lambda` |
+|---|---|
+| `def score_of(lot): return lot[1]` | `lambda lot: lot[1]` |
+| Has a name, a docstring and many lines | Has only one expression |
+| Can be tested alone | Is tested with the function that uses it |
+
+: {tbl-colwidths="[50,50]"}
+
+Read `key=lambda lot: lot[1]` as "for each lot, look at its item 1".
+
+The key may return a tuple, so several criteria fit in one line. Here, the largest score comes first, and the code decides when two are equal:
+
+```python
+lots = [("0148", 86.5), ("0032", 78), ("0147", 86.5), ("0201", 91)]
+print(sorted(lots, key=lambda lot: (-lot[1], lot[0])))
+```
+
+```{.text .output}
+[('0201', 91), ('0147', 86.5), ('0148', 86.5), ('0032', 78)]
+```
+
+### `lambda` or `def`?
+
+Use a `lambda` when the function is short, is used in one place, and is clear without a name. In all the other cases, write a `def`:
+
+- If you want to give it a name, `score_of = lambda lot: lot[1]` has no advantage. A `def` does the same, and its name appears in the tracebacks.
+- If you want to explain it with a comment, it deserves a name and a docstring.
+- If the rule is important, it needs its own tests.
+
+### A dictionary of functions
+
+A value can be in a collection, so a function can too. A dictionary goes from a name to what must be done:
+
+```python
+units = {"bags": to_bags, "tonnes": to_tonnes}
+print(units["bags"](660))
+for name, convert in units.items():
+    print(name, convert(1200))
+```
+
+```{.text .output}
+11
+bags 20
+tonnes 1.2
+```
+
+In `units["bags"](660)`, the square brackets find the function, and the parentheses call it. This takes the place of a long `match` in which every case calls a different function. The menu of a program is a good example, and you may use it in your project.
+
+::: {.callout-note}
+## You may see `map` and `filter`
+`map(to_bags, weights)` applies a function to each item, and `filter(is_heavy, weights)` keeps the items for which the function gives `True`. They come from the same idea, and they appear in many languages. In Python, a comprehension usually says the same in a clearer way: `[to_bags(kg) for kg in weights]`.
+:::
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+The function `twice` receives another function. Watch the parameter `action`: its value is a function, and lines 5 and 6 call it.
+
+```{=html}
+<div class="sim" data-program="apply"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+In line 8, `double` has no parentheses, so it did not run there. It ran twice, and both times `twice` decided when.
+:::
+
+::: {.content-visible when-format="typst"}
+The function `twice` receives another function. On the [website](10-2-functions-as-values.qmd#visualization), a simulator runs it step by step.
+
+```python
+def double(n):
+    return n * 2
+
+def twice(action, n):
+    first = action(n)
+    return action(first)
+
+result = twice(double, 5)
+```
+
+| Step | What happens |
+|:-:|---|
+| 1 | Line 8 calls `twice`. The parameter `action` receives the function `double`, and `n` receives 5 |
+| 2 | Line 5 calls `action(5)`, which is `double(5)`, and `first` receives 10 |
+| 3 | Line 6 calls `action(10)`, which gives 20 |
+| 4 | `twice` returns 20, and `result` receives it |
+
+: {tbl-colwidths="[10,90]"}
+
+In line 8, `double` has no parentheses, so it did not run there. It ran twice, and both times `twice` decided when.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+One of the programs stops with an error.
+
+#### Program A
+
+<!-- check: fresh prints=7 -->
+```python
+def add_one(n):
+    return n + 1
+
+f = add_one
+print(f(f(5)))
+```
+
+#### Program B
+
+<!-- check: fresh prints=[31, 12, 23]\n23 -->
+```python
+numbers = [31, 12, 23]
+print(sorted(numbers, key=lambda n: n % 10))
+print(max(numbers, key=lambda n: n % 10))
+```
+
+#### Program C
+
+<!-- check: fresh error prints=TypeError: 'str' object is not callable -->
+```python
+def hello():
+    return "Hello"
+
+def say(action):
+    print(action())
+
+say(hello())
+```
+
+#### Program D
+
+<!-- check: fresh prints=[('a', 2), ('c', 2), ('b', 1)] -->
+```python
+pairs = [("a", 2), ("b", 1), ("c", 2)]
+print(sorted(pairs, key=lambda pair: -pair[1]))
+```
+
+#### Program E
+
+<!-- check: fresh prints=3 -->
+```python
+steps = [abs, str, len]
+value = -250
+for step in steps:
+    value = step(value)
+print(value)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+When the value is a function, type only its name, such as `double`.
+
+```{=html}
+<div class="sim" data-program="a_name" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+In "Who calls the key?", there is no line that calls `size_of` with parentheses in the last instruction. Watch how many times it runs.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](10-2-functions-as-values.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### One function for all the groups
+
+We return to the problem of the opening. The harvest has the form of [Section 10.1](10-1-unpacking-args-kwargs.qmd), and the function `classify` is the one of always:
+
+<!-- check: fresh -->
+```python
+Lot = dict[str, str | float]     # producer, score, weight_kg
+Harvest = dict[str, Lot]         # from the code to the lot
+
+harvest = {
+    "SC-27-N-0147": {"producer": "Helena Prado", "score": 86.5, "weight_kg": 660},
+    "SC-27-W-0032": {"producer": "Davi Rocha", "score": 78.0, "weight_kg": 1200},
+    "SC-27-P-0201": {"producer": "Helena Prado", "score": 91.0, "weight_kg": 300},
+    "SC-27-N-0148": {"producer": "Lia Torres", "score": 86.5, "weight_kg": 480},
+    "SC-27-N-0150": {"producer": "Davi Rocha", "score": 83.0, "weight_kg": 540},
+}
+
+def classify(score: float) -> str:
+    """Return the class of a lot with this score, from 0 to 100."""
+    if score >= 90:
+        return "Outstanding"
+    if score >= 85:
+        return "Excellent"
+    if score >= 80:
+        return "Specialty"
+    return "Commercial"
+```
+
+The loop of the groups does not change. The line that calculated the key is now a call to a function that comes from outside:
+
+```python
+def group_by(items, key) -> dict:
+    """Return a dictionary from each key to the list of its items.
+
+    key is a function that receives an item and returns the key of its group.
+    """
+    groups = {}
+    for item in items:
+        group = key(item)
+        if group not in groups:
+            groups[group] = []
+        groups[group].append(item)
+    return groups
+
+print(group_by(["bag", "yard", "lot", "farm"], key=len))
+```
+
+```{.text .output}
+{3: ['bag', 'lot'], 4: ['yard', 'farm']}
+```
+
+Nothing in this function speaks about coffee. A `for` over the harvest gives the codes, so we group **codes**, and each question of the manager is one line:
+
+```python
+by_producer = group_by(harvest, key=lambda code: harvest[code]["producer"])
+by_process = group_by(harvest, key=lambda code: code[6])
+by_class = group_by(harvest, key=lambda code: classify(harvest[code]["score"]))
+print(by_producer["Helena Prado"])
+print(by_process)
+print(by_class["Excellent"])
+```
+
+```{.text .output}
+['SC-27-N-0147', 'SC-27-P-0201']
+{'N': ['SC-27-N-0147', 'SC-27-N-0148', 'SC-27-N-0150'], 'W': ['SC-27-W-0032'], 'P': ['SC-27-P-0201']}
+['SC-27-N-0147', 'SC-27-N-0148']
+```
+
+`by_producer` is the index of [Section 8.3](8-3-grouping.qmd). We did not write hints for `items` and `key`. There is a hint for functions, called `Callable`, but it needs an `import`, and the docstring already explains the parameter.
+
+### The ranking, without the trick
+
+In [Section 9.3](9-3-enumerate-zip-comprehensions.qmd), we put the negative score inside the data to sort them. Now the minus sign is only in the key:
+
+```python
+def ranking(harvest: Harvest) -> list[str]:
+    """Return the codes from the best score to the worst, and then in order."""
+    return sorted(harvest, key=lambda code: (-harvest[code]["score"], code))
+
+for place, code in enumerate(ranking(harvest), start=1):
+    print(f"{place}. {code} {harvest[code]['score']}")
+```
+
+```{.text .output}
+1. SC-27-P-0201 91.0
+2. SC-27-N-0147 86.5
+3. SC-27-N-0148 86.5
+4. SC-27-N-0150 83.0
+5. SC-27-W-0032 78.0
+```
+
+For only one lot, `max` and `min` are enough:
+
+```python
+print(max(harvest, key=lambda code: harvest[code]["weight_kg"]))
+```
+
+```{.text .output}
+SC-27-W-0032
+```
+
+### A report with any columns
+
+The summary of a group has several measures: how many lots, how many kilograms, the best score. Each measure is a function that receives a list of lots and returns a number. We put them in a dictionary, with the title of each column:
+
+```python
+def total_kg(lots: list[Lot]) -> int:
+    """Return the weight of the lots, in kg, without decimals."""
+    return round(sum([lot["weight_kg"] for lot in lots]))
+
+def best_score(lots: list[Lot]) -> float:
+    """Return the best score of a list of lots that is not empty."""
+    return max([lot["score"] for lot in lots])
+
+MEASURES = {"Lots": len, "Kg": total_kg, "Best": best_score}
+
+lots = [harvest[code] for code in by_producer["Davi Rocha"]]
+print([measure(lots) for measure in MEASURES.values()])
+```
+
+```{.text .output}
+[2, 1740, 83.0]
+```
+
+`len` was already the function that we needed for the first column. With `table_row`, from [Section 10.1](10-1-unpacking-args-kwargs.qmd), the table is almost ready:
+
+```python
+def cell_text(value: str | float) -> str:
+    """Return the text of a cell. Only a float has a decimal place."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, int):
+        return f"{value:,}"
+    return f"{value:,.1f}"
+
+def table_row(name: str, *values: str | float, width: int = 10) -> str:
+    """Return a line with the name at the left and the values aligned at the right."""
+    return f"{name:<14}" + "".join([f"{cell_text(value):>{width}}" for value in values])
+
+def show_summary(harvest: Harvest, title: str, key) -> None:
+    """Show the measures of each group. key gives the group of a code."""
+    print(table_row(title, *MEASURES))
+    groups = group_by(harvest, key)
+    for name in sorted(groups):
+        lots = [harvest[code] for code in groups[name]]
+        print(table_row(name, *[measure(lots) for measure in MEASURES.values()]))
+
+show_summary(harvest, "Producer", key=lambda code: harvest[code]["producer"])
+print()
+show_summary(harvest, "Process", key=lambda code: code[6])
+```
+
+```{.text .output}
+Producer            Lots        Kg      Best
+Davi Rocha             2     1,740      83.0
+Helena Prado           2       960      91.0
+Lia Torres             1       480      86.5
+
+Process             Lots        Kg      Best
+N                      3     1,680      86.5
+P                      1       300      91.0
+W                      1     1,200      78.0
+```
+
+Two stars open the columns. `*MEASURES` spreads the keys of the dictionary, which are the titles, and the other one spreads the results.
+
+What must change to add a column with the average score? Write the function, and put it in `MEASURES`. Nothing else. And for a report by class? One more call. The program grows by **adding**, and we do not open what already works.
+
+## 5. Tests
+
+### Test with a very simple function
+
+To test `group_by`, you do not need coffee. Use a key that you can calculate in your head:
+
+```python
+print(group_by([1, 2, 3, 4], key=lambda n: n % 2 == 0) == {False: [1, 3], True: [2, 4]})
+print(group_by(["a", "b"], key=lambda text: "same") == {"same": ["a", "b"]})
+print(group_by([], key=len) == {})
+```
+
+```{.text .output}
+True
+True
+True
+```
+
+The second test has a key that puts everybody in one group. The last one never calls the key.
+
+### The three old tests continue
+
+No item is lost, for any key:
+
+```python
+for groups in [by_producer, by_process, by_class]:
+    print(sum([len(codes) for codes in groups.values()]) == len(harvest), end=" ")
+```
+
+```{.text .output}
+True True True
+```
+
+### The two criteria of the ranking
+
+A test needs two equal scores that arrive in the **wrong** order of the codes. If they are already in order, a key without the code also passes, because the sort is stable:
+
+```python
+small = {
+    "B": {"producer": "Lia", "score": 80, "weight_kg": 60},
+    "A": {"producer": "Rui", "score": 80, "weight_kg": 60},
+    "C": {"producer": "Ana", "score": 90, "weight_kg": 60},
+}
+print(ranking(small) == ["C", "A", "B"], ranking({}) == [])
+print(sorted(small, key=lambda code: -small[code]["score"]) == ["C", "A", "B"])
+```
+
+```{.text .output}
+True True
+False
+```
+
+The last line is a wrong ranking on purpose, and the test finds it.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `7`. `f` is another name for `add_one`. The inner call gives 6, and the outer one gives 7.
+
+**Program B:** `[31, 12, 23]` and `23`. The key is the last digit: 1, 2 and 3. The list was already in this order. And `max` returns the item, and not the key.
+
+**Program C:** `TypeError: 'str' object is not callable`. The call `say(hello())` gives the text to `say`, and a text cannot be called. The correct one is `say(hello)`.
+
+**Program D:** `[('a', 2), ('c', 2), ('b', 1)]`. The largest number comes first. The two pairs with 2 keep the order in which they were.
+
+**Program E:** `3`. First `abs` gives 250, then `str` gives `"250"`, and then `len` gives 3.
+:::
+
+## 6. Practice and summary
+
+1. Write `count_if(items, test)`, which returns how many items make the function `test` return `True`. With `[5, 12, 8]` and `lambda n: n > 6`, the answer is 2.
+2. The list `books = [("Emma", 474), ("Dracula", 418), ("Hamlet", 104)]` has titles and pages. Show the titles in the order of the pages, from the shortest book. Then show only the title of the longest one.
+3. This program should put the names in alphabetical order, without the difference between uppercase and lowercase letters. It stops with a `TypeError`. Correct it.
+
+    <!-- check: fresh error prints=TypeError: unbound method str.lower() needs an argument -->
+
+    ```python
+    names = ["rui", "Ana", "lia"]
+    print(sorted(names, key=str.lower()))
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** The function `test` is called once for each item:
+
+```python
+def count_if(items, test):
+    return len([item for item in items if test(item)])
+
+print(count_if([5, 12, 8], lambda n: n > 6), count_if([], lambda n: True))
+```
+
+```{.text .output}
+2 0
+```
+
+**2.** The key looks at the pages, and the comprehension takes the titles:
+
+```python
+books = [("Emma", 474), ("Dracula", 418), ("Hamlet", 104)]
+print([title for title, pages in sorted(books, key=lambda book: book[1])])
+print(max(books, key=lambda book: book[1])[0])
+```
+
+```{.text .output}
+['Hamlet', 'Dracula', 'Emma']
+Emma
+```
+
+**3.** Without the parentheses, we give the method, and `sorted` calls it with each name:
+
+```python
+names = ["rui", "Ana", "lia"]
+print(sorted(names, key=str.lower))
+```
+
+```{.text .output}
+['Ana', 'lia', 'rui']
+```
+
+`key=lambda name: name.lower()` gives the same result.
+:::
+
+::: {.callout-important}
+## Summary
+- A function is a value. `f` is the function, and `f(x)` is a call.
+- A function can receive another one, and decide when to call it.
+- `sorted`, `min` and `max` call the `key` once for each item, and compare the results.
+- `lambda x: expression` is a small function without a name. If it needs a name, write a `def`.
+- A key with a tuple has several criteria. The minus sign puts the largest number first.
+- When two functions differ only in a calculation, make the calculation a parameter.
+:::

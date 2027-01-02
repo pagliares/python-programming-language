@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 9 · Lesson 9.3 · Environments and Packages with uv"
+pagetitle: "Module 9 · Lesson 9.3 · enumerate, zip and Comprehensions"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Environments and Packages with uv {.cover}
+## enumerate, zip and Comprehensions {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 9 · Lesson 9.3
@@ -33,86 +33,146 @@ The Python Programming Language · Module 9 · Lesson 9.3
 [← Module page](index.html) · [Slides in PDF](slides-9-3.pdf) · [Course website](../../index.html)
 :::
 
-## Code from other people
+## Say what you mean
 
-- A **package** is code that someone prepared for others to install.
-- The place where it is published is [PyPI](https://pypi.org/).
-- A package needs others, its **dependencies**, and each one has versions.
-
-::: {.warn}
-Two projects may need different versions of the same package. So each project has its own **virtual environment**: the folder `.venv`.
-:::
-
-## Two projects that do not see each other {.compact}
-
-![](../../book/figures/9-3-environments.svg){.figure-wide alt="Two projects. Each one has pyproject.toml, uv.lock and its own .venv, with a different version of rich."}
-
-## A new project
-
-```{.bash filename="Terminal"}
-uv init hello-table --no-package
-cd hello-table
-uv add rich
-uv run main.py
+```python
+codes = ["0201", "0147", "0148"]
+for i in range(len(codes)):
+    print(i + 1, codes[i], end="  ")
+print()
+for place, code in enumerate(codes, start=1):
+    print(place, code, end="  ")
 ```
 
-| File | What it is for |
-|---|---|
-| `pyproject.toml` | The name, the version, and what the project needs |
-| `uv.lock` | The exact version of everything |
-| `main.py` | Your program |
+```{.text .output}
+1 0201  2 0147  3 0148
+1 0201  2 0147  3 0148
+```
 
-## What goes to another person? {.compact}
+::: {.note}
+"For each number in the range of the length", or "for each code, with its place"?
+:::
 
-| | `pyproject.toml` | `uv.lock` | `.venv` |
-|---|---|---|---|
-| What it has | What you asked for | The exact versions | The packages |
-| Who writes it | You and `uv` | Only `uv` | Only `uv` |
-| Goes to another person | Yes | Yes | **No** |
-| If you delete it | You lose a decision | The versions may change | Nothing is lost |
+## Two lists, side by side
 
-The environment is disposable. Do not repair it. Delete it, and run again.
+```python
+codes = ["0201", "0147", "0148"]
+weights = [300, 660]
+print(list(zip(codes, weights)))
+print(dict(zip(codes, weights)))
+```
 
-## Before you add a package
-
-1. **Do I need it?** Perhaps the standard library is enough.
-2. **Is the name correct?** Some malicious packages imitate the famous names.
-3. **Is it alive?** Look at the date of the last version.
-4. **May I use it?** Look at the license.
+```{.text .output}
+[('0201', 300), ('0147', 660)]
+{'0201': 300, '0147': 660}
+```
 
 ::: {.warn}
-An installed package runs with your permissions. An AI assistant can also suggest a package that does not exist.
+`zip` stops at the shortest list, without any message. If the sizes must be equal, write `strict=True`.
 :::
+
+## The same pieces {.compact}
+
+![](../../book/figures/9-3-comprehension.svg){.figure-wide alt="The expression, the for and the if of a loop, and the places where they go in a comprehension."}
+
+## A list from another list
+
+```python
+weights = [660, 1200, 45, 480]
+print([kg // 60 for kg in weights])
+print([kg for kg in weights if kg >= 60])
+print([kg // 60 for kg in weights if kg >= 60])
+```
+
+```{.text .output}
+[11, 20, 0, 8]
+[660, 1200, 480]
+[11, 20, 8]
+```
+
+Read it from the `for`: "for each `kg` in `weights`, put `kg // 60` in the list".
+
+## Two different `if`s
+
+```python
+weights = [660, 45, 480]
+print([kg for kg in weights if kg >= 60])
+print(["bags" if kg >= 60 else "box" for kg in weights])
+```
+
+```{.text .output}
+[660, 480]
+['bags', 'box', 'bags']
+```
+
+- At the **end**: which items enter? The list may be smaller.
+- At the **beginning**, with `else`: which of two values? The size is the same.
+
+## Dictionaries and sets
+
+```python
+lots = {"0201": 91, "0147": 86.5, "0032": 78, "0148": 86.5}
+print({code: score for code, score in lots.items() if score >= 80})
+print(sorted({round(score) for score in lots.values()}))
+```
+
+```{.text .output}
+{'0201': 91, '0147': 86.5, '0148': 86.5}
+[78, 86, 91]
+```
+
+With a colon, it is a dictionary. Without one, it is a set.
+
+## Is there any? Are they all?
+
+```python
+scores = [86.5, 78, 91]
+print(any([score >= 90 for score in scores]))
+print(all([score >= 80 for score in scores]))
+```
+
+```{.text .output}
+True
+False
+```
+
+`any` asks for at least one. `all` accepts no exception.
+
+## When a loop is better
+
+- You want to **do** something, and not to create a collection.
+- You need the **previous** result, such as a running total.
+- You need to **leave early**, with `break`.
+- The line is too long to **read aloud**.
 
 ## Predict before you run
 
-You delete the folder `.venv`, and run `uv run main.py`. What happens?
+<!-- check: fresh prints=[20, 40]\n[False, True, False, True] -->
+```python
+numbers = [1, 2, 3, 4]
+print([n * 10 for n in numbers if n % 2 == 0])
+print([n % 2 == 0 for n in numbers])
+```
 
 ::: {.note .fragment}
-`uv` creates the environment again, with the versions of `uv.lock`, and the program runs.
-:::
-
-A colleague runs `python main.py`, and Python does not find `rich`. Why?
-
-::: {.note .fragment}
-That is the Python of the computer. The package is only in the environment of the project.
+`[20, 40]`, and then `[False, True, False, True]`. The first condition chooses. The second one is what enters the list.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 9.3](../../book/9-3-environments-and-packages.html)
-Answer the five situations on paper.
+### Read [Section 9.3](../../book/9-3-enumerate-zip-comprehensions.html)
+Find the three pieces of each comprehension.
 :::
 
 ::: {.item}
-### Turn the folder into a project
-Run `uv init --no-package` in the folder of Serra Coffee, and create the board.
+### Run the notebook
+Build the harvest from the lists of the scale.
 :::
 
 ::: {.item}
-### Do the short problem 9
-Then delete the `.venv`, and see it return.
+### Use the simulator of the section
+Try "Choose, or transform?", and finish with the exercises of the module.
 :::
 ::::

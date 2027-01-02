@@ -1,0 +1,170 @@
+---
+pagetitle: "Module 12 · Lesson 12.3 · CSV and JSON"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## CSV and JSON {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 12 · Lesson 12.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-3.pdf) · [Course website](../../index.html)
+:::
+
+## Why not `split`?
+
+```python
+print("SC-27-N-0147 Helena Prado 86.5 660".split())
+print('"Rocha, Davi",Machado,29'.split(","))
+```
+
+```{.text .output}
+['SC-27-N-0147', 'Helena', 'Prado', '86.5', '660']
+['"Rocha', ' Davi"', 'Machado', '29']
+```
+
+Any separator will appear inside a value one day. Use a **format** that everybody knows, and the module that reads it.
+
+## Read a CSV: everything is a text {.compact}
+
+```{.text filename="producers.csv"}
+producer,bags
+Helena Prado,16
+"Rocha, Davi",29
+```
+
+```python
+import csv
+
+with open("producers.csv", encoding="utf-8", newline="") as source:
+    rows = list(csv.DictReader(source))
+print(rows[1]["producer"])
+print(rows[0]["bags"] + rows[1]["bags"])
+```
+
+```{.text .output}
+Rocha, Davi
+1629
+```
+
+
+## Write a CSV
+
+```python
+rows = [{"producer": "Rocha, Davi", "bags": 29}]
+
+with open("totals.csv", "w", newline="",
+          encoding="utf-8-sig") as target:
+    writer = csv.DictWriter(target, fieldnames=["producer", "bags"])
+    writer.writeheader()
+    writer.writerows(rows)
+```
+
+- `newline=""`: without it, there are empty lines on Windows.
+- `utf-8-sig`: Excel recognizes the accents.
+- In Brazil: `delimiter=";"`, and a comma in the decimals.
+
+## JSON: nested data
+
+```python
+import json
+
+lot = {"producer": "José", "scores": [86, 88.5], "paid": False}
+text = json.dumps(lot, ensure_ascii=False)
+print(text)
+print(json.loads(text) == lot)
+```
+
+```{.text .output}
+{"producer": "José", "scores": [86, 88.5], "paid": false}
+True
+```
+
+`dumps` gives a text, and `loads` gives the value. The numbers are still numbers.
+
+## What changes on the way {.compact}
+
+![](../../book/figures/12-3-trip.svg){.figure-wide alt="A dictionary with the number 60 goes to JSON and returns equal. It goes to CSV and returns with 60 as a text."}
+
+In JSON, a key returns as a text, and a tuple returns as a list. A date or a set stops with a `TypeError`.
+
+## Serra Coffee: save and reload
+
+```{.text}
+def save_harvest(harvest, file):
+    text = json.dumps(harvest, ensure_ascii=False, indent=2)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text + "\n", encoding="utf-8")
+
+def load_harvest(file):
+    if not file.exists():
+        return {}
+    return json.loads(file.read_text(encoding="utf-8"))
+```
+
+The text is ready **before** the file is opened. Now the reception and the office can have different programs, with the same data.
+
+## Test the round trip
+
+```{.text}
+save_harvest(harvest, file)
+print(load_harvest(file) == harvest)
+```
+
+- One comparison verifies two functions, and all the fields.
+- Choose difficult names: `José Conceição`, `Rocha, "Davi"`.
+- Use a temporary folder, and never the real data.
+
+## Predict before you run
+
+<!-- check: fresh prints={'7': ['N', 10]} -->
+```python
+import json
+
+print(json.loads(json.dumps({7: ("N", 10)})))
+```
+
+::: {.note .fragment}
+`{'7': ['N', 10]}`. The key is a text, and the tuple is a list. There was no message.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 12.3](../../book/12-3-csv-and-json.html)
+Do "What changes on the way?" in the simulator.
+:::
+
+::: {.item}
+### Save the harvest
+Close the terminal, and run the program again. Are the lots there?
+:::
+
+::: {.item}
+### Do the short problems 7 and 8
+Open the files in the editor, and look at them.
+:::
+::::

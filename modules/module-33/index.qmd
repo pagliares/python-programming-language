@@ -1,0 +1,22 @@
+---
+title: "Module 33 · Performance and Concurrency"
+subtitle: "Part II · Applied Python · Unit VIII · Delivery"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 33.1 | Measuring before optimizing |
+| 33.2 | Threads, locks and queues |
+| 33.3 | Processes |
+| 33.4 | `async` and `await` |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **speed up the slowest report**.

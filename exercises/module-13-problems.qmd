@@ -1,0 +1,352 @@
+---
+title: "Short problems · Module 13"
+subtitle: "Module 13 · Exceptions"
+---
+
+Eight small tasks about the two lessons of [Module 13](../modules/module-13/index.qmd). They are in the order of the lessons.
+
+**Time:** about 50 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd), and the [practice folder](../modules/module-13/practice.zip). Extract the file, and open the folder `module-13-practice` in the editor. As in Module 11, a program checks your answers. Run it for one problem, or for all of them:
+
+```{.bash filename="Terminal · module-13-practice"}
+uv run check.py 1
+uv run check.py
+```
+
+Create each file **in this folder**, beside `check.py`, with the exact names that the statement asks for. In all the problems, `file` is a `Path`, and the texts are in UTF-8. The checker creates its own files in a temporary folder, so it does not disturb yours.
+
+## 1. A whole number, or nothing
+
+In the file `convert.py`, write `to_int(text, default=None)`, which returns the whole number of a text. If the text is not a whole number, it returns the default. If the argument is not a text or a number, such as a list, the error must **appear**, because this is a bug of who called.
+
+Create: `convert.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="convert.py"}
+def to_int(text, default=None):
+    try:
+        return int(text)
+    except ValueError:
+        return default
+```
+
+```python
+from convert import to_int
+
+print(to_int(" 42 "), to_int("4x"), to_int("", default=0))
+```
+
+```{.text .output}
+42 None 0
+```
+
+`int([7])` raises a `TypeError`, which passes by this `except`. With `except Exception`, the bug would be hidden.
+:::
+
+## 2. The average of a file
+
+A sensor writes one temperature in each line, and sometimes it writes `error`, or nothing. In the file `sensor.py`, write `average_of(file)`, which returns a tuple with the average of the good lines and the number of the ignored ones. If there is no good line, the average is `None`. If the file does not exist, the `FileNotFoundError` must go to who called.
+
+Create: `sensor.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="sensor.py"}
+from statistics import mean
+
+def average_of(file):
+    values, ignored = [], 0
+    with file.open(encoding="utf-8") as source:
+        for line in source:
+            try:
+                values.append(float(line))
+            except ValueError:
+                ignored += 1
+    return (mean(values) if values else None), ignored
+```
+
+```python
+from pathlib import Path
+
+from sensor import average_of
+
+day = Path("day.txt")
+day.write_text("20.5\nerror\n21.5\n\n", encoding="utf-8")
+print(average_of(day))
+```
+
+```{.text .output}
+(21.0, 2)
+```
+
+The `try` is **inside** the loop, around one line. Outside it, the first `error` would end the reading. `float` ignores the `\n`, so there is no `strip`.
+:::
+
+## 3. The first number
+
+In the file `search.py`, write `first_number(texts)`, which returns the first text of a list that can become a number, already as a `float`. For `["weight", "kg", "60.5", "70"]`, the answer is 60.5. If there is none, return `None`.
+
+Create: `search.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="search.py"}
+def first_number(texts):
+    for text in texts:
+        try:
+            return float(text)
+        except ValueError:
+            continue
+    return None
+```
+
+```python
+from search import first_number
+
+print(first_number(["weight", "kg", "60.5", "70"]), first_number(["a", ""]))
+```
+
+```{.text .output}
+60.5 None
+```
+
+The `try` is **inside** the loop: an item that fails is normal, and the search goes on. With the `try` outside, the first word would end everything.
+:::
+
+## 4. The files that did not come
+
+In the file `totals.py`, write `count_lines(files)`, which receives a list of paths and returns a tuple: the total of lines of the files that exist, and a list with the **names** of the absent ones. For two files with 3 and 2 lines, and `july.txt`, which does not exist, the answer is `(5, ["july.txt"])`.
+
+Create: `totals.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="totals.py"}
+def count_lines(files):
+    total, absent = 0, []
+    for file in files:
+        try:
+            text = file.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            absent.append(file.name)
+        else:
+            total += len(text.splitlines())
+    return total, absent
+```
+
+```python
+from pathlib import Path
+from totals import count_lines
+
+Path("may.txt").write_text("a\nb\nc\n", encoding="utf-8")
+Path("june.txt").write_text("d\ne\n", encoding="utf-8")
+print(count_lines([Path("may.txt"), Path("july.txt"), Path("june.txt")]))
+```
+
+```{.text .output}
+(5, ['july.txt'])
+```
+
+The function does not hide the absence. It goes on, and says what is missing, so that who called can decide. Only the reading is in the `try`, because it is the only line that we expect to fail.
+:::
+
+## 5. A grade from 0 to 10
+
+In the file `grades.py`, write `check_grade(grade)`. If the grade is between 0 and 10, the function returns it. If not, it raises a `ValueError`, and the message has the value that arrived. The two limits are valid.
+
+Create: `grades.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="grades.py"}
+def check_grade(grade):
+    """Return the grade. Raise a ValueError if it is not between 0 and 10."""
+    if not 0 <= grade <= 10:
+        raise ValueError(f"The grade must be between 0 and 10, and not {grade}")
+    return grade
+```
+
+```python
+from grades import check_grade
+
+print(check_grade(10))
+```
+
+```{.text .output}
+10
+```
+
+<!-- check: error -->
+```python
+check_grade(85)
+```
+
+```{.text .output}
+ValueError: The grade must be between 0 and 10, and not 85
+```
+
+The message says what arrived and what was expected. Who typed 85 understands at once that the scale is another one.
+:::
+
+## 6. The time on the clock
+
+In the file `clock.py`, write `to_minutes(text)`, which receives a time such as `"08:30"` and returns the minutes since midnight: 510. If the text is not a time, such as `"8h30"` or `"25:00"`, raise a `ValueError` that has the text in the message.
+
+Create: `clock.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="clock.py"}
+def to_minutes(text):
+    """Return the minutes since midnight. Raise a ValueError if the text is not a time."""
+    try:
+        hours, minutes = text.split(":")
+        hours, minutes = int(hours), int(minutes)
+    except ValueError as error:
+        raise ValueError(f"{text!r} is not a time, such as 08:30") from error
+    if not (0 <= hours <= 23 and 0 <= minutes <= 59):
+        raise ValueError(f"{text!r} is not a time of the day")
+    return hours * 60 + minutes
+```
+
+```python
+from clock import to_minutes
+
+print(to_minutes("08:30"), to_minutes("23:59"))
+```
+
+```{.text .output}
+510 1439
+```
+
+<!-- check: error -->
+```python
+to_minutes("25:00")
+```
+
+```{.text .output}
+ValueError: '25:00' is not a time of the day
+```
+
+There are two ways to be wrong. In `"8h30"`, Python itself finds the problem, and its message, about values to unpack, would not help anybody. So we translate it. In `"25:00"`, Python sees nothing strange, and only our rule refuses it.
+:::
+
+## 7. The transfer that loses money
+
+The file `transfer.py`, which is in the folder, moves money between two accounts. When the second account does not exist, the money leaves the first one, and arrives nowhere:
+
+<!-- check: skip -->
+```python
+def transfer(accounts, source, target, value):
+    """Move a value from one account to another."""
+    try:
+        accounts[source] -= value
+        accounts[target] += value
+    except:
+        print("Something went wrong")
+```
+
+Correct it. The function raises a `KeyError` if one of the accounts does not exist, and a `ValueError` if the value is not positive, or if it is larger than what the first account has. When it refuses, **no account changes**. It does not show anything on the screen.
+
+Change: `transfer.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="transfer.py"}
+def transfer(accounts, source, target, value):
+    """Move a value from one account to another.
+
+    Raise KeyError if an account does not exist, and ValueError if the value is not possible.
+    """
+    for name in (source, target):
+        if name not in accounts:
+            raise KeyError(name)
+    if not 0 < value <= accounts[source]:
+        raise ValueError(f"the value must be between 0 and {accounts[source]}, and not {value}")
+    accounts[source] -= value
+    accounts[target] += value
+```
+
+```python
+from transfer import transfer
+
+accounts = {"Ana": 100, "Rui": 20}
+transfer(accounts, "Ana", "Rui", 30)
+print(accounts)
+try:
+    transfer(accounts, "Ana", "Lia", 30)
+except KeyError as error:
+    print("There is no account", error)
+print(accounts)
+```
+
+```{.text .output}
+{'Ana': 70, 'Rui': 50}
+There is no account 'Lia'
+{'Ana': 70, 'Rui': 50}
+```
+
+All the tests come first, and the two changes come last. After the tests, nothing can fail between one change and the other.
+:::
+
+## 8. A recipe that cannot be used
+
+A recipe is a JSON file such as `{"name": "Coffee cake", "portions": 8}`. In the file `recipes.py`, create the type `RecipeError`, of the family `Exception`, and write `load_recipe(file)`, which returns the dictionary. It raises a `RecipeError` in three cases: the file does not exist, it is not valid JSON, or the field `name` or `portions` is missing. The message has the name of the file.
+
+Create: `recipes.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="recipes.py"}
+import json
+
+class RecipeError(Exception):
+    """The file of a recipe cannot be used."""
+
+def load_recipe(file):
+    try:
+        recipe = json.loads(file.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        raise RecipeError(f"there is no file {file.name}") from error
+    except ValueError as error:
+        raise RecipeError(f"{file.name} is not valid JSON: {error}") from error
+    for field in ("name", "portions"):
+        if field not in recipe:
+            raise RecipeError(f"{file.name} has no field {field}")
+    return recipe
+```
+
+```python
+from pathlib import Path
+
+from recipes import RecipeError, load_recipe
+
+cake = Path("cake.json")
+for text in ['{"name": "Coffee cake", "portions": 8}', '{"name": "Coffee cake"}', "{name}"]:
+    cake.write_text(text, encoding="utf-8")
+    try:
+        print(load_recipe(cake))
+    except RecipeError as error:
+        print(error)
+```
+
+```{.text .output}
+{'name': 'Coffee cake', 'portions': 8}
+cake.json has no field portions
+cake.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+```
+
+Who calls `load_recipe` needs only one `except`, and its message explains which of the three cases it was.
+:::
+
+## When you finish
+
+Did you solve at least six without opening the solution? Then go on to the [guided exercise](module-13-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 4 practice [Section 13.1](../book/13-1-handling-exceptions.qmd) and problems 5 to 8 practice [Section 13.2](../book/13-2-raising-exceptions.qmd).

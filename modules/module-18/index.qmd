@@ -1,6 +1,6 @@
 ---
-title: "Module 18 · Responsible Web Scraping"
-subtitle: "Part II · Applied Python · Unit V · Outside Data"
+title: "Module 18 · Building a Complete Program"
+subtitle: "Part I · Python Foundations · Unit IV · Objects and Design"
 toc: false
 ---
 
@@ -10,13 +10,17 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 18.1 | How a page is structured |
-| 18.2 | Beautiful Soup |
-| 18.3 | Browser automation |
-| 18.4 | Law, terms of use and robots.txt |
+| 18.1 | From requirements to design |
+| 18.2 | Refactoring |
+| 18.3 | Code review |
+| 18.4 | Finishing the project |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **collect notices from a practice site hosted by the course**.
+In the running example, this module will take one step: **a command-line application, version 1.0**.
+
+## Project
+
+This module closes [Milestone 4](../../project/index.qmd#milestones) of the project.

@@ -1,6 +1,6 @@
 ---
-title: "Module 27 · Users and Security"
-subtitle: "Part II · Applied Python · Unit VII · Web Applications"
+title: "Module 27 · A First Model"
+subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
 toc: false
 ---
 
@@ -10,17 +10,11 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 27.1 | Password hashing |
-| 27.2 | Sessions and permissions |
-| 27.3 | Injection, XSS and CSRF |
-| 27.4 | Protecting secrets |
+| 27.1 | Linear regression with scikit-learn |
+| 27.2 | What a model does not show |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **separate producers from staff**.
-
-## Project
-
-This module closes [Milestone 3](../../project/index.qmd#milestones) of the project.
+In the running example, this module will take one step: **relate altitude to cupping score**.

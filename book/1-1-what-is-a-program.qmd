@@ -1,0 +1,165 @@
+---
+title: "1.1 What Is a Program?"
+subtitle: "Chapter 1 · Getting Started"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+Somebody new arrives at the reception of **Serra Coffee**, a small cooperative in the south of Minas Gerais, and receives a sheet of paper:
+
+1. Read the weight on the scale.
+2. Divide it by 60, because one bag has 60 kg.
+3. Write the number of bags in the notebook.
+
+The new employee can begin to work in the same minute. The sheet has everything: what to do, and in which order. If the employee were a computer, this sheet would be a **program**.
+
+You do not need to know anything about programming to begin this course. In this section, you will see what a program is, what Python has to do with it, and what you will build.
+
+## 1. Concept
+
+### Instructions for something that does not guess
+
+A **program** is a list of instructions that a computer can follow. A telephone, a website and the machine that gives you money at the bank all do their work because somebody wrote one.
+
+The computer has two qualities that people do not have: it is very fast, and it does not get tired. It also has a defect. **It does not guess.** If the sheet of paper says "divide it by 60", a person knows what "it" is. If the scale shows a strange number, a person stops and asks. A computer does exactly what is written, even when what is written is wrong.
+
+So, to program is not to know a secret code. It is to think about a task until you can explain every step. The code comes after.
+
+### A language that both understand
+
+English is good for people, but it has words with two meanings. The circuits of a computer work with numbers, which are terrible for people. A **programming language** is in the middle: it has few words and strict rules, so the computer can follow it, and we can read it.
+
+**Python** is one of these languages. This is the sheet of paper, in Python:
+
+```python
+weight = 750
+bags = weight / 60
+print(bags)
+```
+
+```{.text .output}
+12.5
+```
+
+The first box is the **code**. The second one is the **output**: what appears on the screen when the program runs. You do not need to understand the details now, because [Chapter 2](2-1-running-a-program.qmd) explains all of them. But you can probably already say what each line does, and this is one of the reasons why we use Python.
+
+The program that reads your code and does what it says is called the **Python interpreter**. To "install Python" is to install this program.
+
+### Why Python?
+
+- **It is easy to read.** You spend your time on the problem, and not on the signs of the language.
+- **It is used for real work**, in science, data analysis, automation, web applications and artificial intelligence. You will not have to change language when your programs become serious.
+- **Other people have already solved many problems.** There are thousands of free packages that you can add to your program.
+- **It is free**, and it works on Windows, macOS and Linux.
+
+It is not the best language for everything. The application of a phone, or a game with heavy graphics, is usually written in others. But what you learn here, to divide a problem, to decide, to repeat and to test, is the same in all of them.
+
+## 2. Visualization
+
+![From an idea to a result, and back](figures/1-1-program.svg){#fig-program fig-alt="You decide what to do, and write a program, with instructions in Python. The interpreter does one instruction at a time, and gives a result, which you check. If it is not what you wanted, you change the instructions."}
+
+Two boxes of the figure belong to people. At the beginning, you decide what the program should do. At the end, you say whether the result is right. The computer does only what is in the middle.
+
+Look also at the arrow that returns. Almost no program is right the first time, not even the ones of people with twenty years of experience. To write, run, look and correct is not a sign that you are bad at it. It **is** the work.
+
+## 3. Prediction
+
+In the other sections, you will predict what a program shows. Here, the question is different: **is this a good task for a program?** For each one, write "yes", "no" or "only a part", and one reason.
+
+1. Calculate the number of bags of 40 trucks a day, during the whole harvest.
+2. Taste a coffee, and decide whether it is good.
+3. Find, among 5000 lots, the ones that are waiting for more than 30 days.
+4. Write a letter to a producer who had a difficult year.
+
+## 4. Implementation
+
+### Explain a task until nobody can misunderstand it
+
+Each employee of the cooperative separates the lots in a different way. The manager asks for one rule, and the first version is this:
+
+> Put the good lots in the front, and the others in the back.
+
+What is a "good" lot? Two people will give two answers, and a computer will give none. Coffee receives a **score**, from 0 to 100, in a test called cupping. So we can write a number in the place of an opinion:
+
+> If the score is 80 or more, put the lot in the front. If not, put it in the back.
+
+It is better. But what happens with a lot that nobody has tasted yet? It has no score. The rule needs one more line:
+
+1. If the lot has no score, leave it at the entrance, and stop here.
+2. If the score is 80 or more, put it in the front.
+3. If not, put it in the back.
+
+These three lines are almost a program. In [Chapter 3](3-1-comparisons-and-logic.qmd), you will write them in Python. The difficult part, which was to decide, is already done, and it did not need a computer.
+
+### What you will build
+
+The cooperative grows with you during the course:
+
+| Modules | You learn to | And Serra Coffee has |
+|:-:|---|---|
+| 1 to 5 | Calculate, decide, repeat, and work with texts | A reception that registers the trucks of a day |
+| 6 to 10 | Organize programs with functions and collections | A report of the whole harvest |
+| 11 to 14 | Work with files, versions, errors and tests | Records that survive, and that can be trusted |
+| 15 to 18 | Design with objects | A complete application, version 1.0 |
+| 19 to 27 | Collect and analyze data | Prices from the internet, charts and a first model |
+| 28 to 36 | Build and publish for the web | An application that other people use |
+
+: {tbl-colwidths="[14,44,42]"}
+
+Besides the cooperative, you will have **your own project**, about a subject that you choose, from [Module 6](../modules/module-06/index.qmd) on.
+
+## 5. Tests
+
+### How do you test instructions?
+
+Give them to somebody who does **exactly** what is written, and nothing more. You can be this person. Take the rule of the lots and follow it with a pencil:
+
+| Lot | Score | What the rule says |
+|---|:-:|---|
+| The one of Helena | 86 | 80 or more: in the front |
+| The one of José | 74 | Less than 80: in the back |
+| The one of Rui | 80 | "80 or more" includes 80: in the front |
+| The one of Ana | | No score: it stays at the entrance |
+
+: {tbl-colwidths="[30,14,56]"}
+
+The third line is the most interesting. The value is exactly at the limit, and here a small change in the words, such as "more than 80", would give another answer. You will look for these cases during the whole course.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**1. Yes.** The rule is clear, and it repeats thousands of times.
+
+**2. No.** It depends on a person who tastes it. But a program can keep the scores that this person gives, and calculate with them.
+
+**3. Yes.** A person could do it, but slowly, and would certainly miss some.
+
+**4. Only a part.** A program can write the name, the address and the numbers of the harvest. What to say, and how, is the work of somebody who knows the producer. There are programs that write texts, and even with them somebody must read the letter before it goes, because it has a signature.
+:::
+
+If you gave another answer with a good reason, it may be right too. The important question is: which part has a rule that I can explain?
+
+## 6. Practice and summary
+
+1. Write the instructions to divide the bill of a restaurant among some friends. Then look for what you did not say: and the tip? And if the division is not exact?
+2. Here is a rule: "If it rains, take the umbrella. If not, leave it at home." Somebody looks at the sky, and there are dark clouds, but no rain. What does the rule say? Is it what the person wanted?
+3. Think about a task that you repeat every week. Which part of it has a clear rule? Write it in at most five lines. Keep the paper, because it may become your project.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** One possible version: "1. Add 10% to the value of the bill. 2. Divide by the number of people. 3. Round up to the next cent." Yours may be different. What matters is that two friends with the same paper arrive at the same number.
+
+**2.** It is not raining, so the rule says to leave the umbrella at home. This is probably not what the person wanted. The instruction was followed perfectly, and it was the wrong instruction. This kind of error gives no message.
+
+**3.** There is no single answer. If you wrote words such as "usually", "good" or "enough", exchange each one for a number or a condition.
+:::
+
+::: {.callout-important}
+## Summary
+- A program is a list of instructions that a computer can follow.
+- The computer does what is written, and not what you wanted to say.
+- Python is a programming language. The interpreter is the program that reads your code and executes it.
+- First, explain the task in your own language. Then, write the code.
+- The cases at the limit show whether a rule is clear.
+:::

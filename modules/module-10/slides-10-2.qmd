@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 10 · Lesson 10.2 · CSV and JSON"
+pagetitle: "Module 10 · Lesson 10.2 · Functions as Values and lambda"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## CSV and JSON {.cover}
+## Functions as Values and lambda {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 10 · Lesson 10.2
@@ -33,138 +33,150 @@ The Python Programming Language · Module 10 · Lesson 10.2
 [← Module page](index.html) · [Slides in PDF](slides-10-2.pdf) · [Course website](../../index.html)
 :::
 
-## Why not `split`?
+## Two functions, one different line
 
 ```python
-print("SC-27-N-0147 Helena Prado 86.5 660".split())
-print('"Rocha, Davi",Machado,29'.split(","))
+lot = ("SC-27-N-0147", "Helena Prado", 86.5, 660)
+producer = lot[1]         # in group_by_producer
+process = lot[0][6]       # in group_by_process
+print(producer, process)
 ```
 
 ```{.text .output}
-['SC-27-N-0147', 'Helena', 'Prado', '86.5', '660']
-['"Rocha', ' Davi"', 'Machado', '29']
+Helena Prado N
 ```
 
-Any separator will appear inside a value one day. Use a **format** that everybody knows, and the module that reads it.
+::: {.note}
+They differ in a **calculation**. Can a calculation be an argument?
+:::
 
-## Read a CSV: everything is a text {.compact}
-
-```{.text filename="producers.csv"}
-producer,bags
-Helena Prado,16
-"Rocha, Davi",29
-```
+## A function is a value
 
 ```python
-import csv
+def to_bags(kg):
+    return kg // 60
 
-with open("producers.csv", encoding="utf-8", newline="") as source:
-    rows = list(csv.DictReader(source))
-print(rows[1]["producer"])
-print(rows[0]["bags"] + rows[1]["bags"])
+convert = to_bags
+print(convert(660))
+print(convert is to_bags)
 ```
 
 ```{.text .output}
-Rocha, Davi
-1629
-```
-
-
-## Write a CSV
-
-```python
-rows = [{"producer": "Rocha, Davi", "bags": 29}]
-
-with open("totals.csv", "w", newline="",
-          encoding="utf-8-sig") as target:
-    writer = csv.DictWriter(target, fieldnames=["producer", "bags"])
-    writer.writeheader()
-    writer.writerows(rows)
-```
-
-- `newline=""`: without it, there are empty lines on Windows.
-- `utf-8-sig`: Excel recognizes the accents.
-- In Brazil: `delimiter=";"`, and a comma in the decimals.
-
-## JSON: nested data
-
-```python
-import json
-
-lot = {"producer": "José", "scores": [86, 88.5], "paid": False}
-text = json.dumps(lot, ensure_ascii=False)
-print(text)
-print(json.loads(text) == lot)
-```
-
-```{.text .output}
-{"producer": "José", "scores": [86, 88.5], "paid": false}
+11
 True
 ```
 
-`dumps` gives a text, and `loads` gives the value. The numbers are still numbers.
+- `to_bags` is **the function**. Nothing runs.
+- `to_bags(660)` is **a call**. The value is its result.
 
-## What changes on the way {.compact}
+## A function as an argument
 
-![](../../book/figures/10-2-trip.svg){.figure-wide alt="A dictionary with the number 60 goes to JSON and returns equal. It goes to CSV and returns with 60 as a text."}
+```python
+def to_bags(kg):
+    return kg // 60
 
-In JSON, a key returns as a text, and a tuple returns as a list. A date or a set stops with a `TypeError`.
+def show_table(values, convert):
+    for value in values:
+        print(value, "->", convert(value))
 
-## Serra Coffee: save and reload
-
-```{.text}
-def save_harvest(harvest, file):
-    text = json.dumps(harvest, ensure_ascii=False, indent=2)
-    file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(text + "\n", encoding="utf-8")
-
-def load_harvest(file):
-    if not file.exists():
-        return {}
-    return json.loads(file.read_text(encoding="utf-8"))
+show_table([660, 1200], to_bags)
+show_table(["bag"], len)
 ```
 
-The text is ready **before** the file is opened. Now the reception and the office can have different programs, with the same data.
-
-## Test the round trip
-
-```{.text}
-save_harvest(harvest, file)
-print(load_harvest(file) == harvest)
+```{.text .output}
+660 -> 11
+1200 -> 20
+bag -> 3
 ```
 
-- One comparison verifies two functions, and all the fields.
-- Choose difficult names: `José Conceição`, `Rocha, "Davi"`.
-- Use a temporary folder, and never the real data.
+## What `sorted` does with a key {.compact}
+
+![](../../book/figures/10-2-key.svg){.figure-wide alt="The function len is called once for each word, and Python orders the results."}
+
+## A function without a name
+
+```python
+lots = [("0148", 86.5), ("0032", 78), ("0147", 86.5), ("0201", 91)]
+print(max(lots, key=lambda lot: lot[1]))
+for lot in sorted(lots, key=lambda lot: (-lot[1], lot[0])):
+    print(*lot, end="   ")
+```
+
+```{.text .output}
+('0201', 91)
+0201 91   0147 86.5   0148 86.5   0032 78
+```
+
+`lambda parameters: expression`. If it needs a name, or a comment, write a `def`.
+
+## One function for all the groups
+
+```python
+def group_by(items, key):
+    groups = {}
+    for item in items:
+        group = key(item)
+        if group not in groups:
+            groups[group] = []
+        groups[group].append(item)
+    return groups
+
+codes = ["SC-27-N-0147", "SC-27-W-0032", "SC-27-N-0148"]
+print(group_by(codes, key=lambda code: code[6]))
+```
+
+```{.text .output}
+{'N': ['SC-27-N-0147', 'SC-27-N-0148'], 'W': ['SC-27-W-0032']}
+```
+
+## A dictionary of functions
+
+```python
+weights = [660, 1200, 300]
+measures = {"Lots": len, "Kg": sum, "Largest": max}
+for name, measure in measures.items():
+    print(name, measure(weights))
+```
+
+```{.text .output}
+Lots 3
+Kg 2160
+Largest 1200
+```
+
+A new line in the report is a new pair in the dictionary.
 
 ## Predict before you run
 
-<!-- check: fresh prints={'7': ['N', 10]} -->
+<!-- check: fresh prints=7\n[20, 31, 12] -->
 ```python
-import json
+def add_one(n):
+    return n + 1
 
-print(json.loads(json.dumps({7: ("N", 10)})))
+f = add_one
+print(f(f(5)))
+print(sorted([31, 12, 20], key=lambda n: n % 10))
 ```
 
 ::: {.note .fragment}
-`{'7': ['N', 10]}`. The key is a text, and the tuple is a list. There was no message.
+`7`, and then `[20, 31, 12]`. The key is the last digit, and the items do not change.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 10.2](../../book/10-2-csv-and-json.html)
-Do "What changes on the way?" in the simulator.
+### Read [Section 10.2](../../book/10-2-functions-as-values.html)
+Look for each function without parentheses.
 :::
 
 ::: {.item}
-### Save the harvest
-Close the terminal, and run the program again. Are the lots there?
+### Run the notebook
+Group the harvest by producer, by process and by class.
 :::
 
 ::: {.item}
-### Do the short problems 5 and 6
-Open the files in the editor, and look at them.
+### Use the simulator of the section
+Try "Who calls the key?", and continue with Lesson 10.3.
 :::
 ::::

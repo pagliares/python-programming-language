@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 4 · Lesson 4.4 · Tracebacks and the Debugger"
+pagetitle: "Module 4 · Lesson 4.4 · Nested Loops"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Tracebacks<br>and the Debugger {.cover}
+## Nested Loops {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 4 · Lesson 4.4
@@ -33,148 +33,140 @@ The Python Programming Language · Module 4 · Lesson 4.4
 [← Module page](index.html) · [Slides in PDF](slides-4-4.pdf) · [Course website](../../index.html)
 :::
 
-## A program that stops {.compact}
+## Repeating a loop
 
-<!-- check: traceback -->
 ```python
-def lot_number(code):
-    position = code.find("-")
-    return int(code[position + 1:])
-
-def label(code, bags):
-    return f"Lot {lot_number(code)}, {bags} bags"
-
-print(label("SC-27-N-0147", 40))
+for place in range(1, 5):
+    print(f"1-{place}", end=" ")
+print()
 ```
 
 ```{.text .output}
-Cell In[1], line 8
-Cell In[1], line 6, in label(code, bags)
-Cell In[1], line 3, in lot_number(code)
-----> 3     return int(code[position + 1:])
-ValueError: invalid literal for int() with base 10: '27-N-0147'
+1-1 1-2 1-3 1-4 
 ```
 
-## Read it from the bottom {.compact}
+The yard has three rows. What we want to repeat is itself a loop.
 
-![](../../book/figures/4-4-stack.svg){.figure-wide alt="The program at line 8 called label, which at line 6 called lot_number, which stopped at line 3. The calls go down, and we read going up."}
+## A loop inside another
 
-**What** happened? **Where** did it stop? **Who** called, and with which values?
+```python
+for row in range(1, 4):
+    for place in range(1, 5):
+        print(f"{row}-{place}", end=" ")
+    print()
+```
 
-## The error is not always the cause
+```{.text .output}
+1-1 1-2 1-3 1-4 
+2-1 2-2 2-3 2-4 
+3-1 3-2 3-3 3-4 
+```
+
+For each row, the inner loop begins again and runs **completely**: 3 × 4 = 12 times.
+
+## The order of the iterations {.compact}
+
+![](../../book/figures/4-4-grid.svg){.figure-wide alt="A grid with three rows and four places. The path goes through each row from left to right, and then to the beginning of the next row."}
+
+The row changes slowly, and the place changes fast, like the hours and the minutes of a clock.
+
+## The inner loop can depend on the outer one
+
+```python
+for row in range(1, 5):
+    for _ in range(row):
+        print("*", end=" ")
+    print()
+```
+
+```{.text .output}
+* 
+* * 
+* * * 
+* * * * 
+```
+
+1 + 2 + 3 + 4 = 10 stars, and not 16.
+
+## Where does the total begin? {.compact}
+
+```python
+yard_kg = 0
+for row in range(1, 3):
+    row_kg = 0
+    for place in range(1, 5):
+        row_kg += place * 10
+    print("Row", row, "has", row_kg, "kg")
+    yard_kg += row_kg
+print("The yard has", yard_kg, "kg")
+```
+
+```{.text .output}
+Row 1 has 100 kg
+Row 2 has 100 kg
+The yard has 200 kg
+```
+
+Complete the sentence: "this is the total **of each** …". It begins where this thing begins.
+
+## A table with rows and columns {.compact}
+
+```python
+for bags in range(10, 41, 10):
+    print(f"{bags:>5}", end="")
+    for price in range(1800, 2201, 200):
+        print(f"{bags * price:>10,}", end="")
+    print()
+```
+
+```{.text .output}
+   10    18,000    20,000    22,000
+   20    36,000    40,000    44,000
+   30    54,000    60,000    66,000
+   40    72,000    80,000    88,000
+```
+
+The outer loop makes the rows, and the inner one makes the columns.
+
+## Leaving the loops
 
 :::: {.cards .two}
 ::: {.card}
-### Line 3 stopped
-`int` received `'27-N-0147'`. The line is right.
+### `break`
+Leaves only the loop in which it is written. The outer loop goes on.
 :::
 
 ::: {.card}
-### Line 2 is the cause
-`find` gives the **first** hyphen, and the number comes after the last one.
-:::
-::::
-
-::: {.warn}
-If the line of the arrow looks correct, do not change it. Ask where its values came from.
+### `return`
+Ends the function, and all its loops end with it.
 :::
 
-## The debugger, after an error {.compact}
-
-Run `%debug` in a new cell:
-
-```{.text .output}
-----> 3     return int(code[position + 1:])
-
-ipdb> p code
-'SC-27-N-0147'
-ipdb> p position
-2
-ipdb> q
-```
-
-`p` shows a value, `u` goes to the function that called, and `q` leaves.
-
-::: {.warn}
-While the debugger is open, no other cell runs. Always leave with `q`.
-:::
-
-## A mistake without any message
-
-```python
-def clean(typed):
-    code = typed.upper()
-    code.strip()
-    code = code.replace(" ", "-")
-    return code
-
-print(clean(" sc 27 n 0147"))
-```
-
-```{.text .output}
--SC-27-N-0147
-```
-
-There is no traceback. We must look for the first moment when a value is wrong.
-
-## Follow the function
-
-`%debug clean(" sc 27 n 0147")`
-
-| Command | What it does |
-|:-:|---|
-| `s` | Enters the function |
-| `n` | Runs this line, and stops at the next one |
-| `p code` | Shows the value of `code` |
-| `b 4`, `c` | Marks line 4, and runs until it |
-| `q` | Leaves the debugger |
-
-After line 3, the space is still there. Nobody kept the result of `strip`.
-
-## The method {.compact}
-
-:::: {.steps}
-::: {.item}
-### Reproduce and reduce
-Find a small input that fails every time.
-:::
-
-::: {.item}
-### Look
-Compare what each value is with what it should be.
-:::
-
-::: {.item}
-### Explain
-Say the cause in one sentence. If you cannot, look again.
-:::
-
-::: {.item}
-### Correct, and keep the test
-Every corrected mistake becomes a test.
+::: {.card .wide}
+### Three levels or more?
+Give a name to the inner part. A function makes each level easy to read and to test.
 :::
 ::::
 
 ## Predict before you run
 
-<!-- check: fresh error prints=o\nIndexError: string index out of range -->
+<!-- check: fresh prints=3 -->
 ```python
-def second(text):
-    return text[1]
-
-print(second("Lot"))
-print(second("L"))
+for a in range(1, 4):
+    count = 0
+    for b in range(3):
+        count += 1
+print(count)
 ```
 
 ::: {.note .fragment}
-`o`, and then an `IndexError`. It stops at line 2, and line 5 called.
+`3`, and not 9. The counter returns to zero for each `a`.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 4.4](../../book/4-4-tracebacks-and-the-debugger.html)
+### Read [Section 4.4](../../book/4-4-nested-loops.html)
 Write your predictions before you run anything.
 :::
 

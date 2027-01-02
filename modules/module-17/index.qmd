@@ -1,6 +1,6 @@
 ---
-title: "Module 17 · Consuming Web APIs"
-subtitle: "Part II · Applied Python · Unit V · Outside Data"
+title: "Module 17 · Python's Own Protocols"
+subtitle: "Part I · Python Foundations · Unit IV · Objects and Design"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 17.1 | HTTP requests and status codes |
-| 17.2 | JSON and parameters |
-| 17.3 | Keys and environment variables |
-| 17.4 | Timeouts and retries |
+| 17.1 | Iterators |
+| 17.2 | Generators |
+| 17.3 | Closures and decorators |
+| 17.4 | Context managers |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **fetch exchange rates from a public API**.
+In the running example, this module will take one step: **stream a large delivery file**.

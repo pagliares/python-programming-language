@@ -1,6 +1,6 @@
 ---
-title: "Module 21 · pandas: Tables"
-subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
+title: "Module 21 · Responsible Web Scraping"
+subtitle: "Part II · Applied Python · Unit V · Outside Data"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 21.1 | Series and DataFrames |
-| 21.2 | Selecting and filtering |
-| 21.3 | Missing values and types |
-| 21.4 | Cleaning |
+| 21.1 | How a page is structured |
+| 21.2 | Beautiful Soup |
+| 21.3 | Browser automation |
+| 21.4 | Law, terms of use and robots.txt |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **clean several harvests of records**.
+In the running example, this module will take one step: **collect notices from a practice site hosted by the course**.

@@ -1,306 +1,323 @@
 ---
 title: "Short problems · Module 4"
-subtitle: "Module 4 · Text and Debugging"
+subtitle: "Module 4 · Repetition"
 ---
 
-Ten small tasks about the four lessons of [Module 4](../modules/module-04/index.qmd). They are in the order of the lessons.
+Ten small tasks about the four lessons of [Module 4](../modules/module-04/index.qmd). They are in order of difficulty. The two marked *extra* are for when you have more time.
 
-**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-04/notebook.ipynb), which has the same problems and checks your answers.
+**Time:** about 50 minutes. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-04/notebook.ipynb), which has the same problems and checks your answers.
 
 Create the names with the exact spelling that the statement asks for. Some problems ask you to **change the data and run again**, and the notebook knows the answer for each value of the list.
 
-When a cell stops with an error, read the last line first, and then the last arrow. If you do not see the cause, run `%debug` in a new cell, and leave it with `q`.
+If a cell does not finish after a few seconds, you probably have an infinite loop. Click the stop button of the cell, and look for the name that does not change.
 
-## 1. The two ends
+## 1. Charging a battery
 
-Create the text `ends`, with the first and the last characters of a word. For `"coffee"`, it is `"ce"`.
+A battery gains 15 points of charge every hour. Count the hours that it needs to reach **at least** 90%. The charge may go above 100 in the calculation.
 
 ```python
-word = "coffee"
+battery = 35
 ```
 
-Create: `ends`. Test with: coffee, ab, x.
+Create: `hours`. Test with: 35, 0, 89, 90.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-ends = word[0] + word[-1]
-print("ends =", ends)
+hours = 0
+while battery < 90:
+    battery += 15
+    hours += 1
+print("hours =", hours)
 ```
 
 ```{.text .output}
-ends = ce
+hours = 4
 ```
 
-For a word with one letter, the first character is also the last, so the answer is `xx`. If you wrote `word[5]`, the program works only for words with six letters.
+The charge goes through 50, 65, 80 and 95. If you obtained 1 for a battery of 90, your condition is `<=`. The goal is "at least 90", so with 90 there is nothing to do.
+
+The loop changes `battery`. Before you check another value, run the whole cell again, including its first line.
 :::
 
-## 2. A hidden card number
+## 2. The tank that never empties
 
-A receipt shows only the last four digits of a card. Create `hidden`, with an asterisk in the place of each of the other digits. The number of digits can change.
+A tank has 100 liters and loses 7 liters every hour. This program should count the hours until it is empty, but it never ends. Correct it.
 
+<!-- check: skip -->
 ```python
-card = "4539148803436467"
+liters = 100
+hours = 0
+while liters != 0:
+    liters -= 7
+    hours += 1
 ```
 
-Create: `hidden`. Test with: 4539148803436467, 12345678, 1234.
+Create: `hours`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-hidden = "*" * (len(card) - 4) + card[-4:]
-print("hidden =", hidden)
+liters = 100
+hours = 0
+while liters > 0:
+    liters -= 7
+    hours += 1
+print("hours =", hours)
 ```
 
 ```{.text .output}
-hidden = ************6467
+hours = 15
 ```
 
-The operator `*` repeats a text. For `"1234"`, it repeats the asterisk zero times, and the result is the card itself.
+After 14 hours there are 2 liters, and after 15 there would be -5. The value jumps over the zero, so `!=` is always true.
 :::
 
-## 3. Counting vowels
+## 3. A countdown in a text
 
-Write `count_vowels(text)`, which returns how many vowels (a, e, i, o, u) there are, in uppercase or in lowercase. Ignore the letters with accents.
+Create the text `line` with the even numbers from 10 down to 0, and a space after **each** number: `"10 8 6 4 2 0 "`. Begin with an empty text, and add one number at a time.
 
-Create: `count_vowels`.
+Create: `line`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def count_vowels(text):
+line = ""
+for n in range(10, -1, -2):
+    line += str(n) + " "
+print("line =", line)
+```
+
+```{.text .output}
+line = 10 8 6 4 2 0 
+```
+
+This is an accumulator of texts, and it begins with `""`. To include the 0, the end must be below it. An f-string also works: `line += f"{n} "`.
+:::
+
+## 4. Savings that grow
+
+Somebody leaves R$ 1,000 in an investment that gives 1% every month. The gain is added to the amount, so the next month gives a little more. Calculate `amount` after the number of months. Do not round.
+
+```python
+months = 12
+```
+
+Create: `amount`. Test with: 12, 1, 0.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+amount = 1000.0
+for _ in range(months):
+    amount *= 1.01
+print(f"amount = {amount:.2f}")
+```
+
+```{.text .output}
+amount = 1126.83
+```
+
+The number of the month does not appear in the calculation, so the name of the loop can be `_`. With 0 months, the block never runs, and the amount does not change. If the notebook complains about the type for 0 months, begin with `1000.0`, a `float`.
+:::
+
+## 5. Three or five, but not both
+
+How many integers from 1 to 100 are divisible by 3 or by 5, but **not** by both?
+
+Create: `count`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+count = 0
+for n in range(1, 101):
+    if (n % 3 == 0 or n % 5 == 0) and n % 15 != 0:
+        count += 1
+print("count =", count)
+```
+
+```{.text .output}
+count = 41
+```
+
+If you obtained 47, you counted the multiples of both, such as 15 and 30. If you obtained 40, your `range` probably ends before 100.
+:::
+
+## 6. The factorial · extra
+
+The factorial of 5 is 1 × 2 × 3 × 4 × 5 = 120. The factorial of 0 is 1, by definition. This program has **two** mistakes. Correct them.
+
+<!-- check: prints=0 -->
+```python
+number = 5
+product = 0
+for n in range(1, number):
+    product *= n
+print(product)
+```
+
+Create: `product`. Test with: 5, 1, 0, 10.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+product = 1
+for n in range(1, number + 1):
+    product *= n
+print("product =", product)
+```
+
+```{.text .output}
+product = 120
+```
+
+A product begins at 1, and the end of the `range` must be `number + 1` to include the number. If you correct only the first mistake, you obtain 24. For 0, the `range` is empty, and the initial value is already the answer.
+:::
+
+## 7. The warmest hour
+
+A sensor in the mountains gives the temperature of each hour of the day, from 0 to 23. Here, a function takes the place of the sensor. Find the highest temperature and the **first** hour when it happened.
+
+```python
+def temperature(hour):
+    return hour * (23 - hour) // 10 - 15
+```
+
+Create: `highest`, `warmest_hour`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+highest = temperature(0)
+warmest_hour = 0
+for hour in range(1, 24):
+    if temperature(hour) > highest:
+        highest = temperature(hour)
+        warmest_hour = hour
+print("highest =", highest)
+print("warmest_hour =", warmest_hour)
+```
+
+```{.text .output}
+highest = -2
+warmest_hour = 10
+```
+
+If you obtained 0, you began with `highest = 0`, and no temperature of this day is above zero. If your hour is 13, you used `>=`, which exchanges the record also when the value is the same.
+:::
+
+## 8. The smallest divisor
+
+Write `smallest_divisor(n)`, which returns the smallest divisor of `n` that is greater than 1. The number `n` is at least 2. For 91, the answer is 7. For 97, which has no other divisor, it is 97.
+
+Create: `smallest_divisor`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def smallest_divisor(n):
+    for candidate in range(2, n + 1):
+        if n % candidate == 0:
+            return candidate
+
+print(smallest_divisor(91), smallest_divisor(97), smallest_divisor(2))
+```
+
+```{.text .output}
+7 97 2
+```
+
+This is a search, and the `return` stops it at the first success. It always finds something, because every number divides itself. For this, the `range` must include `n`.
+:::
+
+## 9. Two dice
+
+Two dice are thrown, each with the numbers from 1 to 6. Write `ways(target)`, which returns how many of the 36 results have a sum equal to `target`. The results 1 and 2, and 2 and 1, are different.
+
+Create: `ways`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def ways(target):
     count = 0
-    for character in text:
-        if character in "aeiouAEIOU":
+    for first in range(1, 7):
+        for second in range(1, 7):
+            if first + second == target:
+                count += 1
+    return count
+
+print(ways(7), ways(2), ways(13))
+```
+
+```{.text .output}
+6 1 0
+```
+
+The counter begins before the two loops, because it is the total of all the results. If you obtained 1 for 7, the `count = 0` is probably inside the outer loop.
+:::
+
+## 10. How many primes? · extra
+
+A prime number is an integer greater than 1 whose only divisors are 1 and itself. Write `count_primes(limit)`, which returns how many primes there are from 2 to `limit`, including `limit`. Up to 10, there are four: 2, 3, 5 and 7.
+
+Create: `count_primes`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def count_primes(limit):
+    count = 0
+    for n in range(2, limit + 1):
+        is_prime = True
+        for candidate in range(2, n):
+            if n % candidate == 0:
+                is_prime = False
+                break
+        if is_prime:
             count += 1
     return count
 
-print(count_vowels("Outstanding"), count_vowels("Rhythm"), count_vowels(""))
+print(count_primes(10), count_primes(100), count_primes(1))
 ```
 
 ```{.text .output}
-4 0 0
+4 25 0
 ```
 
-Here the operator `in` is safe, because `character` always has exactly one character.
-:::
+Two patterns work together: a counter in the outer loop, and a search in the inner one. The line `is_prime = True` is inside the outer loop, because each number begins as a candidate.
 
-## 4. A clean name
-
-This function should remove the spaces at the ends and give each word a capital letter. For `"  ana PRADO "`, the answer is `"Ana Prado"`. There is no error message, but the result is wrong. Correct it.
-
-<!-- check: prints='  ana PRADO ' -->
-```python
-def clean_name(name):
-    name.strip()
-    name.title()
-    return name
-
-print(f"{clean_name('  ana PRADO ')!r}")
-```
-
-Create: `clean_name`.
-
-::: {.callout-tip collapse="true"}
-## Solution
+If you use problem 8, only one loop is left. A number is prime when its smallest divisor is the number itself:
 
 ```python
-def clean_name(name):
-    return name.strip().title()
-
-print(f"{clean_name('  ana PRADO ')!r}")
-```
-
-```{.text .output}
-'Ana Prado'
-```
-
-The two methods calculated new texts, and nobody kept them. You can also write `name = name.strip()` and `name = name.title()`, one in each line.
-:::
-
-## 5. Before the at sign
-
-Write `user_of(email)`, which returns the part of an email address before the `@`. For `"helena@example.com"`, it is `"helena"`. If there is no `@`, return an empty text.
-
-Create: `user_of`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```python
-def user_of(email):
-    position = email.find("@")
-    if position == -1:
-        return ""
-    return email[:position]
-
-print(user_of("helena@example.com"), f"{user_of('helena')!r}")
-```
-
-```{.text .output}
-helena ''
-```
-
-If `"helena"` gave you `"helen"`, you met the trap of -1: the slice `email[:-1]` is valid, and it loses the last character.
-:::
-
-## 6. A line of a report
-
-Write `report_line(number, value)`, which returns a text with exactly 24 characters: the letters `NF-`, the number with zeros up to 6 digits, and the value at the right of 15 characters, with separated thousands and two decimal places. For 42 and 1234.5:
-
-```{.text .output}
-NF-000042       1,234.50
-```
-
-Create: `report_line`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```python
-def report_line(number, value):
-    return f"NF-{number:06}{value:>15,.2f}"
-
-print(report_line(42, 1234.5))
-print(report_line(1503, 80))
-```
-
-```{.text .output}
-NF-000042       1,234.50
-NF-001503          80.00
-```
-
-The function returns the line, and does not show it. If the notebook says that it gave back `None`, you probably used `print` inside it.
-:::
-
-## 7. Palindromes
-
-A palindrome is the same when we read it backwards, such as `"Ana"` or `"Never odd or even"`. Write `is_palindrome(text)`, which returns `True` or `False`. Ignore the spaces and the difference between uppercase and lowercase.
-
-Create: `is_palindrome`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```python
-def is_palindrome(text):
-    plain = text.lower().replace(" ", "")
-    return plain == plain[::-1]
-
-print(is_palindrome("Never odd or even"), is_palindrome("Python"))
-```
-
-```{.text .output}
-True False
-```
-
-First clean, and then compare. If you compare `text` with `plain[::-1]`, only the texts that were already clean will pass.
-:::
-
-## 8. A secret message
-
-Write `encrypt(text, key)`, which moves each letter from `A` to `Z` forward by `key` places in the alphabet. After `Z` comes `A` again. The other characters do not change. For `"XYZ 7"` and 3, the answer is `"ABC 7"`.
-
-Create: `encrypt`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```python
-def encrypt(text, key):
-    result = ""
-    for character in text:
-        if "A" <= character <= "Z":
-            position = ord(character) - ord("A")
-            position = (position + key) % 26
-            result += chr(ord("A") + position)
-        else:
-            result += character
-    return result
-
-print(encrypt("XYZ 7", 3))
-print(encrypt("ATTACK", 5), encrypt("FYYFHP", -5))
-```
-
-```{.text .output}
-ABC 7
-FYYFHP ATTACK
-```
-
-The letter becomes a position from 0 to 25, the remainder by 26 makes it go around, and then it becomes a letter again. With a negative key, the same function reads the message. This is the cipher that Julius Caesar used. Today, it protects nothing: there are only 25 keys to try.
-:::
-
-## 9. Characters that need more space
-
-Write `count_wide(text)`, which returns how many characters of the text need more than one byte in UTF-8. For `"José ☕"`, the answer is 2.
-
-Create: `count_wide`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```python
-def count_wide(text):
+def count_primes(limit):
     count = 0
-    for character in text:
-        if len(character.encode("utf-8")) > 1:
+    for n in range(2, limit + 1):
+        if smallest_divisor(n) == n:
             count += 1
     return count
 
-print(count_wide("José ☕"), count_wide("Jose"))
+print(count_primes(10), count_primes(100), count_primes(1))
 ```
 
 ```{.text .output}
-2 0
+4 25 0
 ```
 
-If you obtained 3, you calculated the difference between the number of bytes and the number of characters. The `☕` alone has two extra bytes. The condition `not character.isascii()` also works.
-:::
-
-## 10. The sum of the digits
-
-This function should add all the digits of a text. For `"SC-27"`, the answer is 9. It has **two** mistakes, and each one causes a different error. Use the tracebacks and the debugger to find them.
-
-<!-- check: error prints=TypeError: unsupported operand type(s) for +=: 'int' and 'str' -->
-```python
-def digit_sum(text):
-    total = 0
-    for i in range(len(text) + 1):
-        if text[i].isdigit():
-            total += text[i]
-    return total
-
-print(digit_sum("SC-27"))
-```
-
-Create: `digit_sum`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```python
-def digit_sum(text):
-    total = 0
-    for character in text:
-        if character.isdigit():
-            total += int(character)
-    return total
-
-print(digit_sum("SC-27"), digit_sum("SC"), digit_sum(""))
-```
-
-```{.text .output}
-9 0 0
-```
-
-The first message is a `TypeError`: `text[i]` is a character, and it needs `int`. After you correct it, an `IndexError` appears, because the `range` goes one position beyond the end. If you run `%debug` and type `p i, len(text)`, you will see two equal numbers.
-
-You may keep the indexes, with `range(len(text))`. But the position is not used for anything else, so the `for` that goes through the characters is simpler, and in it the second mistake is impossible.
+There are still two loops, but one of them is inside a function with a good name.
 :::
 
 ## When you finish
 
-Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-04-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 4.1](../book/4-1-indexing-and-slicing.qmd), problems 4 to 7 practice [Section 4.2](../book/4-2-string-methods-and-formatting.qmd), problems 8 and 9 practice [Section 4.3](../book/4-3-unicode-and-encodings.qmd), and problem 10 practices [Section 4.4](../book/4-4-tracebacks-and-the-debugger.qmd).
+Did you solve at least six of the main problems without opening the solution? Then go on to the [guided exercise](module-04-guided.qmd). If not, the number of each problem tells you what to review: problems 1 and 2 practice [Section 4.1](../book/4-1-while-and-termination.qmd), problems 3 and 4 practice [Section 4.2](../book/4-2-for-and-range.qmd), problems 5 to 8 practice [Section 4.3](../book/4-3-counters-accumulators-searches.qmd), and problems 9 and 10 practice [Section 4.4](../book/4-4-nested-loops.qmd).

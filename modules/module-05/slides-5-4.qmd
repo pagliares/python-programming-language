@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 5 · Lesson 5.4 · A First Look at Recursion"
+pagetitle: "Module 5 · Lesson 5.4 · Tracebacks and the Debugger"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## A First Look<br>at Recursion {.cover}
+## Tracebacks<br>and the Debugger {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 5 · Lesson 5.4
@@ -33,171 +33,158 @@ The Python Programming Language · Module 5 · Lesson 5.4
 [← Module page](index.html) · [Slides in PDF](slides-5-4.pdf) · [Course website](../../index.html)
 :::
 
-## Do the same with the half
+## A program that stops {.compact}
 
-A sample must have 300 g or less before the tasting.
-
-::: {.note}
-If the sample has 300 g or less, it is ready. If not, divide it in half, **and do the same with the half**.
-:::
-
-The explanation uses itself. A function can do it too: this is **recursion**.
-
-## A function that calls itself
-
+<!-- check: traceback -->
 ```python
-def halvings(weight_g):
-    if weight_g <= 300:
-        return 0
-    return 1 + halvings(weight_g // 2)
+def lot_number(code):
+    position = code.find("-")
+    return int(code[position + 1:])
 
-print(halvings(1200))
+def label(code, bags):
+    return f"Lot {lot_number(code)}, {bags} bags"
+
+print(label("SC-27-N-0147", 40))
 ```
 
 ```{.text .output}
-2
+Cell In[1], line 8
+Cell In[1], line 6, in label(code, bags)
+Cell In[1], line 3, in lot_number(code)
+----> 3     return int(code[position + 1:])
+ValueError: invalid literal for int() with base 10: '27-N-0147'
 ```
 
-"This division, **plus** the ones that the half still needs."
+## Read it from the bottom {.compact}
 
-## Two parts, and one condition
+![](../../book/figures/5-4-stack.svg){.figure-wide alt="The program at line 8 called label, which at line 6 called lot_number, which stopped at line 3. The calls go down, and we read going up."}
 
-:::: {.steps}
-::: {.item}
-### The base case
-A problem so small that the answer is immediate.
-:::
+**What** happened? **Where** did it stop? **Who** called, and with which values?
 
-::: {.item}
-### The recursive case
-The function solves a smaller problem with a call to itself, and completes the answer.
-:::
-
-::: {.item}
-### Always closer
-Each call must be closer to the base case than the previous one.
-:::
-::::
-
-## The calls wait {.compact}
-
-![](../../book/figures/5-4-calls.svg){.figure-wide alt="The call halvings(1200) calls halvings(600), which calls halvings(300). The last one returns 0, the second returns 1, and the first returns 2."}
-
-Each call has its own `weight_g`.
-
-## Trust the smaller call
-
-```python
-def reverse(text):
-    if text == "":
-        return ""
-    return reverse(text[1:]) + text[0]
-
-print(reverse("bag"))
-```
-
-```{.text .output}
-gab
-```
-
-If somebody gave me `"ag"` backwards, how would I complete `"bag"`?
-
-## Without a base case
-
-<!-- check: error -->
-```python
-def halvings(weight_g):
-    return 1 + halvings(weight_g // 2)
-
-print(halvings(1200))
-```
-
-```{.text .output}
-RecursionError: maximum recursion depth exceeded
-```
-
-::: {.warn}
-Look for a missing base case, calls that jump over it, or a problem that does not become smaller.
-:::
-
-## Two halves {.compact}
-
-:::: {.columns}
-::: {.column width="69%"}
-<!-- check: prints=1000 g\n    500 g\n        250 g\n        250 g\n    500 g\n        250 g\n        250 g -->
-```python
-def show_division(weight_g, level=0):
-    print("    " * level + f"{weight_g} g")
-    if weight_g > 300:
-        show_division(weight_g // 2, level + 1)
-        show_division(weight_g // 2, level + 1)
-
-show_division(1000)
-```
-:::
-
-::: {.column width="31%"}
-```{.text .output}
-1000 g
-    500 g
-        250 g
-        250 g
-    500 g
-        250 g
-        250 g
-```
-:::
-::::
-
-The first half is divided until the end **before** the second one begins.
-
-## Recursion or loop?
+## The error is not always the cause
 
 :::: {.cards .two}
 ::: {.card}
-### Loop
-To count, to add, to go through a text. In Python, prefer it when it is natural.
+### Line 3 stopped
+`int` received `'27-N-0147'`. The line is right.
 :::
 
 ::: {.card}
-### Recursion
-When the problem contains smaller copies of itself, such as folders inside folders.
+### Line 2 is the cause
+`find` gives the **first** hyphen, and the number comes after the last one.
+:::
+::::
+
+::: {.warn}
+If the line of the arrow looks correct, do not change it. Ask where its values came from.
+:::
+
+## The debugger, after an error {.compact}
+
+Run `%debug` in a new cell:
+
+```{.text .output}
+----> 3     return int(code[position + 1:])
+
+ipdb> p code
+'SC-27-N-0147'
+ipdb> p position
+2
+ipdb> q
+```
+
+`p` shows a value, `u` goes to the function that called, and `q` leaves.
+
+::: {.warn}
+While the debugger is open, no other cell runs. Always leave with `q`.
+:::
+
+## A mistake without any message
+
+```python
+def clean(typed):
+    code = typed.upper()
+    code.strip()
+    code = code.replace(" ", "-")
+    return code
+
+print(clean(" sc 27 n 0147"))
+```
+
+```{.text .output}
+-SC-27-N-0147
+```
+
+There is no traceback. We must look for the first moment when a value is wrong.
+
+## Follow the function
+
+`%debug clean(" sc 27 n 0147")`
+
+| Command | What it does |
+|:-:|---|
+| `s` | Enters the function |
+| `n` | Runs this line, and stops at the next one |
+| `p code` | Shows the value of `code` |
+| `b 4`, `c` | Marks line 4, and runs until it |
+| `q` | Leaves the debugger |
+
+After line 3, the space is still there. Nobody kept the result of `strip`.
+
+## The method {.compact}
+
+:::: {.steps}
+::: {.item}
+### Reproduce and reduce
+Find a small input that fails every time.
+:::
+
+::: {.item}
+### Look
+Compare what each value is with what it should be.
+:::
+
+::: {.item}
+### Explain
+Say the cause in one sentence. If you cannot, look again.
+:::
+
+::: {.item}
+### Correct, and keep the test
+Every corrected mistake becomes a test.
 :::
 ::::
 
 ## Predict before you run
 
-<!-- check: fresh prints=go\n1\n2 -->
+<!-- check: fresh error prints=o\nIndexError: string index out of range -->
 ```python
-def countdown(n):
-    if n == 0:
-        print("go")
-        return
-    countdown(n - 1)
-    print(n)
+def second(text):
+    return text[1]
 
-countdown(2)
+print(second("Lot"))
+print(second("L"))
 ```
 
 ::: {.note .fragment}
-`go`, `1` and `2`. Each call shows its number after the smaller one ends.
+`o`, and then an `IndexError`. It stops at line 2, and line 5 called.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 5.4](../../book/5-4-recursion.html)
+### Read [Section 5.4](../../book/5-4-tracebacks-and-the-debugger.html)
 Write your predictions before you run anything.
+:::
+
+::: {.item}
+### Run the notebook
+Compare each result with your prediction.
 :::
 
 ::: {.item}
 ### Do the exercises of the module
 Short problems, guided exercise and quiz.
-:::
-
-::: {.item}
-### Begin your [project](../../project/part-1.html)
-Choose the subject, and write the first functions.
 :::
 ::::

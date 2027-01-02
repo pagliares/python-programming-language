@@ -20,7 +20,7 @@ the page shows the code as normal text.
 
 A block that prints something without showing it is reported as an error.
 
-From Module 9 on, a page may also have files and a terminal:
+From Module 11 on, a page may also have files and a terminal:
 
   ```{.python filename="serra-coffee/pricing.py"}    is saved in a temporary folder, and does not
                                                      run. The next blocks can import it.

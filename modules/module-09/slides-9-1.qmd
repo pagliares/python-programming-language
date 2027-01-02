@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 9 · Lesson 9.1 · Modules and Imports"
+pagetitle: "Module 9 · Lesson 9.1 · Nested Data"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Modules and Imports {.cover}
+## Nested Data {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 9 · Lesson 9.1
@@ -33,121 +33,143 @@ The Python Programming Language · Module 9 · Lesson 9.1
 [← Module page](index.html) · [Slides in PDF](slides-9-1.pdf) · [Course website](../../index.html)
 :::
 
-## From one notebook to files
+## What is `lot[2]`?
 
-- The program of Serra Coffee has 25 functions, one below the other.
-- Another program needs the prices. If you copy them, there will be two prices.
-- `import` connects one file to another.
-
-## Run a file
-
-```{.python filename="trips.py"}
-import math
-
-print("Trips:", math.ceil(1000 / 450))
-```
-
-```{.bash filename="Terminal"}
-uv run trips.py
-```
-
-```{.text .output}
-Trips: 3
-```
-
-## The import decides the name {.compact}
-
-| Import statement | Usage |
-|---|---|
-| `import math` | `math.sqrt(25)` |
-| `import math as m` | `m.sqrt(25)` |
-| `import os.path as osp` | `osp.exists("datasets")` |
-| `from pathlib import Path` | `Path("datasets")` |
-| `from math import sqrt` | `sqrt(25)` |
-| `from math import *` (not recommended) | `sqrt(25)`, `cos(0)` and all the others |
-
-## The problem with the star
-
-<!-- check: fresh -->
 ```python
-print(pow(2, 3))
-from math import *
-print(pow(2, 3))
+lot = ("SC-27-N-0147", "Helena Prado", 86.5, 600)
+weight_kg = lot[2]
+print(f"{weight_kg} kg")
 ```
 
 ```{.text .output}
-8
-8.0
+86.5 kg
 ```
 
-The same line, two results, and no message. The star replaced the `pow` of Python.
+::: {.warn}
+There is no error, and the answer is wrong. A position does not say what it is.
+:::
 
-## Your file is a module too
+## A record with names
 
-```{.python filename="labels.py"}
-def label(code, bags):
-    return f"{code} | {bags} bags"
-
-if __name__ == "__main__":
-    print(label("SC-27-N-0147", 11))
+```python
+lot = {"producer": "Helena Prado", "score": 86.5, "weight_kg": 600}
+print(lot["weight_kg"])
+lot["weight_kg"] = 660
+print(lot)
 ```
-
-- `import labels` runs the file **once**, from the first line to the last.
-- Imported, its `__name__` is `"labels"`, and the example does not appear.
-- Run with `uv run labels.py`, its `__name__` is `"__main__"`, and the example appears.
-
-## A dangerous file name
-
-You create `random.py`, and write `import random` in it:
 
 ```{.text .output}
-AttributeError: module 'random' has no attribute 'randint' (consider
-renaming '/home/ana/practice/random.py' since it has the same name as
-the standard library module named 'random' ...)
+600
+{'producer': 'Helena Prado', 'score': 86.5, 'weight_kg': 660}
 ```
 
-Python looks first in the folder of the program. Your file hides the module.
+Each key is the name of a **field**. All the records have the same fields.
 
-## Serra Coffee in six files {.compact}
+## One level for each pair of brackets {.compact}
 
-![](../../book/figures/9-1-modules.svg){.figure-wide alt="main imports prompts and report. Prompts imports harvest and lots. Report imports harvest and pricing. Harvest imports lots, and lots imports pricing."}
+![](../../book/figures/9-1-path.svg){.figure-wide alt="The dictionary harvest goes from each code to a record. The path harvest, SC-27-W-0032, weight_kg goes to 1200."}
 
-One subject for each file. The imports go in only one direction.
+## Go through the records
 
-## Predict before you run {.compact}
-
-```{.python filename="tea.py"}
-print("tea")
-price = 6
-if __name__ == "__main__":
-    print("kettle")
+```python
+harvest = {
+    "SC-27-N-0147": {"producer": "Helena Prado", "score": 86.5},
+    "SC-27-W-0032": {"producer": "Davi Rocha", "score": 78},
+}
+for code, lot in harvest.items():
+    print(code, lot["producer"], lot["score"])
 ```
 
-```{.python filename="shop.py"}
-import tea
-import tea
-print(tea.price * 2)
+```{.text .output}
+SC-27-N-0147 Helena Prado 86.5
+SC-27-W-0032 Davi Rocha 78
+```
+
+## A wrong name creates a field
+
+```python
+lot = {"producer": "Davi Rocha", "weight_kg": 1200}
+lot["wieght_kg"] = 1150
+print(lot)
+```
+
+```{.text .output}
+{'producer': 'Davi Rocha', 'weight_kg': 1200, 'wieght_kg': 1150}
+```
+
+To **read** a wrong name is a `KeyError`. To **write** one gives no message. Create all the records in one function.
+
+## The copy is shallow
+
+```python
+harvest = {"0147": {"weight_kg": 600}}
+backup = harvest.copy()
+harvest["0147"]["weight_kg"] = 0
+print(backup)
+```
+
+```{.text .output}
+{'0147': {'weight_kg': 0}}
+```
+
+::: {.warn}
+The outer dictionary is new, and the records are shared. Copy each record too.
+:::
+
+## The program became smaller
+
+<!-- check: skip -->
+```python
+if code in harvest:
+    harvest[code]["weight_kg"] = read_number("Correct weight in kg: ")
+else:
+    harvest[code] = new_lot(producer, score, weight_kg)
+```
+
+- `find_lot` and `correct_weight` disappeared.
+- The index goes from each producer to the **codes**, and each code goes back to the harvest.
+
+## Which form? {.compact}
+
+| The data | A good form |
+|---|---|
+| Two or three values that never change | A tuple |
+| A record with several fields | A dictionary with the names of the fields |
+| Many records, in order | A list of records |
+| Many records, and you look for a code | A dictionary from the code to the record |
+| Things that belong to other things | A dictionary from the owner to a list |
+
+Begin with the **questions** that the program must answer.
+
+## Predict before you run
+
+<!-- check: fresh prints=[{'n': 2}, {'n': 6}] -->
+```python
+records = [{"n": 1}, {"n": 3}]
+for record in records:
+    record["n"] *= 2
+print(records)
 ```
 
 ::: {.note .fragment}
-`uv run shop.py` shows `tea` and `12`. The module runs only once, and it is not the program.
+`[{'n': 2}, {'n': 6}]`. At each iteration, `record` is an alias of a dictionary of the list.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 9.1](../../book/9-1-modules-and-imports.html)
-Write your predictions on paper before you open the simulator.
+### Read [Section 9.1](../../book/9-1-nested-data.html)
+Say the path out loud, one level at a time.
 :::
 
 ::: {.item}
-### Create the files
-Divide the program of Serra Coffee, and run it again.
+### Run the notebook
+Register two producers, and correct a weight.
 :::
 
 ::: {.item}
-### Do the short problems 1 to 5
-They are in the practice folder of the module.
+### Use the simulator of the section
+Try "A copy of the outer dictionary", and continue with Lesson 9.2.
 :::
 ::::

@@ -1,326 +1,306 @@
 ---
 title: "Short problems · Module 6"
-subtitle: "Module 6 · Lists and Tuples"
+subtitle: "Module 6 · Functions"
 ---
 
-Ten small tasks about the four lessons of [Module 6](../modules/module-06/index.qmd). They are in the order of the lessons.
+Ten small tasks about the four lessons of [Module 6](../modules/module-06/index.qmd). They are in the order of the lessons. The three marked *extra* are for when you have more time.
 
-**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-06/notebook.ipynb), which has the same problems and checks your answers.
+**Time:** about 45 minutes. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-06/notebook.ipynb), which has the same problems and checks your answers.
 
-Create the functions with the exact names that the statement asks for, and give the parameters the same names too. Unless the statement says the contrary, a function must **not change** the list that it receives. The notebook verifies this in some problems.
+Create the functions with the exact names that the statement asks for, and give the parameters the same names too. The notebook calls your functions in several ways, and also by the names of the parameters.
 
-## 1. The last readings
+## 1. The tip
 
-A thermometer keeps its readings in a list. Write `last_readings(values, n=3)`, which returns a new list with the last `n` readings, in the same order. If there are fewer than `n`, return all of them. If `n` is 0, return an empty list.
+Write `total_with_tip(bill, percent=10)`, which returns the value of a restaurant bill with the tip. For a bill of 80, the answer is `88.0`. With a tip of 15%, it is `92.0`.
 
-Create: `last_readings`.
+Create: `total_with_tip`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def last_readings(values, n=3):
-    if n == 0:
-        return []
-    return values[-n:]
+def total_with_tip(bill, percent=10):
+    return bill + bill * percent / 100
 
-print(last_readings([20, 21, 23, 22]), last_readings([20, 21], 5), last_readings([20, 21], 0))
+print(total_with_tip(80), total_with_tip(80, 15), total_with_tip(80, percent=0))
 ```
 
 ```{.text .output}
-[21, 23, 22] [20, 21] []
+88.0 92.0 80.0
 ```
 
-The slice does not complain when there are fewer. The trap is the 0: there is no `-0`, so `values[-0:]` is `values[0:]`, the whole list.
+If you wrote `bill * 1.1`, the function ignores its second parameter.
 :::
 
-## 2. Above the average
+## 2. Only the call
 
-Write `above_average(values)`, which returns a new list with the values larger than the average, in the same order. For `[2, 4, 9]`, the average is 5, and the answer is `[9]`. For an empty list, the answer is an empty list.
+This function is ready, and you must not change it. A bus travels 300 km at 80 km/h. It stops 3 times, and each stop takes the usual time. Create `trip` with **one call**, in which each number has the name of its parameter.
 
-Create: `above_average`.
+```python
+def travel_minutes(distance_km, speed_kmh=60, stops=0, minutes_per_stop=15):
+    return distance_km / speed_kmh * 60 + stops * minutes_per_stop
+```
+
+Create: `trip`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def above_average(values):
-    if len(values) == 0:
-        return []
-    average = sum(values) / len(values)
-    result = []
-    for value in values:
-        if value > average:
-            result.append(value)
-    return result
-
-print(above_average([2, 4, 9]), above_average([7, 1, 8]), above_average([5, 5]), above_average([]))
+trip = travel_minutes(distance_km=300, speed_kmh=80, stops=3)
+print("trip =", trip)
 ```
 
 ```{.text .output}
-[9] [7, 8] [] []
+trip = 270.0
 ```
 
-The average is calculated once, before the loop. Inside it, the program would add the whole list again for each value.
+The parameter `minutes_per_stop` does not appear, because its default is what we want. Compare this with `travel_minutes(300, 80, 3)`. Both work, and only one explains itself.
 :::
 
-## 3. The initials
+## 3. How many seconds? · extra
 
-Write `initials(name)`, which returns the first letter of each word, in uppercase, with a period after each one. For `"ana maria prado"`, the answer is `"A.M.P."`.
+Write `to_seconds`, with three optional parameters: `hours`, `minutes` and `seconds`. It returns the total in seconds. For `to_seconds(minutes=2, seconds=5)`, the answer is 125.
 
-Create: `initials`.
+Create: `to_seconds`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def initials(name):
-    result = ""
-    for word in name.split():
-        result += word[0].upper() + "."
-    return result
+def to_seconds(hours=0, minutes=0, seconds=0):
+    return hours * 3600 + minutes * 60 + seconds
 
-print(initials("ana maria prado"), initials("  Rui   Costa "), initials("Lia"))
+print(to_seconds(minutes=2, seconds=5), to_seconds(1), to_seconds())
 ```
 
 ```{.text .output}
-A.M.P. R.C. L.
+125 3600 0
 ```
 
-`split()` without an argument ignores the extra spaces. With `split(" ")`, there would be empty words, and `word[0]` would stop with an `IndexError`.
+The default value of each one is the value that changes nothing in the sum: zero.
 :::
 
-## 4. The second place
+## 4. The first digit
 
-Write `second_best(scores)`, which returns the second value from the largest to the smallest. If two people share the largest score, this score is also the second one. If there are fewer than two scores, return `None`.
+Write `first_digit(text)`, which returns the first digit of a text, as an integer. For `"Room 307"`, it is 3. If the text has no digits, return `None`.
 
-Create: `second_best`.
+Create: `first_digit`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def second_best(scores):
-    if len(scores) < 2:
-        return None
-    return sorted(scores)[-2]
+def first_digit(text):
+    for character in text:
+        if character in "0123456789":
+            return int(character)
+    return None
 
-print(second_best([70, 95, 88]), second_best([90, 90, 10]), second_best([50]))
+print(first_digit("Room 307"), first_digit("0 K"), first_digit("Room"))
 ```
 
 ```{.text .output}
-88 90 None
+3 0 None
 ```
 
-If you wrote `scores.sort()`, the result is right, and the list of the program is now in another order.
+It is a search, so "there is none" can be said only after the loop. Whoever uses this function must write `is None`: with a simple `if`, the digit 0 would seem to be an absence.
 :::
 
-## 5. The longest words first
+## 5. A point for the team
 
-Write `by_length(words)`, which returns a new list with the longest words first. Words with the same length are in alphabetical order. For `["to", "be", "question", "not"]`, the answer is `["question", "not", "be", "to"]`.
+This function should give the new score of a team, and it stops with an error. Correct it. It must receive the current score and the points, in this order, and return the new score.
 
-Create: `by_length`.
+<!-- check: error prints=UnboundLocalError: cannot access local variable 'score' where it is not associated with a value -->
+```python
+score = 10
+
+def add_points(points):
+    score = score + points
+
+add_points(3)
+```
+
+Create: `add_points`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def length_key(word):
-    return -len(word), word
+def add_points(score, points):
+    return score + points
 
-def by_length(words):
-    return sorted(words, key=length_key)
-
-print(by_length(["to", "be", "question", "not"]))
+score = 10
+score = add_points(score, 3)
+print(score)
 ```
 
 ```{.text .output}
-['question', 'not', 'be', 'to']
+13
 ```
 
-With `key=len, reverse=True`, the lengths are right, but `to` comes before `be`, because the sort keeps the original order of equal keys.
+The assignment made `score` a local name, without a value. Now the value comes in as an argument and goes out with `return`, and the program decides what to do with it.
 :::
 
-## 6. Two answers in one
+## 6. A hidden dependence
 
-Write `trip_summary(distances)`, which returns a tuple with the total distance and the longest one. For `[12, 40, 8]`, the answer is `(60, 40)`. For an empty list, it is `(0, 0)`.
+The function below gives the right answer, but only while nobody touches the name `rate`. Correct it, so that it receives the amount and the rate, and depends on nothing else.
 
-Create: `trip_summary`.
+```python
+rate = 5
+
+def to_reais(dollars):
+    return dollars * rate
+
+print(to_reais(20))
+```
+
+```{.text .output}
+100
+```
+
+Create: `to_reais`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def trip_summary(distances):
-    if len(distances) == 0:
-        return 0, 0
-    return sum(distances), max(distances)
+def to_reais(dollars, rate):
+    return dollars * rate
 
-total, longest = trip_summary([12, 40, 8])
-print(total, longest, trip_summary([]))
+rate = 999
+print(to_reais(20, 5), to_reais(dollars=20, rate=6))
 ```
 
 ```{.text .output}
-60 40 (0, 0)
+100 120
 ```
 
-Without the guard, `max` stops with a `ValueError` for the empty list.
+Should the rate have a default value? It changes every day, so a default would be wrong tomorrow, and nobody would notice. A required parameter forces the person to think about it.
 :::
 
-## 7. The prices that changed alone
+## 7. A strong password · extra
 
-This function calculates the prices with a discount. The answer is right, but the original prices disappear. Correct it: it must return a new list and leave `prices` as it was.
+Decompose this rule: a password is strong if it has **at least 8 characters**, **one digit** and **one uppercase letter**. Write three functions, which return `True` or `False`: `has_digit(text)`, `has_uppercase(text)` and `is_strong(password)`. The last one must use the other two.
 
-```python
-def with_discount(prices, percent):
-    result = prices
-    for i in range(len(result)):
-        result[i] = result[i] * (100 - percent) / 100
-    return result
-
-shop = [100, 50]
-print(with_discount(shop, 10))
-print(shop)
-```
-
-```{.text .output}
-[90.0, 45.0]
-[90.0, 45.0]
-```
-
-Create: `with_discount`.
+Create: `has_digit`, `has_uppercase` and `is_strong`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def with_discount(prices, percent):
-    result = []
-    for price in prices:
-        result.append(price * (100 - percent) / 100)
-    return result
+def has_digit(text):
+    for character in text:
+        if character.isdigit():
+            return True
+    return False
 
-shop = [100, 50]
-print(with_discount(shop, 10), shop)
+def has_uppercase(text):
+    for character in text:
+        if character.isupper():
+            return True
+    return False
+
+def is_strong(password):
+    return len(password) >= 8 and has_digit(password) and has_uppercase(password)
+
+print(is_strong("Harvest27"), is_strong("harvest27"), is_strong("Hv27"))
 ```
 
 ```{.text .output}
-[90.0, 45.0] [100, 50]
+True False False
 ```
 
-`result = prices` only gives one more name to the same list. You could also write `result = prices.copy()` and keep the rest. To build a new list is simpler, because no index is necessary.
+The last function reads almost like the rule. If the rule asks for a symbol tomorrow, you will write one more small function and one more `and`.
 :::
 
-## 8. Tasks of another person
+## 8. Document it
 
-Each person should begin with an empty list of tasks. In this program, Rui receives the task of Ana. Correct the function, so that `add_task("...")` always begins a new list. When there is a second argument, the function adds the task to this same list, and returns it.
+This function works, but nobody knows what it does. Give it type hints and a docstring, without changing the calculation. The distance and the liters can have decimal places, and the result is always a `float`.
 
 ```python
-def add_task(task, tasks=[]):
-    tasks.append(task)
-    return tasks
-
-ana = add_task("water the plants")
-rui = add_task("buy bread")
-print(rui)
+def consumption(distance_km, liters):
+    return distance_km / liters
 ```
 
-```{.text .output}
-['water the plants', 'buy bread']
-```
-
-Create: `add_task`.
+Create: `consumption`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def add_task(task, tasks=None):
-    if tasks is None:
-        tasks = []
-    tasks.append(task)
-    return tasks
+def consumption(distance_km: float, liters: float) -> float:
+    """Return how many km a car travels with one liter."""
+    return distance_km / liters
 
-ana = add_task("water the plants")
-rui = add_task("buy bread")
-add_task("cook", rui)
-print(ana, rui)
+print(consumption(420, 35))
 ```
 
 ```{.text .output}
-['water the plants'] ['buy bread', 'cook']
+12.0
 ```
 
-Do not write `if tasks == []`. The function would then ignore an empty list that somebody gave it on purpose.
+The notebook checks the hints, and that there is a docstring. Only you can judge its text. Does it say the unit? Would a person who never saw the block understand the result?
 :::
 
-## 9. One column
+## 9. Powers, with recursion
 
-Write `column(table, p)`, which returns a list with the item in the position `p` of each row. For the table `[[1, 2], [3, 4], [5, 6]]` and the position 1, the answer is `[2, 4, 6]`.
+Write `power(base, exponent)`, which returns `base` to the power of `exponent`, for integers from 0 up. Do not use loops, `**` or `pow`. Remember that 2⁵ is 2 × 2⁴, and that any number to the power of 0 is 1.
 
-Create: `column`.
+Create: `power`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def column(table, p):
-    result = []
-    for row in table:
-        result.append(row[p])
-    return result
+def power(base, exponent):
+    if exponent == 0:
+        return 1
+    return base * power(base, exponent - 1)
 
-print(column([[1, 2], [3, 4], [5, 6]], 1), column([[7, 8, 9]], -1), column([], 0))
+print(power(2, 5), power(7, 0), power(-3, 3))
 ```
 
 ```{.text .output}
-[2, 4, 6] [9] []
+32 1 -27
 ```
 
-It works for a list of tuples too. If each row is a record, `column` gives one field of all of them.
+Only the exponent becomes smaller. The base is the same in all the calls.
 :::
 
-## 10. One move, three marks
+## 10. A function that never ends · extra
 
-A game begins with an empty board, in which each place has a period. The first move should mark one place, and it marks three. Correct the function.
+This function should count the digits of an integer. For 472, the answer is 3. Find out what is missing, and correct it. It must also work for 0, which has one digit.
 
+<!-- check: error prints=RecursionError: maximum recursion depth exceeded -->
 ```python
-def new_board(rows, places):
-    return [["."] * places] * rows
+def count_digits(n):
+    return 1 + count_digits(n // 10)
 
-board = new_board(3, 2)
-board[0][1] = "X"
-print(board)
+print(count_digits(472))
 ```
 
-```{.text .output}
-[['.', 'X'], ['.', 'X'], ['.', 'X']]
-```
-
-Create: `new_board`.
+Create: `count_digits`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def new_board(rows, places):
-    board = []
-    for _ in range(rows):
-        board.append(["."] * places)
-    return board
+def count_digits(n):
+    if n < 10:
+        return 1
+    return 1 + count_digits(n // 10)
 
-board = new_board(3, 2)
-board[0][1] = "X"
-print(board)
+print(count_digits(472), count_digits(10), count_digits(0))
 ```
 
 ```{.text .output}
-[['.', 'X'], ['.', '.'], ['.', '.']]
+3 2 1
 ```
 
-The expression `["."] * places` is now executed once for each row, and each time it creates another list.
+The base case was missing. If you wrote `if n == 0: return 0`, the function is right for 472 and gives 0 for the number 0. The smallest problem here is a number with **one** digit.
 :::
 
 ## When you finish
 
-Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-06-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 6.1](../book/6-1-list-operations-and-slicing.qmd), problems 4 to 6 practice [Section 6.2](../book/6-2-sorting-and-tuples.qmd), problems 7 and 8 practice [Section 6.3](../book/6-3-mutability-aliasing-copies.qmd), and problems 9 and 10 practice [Section 6.4](../book/6-4-nested-lists.qmd).
+Did you solve at least five of the main problems without opening the solution? Then go on to the [guided exercise](module-06-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 4 practice [Section 6.1](../book/6-1-parameters-and-return.qmd), problems 5 and 6 practice [Section 6.2](../book/6-2-scope.qmd), problems 7 and 8 practice [Section 6.3](../book/6-3-decomposition-docstrings-hints.qmd), and problems 9 and 10 practice [Section 6.4](../book/6-4-recursion.qmd).

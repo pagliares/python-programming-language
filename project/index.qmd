@@ -18,14 +18,14 @@ Choose one path: an analysis of a public data set, or a web application with a d
 
 | Milestone | Part I | Part II |
 |---|---|---|
-| 1 | Module 5: subject chosen, first functions working | Module 20: data source chosen, data collected |
-| 2 | Module 8: records in collections, with a summary report | Module 23: data clean, first charts |
-| 3 | Module 12: files, tests and first classes, in a repository | Module 27: complete analysis, or web application with users |
-| 4 | Module 15: version 1.0, with instructions for use | Module 30: version 2.0, published |
+| 1 | Module 6: subject chosen, first functions working | Module 23: data source chosen, data collected |
+| 2 | Module 10: records in collections, with a summary report | Module 26: data clean, first charts |
+| 3 | Module 15: files, tests and first classes, in a repository | Module 32: complete analysis, or web application with users |
+| 4 | Module 18: version 1.0, with instructions for use | Module 36: version 2.0, published |
 
 : {tbl-colwidths="[16,42,42]"}
 
-The [statement of Part I](part-1.qmd) helps you to choose a subject, and explains Milestones 1 and 2 in detail. The other milestones of Part I will be explained there, with their modules. The statement of Part II will be published with Module 20.
+The [statement of Part I](part-1.qmd) helps you to choose a subject, and explains Milestones 1 and 2 in detail. The other milestones of Part I will be explained there, with their modules. The statement of Part II will be published with Module 23.
 
 ## Do not use Serra Coffee
 

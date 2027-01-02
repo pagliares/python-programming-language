@@ -1,0 +1,20 @@
+---
+title: "Module 35 · Logging and Deployment"
+subtitle: "Part II · Applied Python · Unit VIII · Delivery"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 35.1 | Logging |
+| 35.2 | Deployment with containers |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **publish on every merge**.

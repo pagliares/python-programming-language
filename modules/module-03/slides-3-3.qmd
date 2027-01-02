@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 3 · Lesson 3.3 · Counters, Accumulators and Searches"
+pagetitle: "Module 3 · Lesson 3.3 · Ordering Conditions and match"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Counters, Accumulators<br>and Searches {.cover}
+## Ordering Conditions<br>and match {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 3 · Lesson 3.3
@@ -33,187 +33,121 @@ The Python Programming Language · Module 3 · Lesson 3.3
 [← Module page](index.html) · [Slides in PDF](slides-3-3.pdf) · [Course website](../../index.html)
 :::
 
-## The loop forgets
-
-<!-- check: input=750|1200|600 -->
-```python
-for truck in range(1, 4):
-    weight_kg = float(input(f"Truck {truck} (kg): "))
-print("At the end:", weight_kg)
-```
-
-```{.text .output}
-Truck 1 (kg): 750
-Truck 2 (kg): 1200
-Truck 3 (kg): 600
-At the end: 600.0
-```
-
-How many kilograms arrived? Each truck erased the previous one.
-
-## The accumulator {.compact}
-
-![](../../book/figures/3-3-moments.svg){.figure-wide alt="Before the loop, once: total_kg = 0. Inside, for each truck: total_kg += weight_kg. After, once: print(total_kg)."}
-
-:::: {.cards .three}
-::: {.card}
-### Sum
-Begins at **0**.
-:::
-
-::: {.card}
-### Product
-Begins at **1**.
-:::
-
-::: {.card}
-### Largest value
-Begins with the **first value**.
-:::
-::::
-
-## Counting some of the values
+## The right conditions, the wrong result
 
 ```python
-count = 0
-for n in range(1, 101):
-    if n % 7 == 0:
-        count += 1
-print(count)
-```
-
-```{.text .output}
-14
-```
-
-A counter is an accumulator that adds 1.
-
-## The search stops at the first success {.compact}
-
-```python
-order_kg = 340
-found = False
-for bags in range(order_kg // 60 + 1):
-    left_kg = order_kg - bags * 60
-    if left_kg % 25 == 0:
-        found = True
-        break
-if found:
-    print(bags, "bags and", left_kg // 25, "boxes")
+score = 92
+if score >= 80:
+    grade = "Specialty"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 90:
+    grade = "Outstanding"
 else:
-    print("There is no exact combination.")
+    grade = "Commercial"
+print(grade)
 ```
 
 ```{.text .output}
-4 bags and 4 boxes
+Specialty
 ```
 
-## "Not found" comes at the end {.compact}
+The best lot of the harvest was sold as an ordinary one.
 
-:::: {.split}
-::: {.side}
-```python
-def has_seven(n):
-    for i in range(n):
-        if i == 7:
-            return True
-        else:
-            return False
+## The first true condition wins
 
-print(has_seven(10))
-```
+![](../../book/figures/3-3-order.svg){.figure-wide alt="Testing 90 first gives four classes. Testing 80 first makes everything from 80 to 100 Specialty."}
 
-```{.text .output}
-False
-```
+::: {.note}
+Test the **most demanding** condition first.
 :::
 
-::: {.side}
-```python
-def has_seven(n):
-    for i in range(n):
-        if i == 7:
-            return True
-    return False
+## Three mistakes to avoid
 
+:::: {.steps}
+::: {.item}
+### Wrong order
+Some blocks can never run.
+:::
 
-print(has_seven(10))
-```
+::: {.item}
+### Holes
+`<= 84` and `>= 85` leave 84.5 without a class. Write each limit only once.
+:::
 
-```{.text .output}
-True
-```
+::: {.item}
+### An `else` that accepts everything
+A typed 865 becomes "Outstanding". Validate first, and then classify.
 :::
 ::::
 
-::: {.warn}
-One success is enough to say "yes". To say "no", you must have tried everything.
-:::
+## `match`: one value, fixed options {.compact}
 
-## A day of deliveries {.compact}
-
-<!-- check: input=750|18000|0 -->
 ```python
-total_kg = 0
-while True:
-    weight_kg = float(input("Weight in kg (0 to finish): "))
-    if weight_kg == 0:
-        break
-    if weight_kg < 0 or weight_kg > 15_000:
-        continue
-    total_kg += weight_kg
-print("Total:", total_kg)
+code = "w"
+match code:
+    case "N" | "n":
+        process = "Natural"
+    case "W" | "w":
+        process = "Washed"
+    case "P" | "p":
+        process = "Pulped natural"
+    case _:
+        process = "Unknown"
+print(process)
 ```
 
 ```{.text .output}
-Weight in kg (0 to finish): 750
-Weight in kg (0 to finish): 18000
-Weight in kg (0 to finish): 0
-Total: 750.0
+Washed
 ```
 
-## Two ways to leave an iteration
+`|` joins options, and `_` accepts the rest.
 
-:::: {.cards .two}
-::: {.card}
-### `break`
-Ends the **loop**.
+## `if` or `match`?
 
-The day is over.
-:::
+| Situation | Use |
+|---|---|
+| Intervals, such as `score >= 85` | `if` and `elif` |
+| Several names, with `and` and `or` | `if` and `elif` |
+| One value and a list of fixed options | `match` |
 
-::: {.card}
-### `continue`
-Ends only this **iteration**, and goes back to the top.
-
-This truck was refused.
-:::
-
-::: {.card .wide}
-### Sentinel
-A value that means "no more data". It must never be real data: no truck weighs 0 kg.
-:::
-::::
+In the program of the cooperative, `if` finds the class, and `match` finds its price.
 
 ## Predict before you run
 
-<!-- check: fresh prints=3 -->
+<!-- check: fresh prints=done -->
 ```python
-for n in range(1, 4):
-    total = 0
-    total += n
-print(total)
+option = "1"
+match option:
+    case 1:
+        print("one")
+    case 2:
+        print("two")
+print("done")
 ```
 
 ::: {.note .fragment}
-`3`, and not 6. The total returns to zero in each iteration. The first line belongs **before** the loop.
+Only `done`. The text `"1"` is not the number 1, and there is no `case _`.
+:::
+
+## What to test
+
+| Score | Why |
+|---|---|
+| 70, 82, 86, 92 | One value inside each class |
+| 79.9 and 80, 84.9 and 85, 89.9 and 90 | Both sides of each limit |
+| 0 and 100 | Extreme valid values |
+| -0.1 and 100.1 | Just outside |
+
+::: {.note}
+Fourteen tests, typed by hand? The next lesson has a better way.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 3.3](../../book/3-3-counters-accumulators-searches.html)
+### Read [Section 3.3](../../book/3-3-ordering-and-match.html)
 Write your predictions before you run anything.
 :::
 
@@ -223,7 +157,7 @@ Compare each result with your prediction.
 :::
 
 ::: {.item}
-### Use the simulator of the section
-Find the moment when the total is lost, and continue with Lesson 3.4.
+### Continue with Lesson 3.4
+Two lots in the same truck. Do we copy the whole chain?
 :::
 ::::

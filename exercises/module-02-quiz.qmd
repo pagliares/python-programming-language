@@ -1,141 +1,104 @@
 ---
 title: "Quiz 2"
-subtitle: "Module 2 · Decisions"
+subtitle: "Module 2 · Values, Names and Expressions"
 toc: false
 ---
 
 Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
 
-**1.** What is the difference between `x = 5` and `x == 5`?
+**1.** A program has five lines. The third one divides by zero, and all of them are well written. What happens?
 
-a) There is no difference.
-b) The first gives a value to `x`, and the second asks whether `x` is equal to 5.
-c) The first asks, and the second gives a value to `x`.
+a) Nothing is shown, because Python finds the error before it starts.
+b) Lines 1 and 2 run, and the program stops at line 3.
+c) Line 3 is ignored, and the others run.
 
-**2.** `t` is `30`. What is the value of `20 <= t < 30`?
+**2.** What does `print("4 * 5")` show?
 
-a) `True`
-b) An error
-c) `False`
+a) `20`
+b) `4 * 5`
+c) An error
 
-**3.** Which condition is true when `color` is `"red"` or `"blue"`, and only then?
+**3.** What is the value of `17 // 5`?
 
-a) `color == "red" or color == "blue"`
-b) `color == "red" or "blue"`
-c) `color == "red" and color == "blue"`
+a) `3`
+b) `3.4`
+c) `2`
 
-**4.** `n` is `0`. What happens in `n != 0 and 10 / n > 1`?
+**4.** What is the value of `12 / 4`?
 
-a) A `ZeroDivisionError`
-b) The result is `True`
-c) The result is `False`, without any error
+a) `3`
+b) `3.0`
+c) `"3"`
 
-**5.** What does this program show?
+**5.** What is the value of `10 - 2 * 3 + 1`?
 
-<!-- check: fresh prints=no\nend -->
-```python
-x = 4
-if x > 5:
-    print("yes")
-else:
-    print("no")
-print("end")
-```
-
-a) `no`
-b) `no` and `end`
-c) `yes` and `end`
+a) `25`
+b) `3`
+c) `5`
 
 **6.** What does this program show?
 
-<!-- check: fresh prints=A\nB -->
+<!-- check: fresh prints=5 -->
 ```python
-x = 20
-if x > 5:
-    print("A")
-if x > 10:
-    print("B")
+x = 5
+y = x
+x = 8
+print(y)
 ```
 
-a) `A` and `B`
-b) Only `A`
-c) Only `B`
+a) `5`
+b) `8`
+c) An error
 
-**7.** What does this program show?
+**7.** Which name does Python refuse?
 
-<!-- check: fresh prints=good -->
+a) `total_2026`
+b) `Total`
+c) `total-value`
+
+**8.** The user types `7`. What does this program show?
+
+<!-- check: input=7 prints=Number: 7\n777 -->
 ```python
-mark = 95
-if mark >= 60:
-    result = "good"
-elif mark >= 90:
-    result = "excellent"
-else:
-    result = "try again"
-print(result)
+n = input("Number: ")
+print(n * 3)
 ```
 
-a) `excellent`
-b) `good`
-c) `try again`
+a) `21`
+b) `777`
+c) An error
 
-**8.** In a `match`, what does `case _:` do?
+**9.** Which instruction stops with a `ValueError`?
 
-a) It accepts only the text `"_"`.
-b) It stops the program with an error.
-c) It accepts any value that the cases above it did not accept.
+a) `int("12.5")`
+b) `float("12.5")`
+c) `int(12.5)`
 
-**9.** What does this program show?
+**10.** `price` is `1234.5`. What does `print(f"{price:,.2f}")` show?
 
-<!-- check: fresh prints=6\nNone -->
-```python
-def triple(n):
-    print(n * 3)
-
-print(triple(2))
-```
-
-a) `6` and `None`
-b) Only `6`
-c) `6` and `6`
-
-**10.** What does this program show?
-
-<!-- check: fresh prints=low -->
-```python
-def level(n):
-    if n < 10:
-        return "low"
-    if n < 100:
-        return "medium"
-    return "high"
-
-print(level(5))
-```
-
-a) `low` and `medium`
-b) `high`
-c) `low`
+a) `1234.50`
+b) `1,234.50`
+c) `1.234,50`
 
 ::: {.callout-note collapse="true"}
 ## Answers
 
 | Question | Answer | Why | Review |
 |:-:|:-:|---|:-:|
-| 1 | b | `=` is an assignment, and `==` is a comparison | [2.1](../book/2-1-comparisons-and-logic.qmd) |
-| 2 | c | The interval does not include 30 | [2.1](../book/2-1-comparisons-and-logic.qmd) |
-| 3 | a | Each side must be a complete question. The second option accepts any color | [2.1](../book/2-1-comparisons-and-logic.qmd) |
-| 4 | c | The left side is false, so Python does not calculate the division | [2.1](../book/2-1-comparisons-and-logic.qmd) |
-| 5 | b | The `else` runs, and the last line is outside both blocks | [2.2](../book/2-2-if-elif-else.qmd) |
-| 6 | a | Two separate `if`s are independent, and both are true | [2.2](../book/2-2-if-elif-else.qmd) |
-| 7 | b | The first true condition wins, and 95 is also at least 60 | [2.3](../book/2-3-ordering-and-match.qmd) |
-| 8 | c | It has the same role as the `else` | [2.3](../book/2-3-ordering-and-match.qmd) |
-| 9 | a | The function shows 6 and has no `return`, so its result is `None` | [2.4](../book/2-4-first-function.qmd) |
-| 10 | c | The first `return` ends the function | [2.4](../book/2-4-first-function.qmd) |
+| 1 | b | It is a runtime error, so the lines before it have already run | [2.1](../book/2-1-running-a-program.qmd) |
+| 2 | b | Between quotation marks, nothing is calculated | [2.1](../book/2-1-running-a-program.qmd) |
+| 3 | a | There are 3 complete groups of 5 in 17 | [2.2](../book/2-2-numbers-text-types.qmd) |
+| 4 | b | `/` always gives a `float` | [2.2](../book/2-2-numbers-text-types.qmd) |
+| 5 | c | The multiplication comes first: 10 - 6 + 1 | [2.2](../book/2-2-numbers-text-types.qmd) |
+| 6 | a | `y` received the value 5, and it does not follow the changes of `x` | [2.3](../book/2-3-names-and-assignment.qmd) |
+| 7 | c | The hyphen is a subtraction | [2.3](../book/2-3-names-and-assignment.qmd) |
+| 8 | b | `input` gives a text, and `*` repeats it | [2.4](../book/2-4-input-and-output.qmd) |
+| 9 | a | The text is not written as an integer. `int(12.5)` receives a number and discards the decimals | [2.4](../book/2-4-input-and-output.qmd) |
+| 10 | b | The comma separates the thousands, and `.2f` gives two decimal places | [2.4](../book/2-4-input-and-output.qmd) |
 
 : {tbl-colwidths="[13,12,60,15]"}
 
-**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on. This is normal in the first week.
 :::
 
 [Module 2](../modules/module-02/index.qmd) · [All exercises](index.qmd)

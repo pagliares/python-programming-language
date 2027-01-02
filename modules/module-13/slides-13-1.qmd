@@ -1,0 +1,168 @@
+---
+pagetitle: "Module 13 · Lesson 13.1 · Handling Exceptions"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Handling Exceptions {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 13 · Lesson 13.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-13-1.pdf) · [Course website](../../index.html)
+:::
+
+## The last lot of the morning
+
+```{.text .output}
+Score: 86,5
+Traceback (most recent call last):
+  ...
+ValueError: could not convert string to float: '86,5'
+```
+
+- Nineteen lots were in the memory, and they are lost.
+- The program is not wrong. The user is a person.
+- A reliable program has a **plan** for what will happen one day.
+
+## `try` and `except`
+
+```python
+def to_bags(text):
+    try:
+        weight_kg = float(text)
+    except ValueError:
+        return 0
+    return int(weight_kg // 60)
+
+print(to_bags("660"), to_bags("six hundred"))
+```
+
+```{.text .output}
+11 0
+```
+
+Python leaves the `try` at the line that failed. After the `except`, it continues below, and never returns.
+
+## Four blocks {.compact}
+
+![](../../book/figures/13-1-blocks.svg){.figure-wide alt="Without an error: try, else and finally. With an error: try, except and finally. With an error of another type: try and finally, and the error continues."}
+
+## Say which error you expect {.compact}
+
+| Type | When |
+|---|---|
+| `ValueError` | The content is not possible: `int("abc")` |
+| `TypeError` | The type is wrong: `"7" + 1` |
+| `KeyError`, `IndexError` | There is no such key, or position |
+| `FileNotFoundError` | There is no such file or folder |
+| `PermissionError` | You may not open it, or Excel is using it |
+
+The types form families: a `FileNotFoundError` is an `OSError`. Write the specific ones first.
+
+## The worst thing you can write
+
+```python
+def read_score(text):
+    try:
+        return round(flaot(text), 1)
+    except Exception:
+        return 0
+
+print(read_score("86.5"), read_score("91"))
+```
+
+```{.text .output}
+0 0
+```
+
+::: {.danger}
+`flaot` is a typing mistake. The `except Exception` hides it, and every score is 0.
+:::
+
+## Ask again
+
+```{.text}
+while True:
+    typed = input(prompt)
+    try:
+        number = to_number(typed)
+    except ValueError:
+        print(f"  {typed!r} is not a number.")
+        continue
+    if minimum <= number <= maximum:
+        return number
+```
+
+Only the conversion is inside the `try`. `to_number` has none: it does not know what to do, and `read_number` does.
+
+## A damaged file is not an empty file
+
+| What happens | The plan |
+|---|---|
+| There is no file yet | It is an empty harvest |
+| The file is damaged | Stop, and **change nothing** |
+| The user presses Ctrl+C | `finally`: save the lots that are ready |
+| The computer turns off while it saves | Write in another file, and then `replace` |
+
+## Predict before you run {.compact}
+
+<!-- check: fresh prints=A\nC\nB\nC -->
+```python
+def half(text):
+    try:
+        number = int(text)
+    except ValueError:
+        print("B")
+    else:
+        print("A")
+    finally:
+        print("C")
+
+half("8")
+half("x")
+```
+
+::: {.note .fragment}
+`A`, `C`, `B`, `C`. The `finally` runs in both calls.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 13.1](../../book/13-1-handling-exceptions.html)
+In the simulator, say where each error goes.
+:::
+
+::: {.item}
+### Damage the file on purpose
+Does the program tell you, and leave the file as it was?
+:::
+
+::: {.item}
+### Do the short problems 1 and 2
+In the second one, where does the `try` go: outside the loop, or inside it?
+:::
+::::

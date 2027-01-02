@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 6 · Lesson 6.2 · Sorting and Tuples"
+pagetitle: "Module 6 · Lesson 6.2 · Scope"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Sorting and Tuples {.cover}
+## Scope {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 6 · Lesson 6.2
@@ -33,156 +33,146 @@ The Python Programming Language · Module 6 · Lesson 6.2
 [← Module page](index.html) · [Slides in PDF](slides-6-2.pdf) · [Course website](../../index.html)
 :::
 
-## Which lot has 91 points?
+## Did Python forget the assignment?
 
 ```python
-codes = ["SC-27-N-0147", "SC-27-W-0032", "SC-27-P-0201"]
-scores = [86.5, 78, 91]
-print(sorted(scores, reverse=True))
+stock = 500
+
+def receive(bags):
+    stock = 0
+    stock += bags
+    print("Inside:", stock)
+
+receive(40)
+print("Outside:", stock)
 ```
 
 ```{.text .output}
-[91, 86.5, 78]
+Inside: 40
+Outside: 500
 ```
 
-The scores moved, and the codes stayed behind.
+There are **two** names here, and both are called `stock`.
 
-::: {.note}
-To sort is easy. The real work is to keep together what belongs together.
-:::
-
-## Two ways to sort
-
-```python
-weights = [600, 480, 720]
-print(sorted(weights), weights)
-weights.sort()
-print(weights)
-```
-
-```{.text .output}
-[480, 600, 720] [600, 480, 720]
-[480, 600, 720]
-```
+## Local and global
 
 :::: {.cards .two}
 ::: {.card}
-### `sorted(items)`
-Creates a **new** list. The original does not change.
+### Local
+Receives a value inside a function. It is born during the call, and it disappears at the end.
 :::
 
 ::: {.card}
-### `items.sort()`
-Changes **the list itself**, and returns `None`.
+### Global
+Receives a value outside any function. The whole program can see it.
 :::
 ::::
 
-## A tuple: values that travel together
+Each **call** begins with clean names, so a function does not remember the previous call.
+
+## Where Python looks {.compact}
+
+![](../../book/figures/6-2-scope.svg){.figure-wide alt="The search for a name begins in the local names of the call, continues in the global names of the program, and ends in the built-in names."}
+
+The search goes only from the inside to the outside.
+
+## An assignment creates a local name
+
+<!-- check: error prints=UnboundLocalError: cannot access local variable 'stock' where it is not associated with a value -->
+```python
+stock = 500
+
+def receive(bags):
+    stock = stock + bags
+
+receive(40)
+```
+
+**`UnboundLocalError`**: cannot access local variable `stock` where it is not associated with a value
+
+::: {.warn}
+One assignment, in any line, makes the name local in the **whole** function.
+:::
+
+## Receive, and return
 
 ```python
-lot = ("SC-27-N-0147", 86.5)
-code, score = lot
-print(score, len(lot))
+def receive(stock, bags):
+    return stock + bags
+
+stock = 500
+stock = receive(stock, 40)
+print(stock)
 ```
 
 ```{.text .output}
-86.5 2
+540
 ```
 
-| | List | Tuple |
-|---|---|---|
-| How many items | It can change | Always the same |
-| Each position | The same meaning | A meaning of its own |
-| Can it change? | Yes | No |
+The function calculates, and the program changes its own name, in a line that everybody can see.
 
-## Keep the pairs {.compact}
-
-![](../../book/figures/6-2-together.svg){.figure-wide alt="With two separate lists, the scores are sorted and the codes stay behind, so the pairs are wrong. With a list of tuples, each score is still with its code."}
-
-## Sort by what? {.compact}
+## The function that worked yesterday
 
 ```python
-lots = [("N-0147", 86.5), ("W-0032", 78), ("P-0201", 91)]
+price_per_bag = 1850
 
-def score_of(lot):
-    return lot[1]
+def lot_value(weight_kg):
+    return weight_kg / 60 * price_per_bag
 
-for code, score in sorted(lots, key=score_of, reverse=True):
-    print(code, score)
+print(lot_value(600))
+price_per_bag = 4000
+print(lot_value(600))
 ```
 
 ```{.text .output}
-P-0201 91
-N-0147 86.5
-W-0032 78
+18500.0
+40000.0
 ```
 
-Write `score_of` **without parentheses**. Python will call it once for each lot.
+The same call, with another answer. What can change must be a **parameter**.
 
-## One goes down, the other goes up
+## Where should the value come from?
 
-```python
-def ranking_key(lot):
-    code, score = lot
-    return -score, code
-
-tied = [("N-0148", 86.5), ("N-0147", 86.5), ("P-0201", 91)]
-for lot in sorted(tied, key=ranking_key):
-    print(lot)
-```
-
-```{.text .output}
-('P-0201', 91)
-('N-0147', 86.5)
-('N-0148', 86.5)
-```
-
-The best score first. If two are equal, the code decides.
-
-## A function that gives two results
-
-```python
-def limits_of(values):
-    return min(values), max(values)
-
-smallest, largest = limits_of([600, 480, 720])
-print(smallest, largest)
-```
-
-```{.text .output}
-480 720
-```
-
-It returns one tuple, and the assignment unpacks it.
+| What the function needs | Where it comes from |
+|---|---|
+| A value that changes from call to call | A parameter |
+| A value that is almost always the same | A parameter with a default |
+| A constant of the whole program | A global name, in uppercase |
+| A total that grows during the day | A parameter, and it goes back with `return` |
 
 ## Predict before you run
 
-<!-- check: fresh prints=[(1, 'c'), (2, 'a'), (2, 'b')] -->
+<!-- check: fresh prints=8\n4 -->
 ```python
-pairs = [(2, "b"), (1, "c"), (2, "a")]
-pairs.sort()
-print(pairs)
+def double(x):
+    y = x * 2
+    return y
+
+y = 4
+x = double(y)
+print(x)
+print(y)
 ```
 
 ::: {.note .fragment}
-`[(1, 'c'), (2, 'a'), (2, 'b')]`. The first items decide, and then the second ones.
+`8`, and then `4`. The `y` of the function is another name.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 6.2](../../book/6-2-sorting-and-tuples.html)
+### Read [Section 6.2](../../book/6-2-scope.html)
 Write your predictions before you run anything.
 :::
 
 ::: {.item}
 ### Run the notebook
-Change the key, and predict the new order.
+At the end, restart the session and run everything.
 :::
 
 ::: {.item}
 ### Use the simulator of the section
-Try "The list that disappeared", and continue with Lesson 6.3.
+Try "Crossed names", and continue with Lesson 6.3.
 :::
 ::::

@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 2 · Lesson 2.1 · Comparisons and Boolean Logic"
+pagetitle: "Module 2 · Lesson 2.1 · How Python Runs a Program"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Comparisons and Boolean Logic {.cover}
+## How Python Runs a Program {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 2 · Lesson 2.1
@@ -33,123 +33,116 @@ The Python Programming Language · Module 2 · Lesson 2.1
 [← Module page](index.html) · [Slides in PDF](slides-2-1.pdf) · [Course website](../../index.html)
 :::
 
-## Questions with two answers
+## A question for each truck
 
-:::: {.cards .three}
+:::: {.cards .two}
 ::: {.card}
-### The weight
-Is it greater than zero?
+### The scale
+Shows the weight in kilograms.
 :::
 
 ::: {.card}
-### The moisture
-Is it between 10% and 12%?
+### The market
+Counts in bags of 60 kg.
 :::
 
-::: {.card}
-### The score
-Did the lot reach 80 points?
+::: {.card .wide}
+### Forty trucks a day
+We explain the calculation once, and the computer repeats it. This explanation is a **program**.
 :::
 ::::
 
+## The first program
+
+```python
+print("Serra Coffee")
+print(750 / 60)
+```
+
+```{.text .output}
+Serra Coffee
+12.5
+```
+
+- One instruction at a time, from top to bottom.
+- Between quotation marks: a **text**, shown as it is.
+- Without quotation marks: a **calculation**, and we see the result.
+
+## Two moments, two kinds of error
+
+![](../../book/figures/2-1-run.svg){.figure-wide alt="Python first checks the whole program, and only then runs it line by line."}
+
 ::: {.note}
-Before a program can decide, it must be able to **ask**.
+Python reads the whole program **before** it executes the first line.
 :::
 
-## A comparison produces a value
+## Syntax error: nothing runs
 
+<!-- check: error -->
 ```python
-score = 86.5
-is_specialty = score >= 80
-print(is_specialty)
-print(type(is_specialty))
+print("Serra Coffee")
+print("Bags:", 750 / 60
 ```
 
 ```{.text .output}
-True
-<class 'bool'>
+SyntaxError: '(' was never closed
 ```
 
-Six operators: `==`, `!=`, `<`, `<=`, `>` and `>=`.
+The first line is correct, but it did not run either.
 
-::: {.warn}
-`score = 80` gives a value. `score == 80` asks a question.
-:::
+## Runtime error: stops in the middle
 
-## Combining answers
-
-| `a` | `b` | `a and b` | `a or b` | `not a` |
-|---|---|---|---|---|
-| `True` | `True` | `True` | `True` | `False` |
-| `True` | `False` | `False` | `True` | `False` |
-| `False` | `True` | `False` | `True` | `True` |
-| `False` | `False` | `False` | `False` | `True` |
-
-When `and` and `or` appear together, use parentheses.
-
-## Intervals
-
-![](../../book/figures/2-1-range.svg){.figure-wide alt="The interval from 80, included, to 85, not included."}
-
+<!-- check: error -->
 ```python
-moisture = 11.2
-print(10 <= moisture <= 12)
+print("Serra Coffee")
+print("Bags:", 750 / 0)
+print("End")
 ```
 
 ```{.text .output}
-True
+Serra Coffee
+ZeroDivisionError: division by zero
 ```
 
-## Python stops when it knows the answer
-
-```python
-bags = 0
-total_value = 0
-print(bags > 0 and total_value / bags > 2000)
-```
-
-```{.text .output}
-False
-```
-
-The left side is false, so the division by zero never happens.
-
-## The trap of "A or B" {.compact}
-
-```python
-variety = "Mundo Novo"
-print(variety == "Catuai" or "Bourbon")
-print(variety == "Catuai" or variety == "Bourbon")
-```
-
-```{.text .output}
-Bourbon
-False
-```
-
-::: {.warn}
-Each side of an `or` must be a **complete question**. The first line would accept every variety.
-:::
+Read the **last line** of the message first.
 
 ## Predict before you run
 
-<!-- check: fresh prints=False\nTrue\nTrue -->
+What appears on the screen?
+
+<!-- check: error prints=start\nNameError: name 'finish' is not defined -->
 ```python
-typed = "5"
-print(typed == 5)
-print(int(typed) == 5.0)
-print(not 5 > 5)
+print("start")
+print(finish)
+print("end")
 ```
 
 ::: {.note .fragment}
-`False`, `True` and `True`. A text is never equal to a number, and 5 is not greater than itself.
+`start`, and then a `NameError`. Without quotation marks, `finish` is a name that nobody defined.
 :::
+
+## A program without errors can be wrong
+
+```python
+print("Bags:", 60 / 750)
+```
+
+```{.text .output}
+Bags: 0.08
+```
+
+Python does not know what a bag is. Test with cases whose answer you **already know**:
+
+| Weight | Expected |
+|---|---|
+| 60 kg | 1.0 |
+| 600 kg | 10.0 |
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 2.1](../../book/2-1-comparisons-and-logic.html)
+### Read [Section 2.1](../../book/2-1-running-a-program.html)
 Write your predictions before you run anything.
 :::
 
@@ -160,6 +153,6 @@ Compare each result with your prediction.
 
 ::: {.item}
 ### Continue with Lesson 2.2
-The program knows that the weight is wrong. How does it act?
+How many **full** bags are there?
 :::
 ::::

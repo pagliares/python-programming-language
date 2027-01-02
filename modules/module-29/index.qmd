@@ -1,6 +1,6 @@
 ---
-title: "Module 29 · Quality and Deployment"
-subtitle: "Part II · Applied Python · Unit VIII · Delivery"
+title: "Module 29 · Templates, Forms and Tests"
+subtitle: "Part II · Applied Python · Unit VII · Web Applications"
 toc: false
 ---
 
@@ -10,13 +10,12 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 29.1 | Linting and type checking with Ruff and mypy |
-| 29.2 | Continuous integration |
-| 29.3 | Logging |
-| 29.4 | Deployment with containers |
+| 29.1 | Templates |
+| 29.2 | Forms and validation |
+| 29.3 | Testing a web application |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **publish on every merge**.
+In the running example, this module will take one step: **publish the lot catalog, with a form to ask for a sample**.

@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 4 · Lesson 4.2 · String Methods and Formatting"
+pagetitle: "Module 4 · Lesson 4.2 · for and range"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## String Methods<br>and Formatting {.cover}
+## for and range {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 4 · Lesson 4.2
@@ -33,144 +33,135 @@ The Python Programming Language · Module 4 · Lesson 4.2
 [← Module page](index.html) · [Slides in PDF](slides-4-2.pdf) · [Course website](../../index.html)
 :::
 
-## Four times the same lot
+## One line works, three lines count
 
 ```python
-print("SC-27-N-0147" == "sc-27-n-0147")
-print("SC-27-N-0147" == " SC-27-N-0147")
-print("SC-27-N-0147" == "SC 27 N 0147")
-print("SC-27-N-0147" == "SC-27-N-147")
+bag = 1
+while bag <= 3:
+    print("Bag", bag, "of 3")
+    bag += 1
 ```
 
 ```{.text .output}
-False
-False
-False
-False
+Bag 1 of 3
+Bag 2 of 3
+Bag 3 of 3
 ```
 
-A good program repairs the **form**, and refuses what is really wrong.
+We know the number of labels **before** the loop begins. Python can count for us.
 
-## Methods
+## One iteration for each value
 
-| Method | Gives | Example | Result |
-|---|---|---|---|
-| `upper()`, `lower()` | Uppercase, lowercase | `"Lot".upper()` | `"LOT"` |
-| `strip()` | No spaces at the ends | `"  7 ".strip()` | `"7"` |
-| `replace(a, b)` | Every `a` becomes `b` | `"1,5".replace(",", ".")` | `"1.5"` |
-| `zfill(n)` | Zeros at the left | `"147".zfill(4)` | `"0147"` |
-| `find(a)` | The first index, or -1 | `"coffee".find("f")` | `2` |
-
-## The most common mistake
-
-:::: {.split}
-::: {.side}
 ```python
-code = " SC-27 "
-code.strip()
-print("[" + code + "]")
+for bag in range(1, 4):
+    print("Bag", bag, "of 3")
 ```
 
 ```{.text .output}
-[ SC-27 ]
+Bag 1 of 3
+Bag 2 of 3
+Bag 3 of 3
 ```
+
+- `range` produces the numbers, and `for` gives them to `bag`, one at a time.
+- The update is automatic. You cannot forget it.
+
+## The end is not included {.compact}
+
+![](../../book/figures/4-2-range.svg){.figure-wide alt="range(1, 6) has the values 1 to 5. range(0, 10, 3) has the values 0, 3, 6 and 9."}
+
+To include `n`, write `range(1, n + 1)`.
+
+## One, two or three numbers
+
+| Call | Values |
+|---|---|
+| `range(5)` | 0, 1, 2, 3, 4 |
+| `range(1, 6)` | 1, 2, 3, 4, 5 |
+| `range(0, 10, 3)` | 0, 3, 6, 9 |
+| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
+| `range(5, 1)` | None: the block never runs |
+
+::: {.note}
+`range(n)` has exactly `n` values.
 :::
 
-::: {.side}
+## A table of prices {.compact}
+
 ```python
-code = " SC-27 "
-code = code.strip()
-print("[" + code + "]")
+print(f"{'Bags':>5}{'Value (R$)':>14}")
+print("-" * 19)
+for bags in range(5, 21, 5):
+    print(f"{bags:>5}{bags * 1850:>14,.2f}")
 ```
 
 ```{.text .output}
-[SC-27]
+ Bags    Value (R$)
+-------------------
+    5      9,250.00
+   10     18,500.00
+   15     27,750.00
+   20     37,000.00
 ```
+
+For each line, decide: **once before, many times inside, or once after?**
+
+## `for` or `while`?
+
+:::: {.cards .two}
+::: {.card}
+### `for`
+The number of iterations is known before the loop begins.
+
+Five labels, twelve months.
+:::
+
+::: {.card}
+### `while`
+It is not known.
+
+Until the coffee is dry, until the answer is valid.
 :::
 ::::
 
-::: {.warn}
-A method gives a **new** text. Give the result to a name.
-:::
-
-## One method after another {.compact}
-
-![](../../book/figures/4-2-chain.svg){.figure-wide alt="The typed text goes through strip, upper and replace, and becomes SC-27-N-0147."}
-
-```python
-typed = " sc 27 n 0147 "
-print(typed.strip().upper().replace(" ", "-"))
-```
-
-```{.text .output}
-SC-27-N-0147
-```
-
-## The trap of -1
-
-```python
-producer = "Helena"
-space = producer.find(" ")
-print(space, producer[:space])
-```
-
-```{.text .output}
--1 Helen
-```
-
--1 means "not found", and it is also a valid index. Test it **before** you use the position.
-
-## Formats
-
-| Format | Effect | Example | Result |
-|---|---|---|---|
-| `:04` | Zeros at the left | `f"{147:04}"` | `0147` |
-| `:-<9` | Filled with `-` | `f"{'LOT':-<9}"` | `LOT------` |
-| `:.1%` | Percentage | `f"{0.125:.1%}"` | `12.5%` |
-| `!r` | With quotation marks | `f"{'LOT '!r}"` | `'LOT '` |
-
-`!r` shows the spaces that nobody can see.
-
-## Repair, validate, use {.compact}
-
-```python
-def repair(typed):
-    plain = ""
-    for character in typed.upper():
-        if character.isalnum():
-            plain += character
-    number = plain[5:].replace("O", "0")
-    if number != "":
-        number = number.zfill(4)
-    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
-print(repair(" sc 27 n 147"), repair("SC/27/N/O147"))
-```
-
-```{.text .output}
-SC-27-N-0147 SC-27-N-0147
-```
-
-Repair only what has a **single possible reading**. If the process is missing, refuse.
-
 ## Predict before you run
 
-<!-- check: fresh prints=Bourbon\nBOURBON -->
+<!-- check: fresh prints=1\n4\n9\n9 -->
 ```python
-variety = "Bourbon"
-variety.upper()
-print(variety)
-print(variety.upper())
+for n in range(1, 4):
+    square = n * n
+    print(square)
+print(square)
 ```
 
 ::: {.note .fragment}
-`Bourbon`, and then `BOURBON`. The second line calculates a new text and loses it.
+`1`, `4`, `9` and `9`. After the loop, the names keep their last values.
 :::
+
+## One too many, or one too few
+
+:::: {.steps}
+::: {.item}
+### Check the first value
+`range(5)` begins at 0, and not at 1.
+:::
+
+::: {.item}
+### Check the last value
+`range(5, 30, 5)` ends at 25.
+:::
+
+::: {.item}
+### Check how many there are
+From day 3 to day 7, there are 5 days, and not 4.
+:::
+::::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 4.2](../../book/4-2-string-methods-and-formatting.html)
+### Read [Section 4.2](../../book/4-2-for-and-range.html)
 Write your predictions before you run anything.
 :::
 
@@ -181,6 +172,6 @@ Compare each result with your prediction.
 
 ::: {.item}
 ### Use the simulator of the section
-See how a result is lost, and continue with Lesson 4.3.
+See what happens when the `range` ends, and continue with Lesson 4.3.
 :::
 ::::

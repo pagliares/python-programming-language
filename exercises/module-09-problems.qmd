@@ -1,332 +1,251 @@
 ---
 title: "Short problems · Module 9"
-subtitle: "Module 9 · Projects and Version Control"
+subtitle: "Module 9 · Nested Data, Sets and Comprehensions"
 ---
 
-Ten small tasks about the four lessons of [Module 9](../modules/module-09/index.qmd). They are in the order of the lessons.
+Eight small tasks about the three lessons of [Module 9](../modules/module-09/index.qmd). They are in the order of the lessons.
 
-**Time:** about 1 hour. **You need:** your computer, prepared with the [setup page](../setup.qmd), and the [practice folder](../modules/module-09/practice.zip). Extract the file, and open the folder `module-09-practice` in the editor. It has a program that checks your answers. In the terminal, run it for one problem, or for all of them:
+**Time:** about 50 minutes. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-09/notebook.ipynb), which has the same problems and checks your answers.
 
-```{.bash filename="Terminal · module-09-practice"}
-uv run check.py 1
-uv run check.py
-```
+Create the functions with the exact names that the statement asks for, and give the parameters the same names too. Unless the statement says the contrary, a function must **not change** the dictionary or the list that it receives. When the answer is a dictionary, the order of its pairs does not matter.
 
-Create each file **in this folder**, beside `check.py`, with the exact names that the statement asks for. A file must not show anything when another one imports it.
+## 1. Late books
 
-## 1. The circle
+Each loan of a library is a record, such as `{"title": "Emma", "reader": "Ana", "days": 20}`. Write `late_titles(loans, limit=14)`, which receives a list of loans and returns a list with the titles of the ones with **more** days than the limit, in the same order.
 
-In the file `circle.py`, write `area(radius)` and `circumference(radius)`. The area is π times the square of the radius, and the circumference is 2 times π times the radius. Do not write the value of π: import it.
-
-Create: `circle.py`.
+Create: `late_titles`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
-
-```{.python filename="circle.py"}
-import math
-
-def area(radius):
-    return math.pi * radius ** 2
-
-def circumference(radius):
-    return 2 * math.pi * radius
-```
 
 ```python
-from circle import area, circumference
+def late_titles(loans, limit=14):
+    titles = []
+    for loan in loans:
+        if loan["days"] > limit:
+            titles.append(loan["title"])
+    return titles
 
-print(round(area(1), 4), round(circumference(10), 4))
+loans = [
+    {"title": "Emma", "reader": "Ana", "days": 20},
+    {"title": "Dracula", "reader": "Rui", "days": 14},
+    {"title": "Hamlet", "reader": "Ana", "days": 15},
+]
+print(late_titles(loans), late_titles(loans, limit=19))
 ```
 
 ```{.text .output}
-3.1416 62.8319
+['Emma', 'Hamlet'] ['Emma']
 ```
 
-`math.pi` is a value, and not a function, so it has no parentheses.
+A loan with exactly 14 days is not late. The names of the fields make the condition easy to read, and with tuples it would be `loan[2] > limit`.
 :::
 
-## 2. How many trips?
+## 2. How many are there in this shop?
 
-A truck carries at most `capacity_kg`. In the file `travel.py`, write `trips(weight_kg, capacity_kg)`, which returns the number of trips, as a whole number. For 1000 kg and a capacity of 450 kg, the answer is 3. For 900 kg, it is 2.
-
-Create: `travel.py`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```{.python filename="travel.py"}
-from math import ceil
-
-def trips(weight_kg, capacity_kg):
-    return ceil(weight_kg / capacity_kg)
-```
+A chain of shops has a dictionary for each one, inside another dictionary:
 
 ```python
-from travel import trips
-
-print(trips(1000, 450), trips(900, 450), trips(0, 450))
+shops = {"Alfenas": {"tea": 5, "cake": 0}, "Machado": {"tea": 2}}
 ```
 
-```{.text .output}
-3 2 0
-```
+Write `quantity_in(shops, city, product)`, which returns the quantity of a product in a city. If the city does not exist, or if this shop does not have the product, the answer is 0.
 
-A part of a trip is still a trip, so the function goes up. `round` would give 2 in the first case, and 100 kg would stay behind.
-:::
-
-## 3. A module that is also a program
-
-In the file `temperature.py`, write `to_fahrenheit(celsius)` and `to_celsius(fahrenheit)`. The first one multiplies by 9, divides by 5, and adds 32. The second one does the opposite. When you run the file, it shows two examples, one in each line. When another file imports it, it shows nothing.
-
-Create: `temperature.py`.
+Create: `quantity_in`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
-
-```{.python filename="temperature.py"}
-"""Conversion of temperatures."""
-
-def to_fahrenheit(celsius):
-    return celsius * 9 / 5 + 32
-
-def to_celsius(fahrenheit):
-    return (fahrenheit - 32) * 5 / 9
-
-if __name__ == "__main__":
-    print("25 °C is", to_fahrenheit(25), "°F")
-    print("212 °F is", to_celsius(212), "°C")
-```
-
-```{.bash filename="Terminal"}
-uv run temperature.py
-```
-
-```{.text .output}
-25 °C is 77.0 °F
-212 °F is 100.0 °C
-```
-
-`__name__` is `"__main__"` only in the file that you ran.
-:::
-
-## 4. One file uses another
-
-In the file `weather.py`, write `describe(celsius)`, which returns a text with the two temperatures, without decimal places, such as `25 °C is 77 °F`. The calculation already exists in `temperature.py`, and it must stay only there.
-
-Create: `weather.py`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```{.python filename="weather.py"}
-from temperature import to_fahrenheit
-
-def describe(celsius):
-    return f"{celsius:.0f} °C is {to_fahrenheit(celsius):.0f} °F"
-```
 
 ```python
-from weather import describe
+def quantity_in(shops, city, product):
+    if city not in shops:
+        return 0
+    return shops[city].get(product, 0)
 
-print(describe(25))
-print(describe(36.6))
+shops = {"Alfenas": {"tea": 5, "cake": 0}, "Machado": {"tea": 2}}
+print(quantity_in(shops, "Alfenas", "tea"), quantity_in(shops, "Machado", "cake"))
+print(quantity_in(shops, "Areado", "tea"))
 ```
 
 ```{.text .output}
-25 °C is 77 °F
-37 °C is 98 °F
+5 0
+0
 ```
 
-The name of the module has no `.py`. The conversion uses the original value, 36.6, and only the text is rounded.
+One key may be missing at each level, so there are two protections. `shops.get(city, {}).get(product, 0)` gives the same answer in one line.
 :::
 
-## 5. The star that hides something
+## 3. The menu of last year
 
-The file `cube.py`, which is in the folder, calculates the volume of a cube. For the side 3, the answer should be the whole number `27`, and it is `27.0`. Find the cause, and correct **only the import**.
-
-Change: `cube.py`.
-
-::: {.callout-tip collapse="true"}
-## Solution
-
-```{.python filename="cube.py"}
-"""The volume of a cube. The result should be a whole number for a whole side."""
-
-from math import sqrt
-
-def volume(side):
-    """Return the volume of a cube with this side."""
-    return pow(side, 3)
-
-def diagonal(side):
-    """Return the diagonal of a cube with this side."""
-    return side * sqrt(3)
-```
+This function should create the menu of the new year, and leave the old one as it was. The new menu is right, but the old prices disappear. Correct it.
 
 ```python
-from cube import diagonal, volume
+def raise_prices(menu, value):
+    result = menu.copy()
+    for product in result:
+        result[product]["price"] += value
+    return result
 
-print(volume(3), round(diagonal(2), 4))
+old = {"tea": {"price": 5, "size": "small"}}
+new = raise_prices(old, 2)
+print(new)
+print(old)
 ```
 
 ```{.text .output}
-27 3.4641
+{'tea': {'price': 7, 'size': 'small'}}
+{'tea': {'price': 7, 'size': 'small'}}
 ```
 
-`from math import *` replaced the `pow` of Python with the one of `math`, which always gives a `float`. The file needs only `sqrt`.
-:::
-
-## 6. Two centers
-
-In the file `summary.py`, write `summary(values)`, which returns a tuple with the mean and the median of a list of numbers. For an empty list, it returns `None`.
-
-Create: `summary.py`.
+Create: `raise_prices`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
-
-```{.python filename="summary.py"}
-from statistics import mean, median
-
-def summary(values):
-    if not values:
-        return None
-    return mean(values), median(values)
-```
 
 ```python
-from summary import summary
+def raise_prices(menu, value):
+    result = {}
+    for product, record in menu.items():
+        result[product] = record.copy()
+        result[product]["price"] += value
+    return result
 
-print(summary([3, 4, 23]), summary([1.5, 2.5]), summary([]))
+old = {"tea": {"price": 5, "size": "small"}}
+new = raise_prices(old, 2)
+print(new)
+print(old)
 ```
 
 ```{.text .output}
-(10, 4) (2.0, 2.0) None
+{'tea': {'price': 7, 'size': 'small'}}
+{'tea': {'price': 5, 'size': 'small'}}
 ```
 
-Without the `if`, an empty list stops with a `StatisticsError`. The line `from summary import summary` has the name twice: the first one is the module, and the second one is the function.
+`menu.copy()` creates a new outer dictionary, but its values are the same records. Each record needs its own copy.
 :::
 
-## 7. How many days are left?
+## 4. What to buy
 
-In the file `deadline.py`, write `days_left(today, deadline)`. The two parameters are texts in the form `2027-05-10`. The function returns the number of days from the first to the second, or 0 if the deadline has passed.
+A recipe needs some ingredients, and some of them are already at home. The two are lists, and they may have repetitions. Write `to_buy(recipe, at_home)`, which returns a list with what is missing, in alphabetical order and without repetitions.
 
-Create: `deadline.py`.
+Create: `to_buy`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
-
-```{.python filename="deadline.py"}
-from datetime import date
-
-def days_left(today, deadline):
-    difference = date.fromisoformat(deadline) - date.fromisoformat(today)
-    return max(0, difference.days)
-```
 
 ```python
-from deadline import days_left
+def to_buy(recipe, at_home):
+    return sorted(set(recipe) - set(at_home))
 
-print(days_left("2027-02-26", "2027-03-02"), days_left("2027-05-11", "2027-05-10"))
+print(to_buy(["milk", "eggs", "sugar", "eggs"], ["sugar", "salt"]), to_buy(["salt"], ["salt"]))
 ```
 
 ```{.text .output}
-4 0
+['eggs', 'milk'] []
 ```
 
-A date minus a date gives a duration, and `days` has its number. The current date is a parameter, so the answer is the same on any day that you test it.
+The salt is at home, and it is not in the recipe. The difference ignores it. In the contrary order, `set(at_home) - set(recipe)`, the function would say what is left at home.
 :::
 
-## 8. An honest raffle
+## 5. The first to arrive twice
 
-In the file `raffle.py`, write `draw_winners(names, size, seed)`, which returns a list with `size` different names, in alphabetical order. The same seed must always give the same names. The function must not change the list that it receives. The size is never larger than the list.
+At the entrance of an event, each person shows a number. A number that appears for the second time is a problem. Write `first_repeated(numbers)`, which returns the first number that is **repeated**, in the order in which the repetitions happen. For `[4, 7, 9, 7, 4]`, the answer is 7, because the second 7 arrives before the second 4. If there is no repetition, return `None`.
 
-Create: `raffle.py`.
+Create: `first_repeated`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
-
-```{.python filename="raffle.py"}
-import random
-
-def draw_winners(names, size, seed):
-    generator = random.Random(seed)
-    return sorted(generator.sample(names, size))
-```
 
 ```python
-from raffle import draw_winners
+def first_repeated(numbers):
+    seen = set()
+    for number in numbers:
+        if number in seen:
+            return number
+        seen.add(number)
+    return None
 
-names = ["Rui", "Ana", "Lia", "Davi", "Helena"]
-winners = draw_winners(names, 2, seed=7)
-print(len(winners), winners == draw_winners(names, 2, seed=7), set(winners) <= set(names))
+print(first_repeated([4, 7, 9, 7, 4]), first_repeated([4, 7, 9]))
 ```
 
 ```{.text .output}
-2 True True
+7 None
 ```
 
-`sample` never repeats an item, and creates a new list. With `choice`, two times, the same person could win twice.
+The question comes before the `add`. If you exchange the two lines, every number is already in the set, and the answer is always the first one.
 :::
 
-## 9. A project with color
+## 6. A numbered menu
 
-In the terminal, in the folder of the practice, create a project called `colors`, with the option `--no-package`. Add the package `rich` to it. Change its `main.py`, so that it shows your name in green.
+Write `numbered(options)`, which receives a list of texts and returns a new list, with the number of each one before it, from 1. For `["Tea", "Cake"]`, the answer is `["1. Tea", "2. Cake"]`.
 
-Create: the folder `colors`.
+Create: `numbered`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-```{.bash filename="Terminal · module-09-practice"}
-uv init colors --no-package
-cd colors
-uv add rich
+```python
+def numbered(options):
+    return [f"{number}. {option}" for number, option in enumerate(options, start=1)]
+
+print(numbered(["Tea", "Cake"]), numbered([]))
 ```
 
-```{.python filename="colors/main.py"}
-from rich import print
-
-print("[green]Ana Prado[/green]")
+```{.text .output}
+['1. Tea', '2. Cake'] []
 ```
 
-```{.bash filename="Terminal · module-09-practice/colors"}
-uv run main.py
-cd ..
-```
-
-The `cd ..` returns to the folder of `check.py`. If you ran `uv add rich` before the `cd colors`, there was an error, because that folder has no project.
+`enumerate` gives the pair, and the comprehension unpacks it, as a `for` does.
 :::
 
-## 10. Two moments of a history
+## 7. The products with a price
 
-In the folder `colors`, make a commit with the project as it is. Then change something in the program, or write the `README.md`, and make another commit. Each message must say what the commit does. At the end, `git status` has nothing to say.
+A shop has a list of products and a list of prices, in the same order and with the same size. The price 0 means that nobody decided it yet. Write `price_list(products, prices)`, which returns a dictionary from each product to its price, without the ones that have the price 0.
 
-Create: two commits.
+Create: `price_list`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-```{.bash filename="Terminal · module-09-practice/colors"}
-git status
-git add .
-git commit -m "Show a name in green"
+```python
+def price_list(products, prices):
+    return {product: price for product, price in zip(products, prices, strict=True) if price > 0}
+
+print(price_list(["tea", "cake", "juice"], [5, 0, 7]))
 ```
 
-Then change the `README.md`, and look at the change before you add it:
-
-```{.bash filename="Terminal · module-09-practice/colors"}
-git diff
-git add README.md
-git commit -m "Explain what the program shows"
-git status
-git log --oneline
+```{.text .output}
+{'tea': 5, 'juice': 7}
 ```
 
-The folder `.venv` does not enter, because `uv init` wrote it in the `.gitignore`. If Git asks who you are, see [Section 9.4](../book/9-4-git-and-github.qmd#before-the-first-time).
+The statement promises two lists with the same size. `strict=True` verifies the promise, and costs nothing.
+:::
+
+## 8. Is the password strong?
+
+Write `is_strong(password)`, which returns `True` if the password has at least 8 characters, at least one digit and at least one uppercase letter.
+
+Create: `is_strong`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```python
+def is_strong(password):
+    has_digit = any([character.isdigit() for character in password])
+    has_uppercase = any([character.isupper() for character in password])
+    return len(password) >= 8 and has_digit and has_uppercase
+
+print(is_strong("Coffee2027"), is_strong("coffee2027"), is_strong("Coff27"))
+```
+
+```{.text .output}
+True False False
+```
+
+"At least one" is the word for `any`. With `all`, the first line would ask for a password that has only digits.
 :::
 
 ## When you finish
 
-Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-09-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 5 practice [Section 9.1](../book/9-1-modules-and-imports.qmd), problems 6 to 8 practice [Section 9.2](../book/9-2-standard-library.qmd), problem 9 practices [Section 9.3](../book/9-3-environments-and-packages.qmd), and problem 10 practices [Section 9.4](../book/9-4-git-and-github.qmd).
+Did you solve at least six without opening the solution? Then go on to the [guided exercise](module-09-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 9.1](../book/9-1-nested-data.qmd), problems 4 and 5 practice [Section 9.2](../book/9-2-set-operations.qmd), and problems 6 to 8 practice [Section 9.3](../book/9-3-enumerate-zip-comprehensions.qmd).

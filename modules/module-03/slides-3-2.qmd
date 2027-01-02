@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 3 · Lesson 3.2 · for and range"
+pagetitle: "Module 3 · Lesson 3.2 · if, elif and else"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## for and range {.cover}
+## if, elif and else {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 3 · Lesson 3.2
@@ -33,135 +33,156 @@ The Python Programming Language · Module 3 · Lesson 3.2
 [← Module page](index.html) · [Slides in PDF](slides-3-2.pdf) · [Course website](../../index.html)
 :::
 
-## One line works, three lines count
+## Knowing is not enough
 
 ```python
-bag = 1
-while bag <= 3:
-    print("Bag", bag, "of 3")
-    bag += 1
+weight_kg = -50
+print("Weight accepted:", weight_kg > 0)
+print("Bags:", weight_kg / 60)
 ```
 
 ```{.text .output}
-Bag 1 of 3
-Bag 2 of 3
-Bag 3 of 3
+Weight accepted: False
+Bags: -0.8333333333333334
 ```
 
-We know the number of labels **before** the loop begins. Python can count for us.
+We need lines that run **only in some cases**.
 
-## One iteration for each value
+## Two paths
 
 ```python
-for bag in range(1, 4):
-    print("Bag", bag, "of 3")
+weight_kg = -50
+if weight_kg > 0:
+    print("Bags:", weight_kg / 60)
+else:
+    print("The weight must be greater than zero.")
+print("End")
 ```
 
 ```{.text .output}
-Bag 1 of 3
-Bag 2 of 3
-Bag 3 of 3
+The weight must be greater than zero.
+End
 ```
 
-- `range` produces the numbers, and `for` gives them to `bag`, one at a time.
-- The update is automatic. You cannot forget it.
+One of the two blocks always runs, and never both.
 
-## The end is not included {.compact}
+## The spaces decide
 
-![](../../book/figures/3-2-range.svg){.figure-wide alt="range(1, 6) has the values 1 to 5. range(0, 10, 3) has the values 0, 3, 6 and 9."}
+:::: {.split}
+::: {.side}
+```python
+weight_kg = -50
+if weight_kg > 0:
+    print("Valid")
+    print("Weighed")
+```
 
-To include `n`, write `range(1, n + 1)`.
-
-## One, two or three numbers
-
-| Call | Values |
-|---|---|
-| `range(5)` | 0, 1, 2, 3, 4 |
-| `range(1, 6)` | 1, 2, 3, 4, 5 |
-| `range(0, 10, 3)` | 0, 3, 6, 9 |
-| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
-| `range(5, 1)` | None: the block never runs |
-
-::: {.note}
-`range(n)` has exactly `n` values.
+Shows nothing.
 :::
 
-## A table of prices {.compact}
-
+::: {.side}
 ```python
-print(f"{'Bags':>5}{'Value (R$)':>14}")
-print("-" * 19)
-for bags in range(5, 21, 5):
-    print(f"{bags:>5}{bags * 1850:>14,.2f}")
+weight_kg = -50
+if weight_kg > 0:
+    print("Valid")
+print("Weighed")
 ```
 
 ```{.text .output}
- Bags    Value (R$)
--------------------
-    5      9,250.00
-   10     18,500.00
-   15     27,750.00
-   20     37,000.00
+Weighed
+```
+:::
+::::
+
+::: {.note}
+Four spaces after the colon. The indentation says which lines belong to the block.
+:::
+
+## More than two paths {.compact}
+
+![](../../book/figures/3-2-chain.svg){.figure-wide alt="Three tests in sequence. The first one that is true gives the class, and the else takes the remaining cases."}
+
+Python stops at the **first** condition that is true.
+
+## The class of a lot
+
+```python
+score = 86.5
+if score >= 90:
+    grade = "Outstanding"
+elif score >= 85:
+    grade = "Excellent"
+elif score >= 80:
+    grade = "Specialty"
+else:
+    grade = "Commercial"
+print(grade)
 ```
 
-For each line, decide: **once before, many times inside, or once after?**
+```{.text .output}
+Excellent
+```
 
-## `for` or `while`?
+## A chain, or several questions?
 
 :::: {.cards .two}
 ::: {.card}
-### `for`
-The number of iterations is known before the loop begins.
-
-Five labels, twelve months.
+### `if`, `elif`, `else`
+The cases exclude each other. **One** block runs.
 :::
 
 ::: {.card}
-### `while`
-It is not known.
+### Several `if`s
+Independent questions. **Any number** of blocks can run.
+:::
 
-Until the coffee is dry, until the answer is valid.
+::: {.card .wide}
+### Example
+A lot has one class, but it can receive a bonus for quality **and** a bonus for being organic.
 :::
 ::::
 
 ## Predict before you run
 
-<!-- check: fresh prints=1\n4\n9\n9 -->
+<!-- check: fresh prints=small\nmedium\nend -->
 ```python
-for n in range(1, 4):
-    square = n * n
-    print(square)
-print(square)
+n = 3
+if n < 5:
+    print("small")
+if n < 10:
+    print("medium")
+else:
+    print("large")
+print("end")
 ```
 
 ::: {.note .fragment}
-`1`, `4`, `9` and `9`. After the loop, the names keep their last values.
+`small`, `medium` and `end`. There are two separate questions.
 :::
 
-## One too many, or one too few
+## Every path must run once
 
-:::: {.steps}
-::: {.item}
-### Check the first value
-`range(5)` begins at 0, and not at 1.
-:::
+```python
+weight_kg = 750
+if weight_kg > 0:
+    print("Bags:", weight_kg / 60)
+else:
+    print("Invalid weight:", wieght_kg)
+```
 
-::: {.item}
-### Check the last value
-`range(5, 30, 5)` ends at 25.
-:::
+```{.text .output}
+Bags: 12.5
+```
 
-::: {.item}
-### Check how many there are
-From day 3 to day 7, there are 5 days, and not 4.
+::: {.warn}
+The mistake in the last line waits for the first invalid weight. Test each path, and the limits.
 :::
-::::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 3.2](../../book/3-2-for-and-range.html)
+### Read [Section 3.2](../../book/3-2-if-elif-else.html)
 Write your predictions before you run anything.
 :::
 
@@ -172,6 +193,6 @@ Compare each result with your prediction.
 
 ::: {.item}
 ### Use the simulator of the section
-See what happens when the `range` ends, and continue with Lesson 3.3.
+Complete one program without any mistake, and continue with Lesson 3.3.
 :::
 ::::

@@ -1,0 +1,595 @@
+---
+title: "8.3 Grouping"
+subtitle: "Chapter 8 · Nested Lists and Dictionaries"
+aliases:
+  - 7-2-grouping.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+It is the day of the payments, and Helena Prado arrives at the office of Serra Coffee. "Which lots are mine?"
+
+The harvest is in order of arrival, and the lots of Helena are mixed with the ones of the other producers. In [Section 8.2](8-2-lookup-and-counting.qmd), a dictionary went from each code to **one** lot. If we try the same with the producer, something bad happens:
+
+```python
+lots = [("0147", "Helena"), ("0032", "Davi"), ("0201", "Helena")]
+by_producer = {}
+for code, producer in lots:
+    by_producer[producer] = code
+print(by_producer)
+```
+
+```{.text .output}
+{'Helena': '0201', 'Davi': '0032'}
+```
+
+The lot 0147 disappeared. A key has only one value, and the second lot of Helena took the place of the first.
+
+A key has only one value, but this value can be a **list**.
+
+## 1. Concept
+
+### One list for each key
+
+We want this dictionary, in which each producer has a list of codes. @fig-groups shows it.
+
+```python
+by_producer = {"Helena": ["0147", "0201"], "Davi": ["0032"]}
+print(by_producer["Helena"])
+print(len(by_producer["Helena"]))
+```
+
+```{.text .output}
+['0147', '0201']
+2
+```
+
+![From the harvest to the index by producer](figures/8-3-groups.svg){#fig-groups fig-alt="At the left, four lots in order of arrival: 0147 of Helena Prado, 0032 of Davi Rocha, 0201 of Helena Prado and 0148 of Lia Torres. At the right, a dictionary with three keys. Helena Prado goes to a list with 0147 and 0201, Davi Rocha to a list with 0032, and Lia Torres to a list with 0148."}
+
+To build it, go through the lots and answer two questions about each one: *what is its key?* and *does this group already exist?*
+
+```python
+by_producer = {}
+for code, producer in lots:
+    if producer not in by_producer:
+        by_producer[producer] = []        # the first time: an empty group
+    by_producer[producer].append(code)    # always: the item enters its group
+print(by_producer)
+```
+
+```{.text .output}
+{'Helena': ['0147', '0201'], 'Davi': ['0032']}
+```
+
+Compare it with the counter of the previous section. The form is the same. Only the beginning and the operation are different:
+
+| | At the first time | Always |
+|---|---|---|
+| Count | `counts[key] = 0` | `counts[key] += 1` |
+| Add | `totals[key] = 0` | `totals[key] += value` |
+| Group | `groups[key] = []` | `groups[key].append(item)` |
+
+: {tbl-colwidths="[16,42,42]"}
+
+### Two mistakes with the first time
+
+**Without the `if`**, each item receives a new list, and the old one is lost. No error appears, and each group has only its last item:
+
+```python
+groups = {}
+for code, producer in lots:
+    groups[producer] = []
+    groups[producer].append(code)
+print(groups)
+```
+
+```{.text .output}
+{'Helena': ['0201'], 'Davi': ['0032']}
+```
+
+**With `get`**, the line of the counter seems to have an equivalent. It has not:
+
+```python
+groups = {}
+for code, producer in lots:
+    groups.get(producer, []).append(code)
+print(groups)
+```
+
+```{.text .output}
+{}
+```
+
+The method `get` gives a new empty list, `append` puts the code in it, and nobody stores this list in the dictionary. Remember what we saw: `get` only **reads**.
+
+::: {.callout-note}
+## You may see `setdefault`
+Many programs group in one line, with `groups.setdefault(producer, []).append(code)`. The method `setdefault` is a `get` that also stores the default value in the dictionary. It is correct, but the `if` shows better what happens, so this book uses the `if`.
+:::
+
+### The key can be calculated
+
+The key does not need to be a field of the item. It can be anything that we **calculate** from it. The letter of the process is inside the code of the lot, and the class depends on the score. Here we group words by their size:
+
+```python
+by_size = {}
+for word in ["bag", "yard", "lot", "farm"]:
+    size = len(word)
+    if size not in by_size:
+        by_size[size] = []
+    by_size[size].append(word)
+print(by_size)
+```
+
+```{.text .output}
+{3: ['bag', 'lot'], 4: ['yard', 'farm']}
+```
+
+To choose the key is to choose the question. "Which lots does each producer have?" has the producer as its key. "Which lots are in each class?" has the class.
+
+### Use the groups
+
+After grouping, there are two loops. The outer one goes through the groups, and the inner one goes through the items of a group:
+
+```python
+by_producer = {"Helena": ["0147", "0201"], "Davi": ["0032"]}
+for producer, codes in by_producer.items():
+    print(f"{producer}: {len(codes)}")
+    for code in codes:
+        print("  ", code)
+```
+
+```{.text .output}
+Helena: 2
+   0147
+   0201
+Davi: 1
+   0032
+```
+
+A name in the plural for the lists, such as `codes`, helps you to remember that each value has many things.
+
+### Do you need the group, or only its total?
+
+If the question is "How many kilograms did each producer deliver?", you do not need the lists. An accumulator for each key is enough:
+
+```python
+deliveries = [("Helena", 600), ("Davi", 1200), ("Helena", 300)]
+totals = {}
+for producer, kg in deliveries:
+    totals[producer] = totals.get(producer, 0) + kg
+print(totals)
+```
+
+```{.text .output}
+{'Helena': 900, 'Davi': 1200}
+```
+
+Keep the group when you will ask more than one question about its items, or when you need to show them. If not, keep only the total.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+The simulator gives a letter to each dictionary and to each list, as in [Section 7.3](7-3-mutability-aliasing-copies.qmd). Watch line 5, which runs only when a group is new, and the letters that appear inside `groups`.
+
+```{=html}
+<div class="sim" data-program="by_length"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+There are three words and only two lists inside the dictionary, one for each size.
+:::
+
+::: {.content-visible when-format="typst"}
+The program groups words by their size. On the [website](8-3-grouping.qmd#visualization), a simulator runs it step by step.
+
+```python
+groups = {}
+for word in ["bag", "lot", "yard"]:
+    size = len(word)
+    if size not in groups:
+        groups[size] = []
+    groups[size].append(word)
+```
+
+| `word` | `size` | Is the group new? | `groups` at the end of the iteration |
+|:-:|:-:|:-:|---|
+| `'bag'` | 3 | Yes | `{3: ['bag']}` |
+| `'lot'` | 3 | No | `{3: ['bag', 'lot']}` |
+| `'yard'` | 4 | Yes | `{3: ['bag', 'lot'], 4: ['yard']}` |
+
+: {tbl-colwidths="[12,10,22,56]"}
+
+There are three words and only two lists inside the dictionary, one for each size.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+One of the programs stops with an error.
+
+#### Program A
+
+<!-- check: fresh prints={1: [1, 3, 5], 0: [2, 4]} -->
+```python
+groups = {}
+for n in [1, 2, 3, 4, 5]:
+    rest = n % 2
+    if rest not in groups:
+        groups[rest] = []
+    groups[rest].append(n)
+print(groups)
+```
+
+#### Program B
+
+<!-- check: fresh prints=2 3 -->
+```python
+groups = {"a": [10, 20], "b": [30]}
+total = 0
+for items in groups.values():
+    total += len(items)
+print(len(groups), total)
+```
+
+#### Program C
+
+<!-- check: fresh error prints=AttributeError: 'int' object has no attribute 'append' -->
+```python
+groups = {}
+for n in [5, 8]:
+    groups["all"] = 0
+    groups["all"].append(n)
+print(groups)
+```
+
+#### Program D
+
+<!-- check: fresh prints={'N': 5, 'W': 8} -->
+```python
+totals = {}
+for kind, bags in [("N", 2), ("W", 8), ("N", 3)]:
+    if kind not in totals:
+        totals[kind] = 0
+    totals[kind] += bags
+print(totals)
+```
+
+#### Program E
+
+<!-- check: fresh prints={'a': [1], 'b': [1]} -->
+```python
+empty = []
+groups = {"a": empty, "b": empty}
+groups["a"].append(1)
+print(groups)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+A dictionary with lists has the two kinds of brackets, such as `{1: [1], 0: [2]}`.
+
+```{=html}
+<div class="sim" data-program="group_total" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+In "One list for all", look at the letters before line 3. How many lists are there?
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](8-3-grouping.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### The lot now has a producer
+
+For the payments, each lot needs one more value. From now on, the tuple has four, and the producer comes after the code:
+
+<!-- check: fresh -->
+```python
+Lot = tuple[str, str, float, float]    # code, producer, score, weight in kg
+
+harvest = [
+    ("SC-27-N-0147", "Helena Prado", 86.5, 600),
+    ("SC-27-W-0032", "Davi Rocha", 78, 1200),
+    ("SC-27-P-0201", "Helena Prado", 91, 300),
+    ("SC-27-N-0148", "Lia Torres", 86.5, 480),
+]
+```
+
+This small change has a price. Every function that wrote `lot[1]` for the score, or unpacked three values, must change too. In the [next section](9-1-nested-data.qmd), we will give names to the fields, and this problem will end.
+
+### The index by producer
+
+An **index** is like the one at the end of a book: it does not repeat the content, and it says where the content is. Our index goes from each producer to the **codes** of their lots:
+
+```python
+def index_by_producer(lots: list[Lot]) -> dict[str, list[str]]:
+    """Return a dictionary from each producer to the codes of their lots."""
+    index = {}
+    for code, producer, _, _ in lots:
+        if producer not in index:
+            index[producer] = []
+        index[producer].append(code)
+    return index
+
+index = index_by_producer(harvest)
+print(index["Helena Prado"])
+print(index["Lia Torres"])
+```
+
+```{.text .output}
+['SC-27-N-0147', 'SC-27-P-0201']
+['SC-27-N-0148']
+```
+
+Why only the codes? If the index had a copy of the weights, a correction in the harvest would not reach it, and the program would have two answers for the same question. The code never changes, so it is safe to repeat.
+
+The index still has a limit. It is a picture of the moment in which we built it. If a new lot arrives, build it again. For the size of our harvest, this takes no visible time.
+
+### Answer a person
+
+A producer may not have any lots. For a question that comes from a person, an empty list is a good answer, so here `get` is right:
+
+```python
+def lots_of(index: dict[str, list[str]], producer: str) -> list[str]:
+    """Return the codes of the lots of a producer. The list may be empty."""
+    return index.get(producer, [])
+
+print(lots_of(index, "Helena Prado"))
+print(lots_of(index, "Rui Costa"))
+print(lots_of(index, "helena prado"))
+```
+
+```{.text .output}
+['SC-27-N-0147', 'SC-27-P-0201']
+[]
+[]
+```
+
+The last answer is wrong for a person, and right for Python: `"helena prado"` is another key. The solution is to repair each name **before** it becomes a key, always with the same function:
+
+```python
+def clean_name(typed: str) -> str:
+    """Return the name with one space between the words, and with capital letters."""
+    return " ".join(typed.split()).title()
+
+print(repr(clean_name("  helena   PRADO ")))
+print(lots_of(index, clean_name("helena prado")))
+```
+
+```{.text .output}
+'Helena Prado'
+['SC-27-N-0147', 'SC-27-P-0201']
+```
+
+`split` without an argument ignores the extra spaces, and `join` puts one space back.
+
+### The report of the producers
+
+For each producer, the office wants the number of lots, the weight and the best score. There are three questions about each group, so this time we group the whole lots:
+
+```python
+def group_by_producer(lots: list[Lot]) -> dict[str, list[Lot]]:
+    """Return a dictionary from each producer to a list of their lots."""
+    groups = {}
+    for lot in lots:
+        producer = lot[1]
+        if producer not in groups:
+            groups[producer] = []
+        groups[producer].append(lot)
+    return groups
+
+def show_producers(lots: list[Lot]) -> None:
+    """Show one line for each producer, in alphabetical order."""
+    groups = group_by_producer(lots)
+    print(f"{'Producer':<14}{'Lots':>5}{'Kg':>8}{'Best':>7}")
+    for producer in sorted(groups):
+        total_kg = 0
+        best = 0
+        for _, _, score, weight_kg in groups[producer]:
+            total_kg += weight_kg
+            if score > best:
+                best = score
+        print(f"{producer:<14}{len(groups[producer]):>5}{total_kg:>8,.0f}{best:>7.1f}")
+
+show_producers(harvest)
+```
+
+```{.text .output}
+Producer       Lots      Kg   Best
+Davi Rocha        1   1,200   78.0
+Helena Prado      2     900   91.0
+Lia Torres        1     480   86.5
+```
+
+`sorted(groups)` gives a list with the keys in alphabetical order. Notice where `total_kg = 0` is: inside the outer loop, because each producer begins from zero.
+
+### The same function, another key
+
+To group by the process, only one line changes: the one that calculates the key. The letter is in the position 6 of the code:
+
+```python
+def group_by_process(lots: list[Lot]) -> dict[str, list[Lot]]:
+    """Return a dictionary from each letter of process to a list of lots."""
+    groups = {}
+    for lot in lots:
+        process = lot[0][6]
+        if process not in groups:
+            groups[process] = []
+        groups[process].append(lot)
+    return groups
+
+for process, lots in group_by_process(harvest).items():
+    print(process, len(lots))
+```
+
+```{.text .output}
+N 2
+W 1
+P 1
+```
+
+Two functions that differ in one line are a sign. In [Module 10](../modules/module-10/index.qmd), one function will receive the calculation of the key as an argument, as `sorted` does.
+
+## 5. Tests
+
+### Nothing is lost, and nothing is repeated
+
+A group moves the items to other places. The test is the one of a person who puts papers in folders: count the papers before, and count them again after:
+
+```python
+groups = group_by_producer(harvest)
+count = 0
+for lots in groups.values():
+    count += len(lots)
+print(count == len(harvest))
+```
+
+```{.text .output}
+True
+```
+
+The version without the `if` fails here, because its groups have only 3 lots.
+
+### Is each item in the right group?
+
+The total can be right with the items in the wrong places. A second test looks at the content:
+
+```python
+all_right = True
+for producer, lots in groups.items():
+    for lot in lots:
+        if lot[1] != producer:
+            all_right = False
+print(all_right)
+```
+
+```{.text .output}
+True
+```
+
+### Data for a group
+
+A test for a group needs a key that repeats **after another key appeared**. With `Helena, Helena, Davi`, some wrong programs pass. With `Helena, Davi, Helena`, they do not:
+
+```python
+small = [("A", "Helena", 80, 60), ("B", "Davi", 80, 60), ("C", "Helena", 80, 60)]
+print(index_by_producer(small) == {"Helena": ["A", "C"], "Davi": ["B"]})
+print(index_by_producer([]) == {})
+print(lots_of({}, "Helena") == [])
+```
+
+```{.text .output}
+True
+True
+True
+```
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `{1: [1, 3, 5], 0: [2, 4]}`. The key 1 comes first, because the first number is odd.
+
+**Program B:** `2 3`. There are two groups, and three items in them.
+
+**Program C:** an `AttributeError`. The group began with the number 0, and a number has no `append`. To count, begin with 0. To group, begin with `[]`.
+
+**Program D:** `{'N': 5, 'W': 8}`. It is an accumulator for each key.
+
+**Program E:** `{'a': [1], 'b': [1]}`. The two keys have the same list, as in the yard with three equal rows of [Section 8.1](8-1-nested-lists.qmd). Each group needs its own `[]`.
+:::
+
+## 6. Practice and summary
+
+1. A teacher has the list `[("Ana", 8), ("Rui", 6), ("Ana", 10), ("Rui", 7)]`. Write `averages(grades)`, which returns a dictionary with the average of each student. Group first, and then calculate.
+2. Four people wrote the city in which they live: `{"Ana": "Alfenas", "Rui": "Machado", "Lia": "Alfenas", "Davi": "Areado"}`. Write `people_by_city(cities)`, which returns a dictionary from each city to a list of names.
+3. This program should group the words by their first letter. It shows `{'b': ['b', 'a', 'g'], 'l': ['l', 'o', 't']}`, and forgets the word `box`. Correct it.
+
+    <!-- check: fresh prints={'b': ['b', 'a', 'g'], 'l': ['l', 'o', 't']} -->
+
+    ```python
+    groups = {}
+    for word in ["bag", "lot", "box"]:
+        if word[0] not in groups:
+            groups[word[0]] = list(word)
+    print(groups)
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** The second loop builds another dictionary, with the same keys:
+
+```python
+def averages(grades):
+    groups = {}
+    for name, grade in grades:
+        if name not in groups:
+            groups[name] = []
+        groups[name].append(grade)
+    result = {}
+    for name, values in groups.items():
+        result[name] = sum(values) / len(values)
+    return result
+
+print(averages([("Ana", 8), ("Rui", 6), ("Ana", 10), ("Rui", 7)]))
+```
+
+```{.text .output}
+{'Ana': 9.0, 'Rui': 6.5}
+```
+
+There is no division by zero, because a group exists only if it has an item.
+
+**2.** The values become keys, and the keys become items:
+
+```python
+def people_by_city(cities):
+    groups = {}
+    for name, city in cities.items():
+        if city not in groups:
+            groups[city] = []
+        groups[city].append(name)
+    return groups
+
+print(people_by_city({"Ana": "Alfenas", "Rui": "Machado", "Lia": "Alfenas", "Davi": "Areado"}))
+```
+
+```{.text .output}
+{'Alfenas': ['Ana', 'Lia'], 'Machado': ['Rui'], 'Areado': ['Davi']}
+```
+
+**3.** There are two mistakes. `list("bag")` creates a list with three letters, and not with one word. And the word enters only when the group is new. Begin with an empty list, and use `append` outside the `if`:
+
+```python
+groups = {}
+for word in ["bag", "lot", "box"]:
+    if word[0] not in groups:
+        groups[word[0]] = []
+    groups[word[0]].append(word)
+print(groups)
+```
+
+```{.text .output}
+{'b': ['bag', 'box'], 'l': ['lot']}
+```
+:::
+
+You have completed the eighth chapter. Now do the [short problems](../exercises/module-08-problems.qmd), then the [guided exercise](../exercises/module-08-guided.qmd), and finish with the [quiz](../exercises/module-08-quiz.qmd).
+
+::: {.callout-important}
+## Summary
+- To group is to build a dictionary in which each value is a list.
+- The first time that a key appears, create its list. Then, always, `append`.
+- `groups.get(key, []).append(x)` loses the item, because `get` only reads.
+- The key may be a field of the item, or something calculated from it.
+- An index keeps only the codes, so the data stay in one place.
+- Clean a text before it becomes a key.
+- Test that no item was lost: the sizes of the groups add up to the size of the list.
+:::

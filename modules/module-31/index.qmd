@@ -1,0 +1,22 @@
+---
+title: "Module 31 · Designing an API"
+subtitle: "Part II · Applied Python · Unit VII · Web Applications"
+toc: false
+---
+
+[Coming soon]{.status .status-soon} The plan of this module is ready. The material is not written yet.
+
+## Planned lessons
+
+| # | Lesson |
+|:-:|---|
+| 31.1 | Resources and methods |
+| 31.2 | Validation and errors |
+| 31.3 | Documentation |
+| 31.4 | Testing an API |
+
+: {tbl-colwidths="[10,90]"}
+
+## Serra Coffee
+
+In the running example, this module will take one step: **offer lots to buyers' systems**.

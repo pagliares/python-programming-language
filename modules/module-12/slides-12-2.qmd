@@ -1,0 +1,162 @@
+---
+pagetitle: "Module 12 · Lesson 12.2 · Paths, Text and Binary Files"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Paths, Text and Binary Files {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 12 · Lesson 12.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-2.pdf) · [Course website](../../index.html)
+:::
+
+## What happens at noon?
+
+- In the morning, the program receives twenty lots.
+- Somebody closes the terminal, and the memory is lost.
+- To remember until tomorrow, a program writes a **file**.
+
+A file is also a place where things go wrong. This module has both subjects: files, and what to do when an operation fails.
+
+## A path is an address
+
+```python
+from pathlib import Path
+
+file = Path("data") / "july" / "lots.csv"
+print(file.name, file.stem, file.suffix)
+print(file.with_suffix(".txt").name, file.exists())
+```
+
+```{.text .output}
+lots.csv lots .csv
+lots.txt False
+```
+
+You can write the address of a house that was never built.
+
+## From which folder?
+
+| Path | It begins at | Use it? |
+|---|---|---|
+| `data/lots.csv` | The folder of the **terminal** | For a quick test |
+| `C:\Users\ana\data\lots.csv` | The root of **one** computer | Never in a shared program |
+| `HERE / "data" / "lots.csv"` | The folder of the **program** | Yes |
+
+```{.python filename="places.py"}
+HERE = Path(__file__).resolve().parent
+```
+
+## Write and read a text
+
+```python
+file = Path("bags.txt")
+file.write_text("N-7 10\nW-2 5\n", encoding="utf-8")
+print(file.read_text(encoding="utf-8").splitlines())
+```
+
+```{.text .output}
+['N-7 10', 'W-2 5']
+```
+
+- `write_text` **replaces** everything, without any question.
+- The `\n` at the end of each line is your work.
+- Always write the encoding.
+
+## `with` closes the door
+
+```python
+with open("bags.txt", "a", encoding="utf-8") as bags:
+    bags.write("P-9 8\n")
+
+with open("bags.txt", encoding="utf-8") as bags:
+    for line in bags:
+        print(line.rstrip("\n"), end=" | ")
+```
+
+```{.text .output}
+N-7 10 | W-2 5 | P-9 8 | 
+```
+
+It closes the file even if there is an error in the block. The `for` reads one line at a time.
+
+## The modes {.compact}
+
+![](../../book/figures/12-2-modes.svg){.figure-wide alt="With r, the position is at the beginning of the two lines. With a, it is after the end. With w, the file is empty."}
+
+There is also `"x"`, which creates a file, and refuses one that exists.
+
+## Binary files
+
+```python
+name = Path("name.txt")
+name.write_text("José", encoding="utf-8")
+print(name.read_bytes())
+```
+
+```{.text .output}
+b'Jos\xc3\xa9'
+```
+
+- All files are bytes. A text is bytes **and** an encoding.
+- For an image, a PDF or a ZIP, use `read_bytes` and `write_bytes`.
+- The ending of the name can lie. The first bytes do not.
+
+## Predict before you run
+
+<!-- check: fresh prints=2 0 -->
+```python
+with open("days.txt", "w", encoding="utf-8") as days:
+    days.write("Monday\nTuesday\n")
+
+with open("days.txt", encoding="utf-8") as days:
+    first = len(list(days))
+    second = len(list(days))
+print(first, second)
+```
+
+::: {.note .fragment}
+`2 0`. The position only advances, and the first `list` arrived at the end.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 12.2](../../book/12-2-paths-and-files.html)
+Write your predictions on paper before you open the simulator.
+:::
+
+::: {.item}
+### Create the journal
+Run `journal.py` twice. The second run remembers the first one.
+:::
+
+::: {.item}
+### Do the short problems 3 to 6
+They are in the practice folder of the module.
+:::
+::::

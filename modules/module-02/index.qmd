@@ -1,5 +1,5 @@
 ---
-title: "Module 2 · Decisions"
+title: "Module 2 · Values, Names and Expressions"
 subtitle: "Part I · Python Foundations · Unit I · First Programs"
 ---
 
@@ -7,23 +7,23 @@ subtitle: "Part I · Python Foundations · Unit I · First Programs"
 
 ## About this module
 
-Your programs will begin to choose what to do. By the end of the module, you will be able to:
+In Module 1, you ran programs that somebody else wrote. Now you will write your own. By the end of the module, you will be able to:
 
-- write a question that Python answers with `True` or `False`, and combine several of them;
-- run different lines in different cases, with `if`, `elif` and `else`;
-- put the conditions in the right order, and choose between `if` and `match`;
-- write a small function, call it, and test it with many values.
+- explain what Python does with a program, from the first line to the last;
+- choose the right operation for a calculation, and predict the type of its result;
+- give names to values, and follow how they change;
+- ask the user for data, and show a well-presented result.
 
-**You need:** [Module 1](../module-01/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
+**You need:** the first three sections of [Module 1](../module-01/index.qmd), a browser and a Google account.
 
 ## Lessons
 
 | # | Lesson | Book | Slides | Video |
 |:-:|---|:-:|:-:|:-:|
-| 2.1 | Comparisons and Boolean Logic | [Read](../../book/2-1-comparisons-and-logic.qmd) | [Slides](slides-2-1.qmd) · [PDF](slides-2-1.pdf){download="python-lesson-2-1-slides.pdf"} | Planned |
-| 2.2 | `if`, `elif` and `else` | [Read](../../book/2-2-if-elif-else.qmd) | [Slides](slides-2-2.qmd) · [PDF](slides-2-2.pdf){download="python-lesson-2-2-slides.pdf"} | Planned |
-| 2.3 | Ordering Conditions and `match` | [Read](../../book/2-3-ordering-and-match.qmd) | [Slides](slides-2-3.qmd) · [PDF](slides-2-3.pdf){download="python-lesson-2-3-slides.pdf"} | Planned |
-| 2.4 | Writing a First Function | [Read](../../book/2-4-first-function.qmd) | [Slides](slides-2-4.qmd) · [PDF](slides-2-4.pdf){download="python-lesson-2-4-slides.pdf"} | Planned |
+| 2.1 | How Python Runs a Program | [Read](../../book/2-1-running-a-program.qmd) | [Slides](slides-2-1.qmd) · [PDF](slides-2-1.pdf){download="python-lesson-2-1-slides.pdf"} | Planned |
+| 2.2 | Numbers, Text and Types | [Read](../../book/2-2-numbers-text-types.qmd) | [Slides](slides-2-2.qmd) · [PDF](slides-2-2.pdf){download="python-lesson-2-2-slides.pdf"} | Planned |
+| 2.3 | Names and Assignment | [Read](../../book/2-3-names-and-assignment.qmd) | [Slides](slides-2-3.qmd) · [PDF](slides-2-3.pdf){download="python-lesson-2-3-slides.pdf"} | Planned |
+| 2.4 | Input, Conversion and f-Strings | [Read](../../book/2-4-input-and-output.qmd) | [Slides](slides-2-4.qmd) · [PDF](slides-2-4.pdf){download="python-lesson-2-4-slides.pdf"} | Planned |
 
 : {tbl-colwidths="[8,44,12,22,14]"}
 
@@ -37,24 +37,24 @@ The notebook has the programs of the book and the short problems, with automatic
 
 ## Exercises
 
-- [Short problems](../../exercises/module-02-problems.qmd): ten small tasks, with solutions.
-- [Guided exercise](../../exercises/module-02-guided.qmd): the electricity bill.
+- [Short problems](../../exercises/module-02-problems.qmd): ten small tasks, with solutions. Two of them are extra.
+- [Guided exercise](../../exercises/module-02-guided.qmd): the cost of a road trip.
 - [Quiz 2](../../exercises/module-02-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-At the end of this module, the cooperative classifies each lot by its cupping score, and each class has its own price. The delivery note also refuses an impossible score or weight, and explains why.
+At the end of this module, the cooperative has its first program. It asks for the data of a delivery, converts kilograms into bags of 60 kg, and shows a note with the value.
 
 ## Weekly study
 
 | Activity | Time |
 |---|:-:|
-| Read the four sections, and write your predictions | 1h20 |
-| Run the notebook, and compare | 40 min |
-| Solve the short problems | 1h00 |
-| Do the guided exercise | 45 min |
+| Read the four sections, and write your predictions | 1h10 |
+| Run the notebook, and compare | 30 min |
+| Solve the main short problems | 50 min |
+| Do the guided exercise | 35 min |
 | Answer the quiz | 15 min |
-| **Total** | **4h00** |
+| **Total** | **3h20** |
 
 : {tbl-colwidths="[75,25]"}
 

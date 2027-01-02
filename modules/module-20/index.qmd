@@ -1,6 +1,6 @@
 ---
-title: "Module 20 · NumPy"
-subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
+title: "Module 20 · Consuming Web APIs"
+subtitle: "Part II · Applied Python · Unit V · Outside Data"
 toc: false
 ---
 
@@ -10,17 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 20.1 | Arrays and types |
-| 20.2 | Vectorized operations |
-| 20.3 | Broadcasting |
-| 20.4 | Simulation with random numbers |
+| 20.1 | HTTP requests and status codes |
+| 20.2 | JSON and parameters |
+| 20.3 | Keys and environment variables |
+| 20.4 | Timeouts and retries |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **simulate price scenarios**.
-
-## Project
-
-This module closes [Milestone 1](../../project/index.qmd#milestones) of the project.
+In the running example, this module will take one step: **fetch exchange rates from a public API**.

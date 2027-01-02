@@ -1,0 +1,469 @@
+---
+title: "4.1 while and Termination"
+subtitle: "Chapter 4 · Repetition"
+aliases:
+  - 3-1-while-and-termination.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+Fresh coffee arrives at Serra Coffee with a moisture of 30%, and it can be stored only at 12% or less. In the sun of the drying yard, it loses about 3 points a day. How many days does it need?
+
+With what we know, the program would be this one:
+
+```python
+moisture = 30
+days = 0
+if moisture > 12:
+    moisture -= 3
+    days += 1
+if moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
+
+```{.text .output}
+2 24
+```
+
+It is not dry yet, so we would copy the `if` again. How many times? If we knew, we would not need the program. On a rainy week, when the coffee loses only 1 point a day, all the copies would be useless.
+
+We want to say something simpler: **while the coffee is wet, dry it for one more day**.
+
+## 1. Concept
+
+### `while`: repeat as long as the condition is true
+
+```python
+moisture = 30
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
+
+```{.text .output}
+6 12
+```
+
+A `while` is written like an `if`: a condition, a colon, and a block with indentation. The difference is what happens at the end of the block. After an `if`, Python goes on. After a `while`, Python **goes back** and tests the condition again. When the condition is false, Python leaves the block and continues below it.
+
+This structure is a **loop**, and each execution of its block is an **iteration**. The loop above had six iterations. @fig-while shows the path.
+
+![The path of a while](figures/4-1-while.svg){#fig-while fig-alt="The program begins with moisture = 30 and arrives at the test moisture > 12. If the test is true, the block runs, subtracts 3 from the moisture, and an arrow goes back to the test. If it is false, the program continues after the loop."}
+
+### Three parts that work together
+
+Almost every `while` has the same three parts. If one of them is missing, the loop does not work:
+
+| Part | In the example | Question to ask |
+|---|---|---|
+| Beginning | `moisture = 30` | Which value does the first test see? |
+| Condition | `moisture > 12` | When do we **continue**? |
+| Update | `moisture -= 3` | What changes in each iteration? |
+
+: {tbl-colwidths="[18,32,50]"}
+
+Be careful with the second one. In everyday language, we often say when to **stop**: "dry it until it reaches 12". Python asks when to **continue**, which is the opposite: `moisture > 12`.
+
+### The condition is tested only at the top
+
+Python does not watch the condition all the time. It tests it before each iteration, and only there. Two consequences follow.
+
+First, the block may never run. If the coffee is already dry, the first test is false:
+
+```python
+moisture = 11
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
+
+```{.text .output}
+0 11
+```
+
+Zero days is the correct answer, and we did not need an `if` for this case.
+
+Second, the block always runs to its end, even if the condition becomes false in the middle:
+
+```python
+moisture = 13
+while moisture > 12:
+    moisture -= 3
+    print("After one more day:", moisture)
+```
+
+```{.text .output}
+After one more day: 10
+```
+
+The value did not stop at 12. It went from 13 to 10 in one step. After this loop, we know that the moisture is **at most** 12, and not that it is exactly 12.
+
+### Loops that never end
+
+What happens without the update?
+
+<!-- check: skip -->
+```python
+moisture = 30
+days = 0
+while moisture > 12:
+    days += 1
+print(days)
+```
+
+The moisture is always 30, so the condition is always true. The program never arrives at the `print`. This is an **infinite loop**. There is no error message, because Python is doing exactly what we asked. The program just seems to be stuck.
+
+::: {.callout-warning}
+## How to stop a program that does not end
+In Colab, click the stop button of the cell, or select **Runtime → Interrupt execution**. In a terminal, press **Ctrl+C**. Python stops and shows `KeyboardInterrupt`. It is not a mistake in the code. It only says that somebody interrupted it.
+
+Everybody writes an infinite loop sometimes, and it does not damage the computer.
+:::
+
+A loop **terminates** when each iteration brings it closer to the moment when the condition is false. There are three common ways to break this rule:
+
+- **The update is missing**, as above.
+- **The update goes in the wrong direction.** With `moisture += 3`, the coffee becomes wetter every day.
+- **The value jumps over the limit.** This one is difficult to see:
+
+<!-- check: skip -->
+```python
+moisture = 30
+while moisture != 12:
+    moisture -= 4
+```
+
+The values are 30, 26, 22, 18, 14, 10, 6, 2, -2… The number 12 is never there, so `!=` is always true. With `moisture > 12`, the loop would stop at 10. For this reason, prefer `>`, `>=`, `<` or `<=` in the condition of a loop. This is even more important with floats, which are rarely equal to the value that you expect.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+Follow a lot that arrives with 20% of moisture. When the simulator reaches the end of the block, watch the arrow: it goes back to the line of the `while`.
+
+```{=html}
+<div class="sim" data-program="dry"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The block ran three times, but the condition was tested **four** times. The last test is the one that ends the loop.
+:::
+
+::: {.content-visible when-format="typst"}
+The table follows a lot that arrives with 20% of moisture. On the [website](4-1-while-and-termination.qmd#visualization), a simulator does the same step by step.
+
+| Test | `moisture > 12` | `moisture` after the block | `days` after the block |
+|:-:|:-:|:-:|:-:|
+| 1 | `20 > 12` is `True` | 17 | 1 |
+| 2 | `17 > 12` is `True` | 14 | 2 |
+| 3 | `14 > 12` is `True` | 11 | 3 |
+| 4 | `11 > 12` is `False` | | |
+
+: {tbl-colwidths="[10,34,30,26]"}
+
+The block ran three times, but the condition was tested **four** times. The last test is the one that ends the loop.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+Make a small table, with one row for each iteration and one column for each name. For a loop that does not end, write "infinite".
+
+#### Program A
+
+<!-- check: fresh prints=1\n2\n3\nend 4 -->
+```python
+n = 1
+while n <= 3:
+    print(n)
+    n += 1
+print("end", n)
+```
+
+#### Program B
+
+<!-- check: fresh prints=2\n3\n4 -->
+```python
+n = 1
+while n <= 3:
+    n += 1
+    print(n)
+```
+
+#### Program C
+
+<!-- check: fresh prints=done -->
+```python
+n = 10
+while n < 5:
+    print(n)
+    n += 1
+print("done")
+```
+
+#### Program D
+
+<!-- check: fresh prints=16 -->
+```python
+x = 1
+while x < 10:
+    x = x * 2
+print(x)
+```
+
+#### Program E
+
+<!-- check: skip -->
+```python
+n = 5
+while n > 0:
+    print(n)
+n -= 1
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+At each test, type `True` or `False`. At each assignment, type the value that the name receives.
+
+```{=html}
+<div class="sim" data-program="filling" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Repeat with the other programs of the list until you complete one without any mistake.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](4-1-while-and-termination.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Ask again until the answer is valid
+
+In Chapter 3, the program refused an impossible weight and ended. The person at the scale had to start it again. With a `while`, the program can insist:
+
+<!-- check: fresh input=-50|0|750 -->
+```python
+weight_kg = float(input("Weight in kg: "))
+while weight_kg <= 0:
+    print("The weight must be greater than zero.")
+    weight_kg = float(input("Weight in kg: "))
+print(f"Bags: {weight_kg / 60:.1f}")
+```
+
+```{.text .output}
+Weight in kg: -50
+The weight must be greater than zero.
+Weight in kg: 0
+The weight must be greater than zero.
+Weight in kg: 750
+Bags: 12.5
+```
+
+The three parts are here too. The first `input` is the beginning, and the second one is the update. After the loop, there is no need to test the weight again. The loop ended, so `weight_kg <= 0` is false.
+
+### `break`: leave in the middle
+
+The line with the `input` appears twice, and [Section 3.4](3-4-first-function.qmd) showed the danger of copied lines. Here, the natural place for the test is not the top of the block. It is the middle: first ask, and then decide. For this, Python has `break`, which leaves the loop immediately:
+
+<!-- check: fresh input=-50|750 -->
+```python
+while True:
+    weight_kg = float(input("Weight in kg: "))
+    if weight_kg > 0:
+        break
+    print("The weight must be greater than zero.")
+print(f"Bags: {weight_kg / 60:.1f}")
+```
+
+```{.text .output}
+Weight in kg: -50
+The weight must be greater than zero.
+Weight in kg: 750
+Bags: 12.5
+```
+
+The condition of this loop is `True`, which never becomes false. The only exit is the `break`, so check that it can be reached. Notice that the condition of the `if` says when to **stop**, while the condition of a `while` says when to continue.
+
+Which form is better? If you can write the condition at the top without copying any line, use a normal `while`: the reader sees at once when the loop ends. If the program must do something before it can decide, use `while True` with `break`.
+
+### The drying time, as a function
+
+The calculation of the beginning deserves a name. It also needs protection: if the coffee loses 0 points a day, the loop is infinite.
+
+```python
+def drying_days(moisture, loss_per_day):
+    if loss_per_day <= 0:
+        return None
+    days = 0
+    while moisture > 12:
+        moisture -= loss_per_day
+        days += 1
+    return days
+
+print(drying_days(30, 3))
+print(drying_days(30, 1))
+print(drying_days(30, 0))
+```
+
+```{.text .output}
+6
+18
+None
+```
+
+`None` means "there is no answer". Before you write a loop inside a function, ask which arguments would make it infinite, and test them first.
+
+## 5. Tests
+
+### None, one, many, and the limit
+
+A loop can be right for ten iterations and wrong for zero. Four kinds of case find almost every mistake:
+
+| Case | Call | Expected | Why |
+|---|---|:-:|---|
+| No iteration | `drying_days(12, 3)` | 0 | Already dry, exactly at the limit |
+| One iteration | `drying_days(13, 3)` | 1 | Just above the limit |
+| Exact end | `drying_days(15, 3)` | 1 | Arrives exactly at 12 |
+| Many iterations | `drying_days(30, 3)` | 6 | The normal case |
+
+: {tbl-colwidths="[20,30,14,36]"}
+
+```python
+print(drying_days(12, 3) == 0, drying_days(13, 3) == 1)
+print(drying_days(15, 3) == 1, drying_days(30, 3) == 6)
+```
+
+```{.text .output}
+True True
+True True
+```
+
+If somebody writes `moisture >= 12`, the first case and the third one fail. The case of 13 passes, and it does not notice the mistake.
+
+### Look inside the loop
+
+When a loop gives a strange result, put a temporary `print` at the end of the block. It shows the table that you would make on paper:
+
+```python
+moisture = 20
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+    print("day", days, "moisture", moisture)
+```
+
+```{.text .output}
+day 1 moisture 17
+day 2 moisture 14
+day 3 moisture 11
+```
+
+If the same line appears again and again, you have found an infinite loop, and you can see which name does not change.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `1`, `2`, `3` and `end 4`. The loop ends when `n` is 4, because `4 <= 3` is false.
+
+**Program B:** `2`, `3` and `4`. The update comes before the `print`. The order of the lines in the block matters.
+
+**Program C:** only `done`. The first test is false, so there are no iterations.
+
+**Program D:** `16`. The values are 1, 2, 4, 8 and 16. The test with 8 is true, and the block runs once more.
+
+**Program E:** infinite. It shows 5 forever. The line `n -= 1` has no indentation, so it is outside the loop and never runs.
+:::
+
+If you missed A or B, use the simulator with "Counting down" before you go on.
+
+## 6. Practice and summary
+
+1. A producer has R$ 2,000 and saves R$ 450 each month for a coffee dryer that costs R$ 5,000. After how many months can the producer buy it? How much money is left?
+2. This program should show 10, 8, 6, 4 and 2, but it never ends. Find **two** ways to correct it.
+
+    <!-- check: skip -->
+
+    ```python
+    n = 10
+    while n != 1:
+        print(n)
+        n -= 2
+    ```
+
+3. Take any positive integer. If it is even, divide it by 2. If it is odd, multiply it by 3 and add 1. Repeat until you reach 1. Count the steps for 6.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+money = 2000
+months = 0
+while money < 5000:
+    money += 450
+    months += 1
+print(months, "months, and R$", money - 5000, "left")
+```
+
+```{.text .output}
+7 months, and R$ 150 left
+```
+
+**2.** The values are even, so `n` jumps from 2 to 0 and is never 1. You can change the condition to `n > 0` or to `n != 0`. The first is safer: if somebody changes 10 to 11, `n != 0` becomes infinite again.
+
+```python
+n = 10
+while n > 0:
+    print(n)
+    n -= 2
+```
+
+```{.text .output}
+10
+8
+6
+4
+2
+```
+
+**3.**
+
+```python
+n = 6
+steps = 0
+while n != 1:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+    steps += 1
+print(steps)
+```
+
+```{.text .output}
+8
+```
+
+The values are 6, 3, 10, 5, 16, 8, 4, 2 and 1. Does this loop end for every number? Nobody knows. It is a famous open problem of mathematics, the *Collatz conjecture*. All the numbers tested until today arrive at 1.
+:::
+
+::: {.callout-important}
+## Summary
+- `while` repeats its block as long as the condition is true. The condition is tested only at the top.
+- Check the three parts: the beginning, the condition and the update.
+- A loop terminates only if each iteration brings it closer to the end. Prefer `<` and `>` to `!=`.
+- `break` leaves the loop immediately. Use it when the decision comes in the middle of the block.
+- Test with no iteration, one, many, and at the limit.
+:::

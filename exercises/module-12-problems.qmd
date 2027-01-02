@@ -1,0 +1,316 @@
+---
+title: "Short problems · Module 12"
+subtitle: "Module 12 · Git and Data Files"
+---
+
+Eight small tasks about the three lessons of [Module 12](../modules/module-12/index.qmd). They are in the order of the lessons.
+
+**Time:** about 50 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd), and the [practice folder](../modules/module-12/practice.zip). Extract the file, and open the folder `module-12-practice` in the editor. As in Module 11, a program checks your answers. Run it for one problem, or for all of them:
+
+```{.bash filename="Terminal · module-12-practice"}
+uv run check.py 1
+uv run check.py
+```
+
+Create each file **in this folder**, beside `check.py`, with the exact names that the statement asks for. In all the problems, `file` is a `Path`, and the texts are in UTF-8. The checker creates its own files in a temporary folder, so it does not disturb yours.
+
+## 1. Two moments of a history
+
+In the folder of the practice, create a project called `colors`, as in [Module 11](module-11-problems.qmd): with `--no-package`, with `rich`, and with a `main.py` that uses it. Make a commit with the project as it is. Then change something in the program, or write the `README.md`, and make another commit. Each message must have at least three words, and say what the commit does. At the end, `git status` has nothing to say.
+
+Create: the folder `colors`, with two commits.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.bash filename="Terminal · module-12-practice"}
+uv init colors --no-package
+cd colors
+git init
+uv add rich
+```
+
+```{.python filename="colors/main.py"}
+from rich import print
+
+print("[green]Ana Prado[/green]")
+```
+
+```{.bash filename="Terminal · module-12-practice/colors"}
+git status
+git add .
+git commit -m "Show a name in green"
+```
+
+If `uv init` already created the repository, `git init` changes nothing. Then change the `README.md`, and look at the change before you add it:
+
+```{.bash filename="Terminal · module-12-practice/colors"}
+git diff
+git add README.md
+git commit -m "Explain what the program shows"
+git status
+git log --oneline
+```
+
+The folder `.venv` does not enter, because of the `.gitignore` that `uv init` created. If it is not there, write one with the line `.venv`. If Git asks who you are, see [Section 12.1](../book/12-1-git-and-github.qmd#before-the-first-time).
+:::
+
+## 2. What stays at home
+
+The project `colors` now has data that nobody else should see. Inside it, create the folder `private`, with a file `notes.txt` and any text. Make Git ignore the **whole folder**, and make a commit with the rule. The file continues on your computer, and never enters the history.
+
+Create: `colors/private/notes.txt`, one more line in `colors/.gitignore`, and one commit.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Add this line at the end of the file `.gitignore`:
+
+```{.text}
+private/
+```
+
+Then look before you make the commit. Only the `.gitignore` should appear:
+
+```{.bash filename="Terminal · module-12-practice/colors"}
+git status
+git add .gitignore
+git commit -m "Keep the private notes out"
+```
+
+The order matters. The `.gitignore` protects only the files that Git does not follow yet. If you made a commit with the notes first, the rule would arrive too late.
+:::
+
+## 3. Where does the copy go?
+
+In the file `copies.py`, write `copy_place(file)`, which returns the path of the copy of a file. The copy is in a folder called `backup`, inside the folder of the original. It has the same name, with the ending `.bak`. For `data/lots.csv`, the answer is the path `data/backup/lots.bak`. The function does not create anything.
+
+Create: `copies.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="copies.py"}
+def copy_place(file):
+    return file.parent / "backup" / f"{file.stem}.bak"
+```
+
+```python
+from pathlib import Path
+
+from copies import copy_place
+
+print(copy_place(Path("data/lots.csv")) == Path("data/backup/lots.bak"))
+print(copy_place(Path("notes.txt")) == Path("backup/notes.bak"))
+```
+
+```{.text .output}
+True
+True
+```
+
+There is no `import` in the file. The operations come from the path that the function receives.
+:::
+
+## 4. The longest line
+
+In the file `lines.py`, write `longest_line(file)`, which returns the longest line of a text, without the `\n`. If two lines have the same size, it returns the first one. For an empty file, it returns an empty text.
+
+Create: `lines.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="lines.py"}
+def longest_line(file):
+    longest = ""
+    with file.open(encoding="utf-8") as source:
+        for line in source:
+            line = line.rstrip("\n")
+            if len(line) > len(longest):
+                longest = line
+    return longest
+```
+
+```python
+from pathlib import Path
+
+from lines import longest_line
+
+poem = Path("poem.txt")
+poem.write_text("Café\nCoffee\nQahwah\nTea\n", encoding="utf-8")
+print(longest_line(poem))
+```
+
+```{.text .output}
+Coffee
+```
+
+With `max(file.read_text(encoding="utf-8").splitlines(), key=len, default="")`, it is one line. Without the `default`, an empty file stops with a `ValueError`.
+:::
+
+## 5. One more note
+
+In the file `notes.py`, write `add_note(file, text)`, which adds one line to the end of the file. If the file, or its folder, does not exist, the function creates it. Spaces at the two sides of the text do not enter.
+
+Create: `notes.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="notes.py"}
+def add_note(file, text):
+    file.parent.mkdir(parents=True, exist_ok=True)
+    with file.open("a", encoding="utf-8") as notes:
+        notes.write(text.strip() + "\n")
+```
+
+```python
+from pathlib import Path
+
+from notes import add_note
+
+diary = Path("2027/july/diary.txt")
+add_note(diary, "  The harvest began ")
+add_note(diary, "Rain")
+print(diary.read_text(encoding="utf-8"))
+```
+
+```{.text .output}
+The harvest began
+Rain
+
+```
+
+The mode `"a"` creates the file, but not the folder. And without the `"\n"`, all the notes would be in one line.
+:::
+
+## 6. What is this file?
+
+People change the names of files, but the first bytes do not lie. In the file `kinds.py`, write `kind_of(file)`, which returns `"png"`, `"pdf"`, `"zip"` or `"unknown"`. A PNG begins with the bytes `b"\x89PNG"`, a PDF with `b"%PDF"`, and a ZIP with `b"PK\x03\x04"`. Read only what you need.
+
+Create: `kinds.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="kinds.py"}
+SIGNATURES = {b"\x89PNG": "png", b"%PDF": "pdf", b"PK\x03\x04": "zip"}
+
+def kind_of(file):
+    with file.open("rb") as source:
+        return SIGNATURES.get(source.read(4), "unknown")
+```
+
+```python
+from pathlib import Path
+
+from kinds import kind_of
+
+strange = Path("holiday.txt")
+strange.write_bytes(b"%PDF-1.7 and the rest")
+print(kind_of(strange))
+```
+
+```{.text .output}
+pdf
+```
+
+Bytes can be the keys of a dictionary, as texts can. Try the function with the files of your computer: a `.docx` is a `zip`.
+:::
+
+## 7. Sales by city
+
+The file `sales.csv`, which is in the folder, has the sales of a week:
+
+```{.text filename="sales.csv"}
+customer,city,bags
+Café Central,Alfenas,12
+"Prado, Helena",Machado,5
+Empório Sul,Alfenas,8
+"Torres e Filhos, Ltda",Poço Fundo,20
+Bar do Zé,Machado,3
+```
+
+In the file `sales.py`, write `bags_by_city(file)`, which returns a dictionary from each city to its total of bags, as a whole number.
+
+Create: `sales.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="sales.py"}
+import csv
+from collections import Counter
+
+def bags_by_city(file):
+    totals = Counter()
+    with file.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            totals[row["city"]] += int(row["bags"])
+    return dict(totals)
+```
+
+```python
+from pathlib import Path
+
+from sales import bags_by_city
+
+print(bags_by_city(Path("sales.csv")))
+```
+
+```{.text .output}
+{'Alfenas': 20, 'Machado': 8, 'Poço Fundo': 20}
+```
+
+With `split(",")`, the city of Helena Prado would be `Helena"`. And without `int`, the line with `+=` stops with a `TypeError`.
+:::
+
+## 8. The preferences of a program
+
+A program has these usual preferences: `{"language": "en", "size": 12, "dark": False}`. In the file `preferences.py`, write:
+
+- `save_preferences(preferences, file)`, which writes the dictionary as JSON;
+- `load_preferences(file)`, which returns the dictionary of the file. A preference that is not in the file has its usual value, and if the file does not exist, all of them do.
+
+Create: `preferences.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="preferences.py"}
+import json
+
+USUAL = {"language": "en", "size": 12, "dark": False}
+
+def save_preferences(preferences, file):
+    file.write_text(json.dumps(preferences, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def load_preferences(file):
+    if not file.exists():
+        return USUAL.copy()
+    return {**USUAL, **json.loads(file.read_text(encoding="utf-8"))}
+```
+
+```python
+from pathlib import Path
+
+from preferences import load_preferences, save_preferences
+
+mine = Path("preferences.json")
+print(load_preferences(mine))
+save_preferences({"language": "pt"}, mine)
+print(load_preferences(mine))
+```
+
+```{.text .output}
+{'language': 'en', 'size': 12, 'dark': False}
+{'language': 'pt', 'size': 12, 'dark': False}
+```
+
+`USUAL.copy()` matters. If the function returned `USUAL`, a change in the result would change the usual values of the whole program, as in [Section 7.3](../book/7-3-mutability-aliasing-copies.qmd).
+:::
+
+## When you finish
+
+Did you solve at least six without opening the solution? Then go on to the [guided exercise](module-12-guided.qmd). If not, the number of each problem tells you what to review: problems 1 and 2 practice [Section 12.1](../book/12-1-git-and-github.qmd), problems 3 to 6 practice [Section 12.2](../book/12-2-paths-and-files.qmd), and problems 7 and 8 practice [Section 12.3](../book/12-3-csv-and-json.qmd).

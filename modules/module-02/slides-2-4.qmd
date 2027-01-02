@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 2 · Lesson 2.4 · Writing a First Function"
+pagetitle: "Module 2 · Lesson 2.4 · Input, Conversion and f-Strings"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Writing a First Function {.cover}
+## Input, Conversion<br>and f-Strings {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 2 · Lesson 2.4
@@ -33,130 +33,115 @@ The Python Programming Language · Module 2 · Lesson 2.4
 [← Module page](index.html) · [Slides in PDF](slides-2-4.pdf) · [Course website](../../index.html)
 :::
 
-## Copied code, copied mistakes
+## The program should ask
 
+<!-- check: input=Helena -->
 ```python
-score_1 = 86.5
-score_2 = 78
-if score_2 >= 85:
-    grade_2 = "Excellent"
-elif score_1 >= 80:
-    grade_2 = "Specialty"
-else:
-    grade_2 = "Commercial"
-print(grade_2)
+producer = input("Producer: ")
+print("Good morning,", producer)
 ```
 
 ```{.text .output}
-Specialty
+Producer: Helena
+Good morning, Helena
 ```
 
-The lot has 78 points. One copied line still says `score_1`.
+`input` shows a message, waits for **Enter**, and gives the typed text to the program.
 
-## Define once, call many times
+## Everything that arrives is text
 
+<!-- check: error input=750 -->
 ```python
-def to_bags(weight_kg):
-    return weight_kg / 60
-
-print(to_bags(600))
-print(to_bags(750))
+weight_kg = input("Weight in kg: ")
+print(weight_kg / 60)
 ```
 
 ```{.text .output}
-10.0
+Weight in kg: 750
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+```
+
+The name received `"750"`, and not `750`.
+
+## Convert at the entrance
+
+<!-- check: input=750 -->
+```python
+weight_kg = float(input("Weight in kg: "))
+print(weight_kg / 60)
+```
+
+```{.text .output}
+Weight in kg: 750
 12.5
 ```
 
-- `weight_kg` is the **parameter**. 600 and 750 are the **arguments**.
-- The body runs only when somebody calls the function.
-
-## The path of a call
-
-![](../../book/figures/2-4-call.svg){.figure-wide alt="The argument 86.5 goes to the parameter score, the function tests the conditions, and return gives back the text Excellent."}
-
-The call is replaced by its result.
-
-## `return` ends the function
-
-```python
-def classify(score):
-    if score >= 90:
-        return "Outstanding"
-    if score >= 85:
-        return "Excellent"
-    if score >= 80:
-        return "Specialty"
-    return "Commercial"
-
-print(classify(86.5), classify(78))
-```
-
-```{.text .output}
-Excellent Commercial
-```
-
-## `return` is not `print`
-
-```python
-def show_bags(weight_kg):
-    print(weight_kg / 60)
-
-result = show_bags(600)
-print("Result:", result)
-```
-
-```{.text .output}
-10.0
-Result: None
-```
-
-`print` shows to a **person**. `return` gives to the **program**.
-
 ::: {.warn}
-Did you find `None` where you expected a value? Look for a missing `return`.
+`int("12.5")` and `float("12,5")` cause a `ValueError`.
 :::
+
+## The path of the data
+
+![](../../book/figures/2-4-path.svg){.figure-wide alt="The text 750 becomes the number 750.0, the calculation gives 12.5, and the f-string produces a text."}
+
+Text, number, text: almost every program that talks to a person follows this path.
+
+## f-strings
+
+```python
+producer = "Helena"
+value = 30833.33333
+print(f"{producer} receives R$ {value:,.2f}")
+```
+
+```{.text .output}
+Helena receives R$ 30,833.33
+```
+
+| Format | Effect |
+|---|---|
+| `:.2f` | Two decimal places |
+| `:,.2f` | The same, with separated thousands |
+| `:>8` and `:<8` | Right or left, in 8 characters |
 
 ## Predict before you run
 
-<!-- check: fresh prints=big\nsmall -->
-```python
-def size(n):
-    if n > 10:
-        return "big"
-    return "small"
-    print("never")
+The user types `20`.
 
-print(size(50))
-print(size(10))
+<!-- check: input=20 prints=Number: 20\n2020 -->
+```python
+number = input("Number: ")
+print(number * 2)
 ```
 
 ::: {.note .fragment}
-`big` and `small`. No line after a `return` that runs is executed.
+`2020`. The text was repeated, **and there was no error**. This is the dangerous case.
 :::
 
-## Tests without typing
+## The program still trusts the user
 
-```python
-def classify(score):
-    return "Specialty" if score >= 80 else "Commercial"
+:::: {.cards .two}
+::: {.card}
+### Weight: `abc`
+The program stops with a `ValueError`.
+:::
 
-print(classify(79.9) == "Commercial")
-print(classify(80) == "Specialty")
-```
+::: {.card}
+### Weight: `-50`
+It calculates a negative value and does not complain.
+:::
 
-```{.text .output}
-True
-True
-```
-
-This is possible because the function **returns** the class.
+::: {.card .wide}
+### Module 3
+To refuse a wrong weight, the program has to make a **decision**.
+:::
+::::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 2.4](../../book/2-4-first-function.html)
+### Read [Section 2.4](../../book/2-4-input-and-output.html)
 Write your predictions before you run anything.
 :::
 

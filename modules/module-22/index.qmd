@@ -1,6 +1,6 @@
 ---
-title: "Module 22 · pandas: Questions"
-subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
+title: "Module 22 · Relational Databases"
+subtitle: "Part II · Applied Python · Unit V · Outside Data"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 22.1 | Grouping |
-| 22.2 | Joining tables |
-| 22.3 | Reshaping |
-| 22.4 | Time series |
+| 22.1 | Tables and keys |
+| 22.2 | SQL queries and joins |
+| 22.3 | `sqlite3` and safe parameters |
+| 22.4 | Transactions |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **compare producers and seasons**.
+In the running example, this module will take one step: **move the records from files to SQLite**.

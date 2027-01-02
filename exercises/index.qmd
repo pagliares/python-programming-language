@@ -7,7 +7,7 @@ tbl-colwidths: [10, 26, 28, 18, 18]
 
 Each module has three kinds of exercise. Do them in this order, after you read the chapter:
 
-1. **Short problems:** ten small tasks about the lessons. The notebook checks your answers or, from Module 9, a program in the practice folder.
+1. **Short problems:** from eight to ten small tasks about the lessons. When some of them are marked *extra*, the others are enough. The notebook checks your answers or, from Module 11, a program in the practice folder.
 2. **Guided exercise:** one small program, built in timed steps, with a final checklist.
 3. **Quiz:** ten questions, without looking at the book.
 
@@ -15,15 +15,18 @@ All of them have solutions on the page. They stay closed until you open them, so
 
 | Module | Short problems | Guided exercise | Quiz | Status |
 |:-:|---|---|---|:-:|
-| 1 | [Ten short problems](module-01-problems.qmd) | [The cost of a road trip](module-01-guided.qmd) | [Quiz 1](module-01-quiz.qmd) | [In progress]{.status .status-draft} |
-| 2 | [Ten short problems](module-02-problems.qmd) | [The electricity bill](module-02-guided.qmd) | [Quiz 2](module-02-quiz.qmd) | [In progress]{.status .status-draft} |
-| 3 | [Ten short problems](module-03-problems.qmd) | [Paying off a debt](module-03-guided.qmd) | [Quiz 3](module-03-quiz.qmd) | [In progress]{.status .status-draft} |
-| 4 | [Ten short problems](module-04-problems.qmd) | [Is this ISBN correct?](module-04-guided.qmd) | [Quiz 4](module-04-quiz.qmd) | [In progress]{.status .status-draft} |
-| 5 | [Ten short problems](module-05-problems.qmd) | [A calendar for any month](module-05-guided.qmd) | [Quiz 5](module-05-quiz.qmd) | [In progress]{.status .status-draft} |
-| 6 | [Ten short problems](module-06-problems.qmd) | [The table of a championship](module-06-guided.qmd) | [Quiz 6](module-06-quiz.qmd) | [In progress]{.status .status-draft} |
-| 7 | [Ten short problems](module-07-problems.qmd) | [Who owes what?](module-07-guided.qmd) | [Quiz 7](module-07-quiz.qmd) | [In progress]{.status .status-draft} |
-| 8 | [Ten short problems](module-08-problems.qmd) | [Ten days of weather](module-08-guided.qmd) | [Quiz 8](module-08-quiz.qmd) | [In progress]{.status .status-draft} |
-| 9 | [Ten short problems](module-09-problems.qmd) | [A study diary](module-09-guided.qmd) | [Quiz 9](module-09-quiz.qmd) | [In progress]{.status .status-draft} |
-| 10 | [Ten short problems](module-10-problems.qmd) | [The bank statement](module-10-guided.qmd) | [Quiz 10](module-10-quiz.qmd) | [In progress]{.status .status-draft} |
+| 1 | — | [Your study plan](module-01-guided.qmd) | [Quiz 1](module-01-quiz.qmd) | [In progress]{.status .status-draft} |
+| 2 | [Ten short problems](module-02-problems.qmd) | [The cost of a road trip](module-02-guided.qmd) | [Quiz 2](module-02-quiz.qmd) | [In progress]{.status .status-draft} |
+| 3 | [Ten short problems](module-03-problems.qmd) | [The electricity bill](module-03-guided.qmd) | [Quiz 3](module-03-quiz.qmd) | [In progress]{.status .status-draft} |
+| 4 | [Ten short problems](module-04-problems.qmd) | [Paying off a debt](module-04-guided.qmd) | [Quiz 4](module-04-quiz.qmd) | [In progress]{.status .status-draft} |
+| 5 | [Ten short problems](module-05-problems.qmd) | [Is this ISBN correct?](module-05-guided.qmd) | [Quiz 5](module-05-quiz.qmd) | [In progress]{.status .status-draft} |
+| 6 | [Ten short problems](module-06-problems.qmd) | [A calendar for any month](module-06-guided.qmd) | [Quiz 6](module-06-quiz.qmd) | [In progress]{.status .status-draft} |
+| 7 | [Eight short problems](module-07-problems.qmd) | [The table of a championship](module-07-guided.qmd) | [Quiz 7](module-07-quiz.qmd) | [In progress]{.status .status-draft} |
+| 8 | [Eight short problems](module-08-problems.qmd) | [The seats of a cinema](module-08-guided.qmd) | [Quiz 8](module-08-quiz.qmd) | [In progress]{.status .status-draft} |
+| 9 | [Eight short problems](module-09-problems.qmd) | [Who owes what?](module-09-guided.qmd) | [Quiz 9](module-09-quiz.qmd) | [In progress]{.status .status-draft} |
+| 10 | [Eight short problems](module-10-problems.qmd) | [Ten days of weather](module-10-guided.qmd) | [Quiz 10](module-10-quiz.qmd) | [In progress]{.status .status-draft} |
+| 11 | [Nine short problems](module-11-problems.qmd) | [A reading plan](module-11-guided.qmd) | [Quiz 11](module-11-quiz.qmd) | [In progress]{.status .status-draft} |
+| 12 | [Eight short problems](module-12-problems.qmd) | [A study diary](module-12-guided.qmd) | [Quiz 12](module-12-quiz.qmd) | [In progress]{.status .status-draft} |
+| 13 | [Eight short problems](module-13-problems.qmd) | [The bank statement](module-13-guided.qmd) | [Quiz 13](module-13-quiz.qmd) | [In progress]{.status .status-draft} |
 
 The exercises of the other modules will appear here together with their chapters.

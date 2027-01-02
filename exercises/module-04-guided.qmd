@@ -1,200 +1,208 @@
 ---
-title: "Is This ISBN Correct?"
+title: "Paying Off a Debt"
 subtitle: "Module 4 · Guided exercise"
 ---
 
-Every book has a number on the back cover, the ISBN. Its last digit is calculated from the others, so a program can discover that somebody typed one digit wrong. Write a program that receives an ISBN in any form, cleans it, checks it, and explains what is wrong.
+Write a program that follows a debt month by month until it is paid. It asks for the debt, the monthly interest and the payment, refuses data that would never end, and shows a statement with the total interest. The bank and the numbers are fictional.
 
-**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 4](../modules/module-04/index.qmd).
+**Time:** about 35 minutes. If you have 10 more, step 4 is optional. **You need:** a new notebook, or the last cell of the notebook of [Module 4](../modules/module-04/index.qmd).
 
-These are the rules of an ISBN with 13 digits:
+These are the rules of the bank. In each month, in this order:
 
-1. People write it with hyphens or spaces, in different places. They are not part of the number.
-2. Multiply the first digit by 1, the second by 3, the third by 1, the fourth by 3, and so on, until the thirteenth.
-3. Add the 13 results. If the sum is a multiple of 10, the ISBN is correct.
+1. The interest is calculated on the balance, rounded to cents, and added to the balance.
+2. The client makes the payment. In the last month, the client pays only what is left.
 
 ## Steps
 
 ### 1. Solve it on paper (8 min)
 
-Take a real one: `978-0-306-40615-7`. The first digits are done. Complete the table:
+With a calculator, follow a debt of R$ 500, with interest of 2% a month and payments of R$ 200. The first month is done:
 
-| Digit | 9 | 7 | 8 | 0 | 3 | 0 | 6 | 4 | 0 | 6 | 1 | 5 | 7 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Weight | 1 | 3 | 1 | 3 | | | | | | | | | |
-| Result | 9 | 21 | 8 | 0 | | | | | | | | | |
-| Sum until here | 9 | 30 | 38 | 38 | | | | | | | | | |
+| Month | Interest | Payment | Balance |
+|:-:|:-:|:-:|:-:|
+| 1 | 500 × 0.02 = 10.00 | 200.00 | 310.00 |
+| 2 | | | |
+| 3 | | | |
 
-Is the last sum a multiple of 10? Keep this table, because you will need it in step 4.
+: {tbl-colwidths="[16,36,24,24]"}
 
-### 2. Clean the text (7 min)
+Now try a debt of R$ 500 with 2% and payments of R$ 10. What happens in the first month? And in the second?
 
-Write `clean(typed)`, which removes the hyphens and all the spaces, and returns the rest. Letters and other symbols must **stay**. Why would it be dangerous to remove them in silence?
+### 2. Count the months (12 min)
 
-### 3. Find the problem (10 min)
+Write the function `months_to_pay(debt, rate, payment)`, which returns the number of months. Here, `rate` is the percentage, such as 2.
 
-Write `problem_with(isbn)`, which receives a clean text and returns a message, or an empty text if there is no problem. Test in this order:
+- `for` or `while`? Does the program know the number of months before the loop begins?
+- When do you **continue**?
+- What must happen when the payment is greater than the balance?
 
-- there is a character that is not a digit;
-- the number of digits is not 13. The message must say how many there are;
-- the sum is not a multiple of 10.
+To round to cents, use `round(value, 2)` after each calculation. Your function must return 3 for the debt of your table.
 
-For the last one, you need the sum. Use this function, which a colleague wrote. It has a mistake, and you will find it in the next step:
+### 3. Show the statement (10 min)
 
-<!-- check: prints=124 -->
-```python
-def weighted_sum(isbn):
-    total = 0
-    for i in range(len(isbn)):
-        if i % 2 == 1:
-            total += int(isbn[i])
-        else:
-            total += int(isbn[i]) * 3
-    return total
-
-print(weighted_sum("9780306406157"))
-```
-
-### 4. Debug the sum (10 min)
-
-Your table and the function do not agree. In a new cell, follow the function with the debugger:
-
-<!-- check: skip -->
-```python
-%debug weighted_sum("9780306406157")
-```
-
-Enter with `s`, and go on with `n`. After each digit, type `p i, total` and compare with the row "Sum until here" of your table. Stop at the **first** difference, write the cause in one sentence, and correct the function.
-
-### 5. Complete the program (10 min)
-
-Ask for one ISBN after another, until the user presses **Enter** without typing anything. For each one, show the clean number and `correct`, or the problem:
+With fixed data, show one row for each month, and then the total interest. Which lines go before the loop, which go inside, and which go after?
 
 ```{.text .output}
-ISBN (Enter to finish): 978-0-306-40615-7
-  9780306406157: correct
-ISBN (Enter to finish): 978 0 306 40651 7
-  9780306406517: the check digit does not match. Look for a wrong digit
-ISBN (Enter to finish): 978-0-306-4061
-  97803064061: there are 11 digits, and not 13
-ISBN (Enter to finish): 
+Month  Interest   Payment   Balance
+-----------------------------------
+    1     10.00    200.00    310.00
+    2      6.20    200.00    116.20
+    3      2.32    118.52      0.00
+-----------------------------------
+Total interest: R$ 18.52
 ```
 
-Test also an ISBN with the letter `O` in the place of a zero, and one with spaces at the ends.
+### 4. Ask for the data, and insist (10 min, optional)
+
+Exchange the fixed data for `input`. Ask again while:
+
+- the debt is not greater than zero;
+- the interest is negative;
+- the payment is not greater than the interest of the **first** month. The message must say this value.
+
+Why is the third rule necessary? Which kind of loop would the program have without it?
+
+If you do not do this step, test the other cases by changing the fixed data.
+
+### 5. Test (5 min)
+
+Use `months_to_pay` with these cases, and write the expected result before you run each one: a debt that is paid in one month, a debt with 0% of interest, and a payment that is equal to the last balance.
 
 ## Before you finish
 
 - The table of step 1 was filled on paper before the code.
-- You found the mistake of `weighted_sum` by comparing values, and not by exchanging lines until it worked.
-- Letters are refused with a message, and never removed in silence.
-- `int` runs only after the program knows that there are only digits.
-- Each message says what is wrong, and not only "invalid".
+- The loop ends for any data that the program accepts, and you can explain why.
+- The total interest receives its initial value before the loop.
+- In the last month, the payment is only what is left, and the balance is exactly 0.00.
+- Each invalid answer produces a message that says what the program expects.
 
 ::: {.callout-tip collapse="true"}
 ## One possible solution
 
-<!-- check: fresh input=978-0-306-40615-7|978 0 306 40651 7|978-0-306-4061| -->
+<!-- check: input=500|2|10|200 -->
 ```python
-def clean(typed):
-    return typed.replace("-", "").replace(" ", "")
-
-def only_digits(text):
-    for character in text:
-        if character not in "0123456789":
-            return False
-    return True
-
-def weighted_sum(isbn):
-    total = 0
-    for i in range(len(isbn)):
-        if i % 2 == 0:
-            total += int(isbn[i])
+def months_to_pay(debt, rate, payment):
+    balance = debt
+    months = 0
+    while balance > 0:
+        balance = round(balance + balance * rate / 100, 2)
+        if payment >= balance:
+            balance = 0
         else:
-            total += int(isbn[i]) * 3
-    return total
+            balance = round(balance - payment, 2)
+        months += 1
+    return months
 
-def problem_with(isbn):
-    if not only_digits(isbn):
-        return "use only digits, hyphens and spaces"
-    if len(isbn) != 13:
-        return f"there are {len(isbn)} digits, and not 13"
-    if weighted_sum(isbn) % 10 != 0:
-        return "the check digit does not match. Look for a wrong digit"
-    return ""
+# Data
+debt = float(input("Debt (R$): "))
+while debt <= 0:
+    print("The debt must be greater than zero.")
+    debt = float(input("Debt (R$): "))
 
-while True:
-    typed = input("ISBN (Enter to finish): ")
-    if typed == "":
-        break
-    isbn = clean(typed)
-    problem = problem_with(isbn)
-    if problem == "":
-        print(f"  {isbn}: correct")
+rate = float(input("Interest (% a month): "))
+while rate < 0:
+    print("The interest cannot be negative.")
+    rate = float(input("Interest (% a month): "))
+
+first_interest = round(debt * rate / 100, 2)
+payment = float(input("Monthly payment (R$): "))
+while payment <= first_interest:
+    print(f"The payment must be greater than R$ {first_interest:.2f}.")
+    payment = float(input("Monthly payment (R$): "))
+
+# Statement
+print()
+print(f"{'Month':>5}{'Interest':>10}{'Payment':>10}{'Balance':>10}")
+print("-" * 35)
+balance = debt
+total_interest = 0
+month = 0
+while balance > 0:
+    month += 1
+    interest = round(balance * rate / 100, 2)
+    total_interest += interest
+    balance = round(balance + interest, 2)
+    if payment < balance:
+        paid = payment
     else:
-        print(f"  {isbn}: {problem}")
+        paid = balance
+    balance = round(balance - paid, 2)
+    print(f"{month:>5}{interest:>10,.2f}{paid:>10,.2f}{balance:>10,.2f}")
+print("-" * 35)
+print(f"Total interest: R$ {total_interest:,.2f}")
 ```
 
 ```{.text .output}
-ISBN (Enter to finish): 978-0-306-40615-7
-  9780306406157: correct
-ISBN (Enter to finish): 978 0 306 40651 7
-  9780306406517: the check digit does not match. Look for a wrong digit
-ISBN (Enter to finish): 978-0-306-4061
-  97803064061: there are 11 digits, and not 13
-ISBN (Enter to finish): 
+Debt (R$): 500
+Interest (% a month): 2
+Monthly payment (R$): 10
+The payment must be greater than R$ 10.00.
+Monthly payment (R$): 200
+
+Month  Interest   Payment   Balance
+-----------------------------------
+    1     10.00    200.00    310.00
+    2      6.20    200.00    116.20
+    3      2.32    118.52      0.00
+-----------------------------------
+Total interest: R$ 18.52
 ```
 
-**The table.** The weights are 1, 3, 1, 3 and so on. The sums are 9, 30, 38, 38, 41, 41, 47, 59, 59, 77, 78, 93 and 100. The last one is a multiple of 10, so the ISBN is correct.
-
-**The mistake.** After the first digit, the table has 9 and the function has 27. In one sentence: *the first digit has the index 0, which is even, and the function gives the weight 3 to the even indexes*. The correction is `i % 2 == 0`. The person who wrote it was thinking of "first, third, fifth", and forgot that Python begins at 0.
-
-**Why letters must stay.** If `clean` removed every strange character, `97803O6406157`, with the letter O, would become a number with 12 digits. The message would say that one is missing, and the user would look for the wrong mistake. In a worse case, the program would accept something that nobody typed.
-
-**The tests.** Each rule has a text that breaks only this rule:
+**The tests.** Each case has a result that you can find without the program:
 
 ```python
-print(problem_with("9780306406157") == "")
-print(problem_with(clean(" 978-0-306-40615-7 ")) == "")
-print(problem_with("97803O6406157"))
-print(problem_with("978030640615"))
-print(problem_with("9780306406158"))
+print(months_to_pay(500, 2, 200) == 3)
+print(months_to_pay(100, 5, 200) == 1)
+print(months_to_pay(600, 0, 200) == 3)
+print(months_to_pay(100, 10, 110) == 1)
 ```
 
 ```{.text .output}
 True
 True
-use only digits, hyphens and spaces
-there are 12 digits, and not 13
-the check digit does not match. Look for a wrong digit
+True
+True
 ```
+
+In the last one, the balance with interest is 110.00, equal to the payment. If the condition were `payment > balance`, it would work too, because the subtraction gives 0. Test it.
+
+**Why the loop ends.** With a payment of R$ 10, the interest of the first month is also R$ 10. The balance returns to 500 every month, and the loop is infinite. If the payment is greater than the first interest, the balance falls. A smaller balance gives a smaller interest, so in the next month it falls again, until it reaches zero.
+
+**Why `round`.** Without it, the balance would have fractions of a cent, which no client can pay. [Section 2.2](../book/2-2-numbers-text-types.qmd) also showed that calculations with floats leave small errors.
 :::
 
 ## If you want to go further
 
-A coffee stain covers one digit of an ISBN: `978-0-3?6-40615-7`. Write `recover(isbn)`, which receives a clean text with one `?` and returns the complete ISBN. There is always exactly one answer.
+How much does it cost to pay slowly? For a debt of R$ 1,000, show the number of months for payments from R$ 100 to R$ 300, in steps of 50. Put the payments in the rows and three interests in the columns: 2%, 5% and 8%.
 
 ::: {.callout-tip collapse="true"}
 ## Answer
 
-Try the ten digits, and stop at the first one that gives a correct ISBN. It is the search of [Section 3.3](../book/3-3-counters-accumulators-searches.qmd):
+This is a nested loop, and the function of step 2 does the difficult part:
 
 ```python
-def recover(isbn):
-    for digit in range(10):
-        candidate = isbn.replace("?", str(digit))
-        if weighted_sum(candidate) % 10 == 0:
-            return candidate
+print(f"{'Payment':>8}", end="")
+for rate in range(2, 9, 3):
+    print(f"{rate:>7}%", end="")
+print()
 
-print(recover(clean("978-0-3?6-40615-7")))
-print(recover("978030640615?"))
+for payment in range(100, 301, 50):
+    print(f"{payment:>8}", end="")
+    for rate in range(2, 9, 3):
+        print(f"{months_to_pay(1000, rate, payment):>8}", end="")
+    print()
 ```
 
 ```{.text .output}
-9780306406157
-9780306406157
+ Payment      2%      5%      8%
+     100      12      15      21
+     150       8       9      10
+     200       6       6       7
+     250       5       5       6
+     300       4       4       5
 ```
 
-The second line calculates a check digit. When one digit changes, the sum changes by a value that is never a multiple of 10, for the weight 1 and also for the weight 3. For this reason, two different digits can never both be correct. The same fact guarantees that the ISBN discovers **every** mistake in a single digit.
+With 8% of interest, a payment of R$ 100 needs 21 months. With only R$ 50 more, it needs less than half of the time. In the first case, R$ 80 of the first payment are only interest.
 :::
 
 [Module 4](../modules/module-04/index.qmd) · [Short problems](module-04-problems.qmd) · [Quiz](module-04-quiz.qmd)

@@ -1,0 +1,193 @@
+---
+title: "1.3 How to Study This Course"
+subtitle: "Chapter 1 · Getting Started"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+Two people begin this course on the same day. The first one reads a section, looks at the code, thinks "yes, this makes sense", and goes to the next one. The second one reads the same page with a pencil, and writes what each program will show before running it. Half of the answers are wrong.
+
+After a month, the second person writes programs. The first one still thinks that everything makes sense, and does not know how to begin with an empty page.
+
+To follow an explanation and to write a program are two different skills. This section is about how to train the second one, alone, in about 3 hours and 20 minutes for each module.
+
+## 1. Concept
+
+### Predict, run, compare
+
+Every section of the book has a step called **Prediction**. It has small programs, and your work is to write on paper what each one shows, **before** you run it.
+
+It seems slow, and it is the fastest way that exists. When your prediction is right, you know that you understood. When it is wrong, you have just found the exact point that you need to study, and it took one minute. If you only run the program, the right answer appears in both cases, and you learn nothing about yourself.
+
+So, in this course, a wrong prediction is good news.
+
+### An error is a message, and not a punishment
+
+Your programs will stop with errors every day, as the ones of everybody who programs. The letters are red, there are many of them, and the first reaction is to close everything. Do the contrary: **read the last line**.
+
+<!-- check: error -->
+```python
+print("Trucks today:", truks)
+```
+
+```{.text .output}
+NameError: name 'truks' is not defined
+```
+
+The last line always has two parts:
+
+- **The type of the error**, before the colon. `NameError` is a problem with a name.
+- **The explanation**, after it. Here, Python does not know `truks`. Somebody forgot a letter, or never created this name.
+
+Python does not say how to correct it. But it says where to look, and this is half of the work. In [Section 5.4](5-4-tracebacks-and-the-debugger.qmd), you will learn to read the other lines too.
+
+### About artificial intelligence
+
+An AI assistant can solve all the exercises of the first ten modules in some seconds. This is exactly the problem. Nobody becomes strong by watching a machine lift the weights.
+
+There is also a practical reason. The assistants make mistakes, and they make them with a very good appearance. Who never wrote a program alone cannot see them. Who did, can use the assistant to work faster, and knows when to say no.
+
+So the rule of the course is this:
+
+| | Until Module 10 | From Module 11 on |
+|---|---|---|
+| Write the code of the exercises | You, alone | You, and the assistant may help in the projects |
+| Explain an error or a word, **after** you have tried | Yes | Yes |
+| Predictions, short problems and quizzes | You, alone | You, alone |
+
+: {tbl-colwidths="[44,22,34]"}
+
+## 2. Visualization
+
+![The cycle of a section](figures/1-3-cycle.svg){#fig-cycle fig-alt="Read one section, predict on paper, run in the notebook, and compare line by line. If the result is different, explain what you missed. Then, or if the result is equal, solve the problems without looking."}
+
+The box in red is the one that people skip. When the result is different from your prediction, do not only write the right answer. Write **one sentence** that says why you were wrong: "I thought that the text was calculated", for example. Without the sentence, you will make the same mistake next week.
+
+## 3. Prediction
+
+Your first predictions. Write on paper what each program shows. You have not studied these things yet, so use only your intuition. If you expect an error, write "error".
+
+#### Program A
+
+<!-- check: prints=10 + 5\n15 -->
+```python
+print("10 + 5")
+print(10 + 5)
+```
+
+#### Program B
+
+<!-- check: prints=one\nthree -->
+```python
+print("one")
+# print("two")
+print("three")
+```
+
+#### Program C
+
+<!-- check: error prints=begin\nNameError: name 'show' is not defined -->
+```python
+print("begin")
+show("end")
+```
+
+## 4. Implementation
+
+### The five steps of a module
+
+From Module 2 on, each module follows the same path:
+
+| Step | What you do | Where |
+|:-:|---|---|
+| 1 | **Read** the sections, and write the predictions | Book |
+| 2 | **Run** the programs, and compare | Notebook |
+| 3 | **Solve** the short problems | Notebook, which checks your answers |
+| 4 | **Build** the guided exercise, a small complete program | A new notebook |
+| 5 | **Review** with the quiz, without the book | Website |
+
+: {tbl-colwidths="[10,56,34]"}
+
+The page [Weekly study](../study.qmd) has the time of each one. You may do a module in one week, or in two. It is better to study for 40 minutes on five days than for 3 hours and 20 minutes on a Sunday, because between one day and the next you forget a little, and to remember again is what makes it stay.
+
+### When you are blocked
+
+It will happen. Follow this list, in this order, and stop at the first step that helps:
+
+1. **Read the last line of the error** aloud.
+2. **Run one line at a time.** Which is the first one that does something strange?
+3. **Explain the program to somebody**, line by line. It can be to a chair. Many errors are found in the middle of the explanation.
+4. **Return to the section** and look for the example that is most similar.
+5. **Stop, and come back tomorrow.** It works more often than it should.
+6. Only then, open the solution. Read it, **close it**, and write the program again without looking.
+
+Give yourself 15 minutes before the sixth step. Less than this is to give up too soon, and much more is only to suffer.
+
+### A diary of errors
+
+Create a page, on paper or in a text cell, with three columns:
+
+| The message | The cause | How I found it |
+|---|---|---|
+| `NameError: name 'truks' is not defined` | I forgot a letter | I read the last line |
+
+: {tbl-colwidths="[46,24,30]"}
+
+After some modules, you will see that your errors are always the same five or six. Then it takes seconds to correct them.
+
+## 5. Tests
+
+### How do I know that I learned?
+
+"I understood the explanation" is not a test. These are:
+
+- **Can I write the example again**, with the book closed?
+- **Can I say what happens if** I change this number, or remove this line?
+- **Can I explain it** to another person without using the words of the book?
+
+If you answer "no" to one of them, the section is not finished, even if every exercise is correct.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A** shows `10 + 5` in the first line, and `15` in the second one. What is between quotation marks is a text, and Python shows it without calculating.
+
+**Program B** shows `one` and `three`. Python ignores a line that begins with `#`. It is a note for people.
+
+**Program C** shows `begin`, and then stops with a `NameError`. The first line is right, so it ran. In the second one, `show` is a good word, but Python does not have it. Its word is `print`.
+:::
+
+Did you miss all of them? You have done the exercise well. You wrote an answer, compared, and now you know three things that you did not know ten minutes ago. [Section 2.1](2-1-running-a-program.qmd) explains each one.
+
+## 6. Practice and summary
+
+1. Look at your week. Write three times of about one hour for this course, with the day and the hour. Which one is the most likely to fail? What is your plan for it?
+2. This program has an error. Without running it, which line stops, and what does the last line of the message say? Then run it, and compare.
+
+    <!-- check: error prints=Serra\nNameError: name 'coffee' is not defined -->
+
+    ```python
+    print("Serra")
+    print(coffee)
+    ```
+
+3. A colleague shows you an exercise that an assistant wrote. It works. What can you ask them, to know whether they learned?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** There is no single answer. A plan such as "if I miss Tuesday, I study on Thursday at 7" works better than "I will try harder".
+
+**2.** The second line stops, with `NameError: name 'coffee' is not defined`. Without quotation marks, `coffee` is a name, and nobody created it. The first line runs normally.
+
+**3.** For example: "What happens if I change this number?", "Why is this line here?", or "Can you write it again, on paper?". The questions are about the program, and not about the result.
+:::
+
+::: {.callout-important}
+## Summary
+- Write your prediction before you run anything. A wrong one shows you what to study.
+- When a program stops, read the last line: the type of the error, and the explanation.
+- Until Module 10, write the code yourself. An assistant may explain, after you have tried.
+- Try for 15 minutes before you open a solution. Then close it, and write the program again.
+- Short sessions on several days work better than a long one.
+:::

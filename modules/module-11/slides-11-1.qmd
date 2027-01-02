@@ -1,0 +1,153 @@
+---
+pagetitle: "Module 11 · Lesson 11.1 · Modules and Imports"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Modules and Imports {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 11 · Lesson 11.1
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-1.pdf) · [Course website](../../index.html)
+:::
+
+## From one notebook to files
+
+- The program of Serra Coffee has 25 functions, one below the other.
+- Another program needs the prices. If you copy them, there will be two prices.
+- `import` connects one file to another.
+
+## Run a file
+
+```{.python filename="trips.py"}
+import math
+
+print("Trips:", math.ceil(1000 / 450))
+```
+
+```{.bash filename="Terminal"}
+uv run trips.py
+```
+
+```{.text .output}
+Trips: 3
+```
+
+## The import decides the name {.compact}
+
+| Import statement | Usage |
+|---|---|
+| `import math` | `math.sqrt(25)` |
+| `import math as m` | `m.sqrt(25)` |
+| `import os.path as osp` | `osp.exists("datasets")` |
+| `from pathlib import Path` | `Path("datasets")` |
+| `from math import sqrt` | `sqrt(25)` |
+| `from math import *` (not recommended) | `sqrt(25)`, `cos(0)` and all the others |
+
+## The problem with the star
+
+<!-- check: fresh -->
+```python
+print(pow(2, 3))
+from math import *
+print(pow(2, 3))
+```
+
+```{.text .output}
+8
+8.0
+```
+
+The same line, two results, and no message. The star replaced the `pow` of Python.
+
+## Your file is a module too
+
+```{.python filename="labels.py"}
+def label(code, bags):
+    return f"{code} | {bags} bags"
+
+if __name__ == "__main__":
+    print(label("SC-27-N-0147", 11))
+```
+
+- `import labels` runs the file **once**, from the first line to the last.
+- Imported, its `__name__` is `"labels"`, and the example does not appear.
+- Run with `uv run labels.py`, its `__name__` is `"__main__"`, and the example appears.
+
+## A dangerous file name
+
+You create `random.py`, and write `import random` in it:
+
+```{.text .output}
+AttributeError: module 'random' has no attribute 'randint' (consider
+renaming '/home/ana/practice/random.py' since it has the same name as
+the standard library module named 'random' ...)
+```
+
+Python looks first in the folder of the program. Your file hides the module.
+
+## Serra Coffee in six files {.compact}
+
+![](../../book/figures/11-1-modules.svg){.figure-wide alt="main imports prompts and report. Prompts imports harvest and lots. Report imports harvest and pricing. Harvest imports lots, and lots imports pricing."}
+
+One subject for each file. The imports go in only one direction.
+
+## Predict before you run {.compact}
+
+```{.python filename="tea.py"}
+print("tea")
+price = 6
+if __name__ == "__main__":
+    print("kettle")
+```
+
+```{.python filename="shop.py"}
+import tea
+import tea
+print(tea.price * 2)
+```
+
+::: {.note .fragment}
+`uv run shop.py` shows `tea` and `12`. The module runs only once, and it is not the program.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 11.1](../../book/11-1-modules-and-imports.html)
+Write your predictions on paper before you open the simulator.
+:::
+
+::: {.item}
+### Create the files
+Divide the program of Serra Coffee, and run it again.
+:::
+
+::: {.item}
+### Do the short problems 1 to 5
+They are in the practice folder of the module.
+:::
+::::

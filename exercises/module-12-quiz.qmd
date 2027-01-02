@@ -1,0 +1,110 @@
+---
+title: "Quiz 12"
+subtitle: "Module 12 · Git and Data Files"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** You changed a file, ran `git add`, and then changed it again. Which version does `git commit` keep?
+
+a) The one of the last `git add`
+b) The one that is in the folder
+c) None, until you run `git add` again
+
+**2.** Yesterday you made a commit with a password, and sent it to a public repository. What is the first thing to do?
+
+a) Delete the line, and make another commit
+b) Change the password in the service where it is used
+c) Write the file in `.gitignore`
+
+**3.** An assistant changed three files of your project, and the program works. What do you do before the commit?
+
+a) Nothing. If it works, it is right
+b) Ask the assistant whether the code is correct
+c) Read the `git diff`, and keep only what you can explain
+
+**4.** `Path("data") / "lots.csv"` was executed, and there was no error. What do you know?
+
+a) The file exists
+b) The folder `data` exists
+c) Nothing about the disk. A path is only an address
+
+**5.** The file `log.txt` has 100 lines. What does it have after this block?
+
+```{.text}
+with open("log.txt", "w", encoding="utf-8") as log:
+    print("Hello")
+```
+
+a) The 100 lines
+b) Nothing
+c) Only the line `Hello`
+
+**6.** Why do we use `with` to open a file?
+
+a) It closes the file, even if there is an error inside the block
+b) It creates the file if it does not exist
+c) It makes the reading faster
+
+**7.** What does this program show?
+
+<!-- check: fresh prints=73 -->
+```python
+import csv
+
+rows = list(csv.DictReader(["name,bags", "Ana,7", "Rui,3"]))
+print(rows[0]["bags"] + rows[1]["bags"])
+```
+
+a) `10`
+b) `73`
+c) There is a `TypeError`
+
+**8.** You save `{1: ("a", "b")}` with `json.dumps`, and read it with `json.loads`. What returns?
+
+a) `{1: ("a", "b")}`
+b) `{1: ["a", "b"]}`
+c) `{"1": ["a", "b"]}`
+
+**9.** A file begins with the line `name;bags`. How do you read it?
+
+a) `csv.DictReader(file)`
+b) `csv.DictReader(file, delimiter=";")`
+c) `json.loads(file)`
+
+**10.** What does this program show?
+
+<!-- check: fresh prints={"city": "Poços"} -->
+```python
+import json
+
+print(json.dumps({"city": "Poços"}, ensure_ascii=False))
+```
+
+a) `{'city': 'Poços'}`
+b) `{"city": "Poços"}`
+c) `{"city": "Po\u00e7os"}`
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | a | A commit takes what is in the staging area | [12.1](../book/12-1-git-and-github.qmd) |
+| 2 | b | The old commit continues in the history, and someone may already have it. The other two help only for the future | [12.1](../book/12-1-git-and-github.qmd) |
+| 3 | c | A program that works can have a wrong price, or a change that you did not ask for. The commit has your name | [12.1](../book/12-1-git-and-github.qmd) |
+| 4 | c | The operator `/` joins the parts of the address. To know whether the file exists, use `exists()` | [12.2](../book/12-2-paths-and-files.qmd) |
+| 5 | b | The mode `"w"` erases the file when it opens. `print` writes on the screen, and not in the file | [12.2](../book/12-2-paths-and-files.qmd) |
+| 6 | a | What you wrote is in the disk, and the file is free for other programs | [12.2](../book/12-2-paths-and-files.qmd) |
+| 7 | b | In a CSV, everything is a text, so `+` joins the two | [12.3](../book/12-3-csv-and-json.qmd) |
+| 8 | c | In JSON, the keys are texts, and there are no tuples | [12.3](../book/12-3-csv-and-json.qmd) |
+| 9 | b | Without the delimiter, each row would have only one column, called `name;bags` | [12.3](../book/12-3-csv-and-json.qmd) |
+| 10 | b | JSON uses double quotation marks. Without `ensure_ascii=False`, the third option would appear | [12.3](../book/12-3-csv-and-json.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 12](../modules/module-12/index.qmd) · [All exercises](index.qmd)
