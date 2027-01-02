@@ -1,0 +1,490 @@
+---
+title: "6.4 A First Look at Recursion"
+subtitle: "Chapter 6 · Functions"
+aliases:
+  - 5-4-recursion.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+Before the tasting, the laboratory of Serra Coffee must reduce each sample. A machine divides the coffee into two equal halves. If a half still has more than 300 g, it goes back to the machine. How many times does a sample of 1200 g pass through it?
+
+You can write a `while` for this. But listen to how the employee explains the work to a new colleague:
+
+> If the sample has 300 g or less, it is ready. If not, divide it in half, **and do the same with the half**.
+
+The explanation uses itself. A function can do the same thing: solve a problem by calling **itself** with a smaller one. This is called **recursion**.
+
+## 1. Concept
+
+### A function that calls itself
+
+This is the explanation of the employee, in Python:
+
+```python
+def halvings(weight_g: int) -> int:
+    """Return how many times we divide a sample until it has 300 g or less."""
+    if weight_g <= 300:
+        return 0
+    return 1 + halvings(weight_g // 2)
+
+print(halvings(300), halvings(600), halvings(1200))
+```
+
+```{.text .output}
+0 1 2
+```
+
+Read the last line of the function as a sentence: "the number of divisions is this one, **plus** the ones that the half still needs".
+
+There is no new rule of Python here. A call is replaced by its result, as always:
+
+```{.text .output}
+halvings(1200)
+1 + halvings(600)
+1 + (1 + halvings(300))
+1 + (1 + 0)
+2
+```
+
+### The two parts
+
+Every recursive function needs two parts:
+
+- The **base case**: a problem so small that the answer is immediate. Here, the sample with 300 g or less.
+- The **recursive case**: the function solves a **smaller** problem with a call to itself, and uses the result to build its own.
+
+And there is a condition that connects them: each call must be **closer to the base case** than the previous one. Half of a sample is always smaller than the sample, so one day we arrive at 300 g.
+
+### Trust the smaller call
+
+The most common difficulty is to try to follow all the calls in your head. To **write** a recursive function, you do not need to. Ask only these three questions:
+
+1. What is the smallest problem, and what is its answer?
+2. If somebody gave me the answer of a slightly smaller problem, how would I complete mine?
+3. Does the smaller problem always go in the direction of the first one?
+
+Let us try with a text. How do we read `"bag"` backwards?
+
+1. The empty text backwards is the empty text.
+2. If I had `"ag"` backwards, which is `"ga"`, I would put the first letter, `"b"`, at the end.
+3. The text without its first letter is always shorter, until it is empty.
+
+```python
+def reverse(text: str) -> str:
+    """Return the text from the end to the beginning."""
+    if text == "":
+        return ""
+    return reverse(text[1:]) + text[0]
+
+print(reverse("bag"), reverse("harvest"))
+```
+
+```{.text .output}
+gab tsevrah
+```
+
+### Without a base case
+
+What happens if we forget the base case?
+
+<!-- check: error -->
+```python
+def halvings(weight_g):
+    return 1 + halvings(weight_g // 2)
+
+print(halvings(1200))
+```
+
+```{.text .output}
+RecursionError: maximum recursion depth exceeded
+```
+
+Each call waits for the next one, and there is no last one. Python stops the program when about a thousand calls are waiting. In the traceback, the same line appears again and again.
+
+A `RecursionError` almost always has one of these causes:
+
+- there is no base case;
+- the base case exists, but the calls jump over it, such as `if n == 0` with a function that goes from 1 to -1;
+- the problem does not become smaller, such as `reverse(text)` in the place of `reverse(text[1:])`.
+
+### Recursion or loop?
+
+Anything that you write with recursion can also be written with a loop. This is the factorial of [Section 4.3](4-3-counters-accumulators-searches.qmd) in the two forms:
+
+```python
+def factorial_loop(n: int) -> int:
+    """Return 1 x 2 x ... x n."""
+    product = 1
+    for k in range(1, n + 1):
+        product *= k
+    return product
+
+def factorial(n: int) -> int:
+    """Return 1 x 2 x ... x n."""
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial_loop(5), factorial(5))
+```
+
+```{.text .output}
+120 120
+```
+
+In Python, prefer the loop when it is natural: to count, to add, to go through a text. It has no limit of calls, and most people read it more easily.
+
+Recursion is the natural choice when the problem **contains smaller copies of itself**, and each part must be treated in the same way. A folder contains folders. A family tree contains the family tree of the mother and that of the father. A comment on a website has answers, which have answers. The step 4 has an example of this kind.
+
+## 2. Visualization
+
+In [Section 5.4](5-4-tracebacks-and-the-debugger.qmd), you saw functions that wait for each other. In recursion, the functions that wait are several calls of the **same** one. Each call has its own names, as you learned in [Section 6.2](6-2-scope.qmd), so there are three different `weight_g` in @fig-calls.
+
+![The calls of halvings(1200)](figures/6-4-calls.svg){#fig-calls fig-alt="Three boxes. The call halvings(1200), with weight_g equal to 1200, calls halvings(600), which calls halvings(300). The last one is the base case and returns 0. The second receives 0 and returns 1. The first receives 1 and returns 2."}
+
+::: {.content-visible when-format="html"}
+In the simulator, the result of the smaller call goes first to the name `rest`, so that you can see it arrive. Look at the right side: the groups of names appear one by one, and then they disappear in the contrary order.
+
+```{=html}
+<div class="sim" data-program="halvings"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+Line 5 runs for the first time only after the base case. Until there, no calculation was completed.
+:::
+
+::: {.content-visible when-format="typst"}
+On the [website](6-4-recursion.qmd#visualization), a simulator shows the names of each call appear one by one, and then disappear in the contrary order. The addition runs for the first time only after the base case. Until there, no calculation was completed.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+For each program, write the calls one below the other, as we did with `halvings(1200)`. One of them stops with an error.
+
+#### Program A
+
+<!-- check: fresh prints=6 -->
+```python
+def total(n):
+    if n == 0:
+        return 0
+    return n + total(n - 1)
+
+print(total(3))
+```
+
+#### Program B
+
+<!-- check: fresh prints=3\n2\n1\ngo -->
+```python
+def countdown(n):
+    if n == 0:
+        print("go")
+        return
+    print(n)
+    countdown(n - 1)
+
+countdown(3)
+```
+
+#### Program C
+
+<!-- check: fresh prints=go\n1\n2\n3 -->
+```python
+def countdown(n):
+    if n == 0:
+        print("go")
+        return
+    countdown(n - 1)
+    print(n)
+
+countdown(3)
+```
+
+#### Program D
+
+<!-- check: fresh prints=b-a-g- -->
+```python
+def spread(text):
+    if text == "":
+        return ""
+    return text[0] + "-" + spread(text[1:])
+
+print(spread("bag"))
+```
+
+#### Program E
+
+<!-- check: fresh error prints=RecursionError: maximum recursion depth exceeded -->
+```python
+def halves(n):
+    if n == 1:
+        return 0
+    return 1 + halves(n // 2)
+
+print(halves(0))
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Each time a function returns, look at which call receives the value.
+
+```{=html}
+<div class="sim" data-program="factorial" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Leave "Two calls" for the end, after you read step 4.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](6-4-recursion.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Two halves, and not only one
+
+Until here, we followed only one of the halves. But the laboratory uses all the coffee: **the two** halves go back to the machine, and each one can be divided again. How many portions are there at the end?
+
+Use the three questions:
+
+1. A sample with 300 g or less is already one portion.
+2. If I knew the number of portions of each half, I would add the two.
+3. A half is always smaller.
+
+```python
+def portions(weight_g: int) -> int:
+    """Return the number of portions of 300 g or less that a sample gives."""
+    if weight_g <= 300:
+        return 1
+    half = weight_g // 2
+    return portions(half) + portions(weight_g - half)
+
+print(portions(300), portions(600), portions(1200))
+```
+
+```{.text .output}
+1 2 4
+```
+
+For the second half we wrote `weight_g - half`, and not `half` again. With 601 g, the halves have 300 g and 301 g, and no coffee disappears.
+
+The function has two calls to itself. Try to imagine it with a `while`: the program would have to remember which halves are still waiting. Here, the calls themselves do the waiting.
+
+### See the calls
+
+To understand a recursive function, or to correct it, make each call show itself, with more spaces at each level. A parameter with a default value keeps the level, so the person who calls does not need to know it:
+
+```python
+def show_division(weight_g: int, level: int = 0) -> None:
+    """Show how a sample is divided, with one level of indentation for each division."""
+    print("    " * level + f"{weight_g} g")
+    if weight_g > 300:
+        half = weight_g // 2
+        show_division(half, level + 1)
+        show_division(weight_g - half, level + 1)
+
+show_division(1000)
+```
+
+```{.text .output}
+1000 g
+    500 g
+        250 g
+        250 g
+    500 g
+        250 g
+        250 g
+```
+
+Read the order of the lines. The first half is divided until the end **before** the second one begins. This is what "wait for the result" means.
+
+Where is the base case? It is the `if` that does nothing when it is false. A function that only shows something does not need a `return`, but it still needs a moment to stop.
+
+### Where you will meet it again
+
+You do not need recursion for the project, or for most programs of this course. It returns when the data contain data of the same kind, such as the lists inside lists of Module 8 and the folders of a computer. When you see a problem like that, remember the employee: "do the same with each half".
+
+## 5. Tests
+
+### Begin with the smallest
+
+For a recursive function, the order of the tests helps you to find the mistake:
+
+```python
+print(portions(300) == 1)     # the base case, at its limit
+print(portions(1) == 1)       # inside the base case
+print(portions(301) == 2)     # only one level
+print(portions(1200) == 4)    # two levels
+print(portions(1000) == 4)
+print(portions(601) == 3)     # halves that are not equal
+```
+
+```{.text .output}
+True
+True
+True
+True
+True
+True
+```
+
+If the first test fails, the base case is wrong, and the others do not matter yet. If only the base cases pass, look at how you build the answer from the smaller one.
+
+### Compare with a loop
+
+When you know two ways to calculate the same thing, one can test the other:
+
+```python
+def halvings_loop(weight_g: int) -> int:
+    """Return how many times we divide a sample until it has 300 g or less."""
+    count = 0
+    while weight_g > 300:
+        weight_g = weight_g // 2
+        count += 1
+    return count
+
+def halvings(weight_g: int) -> int:
+    """Return how many times we divide a sample until it has 300 g or less."""
+    if weight_g <= 300:
+        return 0
+    return 1 + halvings(weight_g // 2)
+
+different = 0
+for weight_g in range(1, 20_001):
+    if halvings(weight_g) != halvings_loop(weight_g):
+        different += 1
+print("Different answers:", different)
+```
+
+```{.text .output}
+Different answers: 0
+```
+
+Twenty thousand tests, and we did not calculate any answer by hand. If the two had the same mistake, this test would not see it, so keep also some values that you calculated yourself.
+
+### Which arguments never arrive?
+
+Program E had a base case, and it did not work for 0. For each recursive function, look for the arguments that never arrive at the base case. The usual suspects are zero, negative numbers and the empty text:
+
+<!-- check: error -->
+```python
+def factorial(n: int) -> int:
+    """Return 1 x 2 x ... x n."""
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(-1))
+```
+
+```{.text .output}
+RecursionError: maximum recursion depth exceeded
+```
+
+The factorial of a negative number does not exist. The function could return `None` for it, or the docstring could say that `n` must be zero or more. The important thing is that you decided.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `6`, from 3 + (2 + (1 + 0)).
+
+**Program B:** `3`, `2`, `1` and `go`. Each call shows its number **before** the smaller call.
+
+**Program C:** `go`, `1`, `2` and `3`. Now each call shows its number **after** the smaller one ends. The first number that appears is the one of the last call.
+
+**Program D:** `b-a-g-`. Each letter receives a hyphen, also the last one.
+
+**Program E:** a `RecursionError`. Half of 0 is 0, so the function never arrives at 1. The correction is `if n <= 1`.
+:::
+
+## 6. Practice and summary
+
+1. Write `stars(n)`, which returns a text with `n` asterisks, without a loop and without the operator `*`.
+2. This function should say whether a text has a certain character. It gives `False` for `has("bag", "g")`. Find the mistake with the three questions.
+
+    <!-- check: fresh prints=False -->
+
+    ```python
+    def has(text, character):
+        if len(text) == 1:
+            return False
+        if text[0] == character:
+            return True
+        return has(text[1:], character)
+
+    print(has("bag", "g"))
+    ```
+
+3. What does `ruler(3)` show? Write the answer before you run it, and count the lines.
+
+    <!-- check: fresh prints=-\n--\n-\n---\n-\n--\n- -->
+
+    ```python
+    def ruler(n):
+        if n > 0:
+            ruler(n - 1)
+            print("-" * n)
+            ruler(n - 1)
+
+    ruler(3)
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.**
+
+```python
+def stars(n: int) -> str:
+    """Return a text with n asterisks."""
+    if n == 0:
+        return ""
+    return "*" + stars(n - 1)
+
+print(stars(5), len(stars(40)))
+```
+
+```{.text .output}
+***** 40
+```
+
+**2.** The smallest text is not the one with one character. It is the empty one. With `len(text) == 1`, the function says "no" without looking at the last character:
+
+```python
+def has(text: str, character: str) -> bool:
+    """Say whether the character is in the text."""
+    if text == "":
+        return False
+    if text[0] == character:
+        return True
+    return has(text[1:], character)
+
+print(has("bag", "g"), has("bag", "x"), has("", "x"))
+```
+
+```{.text .output}
+True False False
+```
+
+In a real program, you would write `character in text`.
+
+**3.** There are 7 lines, with the lengths 1, 2, 1, 3, 1, 2 and 1. It shows the ruler of size 2, then its own mark, and then the ruler of size 2 again. The marks of a real ruler, for halves and quarters, follow the same design.
+:::
+
+You have completed the sixth chapter. Now do the [short problems](../exercises/module-06-problems.qmd), then the [guided exercise](../exercises/module-06-guided.qmd), and finish with the [quiz](../exercises/module-06-quiz.qmd). After that, begin the [project of Part I](../project/part-1.qmd).
+
+::: {.callout-important}
+## Summary
+- A recursive function solves a problem by calling itself with a smaller one.
+- It needs a base case, a recursive case, and calls that always go closer to the base case.
+- To write it, trust the smaller call: suppose that its answer is right, and complete yours.
+- Each call has its own names, and it waits for the smaller one to end.
+- Prefer a loop when it is natural. Use recursion when the problem contains smaller copies of itself.
+:::

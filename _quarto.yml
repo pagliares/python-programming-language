@@ -65,66 +65,76 @@ website:
       contents:
         - text: "About the book"
           href: book/index.qmd
-        - section: "Chapter 1 · Values, Names and Expressions"
+        - section: "Chapter 1 · Getting Started"
           contents:
-            - book/1-1-running-a-program.qmd
-            - book/1-2-numbers-text-types.qmd
-            - book/1-3-names-and-assignment.qmd
-            - book/1-4-input-and-output.qmd
-        - section: "Chapter 2 · Decisions"
+            - book/1-1-what-is-a-program.qmd
+            - book/1-2-first-notebook.qmd
+            - book/1-3-how-to-study.qmd
+            - book/1-4-your-own-computer.qmd
+        - section: "Chapter 2 · Values, Names and Expressions"
           contents:
-            - book/2-1-comparisons-and-logic.qmd
-            - book/2-2-if-elif-else.qmd
-            - book/2-3-ordering-and-match.qmd
-            - book/2-4-first-function.qmd
-        - section: "Chapter 3 · Repetition"
+            - book/2-1-running-a-program.qmd
+            - book/2-2-numbers-text-types.qmd
+            - book/2-3-names-and-assignment.qmd
+            - book/2-4-input-and-output.qmd
+        - section: "Chapter 3 · Decisions"
           contents:
-            - book/3-1-while-and-termination.qmd
-            - book/3-2-for-and-range.qmd
-            - book/3-3-counters-accumulators-searches.qmd
-            - book/3-4-nested-loops.qmd
-        - section: "Chapter 4 · Text and Debugging"
+            - book/3-1-comparisons-and-logic.qmd
+            - book/3-2-if-elif-else.qmd
+            - book/3-3-ordering-and-match.qmd
+            - book/3-4-first-function.qmd
+        - section: "Chapter 4 · Repetition"
           contents:
-            - book/4-1-indexing-and-slicing.qmd
-            - book/4-2-string-methods-and-formatting.qmd
-            - book/4-3-unicode-and-encodings.qmd
-            - book/4-4-tracebacks-and-the-debugger.qmd
-        - section: "Chapter 5 · Functions"
+            - book/4-1-while-and-termination.qmd
+            - book/4-2-for-and-range.qmd
+            - book/4-3-counters-accumulators-searches.qmd
+            - book/4-4-nested-loops.qmd
+        - section: "Chapter 5 · Text and Debugging"
           contents:
-            - book/5-1-parameters-and-return.qmd
-            - book/5-2-scope.qmd
-            - book/5-3-decomposition-docstrings-hints.qmd
-            - book/5-4-recursion.qmd
-        - section: "Chapter 6 · Lists and Tuples"
+            - book/5-1-indexing-and-slicing.qmd
+            - book/5-2-string-methods-and-formatting.qmd
+            - book/5-3-unicode-and-encodings.qmd
+            - book/5-4-tracebacks-and-the-debugger.qmd
+        - section: "Chapter 6 · Functions"
           contents:
-            - book/6-1-list-operations-and-slicing.qmd
-            - book/6-2-sorting-and-tuples.qmd
-            - book/6-3-mutability-aliasing-copies.qmd
-            - book/6-4-nested-lists.qmd
-        - section: "Chapter 7 · Dictionaries and Sets"
+            - book/6-1-parameters-and-return.qmd
+            - book/6-2-scope.qmd
+            - book/6-3-decomposition-docstrings-hints.qmd
+            - book/6-4-recursion.qmd
+        - section: "Chapter 7 · Lists and Tuples"
           contents:
-            - book/7-1-lookup-and-counting.qmd
-            - book/7-2-grouping.qmd
-            - book/7-3-nested-data.qmd
-            - book/7-4-set-operations.qmd
-        - section: "Chapter 8 · Idiomatic Python"
+            - book/7-1-list-operations-and-slicing.qmd
+            - book/7-2-sorting-and-tuples.qmd
+            - book/7-3-mutability-aliasing-copies.qmd
+        - section: "Chapter 8 · Nested Lists and Dictionaries"
           contents:
-            - book/8-1-enumerate-zip-comprehensions.qmd
-            - book/8-2-unpacking-args-kwargs.qmd
-            - book/8-3-functions-as-values.qmd
-            - book/8-4-counter-deque-choosing.qmd
-        - section: "Chapter 9 · Projects and Version Control"
+            - book/8-1-nested-lists.qmd
+            - book/8-2-lookup-and-counting.qmd
+            - book/8-3-grouping.qmd
+        - section: "Chapter 9 · Nested Data, Sets and Comprehensions"
           contents:
-            - book/9-1-modules-and-imports.qmd
-            - book/9-2-standard-library.qmd
-            - book/9-3-environments-and-packages.qmd
-            - book/9-4-git-and-github.qmd
-        - section: "Chapter 10 · Files and Exceptions"
+            - book/9-1-nested-data.qmd
+            - book/9-2-set-operations.qmd
+            - book/9-3-enumerate-zip-comprehensions.qmd
+        - section: "Chapter 10 · Idiomatic Python"
           contents:
-            - book/10-1-paths-and-files.qmd
-            - book/10-2-csv-and-json.qmd
-            - book/10-3-handling-exceptions.qmd
-            - book/10-4-raising-exceptions.qmd
+            - book/10-1-unpacking-args-kwargs.qmd
+            - book/10-2-functions-as-values.qmd
+            - book/10-3-counter-deque-choosing.qmd
+        - section: "Chapter 11 · Modules and Environments"
+          contents:
+            - book/11-1-modules-and-imports.qmd
+            - book/11-2-standard-library.qmd
+            - book/11-3-environments-and-packages.qmd
+        - section: "Chapter 12 · Git and Data Files"
+          contents:
+            - book/12-1-git-and-github.qmd
+            - book/12-2-paths-and-files.qmd
+            - book/12-3-csv-and-json.qmd
+        - section: "Chapter 13 · Exceptions"
+          contents:
+            - book/13-1-handling-exceptions.qmd
+            - book/13-2-raising-exceptions.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(242,193,78,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[The Python Programming Language]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 

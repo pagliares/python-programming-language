@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 6 · Lesson 6.3 · Mutability, Aliasing and Copies"
+pagetitle: "Module 6 · Lesson 6.3 · Decomposition, Docstrings and Type Hints"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Mutability, Aliasing<br>and Copies {.cover}
+## Decomposition, Docstrings<br>and Type Hints {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 6 · Lesson 6.3
@@ -33,169 +33,144 @@ The Python Programming Language · Module 6 · Lesson 6.3
 [← Module page](index.html) · [Slides in PDF](slides-6-3.pdf) · [Course website](../../index.html)
 :::
 
-## Who changed the original?
+## One small change
 
-```python
-weights = [600, 480, 720]
-original = weights
-weights[0] = 610
-print("Original: ", original)
-print("Corrected:", weights)
-```
+"From now on, the fee is 3% for lots below 80 points."
 
-```{.text .output}
-Original:  [610, 480, 720]
-Corrected: [610, 480, 720]
-```
+- In a program without functions, you read **everything** to find the place.
+- To test the change, you type a score and a weight each time.
 
-There are two names, and only **one** list.
-
-## A link, or a copy {.compact}
-
-![](../../book/figures/6-3-alias.svg){.figure-wide alt="After original = weights, the two names have arrows to the same list. After original = weights.copy(), each name has an arrow to its own list."}
-
-An assignment never copies a list. It gives one more name to it: an **alias**.
-
-## Change the list, or move the arrow
-
-```python
-a = [1, 2]
-b = a
-b.append(3)      # changes the list
-print(a, b)
-b = [9]          # moves the arrow of b
-print(a, b)
-```
-
-```{.text .output}
-[1, 2, 3] [1, 2, 3]
-[1, 2, 3] [9]
-```
-
-All the aliases see a change in the list. An assignment moves only one name.
-
-## Equal, or the same?
-
-```python
-a = [1, 2]
-b = a
-c = a.copy()
-print(a == b, a is b)
-print(a == c, a is c)
-```
-
-```{.text .output}
-True True
-True False
-```
-
-`==` compares the items. `is` asks whether it is the same list.
-
-## A parameter is an alias
-
-```python
-def register(weights, kg):
-    weights.append(kg)
-
-morning = [600, 480]
-register(morning, 720)
-print(morning)
-```
-
-```{.text .output}
-[600, 480, 720]
-```
-
-| | Changes the argument | Creates a new list |
-|---|---|---|
-| Returns | `None` | The new list |
-| In Python | `weights.sort()` | `sorted(weights)` |
-
-## The default that remembers
-
-```python
-def register(kg, weights=[]):
-    weights.append(kg)
-    return weights
-
-print(register(600))
-print(register(480))
-```
-
-```{.text .output}
-[600]
-[600, 480]
-```
-
-::: {.warn}
-The default is **one** list, created at the line of the `def`. All the calls share it.
+::: {.note}
+To **decompose** is to divide a problem into smaller ones, until each of them is easy.
 :::
 
-## Never use a list as a default value
+## One job for each function
 
-```python
-def register(kg, weights=None):
-    if weights is None:
-        weights = []
-    weights.append(kg)
-    return weights
+:::: {.cards .two}
+::: {.card}
+### The sentence
+Describe the function in one sentence. If you need "and", there are probably two functions.
+:::
 
-print(register(600))
-print(register(480))
-```
+::: {.card}
+### The name
+If you cannot find a good name, the piece has no clear job.
+:::
+::::
 
-```{.text .output}
-[600]
-[480]
-```
+## Three kinds of work
 
-`None` never changes, and the function creates a list at each call.
+| Kind | Example | Test with `==`? |
+|---|---|---|
+| Asks the user | `read_number` | No |
+| Calculates or decides | `price_of`, `delivery_value` | **Yes** |
+| Shows | `show_receipt` | No |
 
-## The program remembers the harvest
+Put the rules in the second group, without any `input` or `print`.
+
+## A small main function {.compact}
 
 <!-- check: skip -->
 ```python
-position = find_lot(harvest, code)
-if position is None:
-    harvest.append((code, score, weight_kg))
-else:
-    correct_weight(harvest, position, weight_kg)
+def main() -> None:
+    """Receive one delivery, and show its receipt."""
+    code = read_lot()
+    score = read_number("Score: ", maximum=100)
+    weight_kg = read_number("Weight in kg: ", minimum=1)
+    grade = classify(score)
+    value = delivery_value(weight_kg, price_of(grade))
+    show_receipt(code, grade, weight_kg, value)
+
+main()
 ```
 
-- `main` owns the list, and lends it to the functions.
-- A lot is a tuple, so a correction puts **another tuple** in the same place.
+It only connects the pieces. Begin to read a program here.
+
+## Who calls whom {.compact}
+
+![](../../book/figures/6-3-tree.svg){.figure-wide alt="The function main calls read_lot, read_number, classify, price_of, delivery_value, show_receipt and report_line. The function read_lot calls repair and has_lot_form, which calls only_digits. The function show_receipt also calls report_line."}
+
+## The docstring
+
+```python
+def average_weight(total_kg, bags):
+    """Return the average weight of a bag, in kg.
+
+    Return None if there are no bags.
+    """
+    if bags == 0:
+        return None
+    return total_kg / bags
+```
+
+It says **what** the function gives, the units and the special cases. `help(average_weight)` shows it.
+
+## Type hints
+
+```python
+def delivery_value(weight_kg: float, price_per_bag: float,
+                   fee_percent: float = 2) -> float:
+    """Return the value of a delivery in R$, without the fee."""
+    value = weight_kg / 60 * price_per_bag
+    return value - value * fee_percent / 100
+```
+
+| Hint | Meaning |
+|---|---|
+| `-> None` | It returns nothing |
+| `-> float | None` | A `float`, or `None` when there is no answer |
+
+## Python does not check the hints
+
+```python
+def double(n: float) -> float:
+    return n * 2
+
+print(double("60"))
+```
+
+```{.text .output}
+6060
+```
+
+::: {.warn}
+Hints are for people and tools. They do not replace the conversion of an `input`, or the tests.
+:::
 
 ## Predict before you run
 
-<!-- check: fresh prints=[1, 2] -->
+<!-- check: fresh prints=A\nB\nC -->
 ```python
-def restart(items):
-    items = []
+def second():
+    print("B")
 
-numbers = [1, 2]
-restart(numbers)
-print(numbers)
+def first():
+    print("A")
+    second()
+    print("C")
+
+first()
 ```
 
 ::: {.note .fragment}
-`[1, 2]`. The assignment moves only the arrow of the local name.
+`A`, `B` and `C`. The function `first` waits while `second` runs.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 6.3](../../book/6-3-mutability-aliasing-copies.html)
-Draw the names, the lists and the arrows.
+### Read [Section 6.3](../../book/6-3-decomposition-docstrings-hints.html)
+Read the complete program from `main`, and not from the first line.
 :::
 
 ::: {.item}
 ### Run the notebook
-Register a lot twice, and correct its weight.
+Add the new fee, and run the tests again.
 :::
 
 ::: {.item}
 ### Use the simulator of the section
-Try "The default that remembers", and continue with Lesson 6.4.
+Complete one program without any mistake, and continue with Lesson 6.4.
 :::
 ::::

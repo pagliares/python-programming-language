@@ -2,7 +2,7 @@
 title: "Setup"
 ---
 
-## Modules 1 to 8: only a browser
+## Modules 1 to 10: only a browser
 
 You do not need to install anything. The notebooks run in [Google Colab](https://colab.research.google.com/), which is free and needs a Google account.
 
@@ -16,9 +16,9 @@ You do not need to install anything. The notebooks run in [Google Colab](https:/
 A notebook remembers everything that you ran, in the order you ran it. When the results do not make sense, select **Runtime → Restart session and run all**.
 :::
 
-## From Module 9: your own computer
+## From Module 11: your own computer
 
-From Module 9, you work with projects of several files, an editor, and Git. You need three programs and one account, and all of them are free. Prepare everything at once, in this order. It takes about 30 minutes.
+From Module 11, you work with projects of several files, an editor, and Git. You need three programs and one account, and all of them are free. Prepare everything at once, in this order. It takes from 30 minutes to one hour. [Section 1.4](book/1-4-your-own-computer.qmd) explains what each tool does, and you may do it already in Module 1, if you prefer.
 
 The commands below go in a **terminal**: the program *PowerShell* on Windows, and *Terminal* on macOS and Linux.
 
@@ -70,7 +70,7 @@ git config --global user.email "ana@example.com"
 git config --global init.defaultBranch main
 ```
 
-The email appears in the history of your public projects. [Section 9.4](book/9-4-git-and-github.qmd#before-the-first-time) shows how to hide it.
+The email appears in the history of your public projects. [Section 12.1](book/12-1-git-and-github.qmd#before-the-first-time) shows how to hide it.
 
 ### 4. An account on GitHub
 
@@ -100,7 +100,7 @@ uv run hello.py
 Hello, Serra!
 ```
 
-If you see the message, your computer is ready for [Module 9](modules/module-09/index.qmd).
+If you see the message, your computer is ready for [Module 11](modules/module-11/index.qmd).
 
 ::: {.callout-tip}
 ## If something fails

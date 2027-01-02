@@ -1,5 +1,5 @@
 ---
-title: "Module 6 · Lists and Tuples"
+title: "Module 6 · Functions"
 subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
 ---
 
@@ -7,12 +7,12 @@ subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
 
 ## About this module
 
-Until now, your programs kept totals and forgot the values. Now they will remember. By the end of the module, you will be able to:
+Your programs have grown, and now you will learn to divide them. By the end of the module, you will be able to:
 
-- keep many values in a list, change them, and choose some of them with slices and loops;
-- sort a list by the criterion that you need, and keep the values of a record together in a tuple;
-- predict when two names share the same list, and make a copy when they should not;
-- represent a table with a list of lists, and go through it by row and by column.
+- write functions that are easy to call, with keyword arguments, default values and a clear result;
+- say which names a function can see, and why it does not disturb the rest of the program;
+- divide a program into functions with one job each, and document them with docstrings and type hints;
+- read and write a simple recursive function, and decide when a loop is better.
 
 **You need:** [Module 5](../module-05/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
 
@@ -20,10 +20,10 @@ Until now, your programs kept totals and forgot the values. Now they will rememb
 
 | # | Lesson | Book | Slides | Video |
 |:-:|---|:-:|:-:|:-:|
-| 6.1 | List Operations and Slicing | [Read](../../book/6-1-list-operations-and-slicing.qmd) | [Slides](slides-6-1.qmd) · [PDF](slides-6-1.pdf){download="python-lesson-6-1-slides.pdf"} | Planned |
-| 6.2 | Sorting and Tuples | [Read](../../book/6-2-sorting-and-tuples.qmd) | [Slides](slides-6-2.qmd) · [PDF](slides-6-2.pdf){download="python-lesson-6-2-slides.pdf"} | Planned |
-| 6.3 | Mutability, Aliasing and Copies | [Read](../../book/6-3-mutability-aliasing-copies.qmd) | [Slides](slides-6-3.qmd) · [PDF](slides-6-3.pdf){download="python-lesson-6-3-slides.pdf"} | Planned |
-| 6.4 | Nested Lists | [Read](../../book/6-4-nested-lists.qmd) | [Slides](slides-6-4.qmd) · [PDF](slides-6-4.pdf){download="python-lesson-6-4-slides.pdf"} | Planned |
+| 6.1 | Parameters, Defaults and Return Values | [Read](../../book/6-1-parameters-and-return.qmd) | [Slides](slides-6-1.qmd) · [PDF](slides-6-1.pdf){download="python-lesson-6-1-slides.pdf"} | Planned |
+| 6.2 | Scope | [Read](../../book/6-2-scope.qmd) | [Slides](slides-6-2.qmd) · [PDF](slides-6-2.pdf){download="python-lesson-6-2-slides.pdf"} | Planned |
+| 6.3 | Decomposition, Docstrings and Type Hints | [Read](../../book/6-3-decomposition-docstrings-hints.qmd) | [Slides](slides-6-3.qmd) · [PDF](slides-6-3.pdf){download="python-lesson-6-3-slides.pdf"} | Planned |
+| 6.4 | A First Look at Recursion | [Read](../../book/6-4-recursion.qmd) | [Slides](slides-6-4.qmd) · [PDF](slides-6-4.pdf){download="python-lesson-6-4-slides.pdf"} | Planned |
 
 : {tbl-colwidths="[8,44,12,22,14]"}
 
@@ -37,29 +37,33 @@ The notebook has the programs of the book and the short problems, with automatic
 
 ## Exercises
 
-- [Short problems](../../exercises/module-06-problems.qmd): ten small tasks, with solutions.
-- [Guided exercise](../../exercises/module-06-guided.qmd): the table of a championship.
+- [Short problems](../../exercises/module-06-problems.qmd): ten small tasks, with solutions. Three of them are extra.
+- [Guided exercise](../../exercises/module-06-guided.qmd): a calendar for any month.
 - [Quiz 6](../../exercises/module-06-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-At the end of this module, the program keeps **all the lots of a harvest**. It notices a code that was already registered and corrects its weight, and it shows the lots from the best score to the worst, with the totals. A second program keeps the map of the drying yard, and says where each lot is.
+At the end of this module, the programs of the cooperative become one, divided into functions. It repairs the code of each lot, classifies it, calculates the value without the fee, and shows the receipts and the total of the day. Each rule is in one place, with its own tests.
+
+This module opens Unit II, Functions and Data.
 
 ## Project
 
-The program of [Milestone 1](../../project/part-1.qmd#milestone-1-subject-chosen-first-functions-working) forgets each record when the next one arrives. You now have the tool to keep them, in a list of tuples. Milestone 2 closes with Module 8, so you do not need to deliver anything now.
+You now know enough to begin a program of your own. The [statement of the project](../../project/part-1.qmd) helps you to choose a subject, and explains [Milestone 1](../../project/part-1.qmd#milestone-1-subject-chosen-first-functions-working): subject chosen, first functions working.
 
 ## Weekly study
 
 | Activity | Time |
 |---|:-:|
-| Read the four sections, and write your predictions | 1h20 |
-| Run the notebook, and compare | 40 min |
-| Solve the short problems | 1h00 |
-| Do the guided exercise | 45 min |
+| Read the four sections, and write your predictions | 1h10 |
+| Run the notebook, and compare | 30 min |
+| Solve the main short problems | 45 min |
+| Do the guided exercise | 40 min |
 | Answer the quiz | 15 min |
-| **Total** | **4h00** |
+| **Total** | **3h20** |
 
 : {tbl-colwidths="[75,25]"}
+
+The project is not included in this table. Milestone 1 takes about 3 more hours, so you may use a second week for it.
 
 See [Weekly study](../../study.qmd) for advice on studying alone.

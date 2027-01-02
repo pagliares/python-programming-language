@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 7 · Lesson 7.3 · Nested Data"
+pagetitle: "Module 7 · Lesson 7.3 · Mutability, Aliasing and Copies"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Nested Data {.cover}
+## Mutability, Aliasing<br>and Copies {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 7 · Lesson 7.3
@@ -33,143 +33,169 @@ The Python Programming Language · Module 7 · Lesson 7.3
 [← Module page](index.html) · [Slides in PDF](slides-7-3.pdf) · [Course website](../../index.html)
 :::
 
-## What is `lot[2]`?
+## Who changed the original?
 
 ```python
-lot = ("SC-27-N-0147", "Helena Prado", 86.5, 600)
-weight_kg = lot[2]
-print(f"{weight_kg} kg")
+weights = [600, 480, 720]
+original = weights
+weights[0] = 610
+print("Original: ", original)
+print("Corrected:", weights)
 ```
 
 ```{.text .output}
-86.5 kg
+Original:  [610, 480, 720]
+Corrected: [610, 480, 720]
+```
+
+There are two names, and only **one** list.
+
+## A link, or a copy {.compact}
+
+![](../../book/figures/7-3-alias.svg){.figure-wide alt="After original = weights, the two names have arrows to the same list. After original = weights.copy(), each name has an arrow to its own list."}
+
+An assignment never copies a list. It gives one more name to it: an **alias**.
+
+## Change the list, or move the arrow
+
+```python
+a = [1, 2]
+b = a
+b.append(3)      # changes the list
+print(a, b)
+b = [9]          # moves the arrow of b
+print(a, b)
+```
+
+```{.text .output}
+[1, 2, 3] [1, 2, 3]
+[1, 2, 3] [9]
+```
+
+All the aliases see a change in the list. An assignment moves only one name.
+
+## Equal, or the same?
+
+```python
+a = [1, 2]
+b = a
+c = a.copy()
+print(a == b, a is b)
+print(a == c, a is c)
+```
+
+```{.text .output}
+True True
+True False
+```
+
+`==` compares the items. `is` asks whether it is the same list.
+
+## A parameter is an alias
+
+```python
+def register(weights, kg):
+    weights.append(kg)
+
+morning = [600, 480]
+register(morning, 720)
+print(morning)
+```
+
+```{.text .output}
+[600, 480, 720]
+```
+
+| | Changes the argument | Creates a new list |
+|---|---|---|
+| Returns | `None` | The new list |
+| In Python | `weights.sort()` | `sorted(weights)` |
+
+## The default that remembers
+
+```python
+def register(kg, weights=[]):
+    weights.append(kg)
+    return weights
+
+print(register(600))
+print(register(480))
+```
+
+```{.text .output}
+[600]
+[600, 480]
 ```
 
 ::: {.warn}
-There is no error, and the answer is wrong. A position does not say what it is.
+The default is **one** list, created at the line of the `def`. All the calls share it.
 :::
 
-## A record with names
+## Never use a list as a default value
 
 ```python
-lot = {"producer": "Helena Prado", "score": 86.5, "weight_kg": 600}
-print(lot["weight_kg"])
-lot["weight_kg"] = 660
-print(lot)
+def register(kg, weights=None):
+    if weights is None:
+        weights = []
+    weights.append(kg)
+    return weights
+
+print(register(600))
+print(register(480))
 ```
 
 ```{.text .output}
-600
-{'producer': 'Helena Prado', 'score': 86.5, 'weight_kg': 660}
+[600]
+[480]
 ```
 
-Each key is the name of a **field**. All the records have the same fields.
+`None` never changes, and the function creates a list at each call.
 
-## One level for each pair of brackets {.compact}
-
-![](../../book/figures/7-3-path.svg){.figure-wide alt="The dictionary harvest goes from each code to a record. The path harvest, SC-27-W-0032, weight_kg goes to 1200."}
-
-## Go through the records
-
-```python
-harvest = {
-    "SC-27-N-0147": {"producer": "Helena Prado", "score": 86.5},
-    "SC-27-W-0032": {"producer": "Davi Rocha", "score": 78},
-}
-for code, lot in harvest.items():
-    print(code, lot["producer"], lot["score"])
-```
-
-```{.text .output}
-SC-27-N-0147 Helena Prado 86.5
-SC-27-W-0032 Davi Rocha 78
-```
-
-## A wrong name creates a field
-
-```python
-lot = {"producer": "Davi Rocha", "weight_kg": 1200}
-lot["wieght_kg"] = 1150
-print(lot)
-```
-
-```{.text .output}
-{'producer': 'Davi Rocha', 'weight_kg': 1200, 'wieght_kg': 1150}
-```
-
-To **read** a wrong name is a `KeyError`. To **write** one gives no message. Create all the records in one function.
-
-## The copy is shallow
-
-```python
-harvest = {"0147": {"weight_kg": 600}}
-backup = harvest.copy()
-harvest["0147"]["weight_kg"] = 0
-print(backup)
-```
-
-```{.text .output}
-{'0147': {'weight_kg': 0}}
-```
-
-::: {.warn}
-The outer dictionary is new, and the records are shared. Copy each record too.
-:::
-
-## The program became smaller
+## The program remembers the harvest
 
 <!-- check: skip -->
 ```python
-if code in harvest:
-    harvest[code]["weight_kg"] = read_number("Correct weight in kg: ")
+position = find_lot(harvest, code)
+if position is None:
+    harvest.append((code, score, weight_kg))
 else:
-    harvest[code] = new_lot(producer, score, weight_kg)
+    correct_weight(harvest, position, weight_kg)
 ```
 
-- `find_lot` and `correct_weight` disappeared.
-- The index goes from each producer to the **codes**, and each code goes back to the harvest.
-
-## Which form? {.compact}
-
-| The data | A good form |
-|---|---|
-| Two or three values that never change | A tuple |
-| A record with several fields | A dictionary with the names of the fields |
-| Many records, in order | A list of records |
-| Many records, and you look for a code | A dictionary from the code to the record |
-| Things that belong to other things | A dictionary from the owner to a list |
-
-Begin with the **questions** that the program must answer.
+- `main` owns the list, and lends it to the functions.
+- A lot is a tuple, so a correction puts **another tuple** in the same place.
 
 ## Predict before you run
 
-<!-- check: fresh prints=[{'n': 2}, {'n': 6}] -->
+<!-- check: fresh prints=[1, 2] -->
 ```python
-records = [{"n": 1}, {"n": 3}]
-for record in records:
-    record["n"] *= 2
-print(records)
+def restart(items):
+    items = []
+
+numbers = [1, 2]
+restart(numbers)
+print(numbers)
 ```
 
 ::: {.note .fragment}
-`[{'n': 2}, {'n': 6}]`. At each iteration, `record` is an alias of a dictionary of the list.
+`[1, 2]`. The assignment moves only the arrow of the local name.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 7.3](../../book/7-3-nested-data.html)
-Say the path out loud, one level at a time.
+### Read [Section 7.3](../../book/7-3-mutability-aliasing-copies.html)
+Draw the names, the lists and the arrows.
 :::
 
 ::: {.item}
 ### Run the notebook
-Register two producers, and correct a weight.
+Register a lot twice, and correct its weight.
 :::
 
 ::: {.item}
 ### Use the simulator of the section
-Try "A copy of the outer dictionary", and continue with Lesson 7.4.
+Try "The default that remembers", and finish with the exercises of the module.
 :::
 ::::

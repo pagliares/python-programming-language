@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="260" rx="8" fill="#fbfdfd"/>
+<rect x="24" y="36" width="540" height="200" rx="8" fill="none" stroke="#0f5c6b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="40" y="60" fill="#0f2b33" font-weight="600">Your computer</text>
+<rect x="44" y="80" width="150" height="80" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="119.0" y="114.0" text-anchor="middle" fill="#0f2b33" font-weight="600">Editor</text>
+<text x="119.0" y="136.0" text-anchor="middle" fill="#0f2b33">you write files</text>
+<path d="M194 120H228" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="230" y="80" width="150" height="80" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="305.0" y="114.0" text-anchor="middle" fill="#0f2b33" font-weight="600">Terminal</text>
+<text x="305.0" y="136.0" text-anchor="middle" fill="#0f2b33">you give orders</text>
+<path d="M380 108H412" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="414" y="72" width="130" height="62" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="479.0" y="97.0" text-anchor="middle" fill="#0f2b33" font-weight="600">uv</text>
+<text x="479.0" y="119.0" text-anchor="middle" fill="#0f2b33">runs Python</text>
+<path d="M305 160V190H412" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="414" y="160" width="130" height="62" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="479.0" y="185.0" text-anchor="middle" fill="#0f2b33" font-weight="600">Git</text>
+<text x="479.0" y="207.0" text-anchor="middle" fill="#0f2b33">keeps history</text>
+<path d="M544 191H608" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="610" y="160" width="146" height="62" rx="8" fill="#fdf3d7" stroke="#b98a1d" stroke-width="1.5"/>
+<text x="683.0" y="185.0" text-anchor="middle" fill="#0f2b33" font-weight="600">GitHub</text>
+<text x="683.0" y="207.0" text-anchor="middle" fill="#0f2b33">keeps a copy</text>
+</svg>

@@ -1,5 +1,5 @@
 ---
-title: "Module 4 · Text and Debugging"
+title: "Module 4 · Repetition"
 subtitle: "Part I · Python Foundations · Unit I · First Programs"
 ---
 
@@ -7,12 +7,12 @@ subtitle: "Part I · Python Foundations · Unit I · First Programs"
 
 ## About this module
 
-Your programs will look inside texts, and you will learn to find a mistake without guessing. By the end of the module, you will be able to:
+Your programs will repeat work, and stop at the right moment. By the end of the module, you will be able to:
 
-- read any part of a text with indexes and slices, and go through its characters;
-- clean, transform and format texts with methods and f-strings;
-- explain why a text sometimes appears as `JosÃ©`, and repair it;
-- read a traceback, and use the debugger of the notebook to find the cause of a wrong result.
+- repeat a block with `while` as long as a condition is true, and explain why the loop ends;
+- repeat a block with `for` and `range` when the number of iterations is known;
+- count, add, find the largest value, and search, with a loop;
+- put a loop inside another, and say how many times each line runs.
 
 **You need:** [Module 3](../module-03/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
 
@@ -20,10 +20,10 @@ Your programs will look inside texts, and you will learn to find a mistake witho
 
 | # | Lesson | Book | Slides | Video |
 |:-:|---|:-:|:-:|:-:|
-| 4.1 | Indexing and Slicing | [Read](../../book/4-1-indexing-and-slicing.qmd) | [Slides](slides-4-1.qmd) · [PDF](slides-4-1.pdf){download="python-lesson-4-1-slides.pdf"} | Planned |
-| 4.2 | String Methods and Formatting | [Read](../../book/4-2-string-methods-and-formatting.qmd) | [Slides](slides-4-2.qmd) · [PDF](slides-4-2.pdf){download="python-lesson-4-2-slides.pdf"} | Planned |
-| 4.3 | Unicode and Encodings | [Read](../../book/4-3-unicode-and-encodings.qmd) | [Slides](slides-4-3.qmd) · [PDF](slides-4-3.pdf){download="python-lesson-4-3-slides.pdf"} | Planned |
-| 4.4 | Tracebacks and the Debugger | [Read](../../book/4-4-tracebacks-and-the-debugger.qmd) | [Slides](slides-4-4.qmd) · [PDF](slides-4-4.pdf){download="python-lesson-4-4-slides.pdf"} | Planned |
+| 4.1 | `while` and Termination | [Read](../../book/4-1-while-and-termination.qmd) | [Slides](slides-4-1.qmd) · [PDF](slides-4-1.pdf){download="python-lesson-4-1-slides.pdf"} | Planned |
+| 4.2 | `for` and `range` | [Read](../../book/4-2-for-and-range.qmd) | [Slides](slides-4-2.qmd) · [PDF](slides-4-2.pdf){download="python-lesson-4-2-slides.pdf"} | Planned |
+| 4.3 | Counters, Accumulators and Searches | [Read](../../book/4-3-counters-accumulators-searches.qmd) | [Slides](slides-4-3.qmd) · [PDF](slides-4-3.pdf){download="python-lesson-4-3-slides.pdf"} | Planned |
+| 4.4 | Nested Loops | [Read](../../book/4-4-nested-loops.qmd) | [Slides](slides-4-4.qmd) · [PDF](slides-4-4.pdf){download="python-lesson-4-4-slides.pdf"} | Planned |
 
 : {tbl-colwidths="[8,44,12,22,14]"}
 
@@ -37,26 +37,24 @@ The notebook has the programs of the book and the short problems, with automatic
 
 ## Exercises
 
-- [Short problems](../../exercises/module-04-problems.qmd): ten small tasks, with solutions.
-- [Guided exercise](../../exercises/module-04-guided.qmd): checking the ISBN of a book.
+- [Short problems](../../exercises/module-04-problems.qmd): ten small tasks, with solutions. Two of them are extra.
+- [Guided exercise](../../exercises/module-04-guided.qmd): paying off a debt.
 - [Quiz 4](../../exercises/module-04-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-At the end of this module, the program accepts the codes of the lots as people type them. It repairs the differences of form, such as spaces, lowercase letters and missing zeros, and refuses the codes that it would have to guess. It also prepares the names of the producers for a printer that does not know accents.
-
-This module closes Unit I, First Programs.
+At the end of this module, the program works during a whole day. It receives one delivery after another, refuses the impossible weights, and closes the day with a report: how many trucks, the total, the largest delivery and the average. A second program adds the lots of each truck.
 
 ## Weekly study
 
 | Activity | Time |
 |---|:-:|
-| Read the four sections, and write your predictions | 1h20 |
-| Run the notebook, and compare | 40 min |
-| Solve the short problems | 1h00 |
-| Do the guided exercise | 45 min |
+| Read the four sections, and write your predictions | 1h10 |
+| Run the notebook, and compare | 30 min |
+| Solve the main short problems | 50 min |
+| Do the guided exercise | 35 min |
 | Answer the quiz | 15 min |
-| **Total** | **4h00** |
+| **Total** | **3h20** |
 
 : {tbl-colwidths="[75,25]"}
 

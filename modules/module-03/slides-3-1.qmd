@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 3 · Lesson 3.1 · while and Termination"
+pagetitle: "Module 3 · Lesson 3.1 · Comparisons and Boolean Logic"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## while and Termination {.cover}
+## Comparisons and Boolean Logic {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 3 · Lesson 3.1
@@ -33,154 +33,123 @@ The Python Programming Language · Module 3 · Lesson 3.1
 [← Module page](index.html) · [Slides in PDF](slides-3-1.pdf) · [Course website](../../index.html)
 :::
 
-## How many times?
-
-```python
-moisture = 30
-days = 0
-if moisture > 12:
-    moisture -= 3
-    days += 1
-if moisture > 12:
-    moisture -= 3
-    days += 1
-print(days, moisture)
-```
-
-```{.text .output}
-2 24
-```
-
-The coffee is not dry yet. How many copies of the `if` do we need?
-
-## Repeat while it is true
-
-```python
-moisture = 30
-days = 0
-while moisture > 12:
-    moisture -= 3
-    days += 1
-print(days, moisture)
-```
-
-```{.text .output}
-6 12
-```
-
-At the end of the block, Python **goes back** and tests the condition again.
-
-## The path of a `while` {.compact}
-
-![](../../book/figures/3-1-while.svg){.figure-wide alt="The test moisture > 12. If it is true, the block runs and goes back to the test. If it is false, the program continues after the loop."}
-
-Each execution of the block is an **iteration**.
-
-## Three parts
+## Questions with two answers
 
 :::: {.cards .three}
 ::: {.card}
-### Beginning
-`moisture = 30`
-
-What does the first test see?
+### The weight
+Is it greater than zero?
 :::
 
 ::: {.card}
-### Condition
-`moisture > 12`
-
-When do we **continue**?
+### The moisture
+Is it between 10% and 12%?
 :::
 
 ::: {.card}
-### Update
-`moisture -= 3`
-
-What changes each time?
+### The score
+Did the lot reach 80 points?
 :::
 ::::
 
 ::: {.note}
-The condition is tested only at the top. The block may run zero times, and it always runs to its end.
+Before a program can decide, it must be able to **ask**.
 :::
 
-## Loops that never end
+## A comparison produces a value
 
-:::: {.steps}
-::: {.item}
-### The update is missing
-The moisture is always 30.
-:::
-
-::: {.item}
-### The update goes in the wrong direction
-`moisture += 3`
-:::
-
-::: {.item}
-### The value jumps over the limit
-With `!= 12` and steps of 4: 14, 10, 6, 2… Prefer `>` and `<`.
-:::
-::::
-
-::: {.warn}
-To stop the program: the stop button in Colab, or **Ctrl+C** in a terminal.
-:::
-
-## Ask until the answer is valid {.compact}
-
-<!-- check: input=-50|750 -->
 ```python
-while True:
-    weight_kg = float(input("Weight in kg: "))
-    if weight_kg > 0:
-        break
-    print("The weight must be greater than zero.")
-print(f"Bags: {weight_kg / 60:.1f}")
+score = 86.5
+is_specialty = score >= 80
+print(is_specialty)
+print(type(is_specialty))
 ```
 
 ```{.text .output}
-Weight in kg: -50
-The weight must be greater than zero.
-Weight in kg: 750
-Bags: 12.5
+True
+<class 'bool'>
 ```
 
-`break` leaves the loop. Use it when the decision comes in the **middle** of the block.
+Six operators: `==`, `!=`, `<`, `<=`, `>` and `>=`.
+
+::: {.warn}
+`score = 80` gives a value. `score == 80` asks a question.
+:::
+
+## Combining answers
+
+| `a` | `b` | `a and b` | `a or b` | `not a` |
+|---|---|---|---|---|
+| `True` | `True` | `True` | `True` | `False` |
+| `True` | `False` | `False` | `True` | `False` |
+| `False` | `True` | `False` | `True` | `True` |
+| `False` | `False` | `False` | `False` | `True` |
+
+When `and` and `or` appear together, use parentheses.
+
+## Intervals
+
+![](../../book/figures/3-1-range.svg){.figure-wide alt="The interval from 80, included, to 85, not included."}
+
+```python
+moisture = 11.2
+print(10 <= moisture <= 12)
+```
+
+```{.text .output}
+True
+```
+
+## Python stops when it knows the answer
+
+```python
+bags = 0
+total_value = 0
+print(bags > 0 and total_value / bags > 2000)
+```
+
+```{.text .output}
+False
+```
+
+The left side is false, so the division by zero never happens.
+
+## The trap of "A or B" {.compact}
+
+```python
+variety = "Mundo Novo"
+print(variety == "Catuai" or "Bourbon")
+print(variety == "Catuai" or variety == "Bourbon")
+```
+
+```{.text .output}
+Bourbon
+False
+```
+
+::: {.warn}
+Each side of an `or` must be a **complete question**. The first line would accept every variety.
+:::
 
 ## Predict before you run
 
-<!-- check: fresh prints=16 -->
+<!-- check: fresh prints=False\nTrue\nTrue -->
 ```python
-x = 1
-while x < 10:
-    x = x * 2
-print(x)
+typed = "5"
+print(typed == 5)
+print(int(typed) == 5.0)
+print(not 5 > 5)
 ```
 
 ::: {.note .fragment}
-`16`. The values are 1, 2, 4, 8 and 16. The test with 8 is true, so the block runs once more.
-:::
-
-## What to test
-
-| Case | Example | Days |
-|---|---|---|
-| No iteration | 12%, already at the limit | 0 |
-| One iteration | 13% | 1 |
-| Exact end | 15%, arrives at 12 | 1 |
-| Many iterations | 30% | 6 |
-
-::: {.note}
-A loop can be right for ten iterations and wrong for zero.
+`False`, `True` and `True`. A text is never equal to a number, and 5 is not greater than itself.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 3.1](../../book/3-1-while-and-termination.html)
+### Read [Section 3.1](../../book/3-1-comparisons-and-logic.html)
 Write your predictions before you run anything.
 :::
 
@@ -190,7 +159,7 @@ Compare each result with your prediction.
 :::
 
 ::: {.item}
-### Use the simulator of the section
-Watch the arrow go back to the `while`, and continue with Lesson 3.2.
+### Continue with Lesson 3.2
+The program knows that the weight is wrong. How does it act?
 :::
 ::::

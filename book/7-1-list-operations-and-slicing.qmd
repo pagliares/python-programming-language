@@ -1,0 +1,585 @@
+---
+title: "7.1 List Operations and Slicing"
+subtitle: "Chapter 7 · Lists and Tuples"
+aliases:
+  - 6-1-list-operations-and-slicing.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+At the end of a morning, the manager of Serra Coffee looks at the total and asks: "Which deliveries were below the average?"
+
+Our program cannot answer. It knows the average only after the last delivery, and at this moment it has already forgotten the first ones. The accumulators of [Section 4.3](4-3-counters-accumulators-searches.qmd) keep a total, and not the numbers that formed it.
+
+We could create `weight_1`, `weight_2`, `weight_3`. But how many names do we need? Nobody knows how many deliveries will arrive, and a loop cannot go through names.
+
+We need **one** name for **many** values. This is a list.
+
+## 1. Concept
+
+### A list keeps many values, in order
+
+Write the values between square brackets, separated by commas:
+
+```python
+weights = [600, 480, 720, 1200, 540]
+print(weights)
+print(len(weights))
+```
+
+```{.text .output}
+[600, 480, 720, 1200, 540]
+5
+```
+
+Each value is an **item** of the list. The items can be of any type, and the empty list is written `[]`.
+
+You already know how to read a list, because it works like a text. It has the same indexes, the same slices, the same `in` and the same `for`:
+
+```python
+print(weights[0], weights[-1])
+print(weights[1:3], weights[-2:])
+print(720 in weights, 700 in weights)
+for kg in weights:
+    print(kg, end=" ")
+print()
+```
+
+```{.text .output}
+600 540
+[480, 720] [1200, 540]
+True False
+600 480 720 1200 540 
+```
+
+@fig-list shows the indexes. A list with 5 items has the indexes from 0 to 4, so `weights[5]` stops the program with an `IndexError`. A slice of a list is a **new list**, and it does not complain if it goes beyond the end.
+
+![The indexes of a list](figures/7-1-list.svg){#fig-list fig-alt="The five items of the list weights in boxes: 600, 480, 720, 1200 and 540. Above them, the indexes from 0 to 4. Below them, the negative indexes from -5 to -1. The slice from 1 to 3 is marked and contains 480 and 720. A sixth box, with a dashed border, shows the place where append puts a new item."}
+
+The operator `+` joins two lists, and `*` repeats one. Both create a new list:
+
+```python
+print([600, 480] + [720])
+print([0] * 4)
+```
+
+```{.text .output}
+[600, 480, 720]
+[0, 0, 0, 0]
+```
+
+### A list can change
+
+Here the resemblance with texts ends. A text is immutable. A list is **mutable**: we can exchange an item, and the list is still the same one.
+
+```python
+weights[0] = 610
+print(weights)
+```
+
+```{.text .output}
+[610, 480, 720, 1200, 540]
+```
+
+It can also grow and become smaller. The method `append` puts a new item at the end. It is the most used of all, because a program almost always begins with an empty list and fills it:
+
+```python
+queue = []
+queue.append("Ana")
+queue.append("Rui")
+queue.append("Lia")
+print(queue)
+```
+
+```{.text .output}
+['Ana', 'Rui', 'Lia']
+```
+
+To remove an item, there are three ways. Choose by what you know about it:
+
+| You know | Write | What happens |
+|---|---|---|
+| The position, and you want the item | `first = queue.pop(0)` | Removes the item and **returns** it. Without a number, `pop()` takes the last one |
+| The position, and you do not need the item | `del queue[0]` | Removes the item |
+| The value | `queue.remove("Rui")` | Removes the **first** item with this value. If there is none, there is a `ValueError` |
+
+: {tbl-colwidths="[30,28,42]"}
+
+```python
+first = queue.pop(0)
+print(first, queue)
+queue.remove("Lia")
+print(queue)
+```
+
+```{.text .output}
+Ana ['Rui', 'Lia']
+['Rui']
+```
+
+There is also `queue.insert(0, "Eva")`, which puts an item before the position that you indicate, and moves the others to the right.
+
+### These methods give back `None`
+
+The methods of a text create a **new** text, so we write `code = code.upper()`. The methods `append`, `insert`, `remove` and `sort` do the contrary: they change the list, and return `None`. If you follow the habit of the texts, you lose the list:
+
+```python
+queue = ["Ana", "Rui"]
+queue = queue.append("Lia")
+print(queue)
+```
+
+```{.text .output}
+None
+```
+
+The three names are gone. The rule is simple: **with `append`, write no `=`**.
+
+### Total, smallest and largest
+
+Python already has the functions that you wrote with loops in Module 4:
+
+```python
+weights = [600, 480, 720, 1200, 540]
+print(sum(weights), min(weights), max(weights))
+print(sum(weights) / len(weights))
+```
+
+```{.text .output}
+3540 480 1200
+708.0
+```
+
+With an empty list, `sum` gives 0, but `min` and `max` stop with a `ValueError`: there is no smallest item. The average stops too, with a division by zero.
+
+### From one list to another
+
+Now we can answer the manager. We go through the list, and keep in another one only what interests us:
+
+```python
+average = sum(weights) / len(weights)
+below = []
+for kg in weights:
+    if kg < average:
+        below.append(kg)
+print(below)
+```
+
+```{.text .output}
+[600, 480, 540]
+```
+
+It is an accumulator. It begins with the empty list `[]`, as a sum begins with 0 and a text with `""`.
+
+::: {.callout-warning}
+## Do not remove items from the list of the loop
+It is tempting to remove what we do not want from the list itself. Look at the result:
+
+```python
+numbers = [2, 4, 5, 6]
+for n in numbers:
+    if n % 2 == 0:
+        numbers.remove(n)
+print(numbers)
+```
+
+```{.text .output}
+[4, 5]
+```
+
+The 4 is even, and it survived. When the 2 left, all the others moved one position to the left, and the loop, which was going to the position 1, never saw the 4. Build a new list, as above.
+:::
+
+### From a text to a list, and back
+
+In [Section 5.2](5-2-string-methods-and-formatting.qmd) we left the method `split` for now. It cuts a text at a separator, and gives a list with the parts. The method `join` does the contrary. It belongs to the **separator**, and receives the list:
+
+```python
+parts = "SC-27-N-0147".split("-")
+print(parts)
+print("/".join(parts))
+```
+
+```{.text .output}
+['SC', '27', 'N', '0147']
+SC/27/N/0147
+```
+
+Without an argument, `split()` cuts at the spaces, and it does not matter how many there are. In this way, the user can type many values in one line:
+
+```python
+typed = "600  480 720"
+print(typed.split())
+```
+
+```{.text .output}
+['600', '480', '720']
+```
+
+The parts are always **texts**. If you need numbers, convert them one by one. And `join` accepts only texts, so a list of numbers must be converted too.
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+In this program, only lines 1, 3, 5 and 6 have an assignment to a name. Lines 2 and 4 change the list, and `weights` shows the change without receiving a new value.
+
+```{=html}
+<div class="sim" data-program="day"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+Look at line 4 again. The item 0 changed, and `first` is still 600. It received the number, and it does not follow the position.
+:::
+
+::: {.content-visible when-format="typst"}
+The table follows a program with a list. On the [website](7-1-list-operations-and-slicing.qmd#visualization), a simulator does the same step by step.
+
+```python
+weights = [600, 480]
+weights.append(720)
+first = weights[0]
+weights[0] = 610
+size = len(weights)
+total = sum(weights)
+```
+
+| Line | `weights` | Other names |
+|:-:|---|---|
+| 1 | `[600, 480]` | |
+| 2 | `[600, 480, 720]` | |
+| 3 | `[600, 480, 720]` | `first` = 600 |
+| 4 | `[610, 480, 720]` | `first` = 600 |
+| 5 | `[610, 480, 720]` | `first` = 600, `size` = 3 |
+| 6 | `[610, 480, 720]` | `first` = 600, `size` = 3, `total` = 1810 |
+
+: {tbl-colwidths="[12,38,50]"}
+
+Look at line 4. The item 0 changed, and `first` is still 600. It received the number, and it does not follow the position.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+Write each list with its brackets and commas. One of the programs stops with an error.
+
+#### Program A
+
+<!-- check: fresh prints=[7, 9]\n4 -->
+```python
+numbers = [5, 7, 9, 2]
+print(numbers[1:3])
+print(len(numbers))
+```
+
+#### Program B
+
+<!-- check: fresh prints=['b', 'c', 'd']\na -->
+```python
+letters = ["a", "b", "c"]
+letters.append("d")
+first = letters.pop(0)
+print(letters)
+print(first)
+```
+
+#### Program C
+
+<!-- check: fresh prints=[1, 2, [3, 4]]\n3 -->
+```python
+numbers = [1, 2]
+numbers.append([3, 4])
+print(numbers)
+print(len(numbers))
+```
+
+#### Program D
+
+<!-- check: fresh error prints=TypeError: unsupported operand type(s) for +: 'int' and 'str' -->
+```python
+parts = "10 20 30".split()
+print(sum(parts))
+```
+
+#### Program E
+
+<!-- check: fresh prints=[30, 20, 10] -->
+```python
+result = []
+for n in [10, 20, 30]:
+    result.insert(0, n)
+print(result)
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Type each list with its square brackets, such as `[600, 480]`. Texts need quotation marks inside a list too.
+
+```{=html}
+<div class="sim" data-program="both_ends" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Repeat with the other programs until you complete one without any mistake.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](7-1-list-operations-and-slicing.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### Receive the deliveries of a morning
+
+The loop is the one of Module 4, which asks until the user types 0. The only new line is the `append`. The function creates the list, fills it, and returns it:
+
+<!-- check: input=600|480|720|1200|540|0 -->
+```python
+def read_weights() -> list[float]:
+    """Ask for weights in kg until the user types 0, and return them in order."""
+    weights = []
+    while True:
+        kg = float(input("Weight in kg (0 to finish): "))
+        if kg == 0:
+            return weights
+        weights.append(kg)
+
+morning = read_weights()
+print(morning)
+```
+
+```{.text .output}
+Weight in kg (0 to finish): 600
+Weight in kg (0 to finish): 480
+Weight in kg (0 to finish): 720
+Weight in kg (0 to finish): 1200
+Weight in kg (0 to finish): 540
+Weight in kg (0 to finish): 0
+[600.0, 480.0, 720.0, 1200.0, 540.0]
+```
+
+The hint `list[float]` means "a list of numbers". For a list of texts, write `list[str]`.
+
+### Answer the manager
+
+Each question becomes a function that receives the list. Notice that none of them asks the user or changes the list:
+
+```python
+def average_of(values: list[float]) -> float | None:
+    """Return the average of the values, or None if there are none."""
+    if len(values) == 0:
+        return None
+    return sum(values) / len(values)
+
+def below(values: list[float], limit: float) -> list[float]:
+    """Return a new list with the values smaller than the limit."""
+    result = []
+    for value in values:
+        if value < limit:
+            result.append(value)
+    return result
+
+average = average_of(morning)
+print(f"Average: {average:.0f} kg")
+print("Below the average:", below(morning, average))
+print("Last three:", morning[-3:])
+```
+
+```{.text .output}
+Average: 708 kg
+Below the average: [600.0, 480.0, 540.0]
+Last three: [720.0, 1200.0, 540.0]
+```
+
+With separate accumulators, each new question needed another name in the loop, and the user had to type everything again. Now the data are there, and we can ask what we want, when we want.
+
+### Which one was it?
+
+The manager wants to call the producer of the smallest delivery. The deliveries are numbered on paper, and we know only the weight, 480. The method `index` gives the position of the first item with a value:
+
+```python
+smallest = min(morning)
+print(f"Delivery {morning.index(smallest) + 1}, with {smallest:.0f} kg")
+```
+
+```{.text .output}
+Delivery 2, with 480 kg
+```
+
+We add 1 because people count from 1. If the value is not in the list, `index` stops with a `ValueError`, so ask with `in` first when you are not sure.
+
+### Show a list
+
+`print` shows the list as Python writes it, with brackets. For a person, build the lines yourself. When you need the position and the item, go through the indexes, as you did with texts:
+
+```python
+def show_weights(weights: list[float]) -> None:
+    """Show one numbered line for each weight, and the total."""
+    for i in range(len(weights)):
+        print(f"{i + 1:>2}. {weights[i]:>6,.0f} kg")
+    print(f"    {sum(weights):>6,.0f} kg in total")
+
+show_weights(morning)
+```
+
+```{.text .output}
+ 1.    600 kg
+ 2.    480 kg
+ 3.    720 kg
+ 4.  1,200 kg
+ 5.    540 kg
+     3,540 kg in total
+```
+
+### All in one line
+
+An experienced user prefers to type everything at once. With `split`, the function that converts is separate from the one that asks, and we can test it:
+
+```python
+def to_numbers(typed: str) -> list[float]:
+    """Return the numbers of a text in which spaces separate them."""
+    numbers = []
+    for part in typed.split():
+        numbers.append(float(part))
+    return numbers
+
+print(to_numbers("600 480  720"))
+```
+
+```{.text .output}
+[600.0, 480.0, 720.0]
+```
+
+## 5. Tests
+
+### Nothing, one, many
+
+A function that receives a list needs at least three tests. Most of the mistakes hide in the first two:
+
+```python
+print(below([], 100) == [])                      # nothing
+print(below([50], 100) == [50])                  # one, and it enters
+print(below([100], 100) == [])                   # one, at the limit
+print(below([50, 200, 70], 100) == [50, 70])     # many, and the order stays
+print(average_of([]) is None, average_of([60]) == 60)
+print(to_numbers("") == [], to_numbers(" 7 ") == [7])
+```
+
+```{.text .output}
+True
+True
+True
+True
+True True
+True True
+```
+
+Two lists are equal with `==` if they have the same items **in the same order**.
+
+### Is the argument still the same?
+
+`below` promises a **new** list. A test can verify the promise:
+
+```python
+weights = [600, 480, 720]
+light = below(weights, 500)
+print(weights == [600, 480, 720])
+```
+
+```{.text .output}
+True
+```
+
+It seems unnecessary now. In [Section 7.3](7-3-mutability-aliasing-copies.qmd) you will see functions that change the list of the program without telling anybody.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `[7, 9]` and `4`. The slice stops before the index 3, and the list did not change.
+
+**Program B:** `['b', 'c', 'd']` and `a`. The `pop(0)` removed the first item, and gave it to `first`.
+
+**Program C:** `[1, 2, [3, 4]]` and `3`. `append` always puts **one** item, and here this item is a list. To join the two, write `numbers + [3, 4]`.
+
+**Program D:** a `TypeError`. The method `split` gives texts, and `sum` tries to add the number 0 and the text `"10"`.
+
+**Program E:** `[30, 20, 10]`. Each number enters before the ones that were already there.
+:::
+
+## 6. Practice and summary
+
+1. Write `without_first_and_last(values)`, which returns a new list without the first and the last item. What does it give for a list with one item?
+2. This program should show the names with more than 3 letters. It shows `None`. Correct it.
+
+    <!-- check: fresh prints=None -->
+
+    ```python
+    names = ["Ana", "Rui", "Helena"]
+    long_names = []
+    for name in names:
+        if len(name) > 3:
+            long_names = long_names.append(name)
+    print(long_names)
+    ```
+
+3. Write `reverse_words(sentence)`, which returns the words in the contrary order. For `"one two three"`, the answer is `"three two one"`.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** One slice is enough. With one item, or with none, there is nothing between the first and the last, and the slice does not complain:
+
+```python
+def without_first_and_last(values):
+    return values[1:-1]
+
+print(without_first_and_last([5, 6, 7, 8]), without_first_and_last([5]))
+```
+
+```{.text .output}
+[6, 7] []
+```
+
+**2.** The `append` changes the list and returns `None`, so the line must not have an assignment:
+
+```python
+names = ["Ana", "Rui", "Helena"]
+long_names = []
+for name in names:
+    if len(name) > 3:
+        long_names.append(name)
+print(long_names)
+```
+
+```{.text .output}
+['Helena']
+```
+
+With two long names, the wrong version would stop at the second one: `None` has no `append`.
+
+**3.** Cut, reverse with a slice, and join again:
+
+```python
+def reverse_words(sentence):
+    words = sentence.split()
+    return " ".join(words[::-1])
+
+print(reverse_words("one two three"))
+```
+
+```{.text .output}
+three two one
+```
+:::
+
+::: {.callout-important}
+## Summary
+- A list keeps many values in order. Indexes, slices, `in`, `len` and `for` work as in a text.
+- A list is mutable: `items[0] = x` exchanges an item, and `append`, `insert`, `pop`, `remove` and `del` change its size.
+- `append` returns `None`, so do not write `items = items.append(x)`.
+- To choose some of the items, build a new list. Do not remove from the list of the loop.
+- `split` goes from a text to a list of texts, and `join` goes back.
+- Test each function with an empty list, with one item, and with many.
+:::

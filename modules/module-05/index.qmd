@@ -1,18 +1,18 @@
 ---
-title: "Module 5 · Functions"
-subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
+title: "Module 5 · Text and Debugging"
+subtitle: "Part I · Python Foundations · Unit I · First Programs"
 ---
 
 [In progress]{.status .status-draft} This module is complete and under review.
 
 ## About this module
 
-Your programs have grown, and now you will learn to divide them. By the end of the module, you will be able to:
+Your programs will look inside texts, and you will learn to find a mistake without guessing. By the end of the module, you will be able to:
 
-- write functions that are easy to call, with keyword arguments, default values and a clear result;
-- say which names a function can see, and why it does not disturb the rest of the program;
-- divide a program into functions with one job each, and document them with docstrings and type hints;
-- read and write a simple recursive function, and decide when a loop is better.
+- read any part of a text with indexes and slices, and go through its characters;
+- clean, transform and format texts with methods and f-strings;
+- explain why a text sometimes appears as `JosÃ©`, and repair it;
+- read a traceback, and use the debugger of the notebook to find the cause of a wrong result.
 
 **You need:** [Module 4](../module-04/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
 
@@ -20,10 +20,10 @@ Your programs have grown, and now you will learn to divide them. By the end of t
 
 | # | Lesson | Book | Slides | Video |
 |:-:|---|:-:|:-:|:-:|
-| 5.1 | Parameters, Defaults and Return Values | [Read](../../book/5-1-parameters-and-return.qmd) | [Slides](slides-5-1.qmd) · [PDF](slides-5-1.pdf){download="python-lesson-5-1-slides.pdf"} | Planned |
-| 5.2 | Scope | [Read](../../book/5-2-scope.qmd) | [Slides](slides-5-2.qmd) · [PDF](slides-5-2.pdf){download="python-lesson-5-2-slides.pdf"} | Planned |
-| 5.3 | Decomposition, Docstrings and Type Hints | [Read](../../book/5-3-decomposition-docstrings-hints.qmd) | [Slides](slides-5-3.qmd) · [PDF](slides-5-3.pdf){download="python-lesson-5-3-slides.pdf"} | Planned |
-| 5.4 | A First Look at Recursion | [Read](../../book/5-4-recursion.qmd) | [Slides](slides-5-4.qmd) · [PDF](slides-5-4.pdf){download="python-lesson-5-4-slides.pdf"} | Planned |
+| 5.1 | Indexing and Slicing | [Read](../../book/5-1-indexing-and-slicing.qmd) | [Slides](slides-5-1.qmd) · [PDF](slides-5-1.pdf){download="python-lesson-5-1-slides.pdf"} | Planned |
+| 5.2 | String Methods and Formatting | [Read](../../book/5-2-string-methods-and-formatting.qmd) | [Slides](slides-5-2.qmd) · [PDF](slides-5-2.pdf){download="python-lesson-5-2-slides.pdf"} | Planned |
+| 5.3 | Unicode and Encodings | [Read](../../book/5-3-unicode-and-encodings.qmd) | [Slides](slides-5-3.qmd) · [PDF](slides-5-3.pdf){download="python-lesson-5-3-slides.pdf"} | Planned |
+| 5.4 | Tracebacks and the Debugger | [Read](../../book/5-4-tracebacks-and-the-debugger.qmd) | [Slides](slides-5-4.qmd) · [PDF](slides-5-4.pdf){download="python-lesson-5-4-slides.pdf"} | Planned |
 
 : {tbl-colwidths="[8,44,12,22,14]"}
 
@@ -37,33 +37,27 @@ The notebook has the programs of the book and the short problems, with automatic
 
 ## Exercises
 
-- [Short problems](../../exercises/module-05-problems.qmd): ten small tasks, with solutions.
-- [Guided exercise](../../exercises/module-05-guided.qmd): a calendar for any month.
+- [Short problems](../../exercises/module-05-problems.qmd): ten small tasks, with solutions. Two of them are extra.
+- [Guided exercise](../../exercises/module-05-guided.qmd): checking the ISBN of a book.
 - [Quiz 5](../../exercises/module-05-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-At the end of this module, the programs of the cooperative become one, divided into functions. It repairs the code of each lot, classifies it, calculates the value without the fee, and shows the receipts and the total of the day. Each rule is in one place, with its own tests.
+At the end of this module, the program accepts the codes of the lots as people type them. It repairs the differences of form, such as spaces, lowercase letters and missing zeros, and refuses the codes that it would have to guess. It also prepares the names of the producers for a printer that does not know accents.
 
-This module opens Unit II, Functions and Data.
-
-## Project
-
-You now know enough to begin a program of your own. The [statement of the project](../../project/part-1.qmd) helps you to choose a subject, and explains [Milestone 1](../../project/part-1.qmd#milestone-1-subject-chosen-first-functions-working): subject chosen, first functions working.
+This module closes Unit I, First Programs.
 
 ## Weekly study
 
 | Activity | Time |
 |---|:-:|
-| Read the four sections, and write your predictions | 1h20 |
-| Run the notebook, and compare | 40 min |
-| Solve the short problems | 1h00 |
-| Do the guided exercise | 45 min |
+| Read the four sections, and write your predictions | 1h10 |
+| Run the notebook, and compare | 30 min |
+| Solve the main short problems | 50 min |
+| Do the guided exercise | 35 min |
 | Answer the quiz | 15 min |
-| **Total** | **4h00** |
+| **Total** | **3h20** |
 
 : {tbl-colwidths="[75,25]"}
-
-The project is not included in this table. Milestone 1 takes about 3 more hours, so you may use a second week for it.
 
 See [Weekly study](../../study.qmd) for advice on studying alone.

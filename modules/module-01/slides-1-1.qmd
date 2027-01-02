@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 1 · Lesson 1.1 · How Python Runs a Program"
+pagetitle: "Module 1 · Lesson 1.1 · What Is a Program?"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## How Python Runs a Program {.cover}
+## What Is a Program? {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 1 · Lesson 1.1
@@ -33,126 +33,92 @@ The Python Programming Language · Module 1 · Lesson 1.1
 [← Module page](index.html) · [Slides in PDF](slides-1-1.pdf) · [Course website](../../index.html)
 :::
 
-## A question for each truck
+## A sheet of paper at the reception
+
+1. Read the weight on the scale.
+2. Divide it by 60, because one bag has 60 kg.
+3. Write the number of bags in the notebook.
+
+::: {.note}
+If the new employee were a computer, this sheet would be a **program**.
+:::
+
+## A computer does not guess
 
 :::: {.cards .two}
 ::: {.card}
-### The scale
-Shows the weight in kilograms.
+### It is fast
+And it does not get tired.
 :::
 
 ::: {.card}
-### The market
-Counts in bags of 60 kg.
+### It is literal
+It does what is written, and not what you wanted to say.
 :::
 
 ::: {.card .wide}
-### Forty trucks a day
-We explain the calculation once, and the computer repeats it. This explanation is a **program**.
+### So, to program is to explain
+Think about a task until you can explain every step. The code comes after.
 :::
 ::::
 
-## The first program
+## The same sheet, in Python
 
 ```python
-print("Serra Coffee")
-print(750 / 60)
+weight = 750
+bags = weight / 60
+print(bags)
 ```
 
 ```{.text .output}
-Serra Coffee
 12.5
 ```
 
-- One instruction at a time, from top to bottom.
-- Between quotation marks: a **text**, shown as it is.
-- Without quotation marks: a **calculation**, and we see the result.
+- The first box is the **code**. The second one is the **output**.
+- The **Python interpreter** is the program that reads the code and executes it.
 
-## Two moments, two kinds of error
+## From an idea to a result, and back
 
-![](../../book/figures/1-1-run.svg){.figure-wide alt="Python first checks the whole program, and only then runs it line by line."}
+![](../../book/figures/1-1-program.svg){.figure-wide alt="You write a program, the interpreter runs it, and you check the result. If it is not what you wanted, you change the instructions."}
 
 ::: {.note}
-Python reads the whole program **before** it executes the first line.
+To write, run, look and correct **is** the work.
 :::
 
-## Syntax error: nothing runs
+## Is it a task for a program?
 
-<!-- check: error -->
-```python
-print("Serra Coffee")
-print("Bags:", 750 / 60
-```
-
-```{.text .output}
-SyntaxError: '(' was never closed
-```
-
-The first line is correct, but it did not run either.
-
-## Runtime error: stops in the middle
-
-<!-- check: error -->
-```python
-print("Serra Coffee")
-print("Bags:", 750 / 0)
-print("End")
-```
-
-```{.text .output}
-Serra Coffee
-ZeroDivisionError: division by zero
-```
-
-Read the **last line** of the message first.
-
-## Predict before you run
-
-What appears on the screen?
-
-<!-- check: error prints=start\nNameError: name 'finish' is not defined -->
-```python
-print("start")
-print(finish)
-print("end")
-```
-
-::: {.note .fragment}
-`start`, and then a `NameError`. Without quotation marks, `finish` is a name that nobody defined.
-:::
-
-## A program without errors can be wrong
-
-```python
-print("Bags:", 60 / 750)
-```
-
-```{.text .output}
-Bags: 0.08
-```
-
-Python does not know what a bag is. Test with cases whose answer you **already know**:
-
-| Weight | Expected |
+| Task | A program? |
 |---|---|
-| 60 kg | 1.0 |
-| 600 kg | 10.0 |
+| Calculate the bags of 40 trucks a day | Yes: the rule is clear |
+| Taste a coffee, and decide whether it is good | No: it needs a person |
+| Find the lots that wait for more than 30 days | Yes |
+| Write a letter to a producer | Only a part |
+
+## From an opinion to a rule
+
+> Put the good lots in the front.
+
+What is "good"? And a lot that nobody tasted yet?
+
+1. If the lot has no score, leave it at the entrance, and stop here.
+2. If the score is 80 or more, put it in the front.
+3. If not, put it in the back.
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 1.1](../../book/1-1-running-a-program.html)
-Write your predictions before you run anything.
+### Read [Section 1.1](../../book/1-1-what-is-a-program.html)
+Answer the four questions on paper.
 :::
 
 ::: {.item}
-### Run the notebook
-Compare each result with your prediction.
+### Be the computer
+Follow the rule of the lots with a pencil.
 :::
 
 ::: {.item}
 ### Continue with Lesson 1.2
-How many **full** bags are there?
+Open the notebook, and run your first cell.
 :::
 ::::

@@ -1,0 +1,113 @@
+---
+title: "Quiz 11"
+subtitle: "Module 11 · Modules and Environments"
+toc: false
+---
+
+Ten questions, about 15 minutes. Write your answers on paper, without the book and without running any code. Then open the answers at the end.
+
+**1.** A program begins with `import math as m`. Which line works?
+
+a) `sqrt(9)`
+b) `math.sqrt(9)`
+c) `m.sqrt(9)`
+
+**2.** Why should you avoid `from math import *`?
+
+a) It is slower than the other forms
+b) It can replace names that you already use, without any message
+c) It does not bring the functions, only the values
+
+**3.** The file `tools.py` has `print(__name__)`, outside any function. What appears when `main.py` has `import tools`, and you run `main.py`?
+
+a) `tools`
+b) `__main__`
+c) Nothing
+
+**4.** What does this program show?
+
+<!-- check: fresh prints=2027-03-02 -->
+```python
+from datetime import date, timedelta
+
+print(date(2027, 2, 27) + timedelta(days=3))
+```
+
+a) `2027-02-30`
+b) `2027-03-02`
+c) There is a `ValueError`.
+
+**5.** What does this program show?
+
+<!-- check: fresh prints=True -->
+```python
+import random
+
+first = random.Random(5)
+second = random.Random(5)
+print(first.randint(1, 1000) == second.randint(1, 1000))
+```
+
+a) `True`, always
+b) `False`, always
+c) It is different each time
+
+**6.** What does this program show?
+
+<!-- check: fresh prints=4 -->
+```python
+from statistics import median
+
+print(median([10, 1, 4]))
+```
+
+a) `1`
+b) `4`
+c) `5`
+
+**7.** You send a project to another person. Which of these should **not** go?
+
+a) `pyproject.toml`
+b) `uv.lock`
+c) `.venv`
+
+**8.** You ran `uv add rich`, and four packages were installed. How many appear in the `dependencies` of `pyproject.toml`?
+
+a) One
+b) Four
+c) None. They are only in `uv.lock`
+
+**9.** The environment of your project stopped working. What is the simplest repair?
+
+a) Install Python again
+b) Delete the folder `.venv`, and run `uv run` again
+c) Delete `uv.lock` and `pyproject.toml`
+
+**10.** `uv add rich` answers that it found no `pyproject.toml`. What happened?
+
+a) The terminal is not in the folder of a project
+b) The package does not exist
+c) Python is not installed
+
+::: {.callout-note collapse="true"}
+## Answers
+
+| Question | Answer | Why | Review |
+|:-:|:-:|---|:-:|
+| 1 | c | The import created only the name `m`. The name `math` does not exist in this program | [11.1](../book/11-1-modules-and-imports.qmd) |
+| 2 | b | For example, `pow` becomes the one of `math`, which always gives a `float` | [11.1](../book/11-1-modules-and-imports.qmd) |
+| 3 | a | In an imported file, `__name__` is the name of the module | [11.1](../book/11-1-modules-and-imports.qmd) |
+| 4 | b | February of 2027 has 28 days. After the 28th come March 1 and March 2 | [11.2](../book/11-2-standard-library.qmd) |
+| 5 | a | The same seed gives the same sequence | [11.2](../book/11-2-standard-library.qmd) |
+| 6 | b | The median is the value in the middle after the sorting: 1, 4, 10 | [11.2](../book/11-2-standard-library.qmd) |
+| 7 | c | The environment is made again from the other two files | [11.3](../book/11-3-environments-and-packages.qmd) |
+| 8 | a | You asked for one. The others are its dependencies, and their versions are in `uv.lock` | [11.3](../book/11-3-environments-and-packages.qmd) |
+| 9 | b | The environment is disposable. uv makes it again from the two files | [11.3](../book/11-3-environments-and-packages.qmd) |
+| 10 | a | A package is added to a project. Go to its folder with `cd`, or create it with `uv init` | [11.3](../book/11-3-environments-and-packages.qmd) |
+
+: {tbl-colwidths="[13,12,60,15]"}
+
+**8 or more:** you are ready for the next module. **From 5 to 7:** read again the sections that you missed. **Fewer than 5:** return to the predictions of each section, with paper and pencil, before you go on.
+:::
+
+[Module 11](../modules/module-11/index.qmd) · [All exercises](index.qmd)

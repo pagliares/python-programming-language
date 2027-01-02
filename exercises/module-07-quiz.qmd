@@ -1,6 +1,6 @@
 ---
 title: "Quiz 7"
-subtitle: "Module 7 · Dictionaries and Sets"
+subtitle: "Module 7 · Lists and Tuples"
 toc: false
 ---
 
@@ -8,109 +8,121 @@ Ten questions, about 15 minutes. Write your answers on paper, without the book a
 
 **1.** What does this program show?
 
-<!-- check: fresh prints=2 -->
+<!-- check: fresh prints=[20, 30] -->
 ```python
-d = {"a": 1, "b": 2}
-d["b"] = 5
-print(len(d))
+numbers = [10, 20, 30, 40]
+print(numbers[1:3])
 ```
 
-a) `2`
-b) `3`
-c) `5`
+a) `[20, 30]`
+b) `[20, 30, 40]`
+c) `[10, 20, 30]`
 
-**2.** What is the value of `5 in {"x": 5, "y": 7}`?
+**2.** What is the value of `names` after this program?
 
-a) `True`
-b) `False`
-c) There is a `KeyError`.
+```python
+names = ["Ana"]
+names = names.append("Rui")
+```
 
-**3.** The dictionary `stock` has no key `"tea"`. Which line stops the program?
+a) `["Ana", "Rui"]`
+b) `["Ana"]`
+c) `None`
 
-a) `print("tea" in stock)`
-b) `print(stock.get("tea"))`
-c) `print(stock["tea"])`
+**3.** What does `"7 8 9".split()` give?
 
-**4.** Which line counts one more `x`, even at the first time?
+a) `[7, 8, 9]`
+b) `["7", "8", "9"]`
+c) `["7 8 9"]`
 
-a) `counts[x] += 1`
-b) `counts[x] = counts.get(x, 0) + 1`
-c) `counts.get(x, 0) + 1`
+**4.** The program needs the scores in order for a report, and also in the order of arrival later. Which line is right?
+
+a) `report = sorted(scores)`
+b) `report = scores.sort()`
+c) `scores.sort()`
 
 **5.** What does this program show?
 
-<!-- check: fresh prints={'N': [3]} -->
+<!-- check: fresh prints=(1, 'b') -->
 ```python
-groups = {}
-for n in [1, 2, 3]:
-    groups["N"] = []
-    groups["N"].append(n)
-print(groups)
+pairs = [(2, "a"), (1, "c"), (1, "b")]
+print(sorted(pairs)[0])
 ```
 
-a) `{'N': [1, 2, 3]}`
-b) `{'N': [3]}`
-c) `{}`
+a) `(2, 'a')`
+b) `(1, 'c')`
+c) `(1, 'b')`
 
-**6.** The program must show, many times, all the lots of a producer. Which form makes this question the simplest?
+**6.** For which of these would you choose a tuple?
 
-a) A dictionary from each producer to a list of codes
-b) A dictionary from each code to the producer
-c) A list of tuples with the code and the producer
+a) The temperatures of a day, one for each reading
+b) The name, the latitude and the longitude of a city
+c) The names of the people in a queue
 
 **7.** What does this program show?
 
-<!-- check: fresh prints=8 -->
+<!-- check: fresh prints=[1, 2, 3] -->
 ```python
-data = {"Ana": {"grades": [7, 8]}, "Rui": {"grades": [5]}}
-print(data["Ana"]["grades"][1])
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
 ```
 
-a) `7`
-b) `8`
-c) `5`
+a) `[1, 2]`
+b) `[1, 2, 3]`
+c) `[3]`
 
 **8.** What does this program show?
 
-<!-- check: fresh prints=9 -->
+<!-- check: fresh prints=[1, 2] -->
 ```python
-a = {"n": {"kg": 60}}
-b = a.copy()
-b["n"]["kg"] = 9
-print(a["n"]["kg"])
+def change(items):
+    items = items + [3]
+
+numbers = [1, 2]
+change(numbers)
+print(numbers)
 ```
 
-a) `60`
-b) `9`
-c) There is a `KeyError`.
+a) `[1, 2]`
+b) `[1, 2, 3]`
+c) `None`
 
-**9.** `invited` and `arrived` are sets. Which expression gives the people who were invited and did not arrive?
+**9.** Why should a parameter not have `[]` as its default value?
 
-a) `arrived - invited`
-b) `invited & arrived`
-c) `invited - arrived`
+a) Python does not accept it.
+b) All the calls without this argument share the same list.
+c) The list disappears at the end of each call.
 
-**10.** How do you create an empty set?
+**10.** What does this program show?
 
-a) `{}`
-b) `set()`
-c) `[]`
+<!-- check: fresh prints=True False -->
+```python
+a = [1, 2]
+b = a.copy()
+print(a == b, a is b)
+```
+
+a) `True True`
+b) `True False`
+c) `False False`
 
 ::: {.callout-note collapse="true"}
 ## Answers
 
 | Question | Answer | Why | Review |
 |:-:|:-:|---|:-:|
-| 1 | a | The key `"b"` existed, so only its value changed | [7.1](../book/7-1-lookup-and-counting.qmd) |
-| 2 | b | The operator `in` looks at the keys, and 5 is a value | [7.1](../book/7-1-lookup-and-counting.qmd) |
-| 3 | c | To read an absent key with brackets is a `KeyError`. The first line gives `False`, and the second one gives `None` | [7.1](../book/7-1-lookup-and-counting.qmd) |
-| 4 | b | The first option needs an old value, and the third one does not store the result | [7.1](../book/7-1-lookup-and-counting.qmd) |
-| 5 | b | Each iteration exchanges the list for a new one. The `if` is missing | [7.2](../book/7-2-grouping.qmd) |
-| 6 | a | The key is what we know, the producer, and the value is what we want | [7.2](../book/7-2-grouping.qmd) |
-| 7 | b | The record of Ana, then the list of grades, and then the position 1 | [7.3](../book/7-3-nested-data.qmd) |
-| 8 | b | `copy` creates another outer dictionary, with the same record inside | [7.3](../book/7-3-nested-data.qmd) |
-| 9 | c | In the first set, and not in the second one | [7.4](../book/7-4-set-operations.qmd) |
-| 10 | b | The brackets `{}` create an empty dictionary | [7.4](../book/7-4-set-operations.qmd) |
+| 1 | a | The slice begins at the index 1 and stops before the index 3 | [7.1](../book/7-1-list-operations-and-slicing.qmd) |
+| 2 | c | `append` changes the list and returns `None`, and the assignment loses the list | [7.1](../book/7-1-list-operations-and-slicing.qmd) |
+| 3 | b | `split` cuts at the spaces, and the parts are texts | [7.1](../book/7-1-list-operations-and-slicing.qmd) |
+| 4 | a | `sorted` creates a new list, and `scores` keeps its order | [7.2](../book/7-2-sorting-and-tuples.qmd) |
+| 5 | c | The first items are compared, and then the second ones, because there are two with 1 | [7.2](../book/7-2-sorting-and-tuples.qmd) |
+| 6 | b | There are always three values, and each position has a meaning | [7.2](../book/7-2-sorting-and-tuples.qmd) |
+| 7 | b | The two names refer to the same list | [7.3](../book/7-3-mutability-aliasing-copies.qmd) |
+| 8 | a | The operator `+` creates another list, and only the local name moves to it | [7.3](../book/7-3-mutability-aliasing-copies.qmd) |
+| 9 | b | The default is created once, at the line of the `def`, and the changes stay | [7.3](../book/7-3-mutability-aliasing-copies.qmd) |
+| 10 | b | The items are equal, and the lists are two different ones | [7.3](../book/7-3-mutability-aliasing-copies.qmd) |
 
 : {tbl-colwidths="[13,12,60,15]"}
 

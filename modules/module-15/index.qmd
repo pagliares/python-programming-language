@@ -1,5 +1,5 @@
 ---
-title: "Module 15 · Building a Complete Program"
+title: "Module 15 · Classes and Objects"
 subtitle: "Part I · Python Foundations · Unit IV · Objects and Design"
 toc: false
 ---
@@ -10,17 +10,17 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 15.1 | From requirements to design |
-| 15.2 | Refactoring |
-| 15.3 | Code review |
-| 15.4 | Finishing the project |
+| 15.1 | State and behavior |
+| 15.2 | Class methods and properties |
+| 15.3 | Special methods and operator overloading |
+| 15.4 | Dataclasses and enums |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **a command-line application, version 1.0**.
+In the running example, this module will take one step: **model `Lot` and `Producer`**.
 
 ## Project
 
-This module closes [Milestone 4](../../project/index.qmd#milestones) of the project.
+This module closes [Milestone 3](../../project/index.qmd#milestones) of the project.

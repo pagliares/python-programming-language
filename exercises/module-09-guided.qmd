@@ -1,258 +1,255 @@
 ---
-title: "A Study Diary"
+title: "Who Owes What?"
 subtitle: "Module 9 · Guided exercise"
 ---
 
-You register the days in which you study, and the minutes. Write a small project that reads this diary and answers: how much did I study, on which days of the week, and how many days in a row? The program has only four functions. The project around it is the real exercise: several files, one package, and a history with a commit for each step.
+Four friends travelled together. During the trip, each expense was paid by one person, and it was not always for everybody. Write a program that says how much each one must pay or receive, and who gives money to whom.
 
-**Time:** about 45 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd).
+**Time:** about 35 minutes. If you have 10 more, step 6 is optional. **You need:** a new notebook, or the last cell of the notebook of [Module 9](../modules/module-09/index.qmd).
 
-This is the report, for the diary of the step 2:
+Each expense is a record. The field `people` has the names of the ones who share it, in equal parts:
+
+```python
+expenses = [
+    {"payer": "Ana", "value": 240, "category": "food", "people": ["Ana", "Rui", "Lia", "Davi"]},
+    {"payer": "Rui", "value": 180, "category": "fuel", "people": ["Ana", "Rui", "Lia", "Davi"]},
+    {"payer": "Ana", "value": 90, "category": "food", "people": ["Ana", "Rui", "Lia"]},
+    {"payer": "Lia", "value": 60, "category": "tickets", "people": ["Lia", "Davi"]},
+]
+```
+
+And this is the report:
 
 ```{.text .output}
-Total: 270 minutes in 6 days
-Longest sequence: 3 days
+Total: R$ 570.00
+  food        330.00
+  fuel        180.00
+  tickets      60.00
 
-Monday      75  ■■■■■■■
-Tuesday     90  ■■■■■■■■■
-Wednesday   45  ■■■■
-Friday      60  ■■■■■■
+Name       Paid    Share  Balance
+Ana      330.00   135.00  +195.00
+Davi       0.00   135.00  -135.00
+Lia       60.00   165.00  -105.00
+Rui      180.00   135.00   +45.00
+
+Davi gives R$ 135.00 to Ana
+Lia gives R$ 60.00 to Ana
+Lia gives R$ 45.00 to Rui
 ```
 
 ## Steps
 
-### 1. The project (5 min)
+### 1. By hand (5 min)
 
-Outside the folders that you already have, create a project called `study-diary`, with the option `--no-package`. Open it in the editor, and run its `main.py`. Then make the first commit. Which files are in it?
+Calculate the line of Lia. What did she pay? What is her part of each expense? A positive balance means that the person receives money. Why is hers negative?
 
-### 2. The data (5 min)
+### 2. The people (6 min)
 
-Create the file `diary.py`, with this constant and nothing else. Each pair has a date and the minutes. On March 9, there were two sessions.
+Write `people_of(expenses)`, which returns a **set** with the name of everybody who paid or shared something. Notice that Davi paid nothing, and must be there.
 
-```{.python filename="study-diary/diary.py"}
-"""The diary: the date and the minutes of each session."""
+### 3. The total of each category (6 min)
 
-SESSIONS = [
-    ("2027-03-01", 50),
-    ("2027-03-02", 30),
-    ("2027-03-03", 45),
-    ("2027-03-05", 60),
-    ("2027-03-08", 25),
-    ("2027-03-09", 40),
-    ("2027-03-09", 20),
-]
-```
+Write `total_by(expenses, field)`, which returns the total value for each different value of a field. With `"category"`, it gives the second part of the report. With `"payer"`, it gives how much each person paid. One function answers the two questions, because the name of a field is a text, and a text can be an argument.
 
-Look at a calendar of March 2027, and calculate by hand the total, the number of different days, and the longest sequence. Then make a commit.
+### 4. The share of each person (8 min)
 
-### 3. The calculations (15 min)
+Write `shares_of(expenses)`, which returns a dictionary from each person to the sum of their parts. You need two loops: one through the expenses, and one through the people of each expense.
 
-Create the file `calculations.py`, with three functions. They receive the sessions as a parameter, and they do not import `diary`:
+### 5. The balance (5 min)
 
-- `minutes_by_day(sessions)` returns a `Counter` from each **date**, and not from its text, to the minutes of that day;
-- `minutes_by_weekday(sessions)` returns a list of tuples with the name of the day of the week and its minutes, from Monday to Sunday, without the days that have no minutes;
-- `longest_sequence(sessions)` returns the largest number of days in a row with some study, or 0 for an empty diary.
+Write `balances_of(expenses)`: for each person, what they paid minus their share. Who is missing in the dictionary of the payers? Which method solves it?
 
-The code `%A` gives the name of the day of the week. Two days are neighbors when their difference is one day. Make a commit.
+### 6. The payments (10 min, optional)
 
-### 4. The checks (5 min)
+Write `payments_of(balances)`, which returns a list of tuples with who gives, how much, and who receives. Repeat this until everybody is at zero:
 
-Create `checks.py`, with at least five comparisons that show `True`. Include an empty diary, two sessions on the same day, and a sequence that goes from one month to the next. Make a commit.
+- find the person with the **smallest** balance and the one with the **largest**;
+- the first gives money to the second. How much? The smaller of the two values, without the sign;
+- change the two balances.
 
-### 5. The report (7 min)
+The function changes the balances while it works. What must it do first, to leave the dictionary of the program in peace?
 
-Change `main.py`, so that it shows the report. There is one square for every 10 complete minutes. Before the commit, read the whole `git diff`.
+Without this step, the report ends with the table of the balances.
 
-### 6. A bit of color (4 min)
+### 7. The report (5 min)
 
-Add the package `rich`, and make the squares green. Which files changed, besides `main.py`? All of them go in the same commit. Why?
-
-### 7. The test of the clone (4 min)
-
-Write in the `README.md` what the project does and how to run it, and make the last commit. Send the project to a new repository in GitHub. Then clone it in another folder, and run it with only the instructions of the README.
+Write `show_report(expenses)`. The names and the categories are in alphabetical order.
 
 ## Before you finish
 
-- `git status` says that there is nothing to commit.
-- `git log --oneline` has at least six commits, and you understand each one without opening it.
-- The folder `.venv` is not in GitHub, and `uv.lock` is.
-- `import calculations` shows nothing on the screen.
+- The sum of all the balances is zero: the money only changes hands.
+- The sum of the categories, the sum of the payers and the sum of the shares are all equal to the total.
+- `payments_of` does not change the balances that it receives.
+- With an empty list of expenses, there are no people, no payments and no error.
 
 ::: {.callout-tip collapse="true"}
 ## One possible solution
 
-The commands of the steps 1 and 2:
+```python
+Expense = dict[str, str | float | list[str]]    # payer, value, category, people
+Payment = tuple[str, float, str]                # who gives, how much, who receives
 
-```{.bash filename="Terminal"}
-uv init study-diary --no-package
-cd study-diary
-uv run main.py
-git status
-git add .
-git commit -m "Create the project"
-```
+def people_of(expenses: list[Expense]) -> set[str]:
+    """Return everybody who paid or shared an expense."""
+    people = set()
+    for expense in expenses:
+        people.add(expense["payer"])
+        people |= set(expense["people"])
+    return people
 
-```{.bash filename="Terminal · study-diary"}
-git add diary.py
-git commit -m "Add the sessions of March"
-```
+def total_by(expenses: list[Expense], field: str) -> dict[str, float]:
+    """Return the total value of the expenses for each value of the field."""
+    totals = {}
+    for expense in expenses:
+        key = expense[field]
+        totals[key] = totals.get(key, 0) + expense["value"]
+    return totals
 
-The first commit has `.gitignore`, `.python-version`, `README.md`, `main.py`, `pyproject.toml` and `uv.lock`, which the `uv run` created.
+def shares_of(expenses: list[Expense]) -> dict[str, float]:
+    """Return how much each person should pay."""
+    shares = {}
+    for expense in expenses:
+        part = expense["value"] / len(expense["people"])
+        for person in expense["people"]:
+            shares[person] = shares.get(person, 0) + part
+    return shares
 
-**By hand.** The total is 270 minutes, in 6 different days. The days 1, 2 and 3 are in a row. The 5th is alone, and the 8th and the 9th are another sequence, with two days. The longest one has 3.
+def balances_of(expenses: list[Expense]) -> dict[str, float]:
+    """Return what each person paid minus their share. Positive: receives money."""
+    paid = total_by(expenses, "payer")
+    shares = shares_of(expenses)
+    balances = {}
+    for person in people_of(expenses):
+        balances[person] = paid.get(person, 0) - shares.get(person, 0)
+    return balances
 
-**The calculations:**
+def payments_of(balances: dict[str, float]) -> list[Payment]:
+    """Return the payments that bring all the balances to zero."""
+    left = balances.copy()
+    payments = []
+    while True:
+        giver, receiver = None, None
+        for person in sorted(left):
+            if giver is None or left[person] < left[giver]:
+                giver = person
+            if receiver is None or left[person] > left[receiver]:
+                receiver = person
+        if giver is None or left[receiver] < 0.01 or left[giver] > -0.01:
+            return payments
+        value = min([left[receiver], -left[giver]])
+        payments.append((giver, value, receiver))
+        left[giver] += value
+        left[receiver] -= value
 
-```{.python filename="study-diary/calculations.py"}
-"""Calculations about the sessions of study."""
-
-from collections import Counter
-from datetime import date, timedelta
-
-Session = tuple[str, int]  # the date, as 2027-03-01, and the minutes
-
-def minutes_by_day(sessions: list[Session]) -> Counter:
-    """Return the total of minutes of each date."""
-    minutes = Counter()
-    for text, value in sessions:
-        minutes[date.fromisoformat(text)] += value
-    return minutes
-
-def minutes_by_weekday(sessions: list[Session]) -> list[tuple[str, int]]:
-    """Return the name and the minutes of each day of the week, from Monday."""
-    by_day = minutes_by_day(sessions)
-    totals = Counter()
-    names = {}
-    for day, value in by_day.items():
-        totals[day.weekday()] += value
-        names[day.weekday()] = f"{day:%A}"
-    return [(names[number], totals[number]) for number in sorted(totals)]
-
-def longest_sequence(sessions: list[Session]) -> int:
-    """Return the largest number of days in a row with some study."""
-    days = set(minutes_by_day(sessions))
-    longest = 0
-    for day in days:
-        size = 1
-        while day + timedelta(days=size) in days:
-            size += 1
-        longest = max(longest, size)
-    return longest
-```
-
-**The checks:**
-
-```{.python filename="study-diary/checks.py"}
-"""Quick checks of the calculations. Every line must show True."""
-
-from datetime import date
-
-from calculations import longest_sequence, minutes_by_day, minutes_by_weekday
-from diary import SESSIONS
-
-if __name__ == "__main__":
-    print(longest_sequence(SESSIONS) == 3, longest_sequence([]) == 0)
-    print(longest_sequence([("2027-02-28", 10), ("2027-03-01", 10)]) == 2)
-    print(minutes_by_day(SESSIONS)[date(2027, 3, 9)] == 60)
-    print(minutes_by_weekday([("2027-03-07", 5), ("2027-03-01", 9)]) == [("Monday", 9), ("Sunday", 5)])
-    print(sum(minutes_by_day(SESSIONS).values()) == 270, minutes_by_weekday([]) == [])
-```
-
-```{.bash filename="Terminal · study-diary"}
-uv run checks.py
-```
-
-```{.text .output}
-True True
-True
-True
-True
-True True
-```
-
-**The report:**
-
-```{.python filename="study-diary/main.py"}
-"""Show the report of the study diary."""
-
-from calculations import longest_sequence, minutes_by_day, minutes_by_weekday
-from diary import SESSIONS
-
-def main() -> None:
-    by_day = minutes_by_day(SESSIONS)
-    print(f"Total: {by_day.total()} minutes in {len(by_day)} days")
-    print(f"Longest sequence: {longest_sequence(SESSIONS)} days")
+def show_report(expenses: list[Expense]) -> None:
+    """Show the totals, the balance of each person, and the payments."""
+    categories = total_by(expenses, "category")
+    print(f"Total: R$ {sum(categories.values()):,.2f}")
+    for category in sorted(categories):
+        print(f"  {category:<9}{categories[category]:>9,.2f}")
+    paid = total_by(expenses, "payer")
+    shares = shares_of(expenses)
+    balances = balances_of(expenses)
+    print(f"\n{'Name':<6}{'Paid':>9}{'Share':>9}{'Balance':>9}")
+    for person in sorted(balances):
+        line = f"{person:<6}{paid.get(person, 0):>9,.2f}{shares.get(person, 0):>9,.2f}"
+        print(f"{line}{balances[person]:>+9,.2f}")
     print()
-    for name, minutes in minutes_by_weekday(SESSIONS):
-        print(f"{name:<10}{minutes:>4}  {'■' * (minutes // 10)}")
+    for giver, value, receiver in payments_of(balances):
+        print(f"{giver} gives R$ {value:,.2f} to {receiver}")
 
-if __name__ == "__main__":
-    main()
-```
-
-```{.bash filename="Terminal · study-diary"}
-uv run main.py
+show_report(expenses)
 ```
 
 ```{.text .output}
-Total: 270 minutes in 6 days
-Longest sequence: 3 days
+Total: R$ 570.00
+  food        330.00
+  fuel        180.00
+  tickets      60.00
 
-Monday      75  ■■■■■■■
-Tuesday     90  ■■■■■■■■■
-Wednesday   45  ■■■■
-Friday      60  ■■■■■■
+Name       Paid    Share  Balance
+Ana      330.00   135.00  +195.00
+Davi       0.00   135.00  -135.00
+Lia       60.00   165.00  -105.00
+Rui      180.00   135.00   +45.00
+
+Davi gives R$ 135.00 to Ana
+Lia gives R$ 60.00 to Ana
+Lia gives R$ 45.00 to Rui
 ```
 
-**The color.** After `uv add rich`, two lines of `main.py` change:
+**The line of Lia.** She paid 60. Her parts are 60 of the first expense, 45 of the fuel, 30 of the second food and 30 of the tickets, which makes 165. She paid 105 less than her share, so she gives 105.
+
+**The `get`.** Davi never paid, so he is not a key of `paid`. With `paid[person]`, there would be a `KeyError`. Somebody can also pay for others without sharing anything, so the shares need `get` too.
+
+**The set, and then `sorted`.** `people_of` gives a set, and its order may change each time. The report and the payments go through `sorted(...)`, so the output is always the same.
+
+**The 0.01.** If three people share R$ 100, the parts are not exact, and the balances may end at 0.0000001 in the place of 0. As in [Section 3.1](../book/3-1-comparisons-and-logic.qmd), we do not compare such a number with zero. Less than one cent is nothing.
+
+**The end of the loop.** After each payment, at least one of the two people arrives at zero. So, with four people, there are three payments at most.
+
+**The tests:**
+
+```python
+balances = balances_of(expenses)
+print(people_of(expenses) == {"Ana", "Rui", "Lia", "Davi"}, people_of([]) == set())
+print(balances == {"Ana": 195, "Rui": 45, "Lia": -105, "Davi": -135})
+print(abs(sum(balances.values())) < 0.01)
+
+total = sum(total_by(expenses, "category").values())
+print(total == sum(total_by(expenses, "payer").values()), abs(total - sum(shares_of(expenses).values())) < 0.01)
+
+before = balances.copy()
+payments = payments_of(balances)
+print(balances == before, len(payments) < len(balances), payments_of({}) == [])
+
+dinner = [{"payer": "Ana", "value": 100, "category": "food", "people": ["Ana", "Rui", "Lia"]}]
+print(len(payments_of(balances_of(dinner))) == 2)
+```
 
 ```{.text .output}
-+from rich import print
-+
- from calculations import longest_sequence, minutes_by_day, minutes_by_weekday
-...
--        print(f"{name:<10}{minutes:>4}  {'■' * (minutes // 10)}")
-+        print(f"{name:<10}{minutes:>4}  [green]{'■' * (minutes // 10)}[/green]")
+True True
+True
+True
+True True
+True True True
+True
 ```
-
-`pyproject.toml` and `uv.lock` changed too. The three go in the same commit, because the new import does not work without the other two. Every commit should be a version that works.
-
-**Why a set of dates?** The question of the sequence is "is the next day there?", many times. For this question, [Section 8.4](../book/8-4-counter-deque-choosing.qmd) chose the set. And because they are dates, and not texts, the day after February 28 is a problem of the calendar, and not yours.
-
-**Why does `calculations.py` not import `diary`?** So that the checks can use other diaries, and so that next month, when the sessions come from a file, only `main.py` changes.
 :::
 
 ## If you want to go further
 
-Use the project. Put your own sessions of this course in `diary.py`, and make a commit each week. After a month, `git log` is also a diary: it says when you worked, and on what.
-
-Another idea: add an option for the goal of the week. Write `missing_minutes(sessions, week_start, goal)`, which receives a Monday and returns how many minutes are missing in those seven days. If the goal was reached, it returns 0.
+The friends want to know what each person spent in each category. Write `share_table(expenses)`, which returns a dictionary from each person to another dictionary, from the category to the value. For Davi, it is `{"food": 60.0, "fuel": 45.0, "tickets": 30.0}`.
 
 ::: {.callout-tip collapse="true"}
 ## Answer
 
+At the first time that a person appears, create their dictionary. Then count inside it:
+
 ```python
-from datetime import date, timedelta
+def share_table(expenses: list[Expense]) -> dict[str, dict[str, float]]:
+    """Return the share of each person in each category."""
+    table = {}
+    for expense in expenses:
+        category = expense["category"]
+        part = expense["value"] / len(expense["people"])
+        for person in expense["people"]:
+            if person not in table:
+                table[person] = {}
+            table[person][category] = table[person].get(category, 0) + part
+    return table
 
-from calculations import minutes_by_day
-from diary import SESSIONS
-
-def missing_minutes(sessions, week_start: date, goal: int) -> int:
-    """Return how many minutes are missing in the seven days from week_start."""
-    by_day = minutes_by_day(sessions)
-    done = sum([by_day[week_start + timedelta(days=n)] for n in range(7)])
-    return max(0, goal - done)
-
-print(missing_minutes(SESSIONS, date(2027, 3, 1), 200))
-print(missing_minutes(SESSIONS, date(2027, 3, 8), 80))
+table = share_table(expenses)
+print(table["Davi"])
+print(table["Rui"])
 ```
 
 ```{.text .output}
-15
-0
+{'food': 60.0, 'fuel': 45.0, 'tickets': 30.0}
+{'food': 90.0, 'fuel': 45.0}
 ```
 
-The `Counter` gives 0 for the days without study, so there is no `if`.
+It is a group and an accumulator at the same time. The outer key chooses the person, and the inner key chooses the category.
 :::
 
 [Module 9](../modules/module-09/index.qmd) · [Short problems](module-09-problems.qmd) · [Quiz](module-09-quiz.qmd)

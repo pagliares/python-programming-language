@@ -1,6 +1,6 @@
 ---
-title: "Module 16 · Automation"
-subtitle: "Part II · Applied Python · Unit V · Outside Data"
+title: "Module 16 · Relating Objects"
+subtitle: "Part I · Python Foundations · Unit IV · Objects and Design"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 16.1 | Command-line arguments |
-| 16.2 | Dates and times |
-| 16.3 | Regular expressions |
-| 16.4 | Scheduled runs with GitHub Actions |
+| 16.1 | Composition |
+| 16.2 | Inheritance and abstract classes |
+| 16.3 | Polymorphism and protocols |
+| 16.4 | When a function is enough |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **produce the weekly report automatically**.
+In the running example, this module will take one step: **support different sale contracts**.

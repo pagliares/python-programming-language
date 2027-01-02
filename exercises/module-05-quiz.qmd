@@ -1,6 +1,6 @@
 ---
 title: "Quiz 5"
-subtitle: "Module 5 · Functions"
+subtitle: "Module 5 · Text and Debugging"
 toc: false
 ---
 
@@ -8,113 +8,99 @@ Ten questions, about 15 minutes. Write your answers on paper, without the book a
 
 **1.** What does this program show?
 
-<!-- check: fresh prints=7 -->
+<!-- check: fresh prints=ar -->
 ```python
-def f(a, b=2):
-    return a + b
-
-print(f(5))
+word = "harvest"
+print(word[1:3])
 ```
 
-a) `5`
-b) `7`
-c) An error, because an argument is missing
+a) `ha`
+b) `ar`
+c) `arv`
 
-**2.** Which call gives 8 to `b` and 1 to `a`?
+**2.** A text has 8 characters. Which index gives the last one?
 
+a) `text[8]`
+b) `text[0]`
+c) `text[-1]`
+
+**3.** What happens here?
+
+<!-- check: fresh error prints=TypeError: 'str' object does not support item assignment -->
 ```python
-def g(a, b):
-    return a - b
+code = "SC-27"
+code[0] = "X"
 ```
 
-a) `g(8, 1)`
-b) `g(b=1, a=8)`
-c) `g(b=8, a=1)`
+a) The text becomes `"XC-27"`.
+b) There is an error, because a text cannot change.
+c) Nothing happens, and there is no error.
 
-**3.** A function has the parameter `rate=fee`. When does Python calculate this default?
+**4.** What does this program show?
 
-a) Once, at the line of the `def`
-b) At each call without this argument
-c) At the first call
-
-**4.** A function returns a number, or `None` if there is no answer. Which test is right?
-
-a) `if result:`
-b) `if result is not None:`
-c) `if result != 0:`
-
-**5.** What does this program show?
-
-<!-- check: fresh prints=1 -->
+<!-- check: fresh prints=6 -->
 ```python
-x = 1
-
-def change():
-    x = 5
-
-change()
-print(x)
+name = " Ana "
+name.strip()
+name = name + "!"
+print(len(name))
 ```
-
-a) `1`
-b) `5`
-c) An error
-
-**6.** A function has the line `total = total + 1`, and `total` is not a parameter. The program has `total = 0` outside. What happens when we call the function?
-
-a) The `total` of the program becomes 1.
-b) A new `total` begins at 0 and becomes 1.
-c) There is an `UnboundLocalError`.
-
-**7.** Which function is the easiest to test with `==`?
-
-a) One that asks for the data and shows the result.
-b) One that receives the data as parameters and returns the result.
-c) One that receives the data as parameters and shows the result.
-
-**8.** A function has the hint `n: int`, and somebody calls it with the text `"3"`. What does Python do?
-
-a) It stops with a `TypeError` at the call.
-b) It converts the text into the number 3.
-c) It calls the function normally, with the text.
-
-**9.** What does this program show?
-
-<!-- check: fresh prints=9 -->
-```python
-def mystery(n):
-    if n == 0:
-        return 0
-    return 3 + mystery(n - 1)
-
-print(mystery(3))
-```
-
-a) `3`
-b) `9`
-c) `6`
-
-**10.** A recursive function has the base case `if n == 0`, and it calls itself with `n - 2`. Which argument causes a `RecursionError`?
 
 a) `4`
-b) `0`
-c) `5`
+b) `5`
+c) `6`
+
+**5.** What does `"coffee".find("t")` give?
+
+a) `-1`
+b) `None`
+c) An error
+
+**6.** Which one shows the number 32 as `0032`?
+
+a) `f"{32:>4}"`
+b) `f"{32:.4f}"`
+c) `f"{32:04}"`
+
+**7.** In a file, `São` appears as `SÃ£o`. What happened?
+
+a) The letter was lost, and nobody can recover it.
+b) The bytes were written with one encoding and read with another one.
+c) The person who typed the name made a mistake.
+
+**8.** In Python, which one is true?
+
+a) `"Z" < "a"`
+b) `"a" < "Z"`
+c) `"a" == "A"`
+
+**9.** In a traceback, what should you read first?
+
+a) The first line, because it was the first to run.
+b) The part with more lines.
+c) The last line, which has the type of the error and an explanation.
+
+**10.** The arrow of the traceback points to a line that looks correct. What do you do?
+
+a) Look at the values that this line uses, and find where they came from.
+b) Rewrite the line in another way, and run again.
+c) Restart the notebook, because Python made a mistake.
 
 ::: {.callout-note collapse="true"}
 ## Answers
 
 | Question | Answer | Why | Review |
 |:-:|:-:|---|:-:|
-| 1 | b | The parameter `b` receives its default value, and 5 + 2 is 7 | [5.1](../book/5-1-parameters-and-return.qmd) |
-| 2 | c | With names, the order of the arguments does not matter | [5.1](../book/5-1-parameters-and-return.qmd) |
-| 3 | a | The value is calculated with the definition, and Python keeps it | [5.1](../book/5-1-parameters-and-return.qmd) |
-| 4 | b | The number 0 is an answer, and the other two tests would lose it | [5.1](../book/5-1-parameters-and-return.qmd) |
-| 5 | a | The assignment creates a local `x`, which disappears with the call | [5.2](../book/5-2-scope.qmd) |
-| 6 | c | The assignment makes `total` local, and it has no value yet | [5.2](../book/5-2-scope.qmd) |
-| 7 | b | Nobody needs to type or to look, so a call can be compared | [5.3](../book/5-3-decomposition-docstrings-hints.qmd) |
-| 8 | c | Python does not check the hints | [5.3](../book/5-3-decomposition-docstrings-hints.qmd) |
-| 9 | b | There are three calls that add 3, and the base case gives 0 | [5.4](../book/5-4-recursion.qmd) |
-| 10 | c | The calls receive 5, 3, 1 and -1, and they jump over 0 | [5.4](../book/5-4-recursion.qmd) |
+| 1 | b | The slice has the indexes 1 and 2. The 3 is not included | [5.1](../book/5-1-indexing-and-slicing.qmd) |
+| 2 | c | The indexes go from 0 to 7, and -1 is always the last one | [5.1](../book/5-1-indexing-and-slicing.qmd) |
+| 3 | b | A text is immutable. Create a new one from its parts | [5.1](../book/5-1-indexing-and-slicing.qmd) |
+| 4 | c | Nobody kept the result of `strip`, so the two spaces are still there | [5.2](../book/5-2-string-methods-and-formatting.qmd) |
+| 5 | a | `find` gives -1, which is also a valid index, so test it | [5.2](../book/5-2-string-methods-and-formatting.qmd) |
+| 6 | c | The 0 before the width fills the empty places with zeros | [5.2](../book/5-2-string-methods-and-formatting.qmd) |
+| 7 | b | The two bytes of `ã` in UTF-8 were read as two characters | [5.3](../book/5-3-unicode-and-encodings.qmd) |
+| 8 | a | All the uppercase letters from A to Z come before the lowercase ones | [5.3](../book/5-3-unicode-and-encodings.qmd) |
+| 9 | c | It says what happened. Then go up, to see where | [5.4](../book/5-4-tracebacks-and-the-debugger.qmd) |
+| 10 | a | The error appears where Python notices it, and the cause can be before | [5.4](../book/5-4-tracebacks-and-the-debugger.qmd) |
 
 : {tbl-colwidths="[13,12,60,15]"}
 

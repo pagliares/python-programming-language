@@ -1,0 +1,575 @@
+---
+title: "12.2 Paths, Text and Binary Files"
+subtitle: "Chapter 12 · Git and Data Files"
+aliases:
+  - 10-1-paths-and-files.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+During a morning, the reception of Serra Coffee registers twenty lots. At noon, somebody closes the terminal. In the afternoon, the program begins again, and the harvest is empty.
+
+Nothing is wrong with the code. A program keeps its values in the memory of the computer, and it loses all of them when it ends. To remember something until tomorrow, it must write it in a **file**.
+
+In this section and in the next one, the records finally survive. But a file is also a place where things go wrong: it does not exist, somebody changed it, it has a letter where a number should be. What to do when an operation fails is the subject of the next chapter.
+
+## 1. Concept
+
+### Where is the file? A path
+
+A **path** is the address of a file: the folders that you go through, and then the name. In Python, it has its own type, `Path`, of the module `pathlib`:
+
+```python
+from pathlib import Path
+
+file = Path("data") / "july" / "lots.csv"
+print(file)
+print(file.name, file.stem, file.suffix)
+print(file.parent)
+print(file.with_suffix(".txt"))
+print(file.exists())
+```
+
+```{.text .output}
+data/july/lots.csv
+lots.csv lots .csv
+data/july
+data/july/lots.txt
+False
+```
+
+The operator `/` does not divide here. It joins the parts of a path. On Windows, the same program shows `data\july\lots.csv`, because there the separator is another one. You always write `/`, and `Path` does what each system needs.
+
+Notice the last line. A path is only an address. You can write the address of a house that was never built, and `with_suffix` did not create any file either.
+
+| Expression | What it gives |
+|---|---|
+| `file.name` | The name of the file, with its ending |
+| `file.stem`, `file.suffix` | The name without the ending, and only the ending |
+| `file.parent` | The path of the folder |
+| `file.exists()` | Whether there is something at this address |
+| `folder.mkdir(parents=True, exist_ok=True)` | Creates the folder, and the ones above it. If it already exists, there is no problem |
+| `folder.glob("*.csv")` | The paths in the folder that have this form |
+| `file.stat().st_size` | The size, in bytes |
+| `file.unlink()` | Deletes the file. It does **not** go to the recycle bin |
+
+: {tbl-colwidths="[42,58]"}
+
+### From which folder?
+
+`data/july/lots.csv` is a **relative** path. It says how to arrive there from the **current folder**, which is the one where the terminal is. The same program, run from another folder, looks in another place. This is the most common cause of a file that "disappeared".
+
+An **absolute** path begins at the root of the computer, as in `/home/ana/practice/data/lots.csv` or `C:\Users\ana\practice\data\lots.csv`. It does not depend on the terminal, but it exists only in **one** computer. Never write one in a program that you will share.
+
+There is a third way, and it solves both problems. In each file, Python creates the name `__file__`, with the path of the file itself. Save this one in the folder `practice`, and run it:
+
+```{.python filename="where.py"}
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+print(HERE)
+print((HERE / "data" / "lots.csv").relative_to(HERE))
+```
+
+```{.bash filename="Terminal"}
+uv run where.py
+```
+
+```{.text .output}
+/home/ana/practice
+data/lots.csv
+```
+
+`resolve()` gives the absolute path, and `.parent` takes the folder. From `HERE`, we find the data beside the program, wherever the terminal is and whoever the user is.
+
+### Write and read a text
+
+For a small file, two methods are enough:
+
+```python
+file = Path("bags.txt")
+file.write_text("N-7 10\nW-2 5\n", encoding="utf-8")
+
+text = file.read_text(encoding="utf-8")
+print(text)
+print(repr(text))
+```
+
+```{.text .output}
+N-7 10
+W-2 5
+
+'N-7 10\nW-2 5\n'
+```
+
+Look for the new file in the editor. It is in the current folder, and it continues there when the program ends.
+
+- A line of a file is a piece of text that ends with `\n`. Python does not put this character for you. If you forget it, two lines become one.
+- `write_text` **replaces** everything that was in the file, without any question.
+- `encoding="utf-8"` is the key between the text and its bytes, from [Section 5.3](5-3-unicode-and-encodings.qmd).
+
+::: {.callout-warning}
+## Always write the encoding
+Until Python 3.14, a program without `encoding` uses the one of the computer. On many installations of Windows, this is not UTF-8, so the name *José* works in your computer and becomes *JosÃ©* in another. From Python 3.15, UTF-8 is the default. Write it anyway: your program will run in both, and the reader will see your intention.
+:::
+
+`splitlines` divides a text into its lines, without the `\n`. It is better here than `split("\n")`, which finds one more "line" after the last `\n`:
+
+```python
+print(text.splitlines())
+print(text.split("\n"))
+```
+
+```{.text .output}
+['N-7 10', 'W-2 5']
+['N-7 10', 'W-2 5', '']
+```
+
+### `open`, `with` and the modes
+
+To add a line to a file, or to read a very large one in pieces, you **open** it:
+
+```python
+with open("bags.txt", "a", encoding="utf-8") as bags:
+    bags.write("P-9 8\n")
+
+with open("bags.txt", encoding="utf-8") as bags:
+    for line in bags:
+        print(repr(line))
+```
+
+```{.text .output}
+'N-7 10\n'
+'W-2 5\n'
+'P-9 8\n'
+```
+
+`open` asks the system for the file. It receives a text or a `Path`, and the method `file.open("a", encoding="utf-8")` does the same. What it gives, here with the name `bags`, is not the text. It is an open door, with a position that advances while you read.
+
+**`with` closes the door** at the end of the block, even if an error happens in the middle. This matters. Part of what you write may wait in the memory until the file is closed, and on Windows nobody can delete a file that is open. Always use `with`.
+
+The second argument is the **mode**:
+
+| Mode | For | If the file exists | If it does not exist |
+|:-:|---|---|---|
+| `"r"` | Reading. It is the default | Begins at the first line | `FileNotFoundError` |
+| `"w"` | Writing | **Erases everything**, and begins again | Creates it |
+| `"a"` | Adding (*append*) | Writes after the end | Creates it |
+| `"x"` | Creating | `FileExistsError` | Creates it |
+
+: {tbl-colwidths="[10,26,38,26]"}
+
+Be careful with `"w"`. The content disappears when the file is **opened**, and not when you write the first line.
+
+### A file is read only once
+
+The `for` takes one line at a time, so it can read a file that is larger than the memory. But the position only advances:
+
+```python
+with open("bags.txt", encoding="utf-8") as bags:
+    first = bags.read()
+    second = bags.read()
+
+print(len(first), len(second))
+```
+
+```{.text .output}
+19 0
+```
+
+The second `read` begins where the first one stopped, at the end. There is no error, only an empty text. If you need the lines twice, keep them in a list.
+
+Each line comes with its `\n`. When you do not want it, take it out with `line.rstrip("\n")`.
+
+### Binary files
+
+All files are sequences of bytes. In a **text** file, the bytes are characters in some encoding. In a **binary** one, such as an image, a PDF or a ZIP file, they have another meaning, which only the right program knows. For Python, the difference is in how you read:
+
+```python
+name = Path("name.txt")
+name.write_text("José", encoding="utf-8")
+
+print(name.read_text(encoding="utf-8"))
+print(name.read_bytes())
+print(name.stat().st_size)
+```
+
+```{.text .output}
+José
+b'Jos\xc3\xa9'
+5
+```
+
+`read_bytes` gives the bytes as they are. It has no `encoding`, because there is nothing to translate. `write_bytes` does the opposite, and with `open` you add a `b` to the mode: `"rb"`, `"wb"`.
+
+Many formats begin with a **signature**, some bytes that are always the same. All the images in the format PNG begin with these eight, whatever the name of the file is:
+
+```python
+PNG = b"\x89PNG\r\n\x1a\n"
+
+def is_png(file: Path) -> bool:
+    """Say whether the content of the file begins as an image in the format PNG."""
+    with file.open("rb") as source:
+        return source.read(8) == PNG
+
+false_image = Path("photo.png")
+false_image.write_text("I am only a text", encoding="utf-8")
+print(is_png(false_image))
+```
+
+```{.text .output}
+False
+```
+
+The ending `.png` is only part of the name. Anybody can write it. The bytes tell the truth.
+
+What happens if you read a real image as a text? Usually, an error:
+
+<!-- check: error -->
+```python
+real_start = Path("real.png")
+real_start.write_bytes(PNG)
+print(real_start.read_text(encoding="utf-8"))
+```
+
+```{.text .output}
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+```
+
+To **copy** any file, text or not, use the bytes: `copy.write_bytes(original.read_bytes())`. Nothing is translated, so nothing can be lost.
+
+## 2. Visualization
+
+@fig-modes shows the same file, with two lines, after it is opened in each mode. The mark is the position where the next operation begins.
+
+![What each mode does when it opens the file](figures/12-2-modes.svg){#fig-modes fig-alt="Three drawings of a file that had the lines N-7 10 and W-2 5. With r, the two lines are there, and the position is at the beginning. With a, the two lines are there, and the position is after the end. With w, the file is empty, and the position is at the beginning."}
+
+::: {.content-visible when-format="html"}
+Now the paths. The simulator shows the parts of an address. No file is created or read here.
+
+```{=html}
+<div class="sim" data-program="parts"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+`name`, `stem` and `suffix` are texts. `parent` and `with_suffix` give another path.
+:::
+
+::: {.content-visible when-format="typst"}
+Now the paths. On the [website](12-2-paths-and-files.qmd#visualization), a simulator shows each part. No file is created or read here.
+
+```python
+from pathlib import Path
+file = Path("data") / "lots.csv"
+name = file.name
+base = file.stem
+folder = file.parent
+copy = file.with_suffix(".txt")
+```
+
+| Name | Value | Type |
+|---|---|---|
+| `name` | `lots.csv` | Text |
+| `base` | `lots` | Text |
+| `folder` | `data` | Path |
+| `copy` | `data/lots.txt` | Path |
+
+: {tbl-colwidths="[25,45,30]"}
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+Each program begins in an empty folder. For an error, write its type.
+
+#### Program A
+
+<!-- check: fresh prints=two -->
+```python
+from pathlib import Path
+
+note = Path("note.txt")
+note.write_text("one", encoding="utf-8")
+note.write_text("two", encoding="utf-8")
+print(note.read_text(encoding="utf-8"))
+```
+
+#### Program B
+
+<!-- check: fresh prints=['onetwo', 'three'] -->
+```python
+from pathlib import Path
+
+with open("words.txt", "a", encoding="utf-8") as words:
+    words.write("one")
+    words.write("two\n")
+    words.write("three\n")
+print(Path("words.txt").read_text(encoding="utf-8").splitlines())
+```
+
+#### Program C
+
+<!-- check: fresh prints=2 0 -->
+```python
+with open("days.txt", "w", encoding="utf-8") as days:
+    days.write("Monday\nTuesday\n")
+
+with open("days.txt", encoding="utf-8") as days:
+    first = len(list(days))
+    second = len(list(days))
+print(first, second)
+```
+
+#### Program D
+
+<!-- check: fresh prints=old.txt False -->
+```python
+from pathlib import Path
+
+report = Path("reports") / "old.txt"
+print(report.name, report.exists())
+```
+
+#### Program E
+
+<!-- check: fresh error prints=FileNotFoundError: [Errno 2] No such file or directory: 'reports/july.txt' -->
+```python
+with open("reports/july.txt", "w", encoding="utf-8") as report:
+    report.write("Nothing yet\n")
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+You may write a path as a text, such as `"data/lots.csv"`.
+
+```{=html}
+<div class="sim" data-program="join" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Do "What is in a line?" too. Its first answer explains many strange empty lines.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](12-2-paths-and-files.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### One place for the addresses
+
+Open the project `serra-coffee`, and make a commit before you begin. Several files of the program will need the addresses of the data, and if each one writes them in its own way, one day two of them will disagree. So the addresses have a file of their own:
+
+```{.python filename="serra-coffee/places.py"}
+"""Where the program keeps its files."""
+
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data"
+JOURNAL = DATA / "journal.txt"
+```
+
+### The journal of the cooperative
+
+Beside the scale there is a notebook of paper, where people write what happened: "the scale was repaired", "it rained, and no truck arrived". It is a good first file, because nobody ever changes what is written. They only add a line:
+
+```{.python filename="serra-coffee/journal.py"}
+"""The journal: one line of text for each thing that happened."""
+
+from collections import deque
+from datetime import date
+from pathlib import Path
+
+from places import JOURNAL
+
+def add_entry(file: Path, day: date, text: str) -> None:
+    """Write one line at the end of the journal. Create the file if it is the first one."""
+    file.parent.mkdir(parents=True, exist_ok=True)
+    one_line = " ".join(text.split())
+    with file.open("a", encoding="utf-8") as journal:
+        journal.write(f"{day} {one_line}\n")
+
+def last_entries(file: Path, size: int = 5) -> list[str]:
+    """Return the last lines of the journal, from the oldest to the newest."""
+    if not file.exists():
+        return []
+    with file.open(encoding="utf-8") as journal:
+        return [line.rstrip("\n") for line in deque(journal, maxlen=size)]
+
+def main() -> None:
+    """Ask for an entry, and show the last ones."""
+    text = input("What happened today? ")
+    if text != "":
+        add_entry(JOURNAL, date.today(), text)
+    for entry in last_entries(JOURNAL):
+        print(entry)
+
+if __name__ == "__main__":
+    main()
+```
+
+Run it, and then run it again:
+
+<!-- check: today=2027-07-20 input=The scale was repaired -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run journal.py
+```
+
+```{.text .output}
+What happened today? The scale was repaired
+2027-07-20 The scale was repaired
+```
+
+<!-- check: today=2027-07-21 input=Rain. No truck arrived -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run journal.py
+```
+
+```{.text .output}
+What happened today? Rain. No truck arrived
+2027-07-20 The scale was repaired
+2027-07-21 Rain. No truck arrived
+```
+
+The second run knows what the first one did. This is the first time that a program of this course remembers something.
+
+Four decisions are worth a look:
+
+- **The functions receive the path.** Only `main` uses `JOURNAL`. In step 5, the tests will give another path, and the real journal will stay untouched.
+- **`mkdir` comes first**, because `open` creates a file, but never a folder. This was Program E.
+- **One entry is one line.** If the text had a `\n`, it would look like two entries. The `split` and the `join` remove it.
+- **The `deque` with `maxlen`** of [Section 10.3](10-3-counter-deque-choosing.qmd) goes through the file and keeps only the last lines. With ten years of journal, the memory still has five.
+
+### The data does not go to GitHub
+
+The folder `data` belongs to this computer. Git keeps the history of the **program**, and the records of the cooperative have names and values of real people. Add a line to the `.gitignore`:
+
+```{.text filename="serra-coffee/.gitignore"}
+# Data of the cooperative
+data/
+```
+
+Run `git status`. The folder `data` does not appear in the list. Who clones the repository receives the program, and it creates its own folder at the first use.
+
+But this has a consequence: Git no longer protects these files. The data needs a **copy** in another place, as any important document.
+
+## 5. Tests
+
+### A folder that disappears
+
+A test must not write in the real journal. The module `tempfile` gives a new empty folder, and deletes it at the end of the `with`:
+
+```python
+from datetime import date
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from journal import add_entry, last_entries
+
+with TemporaryDirectory() as folder:
+    file = Path(folder) / "new" / "journal.txt"
+    print(last_entries(file) == [])
+
+    add_entry(file, date(2027, 7, 20), "José brought\ntwo lots")
+    print(last_entries(file) == ["2027-07-20 José brought two lots"])
+
+    for day in range(1, 8):
+        add_entry(file, date(2027, 8, day), "Open")
+    print(len(last_entries(file)) == 5, len(last_entries(file, size=100)) == 8)
+    print(last_entries(file)[-1] == "2027-08-07 Open")
+
+print(file.exists())
+```
+
+```{.text .output}
+True
+True
+True True
+True
+False
+```
+
+The tests cover the limits of a file: it does not exist, it has one line, it has more lines than we ask for, and it has an accent. The `False` at the end is right: the folder has already disappeared.
+
+### Does it work from another folder?
+
+Go up one folder, and run the program from there:
+
+<!-- check: skip -->
+```{.bash filename="Terminal"}
+cd ..
+uv run serra-coffee/journal.py
+```
+
+If the same entries appear, the addresses are right. With `Path("data/journal.txt")`, the program would begin another journal, in another folder, without any message.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `two`. `write_text` replaces everything.
+
+**Program B:** `['onetwo', 'three']`. Nobody wrote a `\n` after `one`, so there are only two lines.
+
+**Program C:** `2 0`. The first `list` read the file until the end. For the second one, nothing was left.
+
+**Program D:** `old.txt False`. The path has a name, but nobody created the file.
+
+**Program E:** a `FileNotFoundError`. The mode `"w"` creates the file `july.txt`, but the folder `reports` does not exist, and `open` does not create folders. On Windows, the path in the message may appear in another form.
+:::
+
+## 6. Practice and summary
+
+1. Which mode do you need? (a) To register each visit to a site, one line for each; (b) to save the preferences of a program, which replace the old ones; (c) to create a contract, with the certainty that you will not erase another one with the same name.
+2. Write `count_lines(file)`, which returns how many lines of a text file are not empty. A line that has only spaces is empty. Do not keep the whole file in the memory.
+3. A friend says: "I ran the program yesterday, and it saved the file. Today the file disappeared". The program uses `open("result.txt", "w", encoding="utf-8")`. What is the first thing to ask?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** (a) `"a"`. (b) `"w"`, or `write_text`. (c) `"x"`, which stops with a `FileExistsError`.
+
+**2.** The `for` reads one line at a time:
+
+<!-- check: fresh -->
+```python
+from pathlib import Path
+
+def count_lines(file: Path) -> int:
+    """Return how many lines of the file have something besides spaces."""
+    total = 0
+    with file.open(encoding="utf-8") as source:
+        for line in source:
+            if line.strip() != "":
+                total += 1
+    return total
+
+sample = Path("sample.txt")
+sample.write_text("one\n\n   \ntwo", encoding="utf-8")
+print(count_lines(sample))
+```
+
+```{.text .output}
+2
+```
+
+The last line has no `\n` at the end, and it counts too.
+
+**3.** "In which folder was your terminal?" The path is relative, so the file is in the folder of yesterday. To solve it forever, build the path from `Path(__file__).resolve().parent`.
+:::
+
+The journal is only text for people to read. A lot has fields, and the program needs to receive them back, each one in its place. The [next section](12-3-csv-and-json.qmd) brings two formats for this.
+
+::: {.callout-important}
+## Summary
+- A path is an address. `Path` joins its parts with `/`, and the file may not exist.
+- A relative path depends on the folder of the terminal. `Path(__file__).resolve().parent` is the folder of the program.
+- `read_text` and `write_text` are enough for a small file. `write_text` and the mode `"w"` erase what was there.
+- Use `with`, which always closes the file, and `encoding="utf-8"`.
+- You read a file from the beginning to the end, only once. Each line comes with its `\n`.
+- All files are bytes. Text is bytes and an encoding. Use `read_bytes` for everything that is not text.
+- Functions receive the path in a parameter, so that the tests can use a temporary folder.
+:::

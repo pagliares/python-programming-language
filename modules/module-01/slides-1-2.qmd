@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 1 · Lesson 1.2 · Numbers, Text and Types"
+pagetitle: "Module 1 · Lesson 1.2 · Your First Notebook"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Numbers, Text and Types {.cover}
+## Your First Notebook {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 1 · Lesson 1.2
@@ -33,137 +33,96 @@ The Python Programming Language · Module 1 · Lesson 1.2
 [← Module page](index.html) · [Slides in PDF](slides-1-2.pdf) · [Course website](../../index.html)
 :::
 
-## An answer that does not help
-
-```python
-print(1000 / 60)
-```
-
-```{.text .output}
-16.666666666666668
-```
-
-The person who fills the bags wants to know two things:
+## A page with code that runs
 
 :::: {.cards .two}
 ::: {.card}
-### How many full bags?
+### Text cell
+An explanation, as in a book.
 :::
 
 ::: {.card}
-### How many kilograms are left?
+### Code cell
+A program. The output appears below.
+:::
+
+::: {.card .wide}
+### Shift+Enter
+Runs the cell. Colab may ask for a confirmation: select **Run anyway**.
 :::
 ::::
 
-## Every value has a type
+## Your first program
 
-| Type | In Python | Examples | Used for |
-|---|---|---|---|
-| Integer | `int` | `750`, `-3` | Counting |
-| Floating point | `float` | `12.5`, `16.0` | Measuring |
-| Text (string) | `str` | `"Helena"`, `"750"` | Names, codes |
+```python
+print("Welcome to Serra Coffee!")
+```
+
+```{.text .output}
+Welcome to Serra Coffee!
+```
+
+- Change the text, and run it again. You cannot break anything.
+- At the beginning of each module: **File → Save a copy in Drive**.
+
+## Where the things are
+
+![](../../book/figures/1-2-notebook.svg){.figure-wide alt="The browser shows the cells, the session runs Python and keeps the values, and your Drive keeps the notebook."}
 
 ::: {.note}
-`750`, `750.0` and `"750"` are **three different values**.
+The page stays. The session **forgets**.
 :::
 
-## Full bags and what is left
+## Predict before you run
+
+You ran the two cells. Then you changed 600 to 1200 and ran **only the second one**.
 
 ```python
-print(1000 // 60)
-print(1000 % 60)
+weight = 600
 ```
 
-```{.text .output}
-16
-40
-```
-
-![](../../book/figures/1-2-bags.svg){.figure-wide alt="1000 kilograms make 16 bags of 60 kilograms, and 40 kilograms are left."}
-
-## The type of the result
-
-:::: {.cards .three}
-::: {.card}
-### `/`
-Always gives a `float`: `600 / 60` is `10.0`.
-:::
-
-::: {.card}
-### `+ - * // % **`
-Two integers give an integer.
-:::
-
-::: {.card}
-### With one `float`
-The result is a `float`.
-:::
-::::
-
-::: {.warn}
-Text and number do not mix: `"Bags: " + 16` is a `TypeError`.
-:::
-
-## One operation at a time
-
+<!-- check: prints=10.0 -->
 ```python
-print(1000 - 1000 // 60 * 60)
-```
-
-```{.text .output}
-40
-```
-
-| Step | Expression |
-|---|---|
-| 1 | `1000 - 1000 // 60 * 60` |
-| 2 | `1000 - 16 * 60` |
-| 3 | `1000 - 960` |
-| 4 | `40` |
-
-## Predict before you run {.compact}
-
-<!-- check: prints=4\n4.0\n66\n14 -->
-```python
-print(8 // 2)
-print(8 / 2)
-print("6" + "6")
-print(2 + 3 * 4)
+print(weight / 60)
 ```
 
 ::: {.note .fragment}
-`4`, `4.0`, `66` and `14`.
+`10.0`. What counts is what **ran**, and not what is written.
 :::
 
-## The right operation depends on the problem
+## The buttons that you need
 
-```python
-print(round(1000 / 60 * 1850, 2))
-print(1000 // 60 * 1850)
-```
+| To | Do this |
+|---|---|
+| Run a cell | **Shift+Enter** |
+| Stop a program that does not end | The button ■ at the left of the cell |
+| Begin again, with an empty session | **Runtime → Restart session** |
+| Run everything, from the top | **Runtime → Run all** |
 
-```{.text .output}
-30833.33
-29600
-```
+## When something looks strange
 
-Both run without errors. The second one takes R$ 1,233.33 from the producer.
+1. Select **Runtime → Restart session and run all**.
+2. Are all the results the ones that you expected?
+
+::: {.note}
+Do it also before you say that an exercise is finished.
+:::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 1.2](../../book/1-2-numbers-text-types.html)
-Write your predictions before you run anything.
+### Read [Section 1.2](../../book/1-2-first-notebook.html)
+Keep the notebook open beside it.
 :::
 
 ::: {.item}
-### Run the notebook
-Compare each result with your prediction.
+### Save your copy
+Then create a code cell and a text cell.
 :::
 
 ::: {.item}
 ### Continue with Lesson 1.3
-The weight appears four times in the program. How do we avoid this?
+How do you study alone, and learn?
 :::
 ::::

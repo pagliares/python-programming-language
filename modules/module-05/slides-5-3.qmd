@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 5 · Lesson 5.3 · Decomposition, Docstrings and Type Hints"
+pagetitle: "Module 5 · Lesson 5.3 · Unicode and Encodings"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Decomposition, Docstrings<br>and Type Hints {.cover}
+## Unicode and Encodings {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 5 · Lesson 5.3
@@ -33,144 +33,137 @@ The Python Programming Language · Module 5 · Lesson 5.3
 [← Module page](index.html) · [Slides in PDF](slides-5-3.pdf) · [Course website](../../index.html)
 :::
 
-## One small change
+## What happened to José?
 
-"From now on, the fee is 3% for lots below 80 points."
-
-- In a program without functions, you read **everything** to find the place.
-- To test the change, you type a score and a weight each time.
-
-::: {.note}
-To **decompose** is to divide a problem into smaller ones, until each of them is easy.
+::: {.big}
+JosÃ© ConceiÃ§Ã£o
 :::
 
-## One job for each function
+Nobody typed this. The simple letters are right, and each letter with an accent became **two** strange characters.
 
-:::: {.cards .two}
-::: {.card}
-### The sentence
-Describe the function in one sentence. If you need "and", there are probably two functions.
-:::
+This is not a random defect. We can produce it, explain it and repair it.
 
-::: {.card}
-### The name
-If you cannot find a good name, the piece has no clear job.
-:::
-::::
-
-## Three kinds of work
-
-| Kind | Example | Test with `==`? |
-|---|---|---|
-| Asks the user | `read_number` | No |
-| Calculates or decides | `price_of`, `delivery_value` | **Yes** |
-| Shows | `show_receipt` | No |
-
-Put the rules in the second group, without any `input` or `print`.
-
-## A small main function {.compact}
-
-<!-- check: skip -->
-```python
-def main() -> None:
-    """Receive one delivery, and show its receipt."""
-    code = read_lot()
-    score = read_number("Score: ", maximum=100)
-    weight_kg = read_number("Weight in kg: ", minimum=1)
-    grade = classify(score)
-    value = delivery_value(weight_kg, price_of(grade))
-    show_receipt(code, grade, weight_kg, value)
-
-main()
-```
-
-It only connects the pieces. Begin to read a program here.
-
-## Who calls whom {.compact}
-
-![](../../book/figures/5-3-tree.svg){.figure-wide alt="The function main calls read_lot, read_number, classify, price_of, delivery_value, show_receipt and report_line. The function read_lot calls repair and has_lot_form, which calls only_digits. The function show_receipt also calls report_line."}
-
-## The docstring
+## Every character has a number
 
 ```python
-def average_weight(total_kg, bags):
-    """Return the average weight of a bag, in kg.
-
-    Return None if there are no bags.
-    """
-    if bags == 0:
-        return None
-    return total_kg / bags
-```
-
-It says **what** the function gives, the units and the special cases. `help(average_weight)` shows it.
-
-## Type hints
-
-```python
-def delivery_value(weight_kg: float, price_per_bag: float,
-                   fee_percent: float = 2) -> float:
-    """Return the value of a delivery in R$, without the fee."""
-    value = weight_kg / 60 * price_per_bag
-    return value - value * fee_percent / 100
-```
-
-| Hint | Meaning |
-|---|---|
-| `-> None` | It returns nothing |
-| `-> float | None` | A `float`, or `None` when there is no answer |
-
-## Python does not check the hints
-
-```python
-def double(n: float) -> float:
-    return n * 2
-
-print(double("60"))
+print(ord("A"), ord("B"), ord("a"))
+print(ord("0"), ord("é"))
+print(chr(65), chr(233))
 ```
 
 ```{.text .output}
-6060
+65 66 97
+48 233
+A é
 ```
 
-::: {.warn}
-Hints are for people and tools. They do not replace the conversion of an `input`, or the tests.
+**Unicode** is the table. The number of a character is its **code point**.
+
+## The order follows the numbers
+
+```python
+print("Zeca" < "ana")
+print("Érica" < "Zeca")
+```
+
+```{.text .output}
+True
+False
+```
+
+Uppercase letters come first, then the lowercase ones, and then the letters with accents.
+
+::: {.note}
+To ignore uppercase and lowercase, compare `a.lower()` with `b.lower()`.
 :::
+
+## From the text to the bytes {.compact}
+
+![](../../book/figures/5-3-encoding.svg){.figure-wide alt="The characters of José, their code points 74, 111, 115 and 233, and their bytes in UTF-8. The letter é takes two bytes, c3 and a9."}
+
+An **encoding** is the rule that writes each character as bytes. Today, almost everybody uses **UTF-8**.
+
+## The wrong key
+
+```python
+data = "José".encode("utf-8")
+print(data)
+print(data.decode("utf-8"))
+print(data.decode("latin-1"))
+```
+
+```{.text .output}
+b'Jos\xc3\xa9'
+José
+JosÃ©
+```
+
+The bytes were correct. Somebody read them with the wrong encoding.
+
+## Characters that nobody can see
+
+```python
+code = "SC-27\u200b"
+print(code == "SC-27", len(code))
+print(f"{code!r}")
+```
+
+```{.text .output}
+False 6
+'SC-27\u200b'
+```
+
+A space of width zero came from a web page. `!r` shows it.
+
+## Names without accents {.compact}
+
+```python
+ACCENTED = "áâãéêíóôõúç"
+PLAIN    = "aaaeeiooouc"
+
+result = ""
+for character in "José Conceição":
+    position = ACCENTED.find(character)
+    if position != -1:
+        character = PLAIN[position]
+    result += character
+print(result)
+```
+
+```{.text .output}
+Jose Conceicao
+```
+
+Two texts in parallel: the same index gives the substitute.
 
 ## Predict before you run
 
-<!-- check: fresh prints=A\nB\nC -->
+<!-- check: fresh prints=4 5\nD -->
 ```python
-def second():
-    print("B")
-
-def first():
-    print("A")
-    second()
-    print("C")
-
-first()
+word = "café"
+print(len(word), len(word.encode("utf-8")))
+print(chr(ord("A") + 3))
 ```
 
 ::: {.note .fragment}
-`A`, `B` and `C`. The function `first` waits while `second` runs.
+`4 5`, because the `é` takes two bytes, and then `D`, three letters after `A`.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 5.3](../../book/5-3-decomposition-docstrings-hints.html)
-Read the complete program from `main`, and not from the first line.
+### Read [Section 5.3](../../book/5-3-unicode-and-encodings.html)
+Write your predictions before you run anything.
 :::
 
 ::: {.item}
 ### Run the notebook
-Add the new fee, and run the tests again.
+Compare each result with your prediction.
 :::
 
 ::: {.item}
 ### Use the simulator of the section
-Complete one program without any mistake, and continue with Lesson 5.4.
+Move letters with ord and chr, and continue with Lesson 5.4.
 :::
 ::::

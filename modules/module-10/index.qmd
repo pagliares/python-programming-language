@@ -1,67 +1,64 @@
 ---
-title: "Module 10 · Files and Exceptions"
-subtitle: "Part I · Python Foundations · Unit III · Reliable Code"
+title: "Module 10 · Idiomatic Python"
+subtitle: "Part I · Python Foundations · Unit II · Functions and Data"
 ---
 
 [In progress]{.status .status-draft} This module is complete and under review.
 
 ## About this module
 
-Until now, your programs forgot everything when they ended, and one wrong letter was enough to stop them. This module solves both problems. They belong together, because a file is where the unexpected happens most. By the end of the module, you will be able to:
+You already know how to count, group, choose and sort. Now you will say the same things as Python programmers say them. By the end of the module, you will be able to:
 
-- find a file from any folder, and read and write text and bytes;
-- save tables in CSV and nested data in JSON, and say what each format loses;
-- accept an exception that you expect, with a plan, and let the others appear;
-- protect the data of the user when a file is damaged, or when the program is interrupted;
-- write functions that refuse what is impossible, and explain why.
+- write functions that accept any number of arguments, and give to a function the values of a list or of a dictionary;
+- give a function to another function, so that one piece of code serves many questions;
+- count with a `Counter`, organize a queue with a `deque`, and choose the right collection for a problem.
 
-**You need:** [Module 9](../module-09/index.qmd), with the project `serra-coffee` in its repository. If you do not have it, the [files of Module 9](../module-09/serra-coffee.zip) are a good start.
+**You need:** [Module 9](../module-09/index.qmd), a browser and a Google account. See the [setup](../../setup.qmd).
+
+This module closes Unit II.
 
 ## Lessons
 
 | # | Lesson | Book | Slides | Video |
 |:-:|---|:-:|:-:|:-:|
-| 10.1 | Paths, Text and Binary Files | [Read](../../book/10-1-paths-and-files.qmd) | [Slides](slides-10-1.qmd) · [PDF](slides-10-1.pdf){download="python-lesson-10-1-slides.pdf"} | Planned |
-| 10.2 | CSV and JSON | [Read](../../book/10-2-csv-and-json.qmd) | [Slides](slides-10-2.qmd) · [PDF](slides-10-2.pdf){download="python-lesson-10-2-slides.pdf"} | Planned |
-| 10.3 | Handling Exceptions | [Read](../../book/10-3-handling-exceptions.qmd) | [Slides](slides-10-3.qmd) · [PDF](slides-10-3.pdf){download="python-lesson-10-3-slides.pdf"} | Planned |
-| 10.4 | Raising Your Own Exceptions | [Read](../../book/10-4-raising-exceptions.qmd) | [Slides](slides-10-4.qmd) · [PDF](slides-10-4.pdf){download="python-lesson-10-4-slides.pdf"} | Planned |
+| 10.1 | Unpacking, `*args` and `**kwargs` | [Read](../../book/10-1-unpacking-args-kwargs.qmd) | [Slides](slides-10-1.qmd) · [PDF](slides-10-1.pdf){download="python-lesson-10-1-slides.pdf"} | Planned |
+| 10.2 | Functions as Values and lambda | [Read](../../book/10-2-functions-as-values.qmd) | [Slides](slides-10-2.qmd) · [PDF](slides-10-2.pdf){download="python-lesson-10-2-slides.pdf"} | Planned |
+| 10.3 | Counter, deque and Choosing a Collection | [Read](../../book/10-3-counter-deque-choosing.qmd) | [Slides](slides-10-3.qmd) · [PDF](slides-10-3.pdf){download="python-lesson-10-3-slides.pdf"} | Planned |
 
 : {tbl-colwidths="[8,44,12,22,14]"}
 
 The book teaches each lesson in full. The slides are a summary, and the videos will come in the future.
 
-## Practice folder
+## Notebook
 
-As in Module 9, you work in files, on your own computer, and a program checks your answers to the short problems.
+The notebook has the programs of the book and the short problems, with automatic checks.
 
-[Download the practice folder](practice.zip){.btn .btn-primary .book-button} [Files of Serra Coffee](serra-coffee.zip)
-
-Extract the first file, open the folder in the editor, and run `uv run check.py` in the terminal. The second one has the files of the book, as they are at the end of this module, in case you want to compare them with yours.
+[Open in Colab](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-10/notebook.ipynb){.btn .btn-primary .book-button} [See the file on GitHub](https://github.com/pagliares/python-programming-language/blob/main/modules/module-10/notebook.ipynb)
 
 ## Exercises
 
-- [Short problems](../../exercises/module-10-problems.qmd): ten small tasks, with solutions.
-- [Guided exercise](../../exercises/module-10-guided.qmd): the statement of a bank, with some damaged lines.
+- [Short problems](../../exercises/module-10-problems.qmd): eight small tasks, with solutions.
+- [Guided exercise](../../exercises/module-10-guided.qmd): the report of a weather station.
 - [Quiz 10](../../exercises/module-10-quiz.qmd): ten questions for a final review.
 
 ## Serra Coffee
 
-At the end of this module, the cooperative **keeps its records**. The reception saves the lots, and the office opens the report in another program. Each Friday, the file of the scale enters the harvest, and the program says which lines it refused, and why.
+At the end of this module, the program **ranks and summarizes the harvest**. It numbers the lots from the best score to the worst, counts the lots of each class, and shows the lots, the weight, the value and the best score of each group. The same function makes the summary by producer, by process, or by any other criterion.
 
 ## Project
 
-No milestone closes here. But you can finally [close the known limit](../../project/part-1.qmd#after-module-10-close-the-known-limit) that your program has since Milestone 1. It takes about 40 minutes.
+This module closes [Milestone 2](../../project/part-1.qmd#milestone-2-records-in-collections-with-a-summary-report) of the project: the program remembers all the records, searches them, and shows a report. You will need the two answers that you wrote in Module 8: the field that identifies a record, and the field by which you group them. The milestone takes about 4 hours, in addition to the module.
 
 ## Weekly study
 
 | Activity | Time |
 |---|:-:|
-| Read the four sections, and write your predictions | 1h20 |
-| Create the files of the book, and compare | 40 min |
-| Solve the short problems | 1h00 |
-| Do the guided exercise | 45 min |
+| Read the three sections, and write your predictions | 1h10 |
+| Run the notebook, and compare | 30 min |
+| Solve the short problems | 50 min |
+| Do the guided exercise | 35 min |
 | Answer the quiz | 15 min |
-| **Total** | **4h00** |
+| **Total** | **3h20** |
 
 : {tbl-colwidths="[75,25]"}
 

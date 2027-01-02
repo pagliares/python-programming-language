@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 8 · Lesson 8.1 · enumerate, zip and Comprehensions"
+pagetitle: "Module 8 · Lesson 8.1 · Nested Lists"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## enumerate, zip and Comprehensions {.cover}
+## Nested Lists {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 8 · Lesson 8.1
@@ -33,146 +33,173 @@ The Python Programming Language · Module 8 · Lesson 8.1
 [← Module page](index.html) · [Slides in PDF](slides-8-1.pdf) · [Course website](../../index.html)
 :::
 
-## Say what you mean
+## The yard is a table
 
 ```python
-codes = ["0201", "0147", "0148"]
-for i in range(len(codes)):
-    print(i + 1, codes[i], end="  ")
-print()
-for place, code in enumerate(codes, start=1):
-    print(place, code, end="  ")
+yard = [
+    [60, 45, 0, 30],
+    [0, 60, 60, 25],
+    [15, 0, 0, 90],
+]
+print(len(yard), len(yard[0]))
+print(yard[1])
+print(yard[1][2])
 ```
 
 ```{.text .output}
-1 0201  2 0147  3 0148
-1 0201  2 0147  3 0148
+3 4
+[0, 60, 60, 25]
+60
 ```
 
-::: {.note}
-"For each number in the range of the length", or "for each code, with its place"?
+A list of rows, and each row is a list. The row comes first, always.
+
+## From the yard to one place {.compact}
+
+![](../../book/figures/8-1-nested.svg){.figure-wide alt="The list yard has an arrow to each of its three rows. The path of yard[1][2] goes to row 1, and then to the item 2, which is 60."}
+
+## Values, or positions {.compact}
+
+:::: {.columns}
+::: {.column width="38%"}
+To **read**, go through the values:
+
+```python
+for row in yard:
+    print(sum(row))
+```
+
+```{.text .output}
+135
+145
+105
+```
 :::
 
-## Two lists, side by side
+::: {.column width="4%"}
+:::
+
+::: {.column width="58%"}
+To **change**, or to know **where**, go through the indexes:
 
 ```python
-codes = ["0201", "0147", "0148"]
-weights = [300, 660]
-print(list(zip(codes, weights)))
-print(dict(zip(codes, weights)))
+for r in range(3):
+    for p in range(4):
+        if yard[r][p] == 0:
+            print(r, p)
 ```
 
 ```{.text .output}
-[('0201', 300), ('0147', 660)]
-{'0201': 300, '0147': 660}
+0 2
+1 0
+2 1
+2 2
+```
+:::
+::::
+
+## The row that appears three times
+
+```python
+yard = [[0] * 4] * 3
+yard[0][1] = 60
+print(yard)
+```
+
+```{.text .output}
+[[0, 60, 0, 0], [0, 60, 0, 0], [0, 60, 0, 0]]
+```
+
+```python
+yard = []
+for _ in range(3):
+    yard.append([0] * 4)     # a new row at each iteration
+yard[0][1] = 60
+print(yard)
+```
+
+```{.text .output}
+[[0, 60, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+```
+
+## A copy with only one level
+
+```python
+plan = [[1, 2], [3, 4]]
+other = plan.copy()
+other.append([5, 6])
+other[0][0] = 9
+print(plan)
+print(other)
+```
+
+```{.text .output}
+[[9, 2], [3, 4]]
+[[9, 2], [3, 4], [5, 6]]
 ```
 
 ::: {.warn}
-`zip` stops at the shortest list, without any message. If the sizes must be equal, write `strict=True`.
+The outer list is new, and the rows are shared. For a table, copy each row too.
 :::
 
-## The same pieces {.compact}
+## Two forms of nested data {.compact}
 
-![](../../book/figures/8-1-comprehension.svg){.figure-wide alt="The expression, the for and the if of a loop, and the places where they go in a comprehension."}
+| | The yard | The harvest |
+|---|---|---|
+| Form | A list of lists | A list of tuples |
+| The inner item | A row: all the places have the same meaning | A lot: each position has a meaning |
+| We change | The value of a place | The whole lot, with a new tuple |
+| `copy()` | Shares the rows | Is enough |
 
-## A list from another list
+## When we do not know how many levels
 
 ```python
-weights = [660, 1200, 45, 480]
-print([kg // 60 for kg in weights])
-print([kg for kg in weights if kg >= 60])
-print([kg // 60 for kg in weights if kg >= 60])
+def total_weight(load):
+    total = 0
+    for item in load:
+        if isinstance(item, list):
+            total += total_weight(item)
+        else:
+            total += item
+    return total
+
+print(total_weight([60, [30, 30], [15, [5, 5], 20]]))
 ```
 
 ```{.text .output}
-[11, 20, 0, 8]
-[660, 1200, 480]
-[11, 20, 8]
+165
 ```
 
-Read it from the `for`: "for each `kg` in `weights`, put `kg // 60` in the list".
-
-## Two different `if`s
-
-```python
-weights = [660, 45, 480]
-print([kg for kg in weights if kg >= 60])
-print(["bags" if kg >= 60 else "box" for kg in weights])
-```
-
-```{.text .output}
-[660, 480]
-['bags', 'box', 'bags']
-```
-
-- At the **end**: which items enter? The list may be smaller.
-- At the **beginning**, with `else`: which of two values? The size is the same.
-
-## Dictionaries and sets
-
-```python
-lots = {"0201": 91, "0147": 86.5, "0032": 78, "0148": 86.5}
-print({code: score for code, score in lots.items() if score >= 80})
-print(sorted({round(score) for score in lots.values()}))
-```
-
-```{.text .output}
-{'0201': 91, '0147': 86.5, '0148': 86.5}
-[78, 86, 91]
-```
-
-With a colon, it is a dictionary. Without one, it is a set.
-
-## Is there any? Are they all?
-
-```python
-scores = [86.5, 78, 91]
-print(any([score >= 90 for score in scores]))
-print(all([score >= 80 for score in scores]))
-```
-
-```{.text .output}
-True
-False
-```
-
-`any` asks for at least one. `all` accepts no exception.
-
-## When a loop is better
-
-- You want to **do** something, and not to create a collection.
-- You need the **previous** result, such as a running total.
-- You need to **leave early**, with `break`.
-- The line is too long to **read aloud**.
+A list inside a list has the same form as the whole: recursion.
 
 ## Predict before you run
 
-<!-- check: fresh prints=[20, 40]\n[False, True, False, True] -->
+<!-- check: fresh prints=[['x', '.'], ['x', '.']] -->
 ```python
-numbers = [1, 2, 3, 4]
-print([n * 10 for n in numbers if n % 2 == 0])
-print([n % 2 == 0 for n in numbers])
+board = [["."] * 2] * 2
+board[1][0] = "x"
+print(board)
 ```
 
 ::: {.note .fragment}
-`[20, 40]`, and then `[False, True, False, True]`. The first condition chooses. The second one is what enters the list.
+`[['x', '.'], ['x', '.']]`. The two rows are the same list.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 8.1](../../book/8-1-enumerate-zip-comprehensions.html)
-Find the three pieces of each comprehension.
+### Read [Section 8.1](../../book/8-1-nested-lists.html)
+Write your predictions before you run anything.
 :::
 
 ::: {.item}
 ### Run the notebook
-Build the harvest from the lists of the scale.
+Fill the yard until there is no free place.
 :::
 
 ::: {.item}
 ### Use the simulator of the section
-Try "Choose, or transform?", and continue with Lesson 8.2.
+Try "A copy of the outer list", and continue with Lesson 8.2.
 :::
 ::::

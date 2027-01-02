@@ -1,6 +1,6 @@
 ---
-title: "Module 28 · Performance and Concurrency"
-subtitle: "Part II · Applied Python · Unit VIII · Delivery"
+title: "Module 28 · A First Web Application"
+subtitle: "Part II · Applied Python · Unit VII · Web Applications"
 toc: false
 ---
 
@@ -10,13 +10,12 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 28.1 | Measuring before optimizing |
-| 28.2 | Threads, locks and queues |
-| 28.3 | Processes |
-| 28.4 | `async` and `await` |
+| 28.1 | Client and server |
+| 28.2 | Essential HTML and CSS |
+| 28.3 | Flask routes |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **speed up the slowest report**.
+In the running example, this module will take one step: **the first page of the cooperative on the web**.

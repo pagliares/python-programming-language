@@ -5,7 +5,7 @@ page-layout: full
 tbl-colwidths: [9, 38, 23, 15, 15]
 ---
 
-The course has 30 modules, with about 4 hours of study in each. There are no dates. One module a week is a comfortable pace, and each part then takes 15 weeks. Select a module to open its page.
+The course has 36 modules, with about 3 hours and 20 minutes of study in each. There are no dates. One module a week is a comfortable pace, and each part then takes 18 weeks. Select a module to open its page.
 
 ## Part I · Python Foundations
 

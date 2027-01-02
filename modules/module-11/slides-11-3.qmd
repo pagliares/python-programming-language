@@ -1,0 +1,118 @@
+---
+pagetitle: "Module 11 · Lesson 11.3 · Environments and Packages with uv"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## Environments and Packages with uv {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 11 · Lesson 11.3
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-3.pdf) · [Course website](../../index.html)
+:::
+
+## Code from other people
+
+- A **package** is code that someone prepared for others to install.
+- The place where it is published is [PyPI](https://pypi.org/).
+- A package needs others, its **dependencies**, and each one has versions.
+
+::: {.warn}
+Two projects may need different versions of the same package. So each project has its own **virtual environment**: the folder `.venv`.
+:::
+
+## Two projects that do not see each other {.compact}
+
+![](../../book/figures/11-3-environments.svg){.figure-wide alt="Two projects. Each one has pyproject.toml, uv.lock and its own .venv, with a different version of rich."}
+
+## A new project
+
+```{.bash filename="Terminal"}
+uv init hello-table --no-package
+cd hello-table
+uv add rich
+uv run main.py
+```
+
+| File | What it is for |
+|---|---|
+| `pyproject.toml` | The name, the version, and what the project needs |
+| `uv.lock` | The exact version of everything |
+| `main.py` | Your program |
+
+## What goes to another person? {.compact}
+
+| | `pyproject.toml` | `uv.lock` | `.venv` |
+|---|---|---|---|
+| What it has | What you asked for | The exact versions | The packages |
+| Who writes it | You and `uv` | Only `uv` | Only `uv` |
+| Goes to another person | Yes | Yes | **No** |
+| If you delete it | You lose a decision | The versions may change | Nothing is lost |
+
+The environment is disposable. Do not repair it. Delete it, and run again.
+
+## Before you add a package
+
+1. **Do I need it?** Perhaps the standard library is enough.
+2. **Is the name correct?** Some malicious packages imitate the famous names.
+3. **Is it alive?** Look at the date of the last version.
+4. **May I use it?** Look at the license.
+
+::: {.warn}
+An installed package runs with your permissions. An AI assistant can also suggest a package that does not exist.
+:::
+
+## Predict before you run
+
+You delete the folder `.venv`, and run `uv run main.py`. What happens?
+
+::: {.note .fragment}
+`uv` creates the environment again, with the versions of `uv.lock`, and the program runs.
+:::
+
+A colleague runs `python main.py`, and Python does not find `rich`. Why?
+
+::: {.note .fragment}
+That is the Python of the computer. The package is only in the environment of the project.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 11.3](../../book/11-3-environments-and-packages.html)
+Answer the five situations on paper.
+:::
+
+::: {.item}
+### Turn the folder into a project
+Run `uv init --no-package` in the folder of Serra Coffee, and create the board.
+:::
+
+::: {.item}
+### Do the short problem 9
+Then delete the `.venv`, and see it return.
+:::
+::::

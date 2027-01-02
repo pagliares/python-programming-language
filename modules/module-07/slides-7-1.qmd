@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 7 · Lesson 7.1 · Lookup and Counting"
+pagetitle: "Module 7 · Lesson 7.1 · List Operations and Slicing"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Lookup and Counting {.cover}
+## List Operations<br>and Slicing {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 7 · Lesson 7.1
@@ -33,150 +33,132 @@ The Python Programming Language · Module 7 · Lesson 7.1
 [← Module page](index.html) · [Slides in PDF](slides-7-1.pdf) · [Course website](../../index.html)
 :::
 
-## The driver knows a code
+## The question we could not answer
 
-> "How many kilograms does the lot SC-27-P-0201 have?"
+> "Which deliveries were below the average?"
 
-- A list answers "What is in **position** 2?"
-- The driver does not know any position. The driver knows a **code**.
+- The program knows the average only at the end.
+- At this moment, it has already forgotten the deliveries.
 
 ::: {.note}
-We want to write the code in the place of the position. This is a **dictionary**.
+We need **one** name for **many** values: a list.
 :::
 
-## From a key to a value
+## A list works like a text
 
 ```python
-weights = {"SC-27-N-0147": 600, "SC-27-W-0032": 1200,
-           "SC-27-P-0201": 300}
-print(weights["SC-27-P-0201"])
-print(len(weights))
+weights = [600, 480, 720, 1200, 540]
+print(weights[0], weights[-1], len(weights))
+print(weights[1:3], 720 in weights)
 ```
 
 ```{.text .output}
-300
-3
+600 540 5
+[480, 720] True
 ```
 
-Each pair has a **key**, to find it, and a **value**, which is what we want to know.
+The same indexes, the same slices, the same `in` and the same `for`. A slice is a **new list**.
 
-## A search, or a lookup {.compact}
+## The indexes of a list {.compact}
 
-![](../../book/figures/7-1-lookup.svg){.figure-wide alt="In a list, the program looks at the positions 0, 1 and 2 to find a code. In a dictionary, the key has an arrow directly to its value."}
+![](../../book/figures/7-1-list.svg){.figure-wide alt="The five items of the list weights, with the indexes from 0 to 4 and the negative indexes from -5 to -1. The slice from 1 to 3 contains 480 and 720. A sixth place, after the last item, is where append puts a new item."}
 
-## Put, change and remove
+## But a list can change {.compact}
 
 ```python
-stock = {}
-stock["natural"] = 40      # a new key: the pair enters
-stock["washed"] = 25
-stock["natural"] = 38      # a key that exists: the value changes
-del stock["washed"]
-print(stock)
+queue = ["Ana", "Rui"]
+queue[1] = "Eva"
+queue.append("Lia")
+first = queue.pop(0)
+print(first, queue)
 ```
 
 ```{.text .output}
-{'natural': 38}
+Ana ['Eva', 'Lia']
 ```
 
-Each key appears **only once**. The old value is lost, without any message.
-
-## When the key does not exist {.compact}
-
-```python
-stock = {"natural": 38}
-print("pulped" in stock)
-print(stock.get("pulped", 0))
-```
-
-```{.text .output}
-False
-0
-```
-
-| Situation | Write |
+| You know | Write |
 |---|---|
-| The key must exist, and its absence is a mistake | `stock[key]` |
-| There is a good value for an absent key | `stock.get(key, 0)` |
-| The two cases need different actions | `if key in stock:` |
+| The position, and you want the item | `queue.pop(0)` |
+| The position | `del queue[0]` |
+| The value | `queue.remove("Lia")` |
 
-## Go through a dictionary
+## With `append`, write no `=`
 
 ```python
-stock = {"natural": 38, "washed": 30, "pulped": 12}
-for kind, bags in stock.items():
-    print(f"{kind:<8}{bags:>4}")
-print(sum(stock.values()))
+queue = ["Ana", "Rui"]
+queue = queue.append("Lia")
+print(queue)
 ```
 
 ```{.text .output}
-natural   38
-washed    30
-pulped    12
-80
+None
 ```
 
-A `for` over the dictionary itself gives only the **keys**.
+::: {.warn}
+`append` changes the list and returns `None`. The assignment loses the list.
+:::
 
-## Count with a dictionary
+## Answer the manager
 
 ```python
-grades = ["Excellent", "Commercial", "Excellent", "Outstanding"]
-counts = {}
-for grade in grades:
-    counts[grade] = counts.get(grade, 0) + 1
-print(counts)
+weights = [600, 480, 720, 1200, 540]
+average = sum(weights) / len(weights)
+below = []
+for kg in weights:
+    if kg < average:
+        below.append(kg)
+print(average, below)
 ```
 
 ```{.text .output}
-{'Excellent': 2, 'Commercial': 1, 'Outstanding': 1}
+708.0 [600, 480, 540]
 ```
 
-Take the count that it has now, or 0 if there is none. Add 1. Store the result.
+Build a **new** list. Never remove items from the list of the loop.
 
-## A table in the place of a `match`
+## From a text to a list, and back
 
 ```python
-PRICES = {"Outstanding": 4000, "Excellent": 2700,
-          "Specialty": 2200, "Commercial": 1850}
-
-def price_of(grade):
-    return PRICES[grade]
-
-print(price_of("Excellent"))
+parts = "SC-27-N-0147".split("-")
+print(parts)
+print("/".join(parts))
+print("600  480 720".split())
 ```
 
 ```{.text .output}
-2700
+['SC', '27', 'N', '0147']
+SC/27/N/0147
+['600', '480', '720']
 ```
 
-The classes and the prices are **data**. When they change, we change only the table.
+The parts are always **texts**. To add them, convert each one.
 
 ## Predict before you run
 
-<!-- check: fresh prints=True False\n0\n{'x': 1} -->
+<!-- check: fresh prints=[1, 2, [3, 4]]\n3 -->
 ```python
-d = {"x": 1}
-print("x" in d, 1 in d)
-print(d.get("y", 0))
-print(d)
+numbers = [1, 2]
+numbers.append([3, 4])
+print(numbers)
+print(len(numbers))
 ```
 
 ::: {.note .fragment}
-`True False`, then `0`, and then `{'x': 1}`. The operator `in` looks at the keys, and `get` only reads.
+`[1, 2, [3, 4]]`, and then `3`. `append` always puts one item, and here it is a list.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 7.1](../../book/7-1-lookup-and-counting.html)
+### Read [Section 7.1](../../book/7-1-list-operations-and-slicing.html)
 Write your predictions before you run anything.
 :::
 
 ::: {.item}
 ### Run the notebook
-Count something of your own, such as the letters of your name.
+Compare each result with your prediction.
 :::
 
 ::: {.item}

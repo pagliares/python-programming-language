@@ -1,6 +1,6 @@
 ---
-title: "Module 26 · Designing an API"
-subtitle: "Part II · Applied Python · Unit VII · Web Applications"
+title: "Module 26 · Charts"
+subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
 toc: false
 ---
 
@@ -10,13 +10,15 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 26.1 | Resources and methods |
-| 26.2 | Validation and errors |
-| 26.3 | Documentation |
-| 26.4 | Testing an API |
+| 26.1 | Matplotlib and seaborn |
+| 26.2 | Choosing a chart |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **offer lots to buyers' systems**.
+In the running example, this module will take one step: **show the prices and the quality of several harvests**.
+
+## Project
+
+This module closes [Milestone 2](../../project/index.qmd#milestones) of the project.

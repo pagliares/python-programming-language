@@ -1,323 +1,314 @@
 ---
 title: "Short problems · Module 3"
-subtitle: "Module 3 · Repetition"
+subtitle: "Module 3 · Decisions"
 ---
 
-Ten small tasks about the four lessons of [Module 3](../modules/module-03/index.qmd). They are in order of difficulty.
+Ten small tasks about the four lessons of [Module 3](../modules/module-03/index.qmd). They are in order of difficulty. The two marked *extra* are for when you have more time.
 
-**Time:** about 1 hour. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-03/notebook.ipynb), which has the same problems and checks your answers.
+**Time:** about 50 minutes. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-03/notebook.ipynb), which has the same problems and checks your answers.
 
-Create the names with the exact spelling that the statement asks for. Some problems ask you to **change the data and run again**, and the notebook knows the answer for each value of the list.
+Create the names with the exact spelling that the statement asks for. A program with decisions can be right for one value and wrong for another. For this reason, problems 4 to 7 ask you to **change the data and run again**, and the notebook knows the answer for each value of the list.
 
-If a cell does not finish after a few seconds, you probably have an infinite loop. Click the stop button of the cell, and look for the name that does not change.
+## 1. Can the drone take off?
 
-## 1. Charging a battery
-
-A battery gains 15 points of charge every hour. Count the hours that it needs to reach **at least** 90%. The charge may go above 100 in the calculation.
+A drone needs at least 30% of battery and a wind of less than 40 km/h. Create `can_fly`, a `bool`, without using `if`.
 
 ```python
-battery = 35
+battery = 62
+wind = 45
 ```
 
-Create: `hours`. Test with: 35, 0, 89, 90.
+Create: `can_fly`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-hours = 0
-while battery < 90:
-    battery += 15
-    hours += 1
-print("hours =", hours)
+can_fly = battery >= 30 and wind < 40
+print("can_fly =", can_fly)
 ```
 
 ```{.text .output}
-hours = 4
+can_fly = False
 ```
 
-The charge goes through 50, 65, 80 and 95. If you obtained 1 for a battery of 90, your condition is `<=`. The goal is "at least 90", so with 90 there is nothing to do.
-
-The loop changes `battery`. Before you check another value, run the whole cell again, including its first line.
+The battery is enough, but the wind is not. With `and`, one false side decides the result.
 :::
 
-## 2. The tank that never empties
+## 2. A comfortable room
 
-A tank has 100 liters and loses 7 liters every hour. This program should count the hours until it is empty, but it never ends. Correct it.
+A room is comfortable from 20 °C to 24 °C, including both limits. Create `is_comfortable` and `needs_action`, which is the opposite.
 
-<!-- check: skip -->
 ```python
-liters = 100
-hours = 0
-while liters != 0:
-    liters -= 7
-    hours += 1
+temperature = 24
 ```
 
-Create: `hours`.
+Create: `is_comfortable`, `needs_action`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-liters = 100
-hours = 0
-while liters > 0:
-    liters -= 7
-    hours += 1
-print("hours =", hours)
+is_comfortable = 20 <= temperature <= 24
+needs_action = not is_comfortable
+print("is_comfortable =", is_comfortable)
+print("needs_action =", needs_action)
 ```
 
 ```{.text .output}
-hours = 15
+is_comfortable = True
+needs_action = False
 ```
 
-After 14 hours there are 2 liters, and after 15 there would be -5. The value jumps over the zero, so `!=` is always true.
+If you obtained the opposite, you probably wrote `< 24`. The limit belongs to the interval.
 :::
 
-## 3. A countdown in a text
+## 3. Free shipping
 
-Create the text `line` with the even numbers from 10 down to 0, and a space after **each** number: `"10 8 6 4 2 0 "`. Begin with an empty text, and add one number at a time.
+A store sends the order for free when the total is at least 200 **or** the customer is a member. In both cases, the address must **not** be abroad. Write the rule in one expression.
 
-Create: `line`.
+```python
+total = 250
+is_member = True
+is_abroad = True
+```
+
+Create: `free_shipping`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-line = ""
-for n in range(10, -1, -2):
-    line += str(n) + " "
-print("line =", line)
+free_shipping = (total >= 200 or is_member) and not is_abroad
+print("free_shipping =", free_shipping)
 ```
 
 ```{.text .output}
-line = 10 8 6 4 2 0 
+free_shipping = False
 ```
 
-This is an accumulator of texts, and it begins with `""`. To include the 0, the end must be below it. An f-string also works: `line += f"{n} "`.
+Without the parentheses, `and` would come first, and every order of at least 200 would be free, even abroad.
 :::
 
-## 4. Savings that grow
+## 4. Even or odd?
 
-Somebody leaves R$ 1,000 in an investment that gives 1% every month. The gain is added to the amount, so the next month gives a little more. Calculate `amount` after the number of months. Do not round.
+Give `parity` the text `even` or `odd`, according to `number`.
 
 ```python
-months = 12
+number = 37
 ```
 
-Create: `amount`. Test with: 12, 1, 0.
+Create: `parity`. Test with: 37, 40, 0.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-amount = 1000.0
-for _ in range(months):
-    amount *= 1.01
-print(f"amount = {amount:.2f}")
+if number % 2 == 0:
+    parity = "even"
+else:
+    parity = "odd"
+print("parity =", parity)
 ```
 
 ```{.text .output}
-amount = 1126.83
+parity = odd
 ```
 
-The number of the month does not appear in the calculation, so the name of the loop can be `_`. With 0 months, the block never runs, and the amount does not change. If the notebook complains about the type for 0 months, begin with `1000.0`, a `float`.
+A number is even when the remainder of the division by 2 is zero. This includes 0.
 :::
 
-## 5. Three or five, but not both
+## 5. The price of a ticket
 
-How many integers from 1 to 100 are divisible by 3 or by 5, but **not** by both?
+In a museum, children under 12 and people from 60 years old pay R$ 15. Everybody else pays R$ 30.
 
-Create: `count`.
+```python
+age = 11
+```
+
+Create: `price`. Test with: 11, 12, 59, 60.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-count = 0
-for n in range(1, 101):
-    if (n % 3 == 0 or n % 5 == 0) and n % 15 != 0:
-        count += 1
-print("count =", count)
+if age < 12 or age >= 60:
+    price = 15
+else:
+    price = 30
+print("price =", price)
 ```
 
 ```{.text .output}
-count = 41
+price = 15
 ```
 
-If you obtained 47, you counted the multiples of both, such as 15 and 30. If you obtained 40, your `range` probably ends before 100.
+A chain with `if`, `elif` and `else` also works, but the price 15 would appear twice. The four ages of the test are the two sides of each limit.
 :::
 
-## 6. The factorial
+## 6. The wind alert
 
-The factorial of 5 is 1 × 2 × 3 × 4 × 5 = 120. The factorial of 0 is 1, by definition. This program has **two** mistakes. Correct them.
+This program should give the alert `none` for a wind of less than 40 km/h, `attention` from 40, `warning` from 60 and `danger` from 90. It gives `attention` to a storm of 95 km/h. Correct it.
 
-<!-- check: prints=0 -->
+<!-- check: prints=attention -->
 ```python
-number = 5
-product = 0
-for n in range(1, number):
-    product *= n
-print(product)
+wind = 95
+if wind >= 40:
+    alert = "attention"
+elif wind >= 60:
+    alert = "warning"
+elif wind >= 90:
+    alert = "danger"
+else:
+    alert = "none"
+print(alert)
 ```
 
-Create: `product`. Test with: 5, 1, 0, 10.
+Create: `alert`. Test with: 95, 90, 89, 60, 40, 39.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-product = 1
-for n in range(1, number + 1):
-    product *= n
-print("product =", product)
+if wind >= 90:
+    alert = "danger"
+elif wind >= 60:
+    alert = "warning"
+elif wind >= 40:
+    alert = "attention"
+else:
+    alert = "none"
+print("alert =", alert)
 ```
 
 ```{.text .output}
-product = 120
+alert = danger
 ```
 
-A product begins at 1, and the end of the `range` must be `number + 1` to include the number. If you correct only the first mistake, you obtain 24. For 0, the `range` is empty, and the initial value is already the answer.
+The conditions were right, and their order was wrong. The most demanding one must come first.
 :::
 
-## 7. The warmest hour
+## 7. Days in a month
 
-A sensor in the mountains gives the temperature of each hour of the day, from 0 to 23. Here, a function takes the place of the sensor. Find the highest temperature and the **first** hour when it happened.
+With `match`, give `days` the number of days of the month, from 1 to 12. Consider that February has 28 days. For any other number, `days` is 0.
 
 ```python
-def temperature(hour):
-    return hour * (23 - hour) // 10 - 15
+month = 4
 ```
 
-Create: `highest`, `warmest_hour`.
+Create: `days`. Test with: 4, 2, 12, 13.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-highest = temperature(0)
-warmest_hour = 0
-for hour in range(1, 24):
-    if temperature(hour) > highest:
-        highest = temperature(hour)
-        warmest_hour = hour
-print("highest =", highest)
-print("warmest_hour =", warmest_hour)
+match month:
+    case 2:
+        days = 28
+    case 4 | 6 | 9 | 11:
+        days = 30
+    case 1 | 3 | 5 | 7 | 8 | 10 | 12:
+        days = 31
+    case _:
+        days = 0
+print("days =", days)
 ```
 
 ```{.text .output}
-highest = -2
-warmest_hour = 10
+days = 30
 ```
 
-If you obtained 0, you began with `highest = 0`, and no temperature of this day is above zero. If your hour is 13, you used `>=`, which exchanges the record also when the value is the same.
+If you left the months with 31 days to the `case _`, month 13 would also have 31 days.
 :::
 
-## 8. The smallest divisor
+## 8. A first function
 
-Write `smallest_divisor(n)`, which returns the smallest divisor of `n` that is greater than 1. The number `n` is at least 2. For 91, the answer is 7. For 97, which has no other divisor, it is 97.
+Write the function `final_price(price, percent)`, which returns the price after a discount of `percent`. For a price of 200 and a discount of 15, it returns 170.
 
-Create: `smallest_divisor`.
+Create: `final_price`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def smallest_divisor(n):
-    for candidate in range(2, n + 1):
-        if n % candidate == 0:
-            return candidate
+def final_price(price, percent):
+    return price * (1 - percent / 100)
 
-print(smallest_divisor(91), smallest_divisor(97), smallest_divisor(2))
+print(final_price(200, 15))
+print(final_price(80, 0))
 ```
 
 ```{.text .output}
-7 97 2
+170.0
+80.0
 ```
 
-This is a search, and the `return` stops it at the first success. It always finds something, because every number divides itself. For this, the `range` must include `n`.
+If the notebook says that your function returned nothing, look for a `print` in the place of `return`.
 :::
 
-## 9. Two dice
+## 9. Leap years · extra
 
-Two dice are thrown, each with the numbers from 1 to 6. Write `ways(target)`, which returns how many of the 36 results have a sum equal to `target`. The results 1 and 2, and 2 and 1, are different.
+A year is a leap year when it is divisible by 4. The years divisible by 100 are an exception, and they are **not** leap years. There is an exception to the exception: the years divisible by 400 are. Write `is_leap_year(year)`, which returns `True` or `False`.
 
-Create: `ways`.
+Create: `is_leap_year`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def ways(target):
-    count = 0
-    for first in range(1, 7):
-        for second in range(1, 7):
-            if first + second == target:
-                count += 1
-    return count
+def is_leap_year(year):
+    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)
 
-print(ways(7), ways(2), ways(13))
+print(is_leap_year(2024), is_leap_year(2025))
+print(is_leap_year(1900), is_leap_year(2000))
 ```
 
 ```{.text .output}
-6 1 0
+True False
+False True
 ```
 
-The counter begins before the two loops, because it is the total of all the results. If you obtained 1 for 7, the `count = 0` is probably inside the outer loop.
+With `if`, begin with the rarest case: 400, then 100, then 4. The order is the same idea of problem 6.
 :::
 
-## 10. How many primes?
+## 10. Which triangle is this? · extra
 
-A prime number is an integer greater than 1 whose only divisors are 1 and itself. Write `count_primes(limit)`, which returns how many primes there are from 2 to `limit`, including `limit`. Up to 10, there are four: 2, 3, 5 and 7.
+Write `triangle(a, b, c)`, which receives the three sides and returns a text:
 
-Create: `count_primes`.
+- `invalid`, if a side is not greater than zero, or if a side is not less than the sum of the other two;
+- `equilateral`, if the three sides are equal;
+- `isosceles`, if only two are equal;
+- `scalene`, if all of them are different.
+
+Create: `triangle`.
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```python
-def count_primes(limit):
-    count = 0
-    for n in range(2, limit + 1):
-        is_prime = True
-        for candidate in range(2, n):
-            if n % candidate == 0:
-                is_prime = False
-                break
-        if is_prime:
-            count += 1
-    return count
+def triangle(a, b, c):
+    if a <= 0 or b <= 0 or c <= 0:
+        return "invalid"
+    if a >= b + c or b >= a + c or c >= a + b:
+        return "invalid"
+    if a == b and b == c:
+        return "equilateral"
+    if a == b or b == c or a == c:
+        return "isosceles"
+    return "scalene"
 
-print(count_primes(10), count_primes(100), count_primes(1))
+print(triangle(5, 5, 5), triangle(5, 8, 5))
+print(triangle(3, 4, 5), triangle(1, 2, 3))
 ```
 
 ```{.text .output}
-4 25 0
+equilateral isosceles
+scalene invalid
 ```
 
-Two patterns work together: a counter in the outer loop, and a search in the inner one. The line `is_prime = True` is inside the outer loop, because each number begins as a candidate.
-
-If you use problem 8, only one loop is left. A number is prime when its smallest divisor is the number itself:
-
-```python
-def count_primes(limit):
-    count = 0
-    for n in range(2, limit + 1):
-        if smallest_divisor(n) == n:
-            count += 1
-    return count
-
-print(count_primes(10), count_primes(100), count_primes(1))
-```
-
-```{.text .output}
-4 25 0
-```
-
-There are still two loops, but one of them is inside a function with a good name.
+First validate, and then classify. An equilateral triangle also has two equal sides, so it must be tested before the isosceles.
 :::
 
 ## When you finish
 
-Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-03-guided.qmd). If not, the number of each problem tells you what to review: problems 1 and 2 practice [Section 3.1](../book/3-1-while-and-termination.qmd), problems 3 and 4 practice [Section 3.2](../book/3-2-for-and-range.qmd), problems 5 to 8 practice [Section 3.3](../book/3-3-counters-accumulators-searches.qmd), and problems 9 and 10 practice [Section 3.4](../book/3-4-nested-loops.qmd).
+Did you solve at least six of the main problems without opening the solution? Then go on to the [guided exercise](module-03-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 3 practice [Section 3.1](../book/3-1-comparisons-and-logic.qmd), problems 4 and 5 practice [Section 3.2](../book/3-2-if-elif-else.qmd), problems 6 and 7 practice [Section 3.3](../book/3-3-ordering-and-match.qmd), and problems 8 to 10 practice [Section 3.4](../book/3-4-first-function.qmd).

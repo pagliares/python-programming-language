@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="260" rx="8" fill="#fbfdfd"/>
+<rect x="24" y="40" width="150" height="70" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="99.0" y="69.0" text-anchor="middle" fill="#0f2b33" font-weight="600">1. Read</text>
+<text x="99.0" y="91.0" text-anchor="middle" fill="#0f2b33">one section</text>
+<path d="M174 75H218" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="220" y="40" width="150" height="70" rx="8" fill="#fdf3d7" stroke="#b98a1d" stroke-width="1.5"/>
+<text x="295.0" y="69.0" text-anchor="middle" fill="#0f2b33" font-weight="600">2. Predict</text>
+<text x="295.0" y="91.0" text-anchor="middle" fill="#0f2b33">on paper</text>
+<path d="M370 75H414" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="416" y="40" width="150" height="70" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="491.0" y="69.0" text-anchor="middle" fill="#0f2b33" font-weight="600">3. Run</text>
+<text x="491.0" y="91.0" text-anchor="middle" fill="#0f2b33">in the notebook</text>
+<path d="M566 75H610" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="612" y="40" width="144" height="70" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="684.0" y="69.0" text-anchor="middle" fill="#0f2b33" font-weight="600">4. Compare</text>
+<text x="684.0" y="91.0" text-anchor="middle" fill="#0f2b33">line by line</text>
+<path d="M684 110V168" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="694" y="144" text-anchor="start" fill="#45636a" font-size="14">different</text>
+<rect x="590" y="170" width="166" height="66" rx="8" fill="#fbe0d8" stroke="#c0432f" stroke-width="1.5"/>
+<text x="673.0" y="197.0" text-anchor="middle" fill="#0f2b33" font-weight="600">5. Explain</text>
+<text x="673.0" y="219.0" text-anchor="middle" fill="#0f2b33">what you missed</text>
+<path d="M590 203H372" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="190" y="170" width="180" height="66" rx="8" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="280.0" y="197.0" text-anchor="middle" fill="#0f2b33" font-weight="600">Solve the problems</text>
+<text x="280.0" y="219.0" text-anchor="middle" fill="#0f2b33">without looking</text>
+<path d="M640 110V140H300V168" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="480" y="134" text-anchor="middle" fill="#45636a" font-size="14">equal</text>
+</svg>

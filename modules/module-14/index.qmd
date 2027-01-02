@@ -1,6 +1,6 @@
 ---
-title: "Module 14 · Python's Own Protocols"
-subtitle: "Part I · Python Foundations · Unit IV · Objects and Design"
+title: "Module 14 · Automated Testing"
+subtitle: "Part I · Python Foundations · Unit III · Reliable Code"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 14.1 | Iterators |
-| 14.2 | Generators |
-| 14.3 | Closures and decorators |
-| 14.4 | Context managers |
+| 14.1 | What a test proves |
+| 14.2 | pytest |
+| 14.3 | Boundary values and fixtures |
+| 14.4 | Test-driven repair of a bug |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **stream a large delivery file**.
+In the running example, this module will take one step: **protect the pricing rules with tests**.

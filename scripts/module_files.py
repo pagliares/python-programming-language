@@ -2,10 +2,10 @@
 
 Usage: python3 scripts/module_files.py [site-folder]   (default: the folder of Quarto, or _site)
 
-  modules/module-09/practice.zip       the folder modules/module-09/practice
-  modules/module-09/serra-coffee.zip   the files of Serra Coffee, as they are at the end of the chapter
+  modules/module-11/practice.zip       the folder modules/module-11/practice
+  modules/module-11/serra-coffee.zip   the files of Serra Coffee, as they are at the end of the chapter
 
-The same two files exist for each module from 9 on that has a folder "practice".
+The same two files exist for each module from 11 on that has a folder "practice".
 
 Quarto runs this script after it renders the website (see post-render in _quarto.yml).
 """

@@ -1,0 +1,146 @@
+---
+title: "1.4 Your Own Computer"
+subtitle: "Chapter 1 · Getting Started"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+::: {.callout-note}
+## This section is optional now
+Modules 2 to 10 need only a browser. You will need what is here in [Module 11](../modules/module-11/index.qmd). If you prefer to begin to program today, go directly to the [guided exercise](../exercises/module-01-guided.qmd), and come back to this section later.
+
+Do it now if you like to have everything ready, if your internet connection is not good, or if you do not want to use a Google account.
+:::
+
+Colab is a kitchen that somebody lends you. It is always clean, and it is always the same. But the day comes when you want to keep your own tools, to work without the internet, and to make a program that other people can use. For this, you need a kitchen at home.
+
+It has four tools, and all of them are free. This section explains what each one does, and the [setup page](../setup.qmd) has the commands for Windows, macOS and Linux. Keep the two pages open, side by side. Together, they take about one hour.
+
+## 1. Concept
+
+### Four tools, and one job for each
+
+- The **editor** is where you write. It is similar to a program for texts, but it knows Python: it shows the code in colors, and it warns you when a parenthesis is missing. We use **Visual Studio Code**, or VS Code.
+- The **terminal** is where you give commands to the computer, by writing them in the place of clicking. It is already in your system. In the films, it is the black screen of the hackers. In real life, it is only a place to write `uv run hello.py`.
+- **uv** takes care of Python. It installs the interpreter, runs your programs, and brings the packages that they need.
+- **Git** keeps the history of your programs: what changed, when, and why. **GitHub** is a website that keeps a copy of this history, and shows it to other people if you want.
+
+### Files, and not cells
+
+In your computer, a program is a **file**, a text with a name that ends in `.py`. There are no cells. Python begins at the first line, goes until the last one, and ends. Nothing remains in the memory, so the surprises of [Section 1.2](1-2-first-notebook.qmd) do not exist here.
+
+## 2. Visualization
+
+![The tools, and what each one does](figures/1-4-tools.svg){#fig-tools fig-alt="In your computer, you write files in the editor, and give commands in the terminal. The terminal calls uv, which runs Python, and Git, which keeps the history. Git sends a copy to GitHub, which is outside your computer."}
+
+Notice that the editor does not run anything. You write in the editor, **save the file**, and ask for the execution in the terminal. VS Code has a terminal inside it, so both stay in the same window. But they continue to be two things.
+
+## 3. Prediction
+
+Before you install anything, connect each situation to the tool that solves it: the editor, the terminal, uv, Git or GitHub.
+
+1. Yesterday the program worked. Today it does not, and you want to see what changed.
+2. Your program needs Python 3.14, and the computer does not have it.
+3. You want to correct a word in the file `hello.py`.
+4. You want to continue, on the computer of the university, the program that you began at home.
+
+## 4. Implementation
+
+### Install, in this order
+
+Follow the [setup page](../setup.qmd), and mark each step:
+
+1. [The editor](../setup.qmd#the-editor), with the extension for Python.
+2. [uv and Python](../setup.qmd#uv-and-python). After you install uv, **close the terminal and open another one**.
+3. [Git](../setup.qmd#git), with your name and your email.
+4. [An account on GitHub](../setup.qmd#an-account-on-github), and the [connection with Git](../setup.qmd#connect-git-to-github).
+
+If you use a computer of your work or of a laboratory, you may not have the permission to install programs. In this case, continue with Colab, and ask the person who takes care of the computer before Module 11.
+
+### Your first file
+
+Create a folder called `practice`. Open it in the editor, with **File → Open Folder**, and create the file `hello.py`:
+
+```{.python filename="hello.py"}
+print("Hello, Serra!")
+print("Bags:", 750 / 60)
+```
+
+Save it. Then open the terminal, with **Terminal → New Terminal**, and write:
+
+```{.bash filename="Terminal"}
+uv run hello.py
+```
+
+```{.text .output}
+Hello, Serra!
+Bags: 12.5
+```
+
+It is the same Python of the notebook, but now it is in your house.
+
+## 5. Tests
+
+### Is everything ready?
+
+Each tool answers a question about its version. Write these commands in a new terminal, one at a time:
+
+```{.bash filename="Terminal"}
+uv --version
+uv run python --version
+git --version
+```
+
+Each one must answer with a name and a number. The second one must begin with `Python 3.14`. If one of them says that it does not know the command, the setup page has a [list of problems](../setup.qmd#test-everything), with what to do.
+
+### The four errors of the first day
+
+| What you see | What happened |
+|---|---|
+| The command is not recognized, or `command not found` | The terminal was open before the installation. Close it, and VS Code too, and open them again |
+| The file is not found | The terminal is in another folder, or the file has another name, such as `hello.py.txt` |
+| The program shows the old result | You did not save the file |
+| A `SyntaxError` in a line with `uv run` | You wrote the command inside the file, and its place is the terminal |
+
+: {tbl-colwidths="[42,58]"}
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**1.** Git. It shows the difference between two moments of the history.
+
+**2.** uv. It installs the version that the program needs, without disturbing the others.
+
+**3.** The editor. And do not forget to save.
+
+**4.** GitHub. At home, Git sends the history to it, and on the other computer, Git brings it.
+:::
+
+Nobody gives the answer "the terminal", and yet three of the four answers pass through it. It is the place where you call the others.
+
+## 6. Practice and summary
+
+1. Change `hello.py` so that it shows your name, and run it again. Then change it once more, **without saving**, and run it. What appears?
+2. Write an error on purpose: remove the last quotation mark of the first line. What does the editor show, before you run it? And the terminal, after?
+3. In a notebook, the last line `60 * 24` shows `1440`, even without `print`. What does the same line show in a file?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** The result of the last version that you **saved**. uv reads the file in the disk, and not what is in the window of the editor.
+
+**2.** The editor marks the place, usually with a red line. In the terminal, there is a `SyntaxError`, and the second line does not run either. [Section 2.1](2-1-running-a-program.qmd) explains why.
+
+**3.** Nothing. Python calculates the value, and does not show it. To show the last value is a comfort of the notebooks.
+:::
+
+You have completed the first chapter. Now do the [guided exercise](../exercises/module-01-guided.qmd), and finish with the [quiz](../exercises/module-01-quiz.qmd).
+
+::: {.callout-important}
+## Summary
+- The editor writes, the terminal commands, uv runs, and Git remembers.
+- A program is a file that ends in `.py`. Save it before you run it.
+- `uv run hello.py` runs the file, if the terminal is in its folder.
+- After you install something, open a new terminal.
+- You need all of this only in Module 11. Until then, a browser is enough.
+:::

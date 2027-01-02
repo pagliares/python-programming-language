@@ -1,0 +1,199 @@
+---
+title: "1.2 Your First Notebook"
+subtitle: "Chapter 1 · Getting Started"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+To cook, you need a kitchen. To program, you need a place to write the code, and an interpreter to run it. You could install both in your computer, and one day you will. But a good kitchen is already open in your browser, and you can use it in two minutes.
+
+It is called **Google Colab**. It is free, and it needs only a Google account. You will use it until Module 10.
+
+**Open the notebook now, and read this section beside it.** Use the button **Open in Colab** in the page of [Module 1](../modules/module-01/index.qmd#notebook).
+
+## 1. Concept
+
+### A notebook is a page with code that runs
+
+A **notebook** is a document made of **cells**. There are two kinds:
+
+- a **text cell** has an explanation, as this page;
+- a **code cell** has a program, and a button to run it. The output appears right below.
+
+This is a code cell of the notebook:
+
+```python
+print("Welcome to Serra Coffee!")
+```
+
+```{.text .output}
+Welcome to Serra Coffee!
+```
+
+Click the cell, and press **Shift+Enter**. You have just run a program in Python.
+
+The first time, two things may happen:
+
+- Colab warns that Google did not write this notebook. It came from the course, so select **Run anyway**.
+- The cell waits for some seconds. Colab is looking for a computer for you. The next cells are faster.
+
+### Change it, and run it again
+
+A notebook is not a book, and you cannot break anything. Exchange the text between the quotation marks for your name, and run the cell again:
+
+```python
+print("Welcome, Helena!")
+```
+
+```{.text .output}
+Welcome, Helena!
+```
+
+The old output disappeared, and the new one took its place. Do this with every example of the course. To change one thing, and see what happens, teaches more than to read the example three times.
+
+### Keep your copy
+
+The notebook that you opened belongs to the course. You can change it, but the changes disappear when you close the page. To keep them, select **File → Save a copy in Drive**. Another tab opens, with a copy that is yours, and from then on Colab saves it by itself.
+
+**Do this at the beginning of each module**, before you write anything. The copy stays in your Google Drive, in the folder `Colab Notebooks`.
+
+## 2. Visualization
+
+![Where the things are](figures/1-2-notebook.svg){#fig-notebook fig-alt="Your browser shows the cells and the results. When you run a cell, it goes to a session, a computer of Google that runs Python and keeps the values, and the output returns. When you save a copy, your Drive keeps the notebook: the text, the code and the outputs."}
+
+There are two places, and the difference between them explains almost every surprise of a notebook:
+
+- **Your Drive** keeps the page: the texts, the code, and the last outputs. It stays there next week.
+- The **session** is the computer that runs the code. It remembers what you ran. After some time without use, it closes, and it forgets everything.
+
+So, when you return on the next day, the page is there, with its outputs, but Python is empty. Run the cells again, from the top. The menu **Runtime → Run all** does this at once.
+
+## 3. Prediction
+
+Here are two cells of the notebook. In the left margin of each one, Colab shows a number: the order in which it ran.
+
+#### Cell 1
+
+```python
+weight = 600
+```
+
+#### Cell 2
+
+<!-- check: prints=10.0 -->
+```python
+print(weight / 60)
+```
+
+Write your answers on paper. **Do not run anything yet.**
+
+1. You run cell 1, and then cell 2. What appears?
+2. Now you change the `600` to `1200` in cell 1, and run **only cell 2**. What appears?
+3. You run cell 1, and then cell 2. And now?
+4. On the next day, you open the notebook, and run only cell 2. What happens?
+
+## 4. Implementation
+
+Now do it, with the notebook open.
+
+### Create a cell
+
+Put the mouse below a cell, in the middle. Two buttons appear: **+ Code** and **+ Text**. Create a code cell, and write this, with two lines:
+
+```python
+print("Trucks today:", 3)
+print("Trucks this week:", 3 * 5)
+```
+
+```{.text .output}
+Trucks today: 3
+Trucks this week: 15
+```
+
+The code is in English in this course, but the texts between the quotation marks are yours. You may write them in Portuguese, with accents.
+
+### Write a note
+
+Create a text cell, and write one sentence about what you did. Your notes, beside the code, will be the best summary of this course.
+
+### The buttons that you need
+
+| To | Do this |
+|---|---|
+| Run a cell | **Shift+Enter** |
+| Stop a program that does not end | The button ■ at the left of the cell |
+| Undo what you typed | **Ctrl+Z**, or **⌘Z** on a Mac |
+| Delete a cell | The button with a trash can, at the right of the cell |
+| Begin again, with an empty session | **Runtime → Restart session** |
+| Run everything, from the top | **Runtime → Run all** |
+
+: {tbl-colwidths="[46,54]"}
+
+The names and the places of the buttons may change a little with time. Look for the same words.
+
+::: {.callout-tip}
+## Colab wants to write the code for you
+Colab has an artificial intelligence that suggests code in grey letters, and offers to explain or to generate programs. Until Module 10, do not use it. It gives you the answer of an exercise before you think about the question. In **Tools → Settings**, look for the section about AI, where you can hide it. [Section 1.3](1-3-how-to-study.qmd#about-artificial-intelligence) explains why.
+:::
+
+## 5. Tests
+
+### Does my notebook work, or does it only seem to work?
+
+A notebook can show a right answer that no longer comes from its code, as in the second question of step 3. There is a test for this, and it takes ten seconds:
+
+1. Select **Runtime → Restart session and run all**.
+2. Go down the page. Are all the results the ones that you expected?
+
+If a cell stops with an error now, and it worked before, it depended on something that you deleted or changed. **Do this test whenever something looks strange**, and always before you say that an exercise is finished.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**1.** `10.0`, which is 600 divided by 60.
+
+**2.** `10.0` again. You changed the page, but you did not run cell 1, so the session still remembers 600. What counts is what **ran**, and not what is written.
+
+**3.** `20.0`. Now cell 1 ran with the new value.
+
+**4.** An error, `NameError: name 'weight' is not defined`. The session of yesterday is closed, and nobody told the new one what `weight` is.
+:::
+
+If you missed number 2, you are in good company. This is the most common surprise of a notebook.
+
+## 6. Practice and summary
+
+1. In a new cell, show your name, your city, and the number of days until your next birthday. Use three `print`.
+2. Write in a cell only this, without `print`: `60 * 24`. Run it. What appears? Then add another line below, with `60 * 7`, and run it again. What is missing?
+3. A colleague says: "I closed the computer without saving, and I lost everything." They had done **File → Save a copy in Drive** at the beginning. What did they really lose?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** One possible solution:
+
+```python
+print("Helena Prado")
+print("Alfenas")
+print(112)
+```
+
+```{.text .output}
+Helena Prado
+Alfenas
+112
+```
+
+**2.** First, `1440` appears. A notebook shows the value of the **last** line of a cell, even without `print`. With two lines, only `420` appears, and the first result is missing. This is why the course always uses `print`.
+
+**3.** Only the session: the values that Python remembered. The page is in the Drive, because the copy saves itself. To recover the values, they run all the cells again.
+:::
+
+::: {.callout-important}
+## Summary
+- A notebook has text cells and code cells. **Shift+Enter** runs a cell.
+- At the beginning of each module, save a copy in your Drive.
+- The page stays, and the session forgets. When you return, run the cells again.
+- What counts is what ran, in the order in which it ran.
+- When something looks strange, use **Restart session and run all**.
+:::

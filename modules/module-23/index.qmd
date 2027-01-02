@@ -1,5 +1,5 @@
 ---
-title: "Module 23 · From Charts to a First Model"
+title: "Module 23 · NumPy"
 subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
 toc: false
 ---
@@ -10,17 +10,17 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 23.1 | Matplotlib and seaborn |
-| 23.2 | Choosing a chart |
-| 23.3 | Linear regression with scikit-learn |
-| 23.4 | What a model does not show |
+| 23.1 | Arrays and types |
+| 23.2 | Vectorized operations |
+| 23.3 | Broadcasting |
+| 23.4 | Simulation with random numbers |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **relate altitude to cupping score**.
+In the running example, this module will take one step: **simulate price scenarios**.
 
 ## Project
 
-This module closes [Milestone 2](../../project/index.qmd#milestones) of the project.
+This module closes [Milestone 1](../../project/index.qmd#milestones) of the project.

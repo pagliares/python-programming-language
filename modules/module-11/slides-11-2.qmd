@@ -1,0 +1,161 @@
+---
+pagetitle: "Module 11 · Lesson 11.2 · The Standard Library"
+filters:
+  - ../../resources/slides/item-titles.lua
+  - ../../resources/drop-comments.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/python-course.scss]
+    css: ../../resources/slides/fonts.css
+    highlight-style: github-dark
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+    html-math-method: plain
+---
+
+## The Standard Library {.cover}
+
+::: {.subtitle}
+The Python Programming Language · Module 11 · Lesson 11.2
+:::
+
+**Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-2.pdf) · [Course website](../../index.html)
+:::
+
+## It already comes with Python {.compact}
+
+| When you need | Module | Example |
+|---|---|---|
+| Roots, rounding, π | `math` | `math.ceil(2.1)` |
+| Averages and other summaries | `statistics` | `statistics.median(scores)` |
+| Draws and simulations | `random` | `random.choice(names)` |
+| Dates and times | `datetime` | `date.today()` |
+| `Counter` and `deque` | `collections` | `Counter(grades)` |
+| Files and folders | `pathlib` | `Path("harvest.csv").exists()` |
+
+Nobody knows all of it by heart. Learn that it exists, and how to look.
+
+## How to read the documentation
+
+```{.text}
+random.sample(population, k, *, counts=None)
+```
+
+1. **The parameters.** After the `*`, they need their names in the call.
+2. **The first sentence:** what does it return?
+3. **The errors:** look for "raises".
+4. **The example:** copy it, run it, change it.
+
+## Mean and median {.compact}
+
+```python
+from statistics import mean, median
+
+scores = [80, 82, 84, 98]
+print(mean(scores), median(scores))
+```
+
+```{.text .output}
+86 83.0
+```
+
+![](../../book/figures/11-2-center.svg){.figure-wide alt="Four scores in a line: 80, 82, 84 and 98. The median is 83, and the mean is 86."}
+
+## The same seed, the same draw
+
+```python
+import random
+
+first = random.Random(27)
+second = random.Random(27)
+print(first.randint(1, 6) == second.randint(1, 6))
+```
+
+```{.text .output}
+True
+```
+
+- With a seed, you can test and repeat a draw.
+- `randint(1, 6)` includes the 6.
+- For passwords, use the module `secrets`.
+
+## Dates know the calendar
+
+```python
+from datetime import date, timedelta
+
+closing = date(2027, 7, 20)
+payment = closing + timedelta(days=30)
+print(payment, payment.weekday(), f"{payment:%A}")
+print((payment - closing).days)
+```
+
+```{.text .output}
+2027-08-19 3 Thursday
+30
+```
+
+Monday is 0, and Sunday is 6.
+
+## Never on a weekend
+
+```python
+def payment_date(closing, days=30):
+    payment = closing + timedelta(days=days)
+    while payment.weekday() >= 5:
+        payment += timedelta(days=1)
+    return payment
+
+print(payment_date(date(2027, 7, 22)))
+```
+
+```{.text .output}
+2027-08-23
+```
+
+The date is a **parameter**. Only `main` calls `date.today()`, so the function can be tested on any day.
+
+## Predict before you run
+
+<!-- check: fresh prints=2027-03-01\n10 4 -->
+```python
+from datetime import date, timedelta
+from statistics import mean, median
+
+print(date(2027, 2, 28) + timedelta(days=1))
+print(mean([3, 4, 23]), median([3, 4, 23]))
+```
+
+::: {.note .fragment}
+`2027-03-01`, because 2027 is not a leap year. Then `10 4`.
+:::
+
+## Now it is your turn
+
+:::: {.steps}
+::: {.item}
+### Read [Section 11.2](../../book/11-2-standard-library.html)
+Open the documentation of one module, and find a function that you did not know.
+:::
+
+::: {.item}
+### Close the harvest
+Add the date of the payment to the report.
+:::
+
+::: {.item}
+### Do the short problems 6 to 8
+Write the expected values before you run.
+:::
+::::

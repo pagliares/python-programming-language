@@ -3,9 +3,9 @@ title: "Project of Part I"
 subtitle: "A command-line application that keeps records"
 ---
 
-During Part I, you will build one program of your own, about a subject that you choose. It begins small, in Module 5, and it grows until version 1.0, in Module 15.
+During Part I, you will build one program of your own, about a subject that you choose. It begins small, in Module 6, and it grows until version 1.0, in Module 18.
 
-This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). After Module 9, there is a short task: [from the notebook to a repository](#after-module-9-from-the-notebook-to-a-repository), and after Module 10 there is another: [close the known limit](#after-module-10-close-the-known-limit). The details of the other milestones will be published with their modules.
+This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). After Module 12, there is a short task: [from the notebook to a repository](#after-module-12-from-the-notebook-to-a-repository), and after Module 13 there is another: [close the known limit](#after-module-13-close-the-known-limit). The details of the other milestones will be published with their modules.
 
 ## What you will build
 
@@ -21,16 +21,16 @@ You do not know yet how to do most of this. You do not need to. Each milestone a
 
 | Milestone | After | The program can | New tools |
 |:-:|:-:|---|---|
-| 1 | Module 5 | Receive one record after another, validate it, show it, and summarize the session | Functions |
-| 2 | Module 8 | Remember all the records, search them, and show a report | Collections |
-| 3 | Module 12 | Save and load the records, with tests, in a repository | Files, tests, classes |
-| 4 | Module 15 | Everything above, as version 1.0 for another person to use | Design and review |
+| 1 | Module 6 | Receive one record after another, validate it, show it, and summarize the session | Functions |
+| 2 | Module 10 | Remember all the records, search them, and show a report | Collections |
+| 3 | Module 15 | Save and load the records, with tests, in a repository | Files, tests, classes |
+| 4 | Module 18 | Everything above, as version 1.0 for another person to use | Design and review |
 
 : {tbl-colwidths="[13,15,48,24]"}
 
 ## Choose your subject
 
-Choose something that you know and that has **data**. You will live with it for ten modules, so your own curiosity matters more than originality. A good subject answers "yes" to these five questions:
+Choose something that you know and that has **data**. You will live with it for more than ten modules, so your own curiosity matters more than originality. A good subject answers "yes" to these five questions:
 
 1. Can I describe one record with **4 to 6 fields**?
 2. Is there at least one **number** that I can add or compare, and one field with only a few **possible values**?
@@ -62,7 +62,7 @@ Take a sheet of paper and write three complete records of each candidate. The su
 
 ## Milestone 1: subject chosen, first functions working
 
-**When:** after Module 5. **Time:** about 3 hours, in two or three sessions. This time is in addition to the 4 hours of the module, so you may use another week for it.
+**When:** after Module 6. **Time:** about 3 hours, in two or three sessions. This time is in addition to the module, so you may use another week for it.
 
 ### What the program does
 
@@ -89,7 +89,7 @@ Total load: 240
 Longest: 60 min
 ```
 
-The program **forgets** each record when the next one arrives. It keeps only the counts, the totals and the largest value, as in [Section 3.3](../book/3-3-counters-accumulators-searches.qmd). To remember all of them, you need the lists of Module 6. This is the work of Milestone 2, so do not try to solve it now.
+The program **forgets** each record when the next one arrives. It keeps only the counts, the totals and the largest value, as in [Section 4.3](../book/4-3-counters-accumulators-searches.qmd). To remember all of them, you need the lists of Module 7. This is the work of Milestone 2, so do not try to solve it now.
 
 ### What you must have
 
@@ -117,9 +117,9 @@ A notebook with these four parts, in this order:
 - Lists, dictionaries, files, classes or `import`. If you already know them, resist. The next milestones change this program, and you will feel why each tool exists.
 - `input` or `print` in the functions that validate, clean, calculate or format.
 - A function that reads a name of the program. The only exception is a constant in uppercase.
-- Code that you cannot explain, from any source. Until Module 8, [write the code yourself](../study.qmd#about-ai-assistants).
+- Code that you cannot explain, from any source. Until Module 10, [write the code yourself](../study.qmd#about-ai-assistants).
 
-If the user types letters in the place of a number, the program may stop with a `ValueError`. You will correct this in Module 10. Write it in the text cell, as a **known limit**.
+If the user types letters in the place of a number, the program may stop with a `ValueError`. You will correct this in Module 13. Write it in the text cell, as a **known limit**.
 
 ### A path for the three hours
 
@@ -168,7 +168,7 @@ At the end of the notebook, in a text cell, answer: What was the most difficult 
 
 ## Milestone 2: records in collections, with a summary report
 
-**When:** after Module 8. **Time:** about 4 hours, in three or four sessions, in addition to the 4 hours of the module.
+**When:** after Module 10. **Time:** about 4 hours, in three or four sessions, in addition to the module.
 
 Before you begin, read again the three sentences that you wrote at the end of Milestone 1. What did you want the program to do that it could not do?
 
@@ -216,11 +216,11 @@ The session begins with only four records, to be short. Yours will begin with 20
 
 ### Three decisions, before the code
 
-Write the answers in the text cell of the project. The first two are the ones that you prepared in Module 7:
+Write the answers in the text cell of the project. The first two are the ones that you prepared in Module 8:
 
 1. **Which field identifies a record?** It must be different in each one, and it must not change. If your subject has no such field, use a number that the program gives, as in the example.
 2. **By which field will you group the report?** Choose the field with only a few possible values.
-3. **Which collection keeps the records?** A dictionary from the identifier to the record is the usual answer. If yours is another one, write one sentence that says why. The table of [Section 8.4](../book/8-4-counter-deque-choosing.qmd) helps.
+3. **Which collection keeps the records?** A dictionary from the identifier to the record is the usual answer. If yours is another one, write one sentence that says why. The table of [Section 10.3](../book/10-3-counter-deque-choosing.qmd) helps.
 
 ### What you must have
 
@@ -252,11 +252,11 @@ Adapt your functions of Milestone 1, and do not write them again. Those that val
 
 - Files, classes or `try`. They come in the next modules. The only `import` that you may need is the one of `collections`.
 - `input` or `print` in the functions that create, search, group or rank.
-- The same loop, copied, for two searches or for two groups. The part that changes becomes a parameter, as in [Section 8.3](../book/8-3-functions-as-values.qmd).
-- A comprehension that you cannot read aloud. The style of Module 8 is a tool, and not a competition.
-- Code that you cannot explain. This is the last milestone that you [write entirely by yourself](../study.qmd#about-ai-assistants). From Module 9 on, an assistant may take part in the work, and you will be able to judge what it writes because you did this one without it.
+- The same loop, copied, for two searches or for two groups. The part that changes becomes a parameter, as in [Section 10.2](../book/10-2-functions-as-values.qmd).
+- A comprehension that you cannot read aloud. The style of Module 10 is a tool, and not a competition.
+- Code that you cannot explain. This is the last milestone that you [write entirely by yourself](../study.qmd#about-ai-assistants). From Module 11 on, an assistant may take part in the work, and you will be able to judge what it writes because you did this one without it.
 
-A letter in the place of a number still stops the program. Keep it in the list of known limits until Module 10.
+A letter in the place of a number still stops the program. Keep it in the list of known limits until Module 13.
 
 ### A path for the four hours
 
@@ -305,18 +305,18 @@ Then do three experiments:
 
 At the end of the notebook, answer in a text cell: Which function of Milestone 1 did you need to change most, and why? What is now easier than it was with separate values? What do you lose each time that the program ends?
 
-## After Module 9: from the notebook to a repository
+## After Module 12: from the notebook to a repository
 
-**When:** after Module 9. **Time:** about 1 hour. This is not a milestone. It is a change of house: the program does the same as before, in a place where it can grow. Milestone 3 begins from here.
+**When:** after Module 12, or already after Section 12.1. **Time:** about 1 hour. This is not a milestone. It is a change of house: the program does the same as before, in a place where it can grow. Milestone 3 begins from here.
 
 1. Create a project with `uv init`, with the name of your program and the option `--no-package`.
 2. In the notebook of Milestone 2, select **File → Download → Download .py**. This file has all the code, in one piece. It is only a source to copy from, so leave it outside the project.
-3. Divide the functions into files, each one with one subject, as in [Section 9.1](../book/9-1-modules-and-imports.qmd#which-functions-stay-together). Four or five files are enough: the rules, the records and searches, the questions to the user, the report, and `main.py`.
+3. Divide the functions into files, each one with one subject, as in [Section 11.1](../book/11-1-modules-and-imports.qmd#which-functions-stay-together). Four or five files are enough: the rules, the records and searches, the questions to the user, the report, and `main.py`.
 4. Put the tests in `checks.py`, and run them. All of them must pass, **without any change** in the functions.
 5. Put the call `main()` inside `if __name__ == "__main__":`.
 6. Write the `README.md`: what the program does, for whom, how to run it, and the known limits. The text cell of the notebook has most of it.
 7. Make the first commit, and send it to a new repository in GitHub. Private is fine.
-8. Do the [test of the clone](../book/9-4-git-and-github.qmd#the-test-of-the-clone).
+8. Do the [test of the clone](../book/12-1-git-and-github.qmd#the-test-of-the-clone).
 
 You are ready when these four sentences are true:
 
@@ -327,14 +327,14 @@ You are ready when these four sentences are true:
 
 An AI assistant may help you to divide the files. Make a commit before you ask, and confirm in the `git diff` that no function changed inside.
 
-## After Module 10: close the known limit
+## After Module 13: close the known limit
 
-**When:** after Module 10. **Time:** about 40 minutes. Since Milestone 1, a letter in the place of a number stops your program. Now you can correct this, and at the same time make the program more honest. Make a commit after each step.
+**When:** after Module 13. **Time:** about 40 minutes. Since Milestone 1, a letter in the place of a number stops your program. Now you can correct this, and at the same time make the program more honest. Make a commit after each step.
 
 1. In the function that asks for a number, accept the `ValueError`, and ask again. Keep only the conversion inside the `try`. If you wrote one function for all the questions, as Milestone 1 asked, there is only one place to change.
 2. Decide what the program does with `7,5`. To understand it is better than to refuse it.
 3. In the function that **creates** a record, raise an exception when a value is not possible. The rules already exist, in the functions that validate. Here, they become an obligation for everybody, and not only for who types.
-4. In `checks.py`, add a test for each refusal, and for each value at a limit that must be accepted. The function `refuses` of [Section 10.4](../book/10-4-raising-exceptions.qmd#how-do-you-test-a-refusal) helps.
+4. In `checks.py`, add a test for each refusal, and for each value at a limit that must be accepted. The function `refuses` of [Section 13.2](../book/13-2-raising-exceptions.qmd#how-do-you-test-a-refusal) helps.
 5. Take the line out of the known limits, in the `README.md`.
 
 Then look for the word `except` in your project. Next to each one, there must be a specific type, and a plan.
@@ -343,6 +343,6 @@ The records are still lost when the program ends. To save and load them is part 
 
 ## Keep your work
 
-Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name, such as `project-milestone-2`. If something goes wrong, you can always return, and at the end you will see how far you came. From Module 9, [Git does this work for you](../book/9-4-git-and-github.qmd): each commit is a version that you can return to, and the copies are not necessary.
+Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name, such as `project-milestone-2`. If something goes wrong, you can always return, and at the end you will see how far you came. From Module 12, [Git does this work for you](../book/12-1-git-and-github.qmd): each commit is a version that you can return to, and the copies are not necessary.
 
-[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd) · [Module 8](../modules/module-08/index.qmd) · [Module 9](../modules/module-09/index.qmd) · [Module 10](../modules/module-10/index.qmd)
+[Project](index.qmd) · [Module 6](../modules/module-06/index.qmd) · [Module 10](../modules/module-10/index.qmd) · [Module 12](../modules/module-12/index.qmd) · [Module 13](../modules/module-13/index.qmd)

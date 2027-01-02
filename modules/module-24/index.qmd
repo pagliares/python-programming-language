@@ -1,6 +1,6 @@
 ---
-title: "Module 24 · A First Web Application"
-subtitle: "Part II · Applied Python · Unit VII · Web Applications"
+title: "Module 24 · pandas: Tables"
+subtitle: "Part II · Applied Python · Unit VI · Data Analysis"
 toc: false
 ---
 
@@ -10,13 +10,13 @@ toc: false
 
 | # | Lesson |
 |:-:|---|
-| 24.1 | Client and server |
-| 24.2 | Essential HTML and CSS |
-| 24.3 | Flask routes |
-| 24.4 | Templates |
+| 24.1 | Series and DataFrames |
+| 24.2 | Selecting and filtering |
+| 24.3 | Missing values and types |
+| 24.4 | Cleaning |
 
 : {tbl-colwidths="[10,90]"}
 
 ## Serra Coffee
 
-In the running example, this module will take one step: **publish the lot catalog**.
+In the running example, this module will take one step: **clean several harvests of records**.

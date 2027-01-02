@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 6 · Lesson 6.4 · Nested Lists"
+pagetitle: "Module 6 · Lesson 6.4 · A First Look at Recursion"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Nested Lists {.cover}
+## A First Look<br>at Recursion {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 6 · Lesson 6.4
@@ -33,173 +33,171 @@ The Python Programming Language · Module 6 · Lesson 6.4
 [← Module page](index.html) · [Slides in PDF](slides-6-4.pdf) · [Course website](../../index.html)
 :::
 
-## The yard is a table
+## Do the same with the half
+
+A sample must have 300 g or less before the tasting.
+
+::: {.note}
+If the sample has 300 g or less, it is ready. If not, divide it in half, **and do the same with the half**.
+:::
+
+The explanation uses itself. A function can do it too: this is **recursion**.
+
+## A function that calls itself
 
 ```python
-yard = [
-    [60, 45, 0, 30],
-    [0, 60, 60, 25],
-    [15, 0, 0, 90],
-]
-print(len(yard), len(yard[0]))
-print(yard[1])
-print(yard[1][2])
+def halvings(weight_g):
+    if weight_g <= 300:
+        return 0
+    return 1 + halvings(weight_g // 2)
+
+print(halvings(1200))
 ```
 
 ```{.text .output}
-3 4
-[0, 60, 60, 25]
-60
+2
 ```
 
-A list of rows, and each row is a list. The row comes first, always.
+"This division, **plus** the ones that the half still needs."
 
-## From the yard to one place {.compact}
+## Two parts, and one condition
 
-![](../../book/figures/6-4-nested.svg){.figure-wide alt="The list yard has an arrow to each of its three rows. The path of yard[1][2] goes to row 1, and then to the item 2, which is 60."}
+:::: {.steps}
+::: {.item}
+### The base case
+A problem so small that the answer is immediate.
+:::
 
-## Values, or positions {.compact}
+::: {.item}
+### The recursive case
+The function solves a smaller problem with a call to itself, and completes the answer.
+:::
+
+::: {.item}
+### Always closer
+Each call must be closer to the base case than the previous one.
+:::
+::::
+
+## The calls wait {.compact}
+
+![](../../book/figures/6-4-calls.svg){.figure-wide alt="The call halvings(1200) calls halvings(600), which calls halvings(300). The last one returns 0, the second returns 1, and the first returns 2."}
+
+Each call has its own `weight_g`.
+
+## Trust the smaller call
+
+```python
+def reverse(text):
+    if text == "":
+        return ""
+    return reverse(text[1:]) + text[0]
+
+print(reverse("bag"))
+```
+
+```{.text .output}
+gab
+```
+
+If somebody gave me `"ag"` backwards, how would I complete `"bag"`?
+
+## Without a base case
+
+<!-- check: error -->
+```python
+def halvings(weight_g):
+    return 1 + halvings(weight_g // 2)
+
+print(halvings(1200))
+```
+
+```{.text .output}
+RecursionError: maximum recursion depth exceeded
+```
+
+::: {.warn}
+Look for a missing base case, calls that jump over it, or a problem that does not become smaller.
+:::
+
+## Two halves {.compact}
 
 :::: {.columns}
-::: {.column width="38%"}
-To **read**, go through the values:
-
+::: {.column width="69%"}
+<!-- check: prints=1000 g\n    500 g\n        250 g\n        250 g\n    500 g\n        250 g\n        250 g -->
 ```python
-for row in yard:
-    print(sum(row))
-```
+def show_division(weight_g, level=0):
+    print("    " * level + f"{weight_g} g")
+    if weight_g > 300:
+        show_division(weight_g // 2, level + 1)
+        show_division(weight_g // 2, level + 1)
 
-```{.text .output}
-135
-145
-105
+show_division(1000)
 ```
 :::
 
-::: {.column width="4%"}
-:::
-
-::: {.column width="58%"}
-To **change**, or to know **where**, go through the indexes:
-
-```python
-for r in range(3):
-    for p in range(4):
-        if yard[r][p] == 0:
-            print(r, p)
-```
-
+::: {.column width="31%"}
 ```{.text .output}
-0 2
-1 0
-2 1
-2 2
+1000 g
+    500 g
+        250 g
+        250 g
+    500 g
+        250 g
+        250 g
 ```
 :::
 ::::
 
-## The row that appears three times
+The first half is divided until the end **before** the second one begins.
 
-```python
-yard = [[0] * 4] * 3
-yard[0][1] = 60
-print(yard)
-```
+## Recursion or loop?
 
-```{.text .output}
-[[0, 60, 0, 0], [0, 60, 0, 0], [0, 60, 0, 0]]
-```
-
-```python
-yard = []
-for _ in range(3):
-    yard.append([0] * 4)     # a new row at each iteration
-yard[0][1] = 60
-print(yard)
-```
-
-```{.text .output}
-[[0, 60, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
-```
-
-## A copy with only one level
-
-```python
-plan = [[1, 2], [3, 4]]
-other = plan.copy()
-other.append([5, 6])
-other[0][0] = 9
-print(plan)
-print(other)
-```
-
-```{.text .output}
-[[9, 2], [3, 4]]
-[[9, 2], [3, 4], [5, 6]]
-```
-
-::: {.warn}
-The outer list is new, and the rows are shared. For a table, copy each row too.
+:::: {.cards .two}
+::: {.card}
+### Loop
+To count, to add, to go through a text. In Python, prefer it when it is natural.
 :::
 
-## Two forms of nested data {.compact}
-
-| | The yard | The harvest |
-|---|---|---|
-| Form | A list of lists | A list of tuples |
-| The inner item | A row: all the places have the same meaning | A lot: each position has a meaning |
-| We change | The value of a place | The whole lot, with a new tuple |
-| `copy()` | Shares the rows | Is enough |
-
-## When we do not know how many levels
-
-```python
-def total_weight(load):
-    total = 0
-    for item in load:
-        if isinstance(item, list):
-            total += total_weight(item)
-        else:
-            total += item
-    return total
-
-print(total_weight([60, [30, 30], [15, [5, 5], 20]]))
-```
-
-```{.text .output}
-165
-```
-
-A list inside a list has the same form as the whole: recursion.
+::: {.card}
+### Recursion
+When the problem contains smaller copies of itself, such as folders inside folders.
+:::
+::::
 
 ## Predict before you run
 
-<!-- check: fresh prints=[['x', '.'], ['x', '.']] -->
+<!-- check: fresh prints=go\n1\n2 -->
 ```python
-board = [["."] * 2] * 2
-board[1][0] = "x"
-print(board)
+def countdown(n):
+    if n == 0:
+        print("go")
+        return
+    countdown(n - 1)
+    print(n)
+
+countdown(2)
 ```
 
 ::: {.note .fragment}
-`[['x', '.'], ['x', '.']]`. The two rows are the same list.
+`go`, `1` and `2`. Each call shows its number after the smaller one ends.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 6.4](../../book/6-4-nested-lists.html)
+### Read [Section 6.4](../../book/6-4-recursion.html)
 Write your predictions before you run anything.
 :::
 
 ::: {.item}
-### Run the notebook
-Fill the yard until there is no free place.
+### Do the exercises of the module
+Short problems, guided exercise and quiz.
 :::
 
 ::: {.item}
-### Use the simulator of the section
-Try "A copy of the outer list", and finish with the exercises of the module.
+### Begin your [project](../../project/part-1.html)
+Choose the subject, and write the first functions.
 :::
 ::::

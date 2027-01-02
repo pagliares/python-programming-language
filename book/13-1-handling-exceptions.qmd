@@ -1,0 +1,794 @@
+---
+title: "13.1 Handling Exceptions"
+subtitle: "Chapter 13 · Exceptions"
+aliases:
+  - 10-3-handling-exceptions.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 13](../modules/module-13/index.qmd).
+
+It is the end of a long morning. Nineteen lots are in the program, and none of them is in the file yet. For the last one, the employee types the score as it is written on the paper, `86,5`, with a comma:
+
+```{.text .output}
+Score: 86,5
+Traceback (most recent call last):
+  ...
+ValueError: could not convert string to float: '86,5'
+```
+
+The program ends, and the nineteen lots disappear with it.
+
+You have met this message since [Section 2.4](2-4-input-and-output.qmd), and until now there was only one answer: correct the program. But here the program is not wrong. The user is a person, and people type commas. A disk can be full, and a file can disappear. These things **will** happen, and a reliable program has a plan for them.
+
+## 1. Concept
+
+### An error is a value that travels
+
+When Python cannot finish an operation, it **raises an exception**. This is an object with a type, such as `ValueError`, and a message. The line stops in the middle, and the exception goes up, from the function to who called it, looking for somebody who knows what to do. If nobody does, the program ends, and you see the traceback.
+
+With `try` and `except`, you are the one who knows:
+
+```python
+def to_bags(text):
+    try:
+        weight_kg = float(text)
+        print("  The conversion worked")
+    except ValueError:
+        print("  Not a number:", repr(text))
+        return 0
+    return int(weight_kg // 60)
+
+print(to_bags("660"))
+print(to_bags("six hundred"))
+```
+
+```{.text .output}
+  The conversion worked
+11
+  Not a number: 'six hundred'
+0
+```
+
+Python runs the block of the `try`. If everything works, it skips the `except`. If a line stops with a `ValueError`, Python **leaves the block at this line**, and goes to the `except`. The lines that were missing in the `try` do not run, and this is why "The conversion worked" appears only once.
+
+After the `except`, the program continues below. It does not return to the line that failed.
+
+### Say which error you expect
+
+The name after `except` is a promise: "I know what this error means, and I know what to do". These are the ones that you will meet most:
+
+| Type | When | Example |
+|---|---|---|
+| `ValueError` | The type is right, but the content is not | `int("abc")` |
+| `TypeError` | The type is wrong | `"7" + 1` |
+| `KeyError` | The dictionary does not have this key | `stock["X"]` |
+| `IndexError` | The list does not have this position | `lots[99]` |
+| `ZeroDivisionError` | A division by zero | `total / 0` |
+| `FileNotFoundError` | There is no such file or folder | `open("nothing.txt")` |
+| `PermissionError` | You may not open it, or another program is using it | A file that is open in Excel, on Windows |
+| `json.JSONDecodeError` | The text is not valid JSON | `json.loads("{")` |
+
+: {tbl-colwidths="[30,42,28]"}
+
+An error of another type passes by your `except`, as if it were not there:
+
+<!-- check: error -->
+```python
+stock = {"N": 5}
+try:
+    print(stock["W"])
+except ValueError:
+    print("This is not the error that came")
+```
+
+```{.text .output}
+KeyError: 'W'
+```
+
+This is good. You did not expect this error, so you want to know about it.
+
+### The worst thing you can write
+
+It is tempting to accept everything, so that the program "never fails". This function has a typing mistake in it. Can you see it?
+
+```python
+def read_score(text):
+    try:
+        return round(flaot(text), 1)
+    except Exception:
+        return 0
+
+print(read_score("86.5"), read_score("91"))
+```
+
+```{.text .output}
+0 0
+```
+
+Every score is 0. `flaot` does not exist, so each call raises a `NameError`, and the `except Exception` hides it. Without the `try`, you would have found the mistake in one second. With it, the producers lose money, and the program says that everything is fine.
+
+::: {.callout-warning}
+## Two rules
+1. Write the **specific** type. Never `except:` alone, and almost never `except Exception:`.
+2. Do something **useful** in the block: ask again, use another value that makes sense, or tell the user. An `except` that only makes the message disappear is a hidden bug.
+:::
+
+### The message, and more than one type
+
+`as` gives a name to the exception, so that you can use its message. And one `try` may have several `except`, for different plans:
+
+```python
+def bags_of(stock, process, text):
+    try:
+        return stock[process] // int(text)
+    except KeyError:
+        return f"there is no process {process}"
+    except (ValueError, ZeroDivisionError) as error:
+        return f"{text!r} does not work: {error}"
+
+stock = {"N": 660, "W": 1200}
+print(bags_of(stock, "N", "60"))
+print(bags_of(stock, "X", "60"))
+print(bags_of(stock, "W", "sixty"))
+```
+
+```{.text .output}
+11
+there is no process X
+'sixty' does not work: invalid literal for int() with base 10: 'sixty'
+```
+
+Python tries them from the top to the bottom, and uses only the **first** one that fits. Two types between parentheses share the same plan. The name `error` exists only inside its block.
+
+### Families of errors
+
+The types form families. A `FileNotFoundError` **is** an `OSError`, the general type for the problems of the system. So `except OSError` accepts it too:
+
+| General type | Some of the types inside it |
+|---|---|
+| `OSError` | `FileNotFoundError`, `FileExistsError`, `PermissionError` |
+| `ValueError` | `UnicodeDecodeError`, `json.JSONDecodeError` |
+| `LookupError` | `KeyError`, `IndexError` |
+| `Exception` | Almost everything |
+
+: {tbl-colwidths="[30,70]"}
+
+Because the first one that fits is used, write the specific types before the general ones. In the opposite order, the specific block would never run.
+
+`KeyboardInterrupt`, which arrives when the user presses **Ctrl+C**, is outside `Exception`. This is on purpose: the user wants to leave, and a loop with an `except Exception` must not prevent it.
+
+### `else` and `finally`
+
+Two more blocks may come after the `except`:
+
+```python
+def first_line(name):
+    try:
+        source = open(name, encoding="utf-8")
+    except FileNotFoundError:
+        print("  there is no file", name)
+    else:
+        with source:
+            print("  the first line is", repr(source.readline()))
+    finally:
+        print("  end of", name)
+
+with open("lots.txt", "w", encoding="utf-8") as target:
+    target.write("N-7 10\n")
+
+first_line("lots.txt")
+first_line("nothing.txt")
+```
+
+```{.text .output}
+  the first line is 'N-7 10\n'
+  end of lots.txt
+  there is no file nothing.txt
+  end of nothing.txt
+```
+
+- **`else`** runs only if the `try` finished without an error. It keeps the `try` small. An error inside the `else` is not accepted by the `except` above it, and you do not confuse the two.
+- **`finally`** runs **always**: with an error or without one, even if there is a `return`, and even if the error continues its way up. It is for what cannot be forgotten.
+
+You have used this idea already. A `with` is a `finally` that somebody prepared for you: it closes the file, whatever happens.
+
+### Ask before, or try?
+
+There are two styles to deal with something that may fail:
+
+| Ask before | Try |
+|---|---|
+| `if file.exists():` and then read | `try:` read, `except FileNotFoundError:` |
+| `if code in harvest:` and then use | `try:` use, `except KeyError:` |
+
+: {tbl-colwidths="[50,50]"}
+
+When the question is simple and its answer cannot change, as `code in harvest`, the `if` is clearer. Prefer `try` in two cases:
+
+- **The question is as difficult as the work.** To know whether a text is a number, you would have to repeat all the rules of `float`: the sign, the point, the spaces.
+- **The answer can change.** Between the `exists()` and the reading, another program may delete the file. It is rare, and it happens exactly when nobody is looking.
+
+## 2. Visualization
+
+@fig-blocks shows the two ways through the four blocks.
+
+![With an error, and without one](figures/13-1-blocks.svg){#fig-blocks fig-alt="Four blocks: try, except, else and finally. Without an error, the way goes from try to else, and then to finally. With an error that the except accepts, it goes from the line that failed to except, and then to finally. With another error, it goes from try to finally, and then the error continues to who called the function."}
+
+::: {.content-visible when-format="html"}
+In the simulator, the same function is called twice. Watch the line 4. In the second call, what happens to it?
+
+```{=html}
+<div class="sim" data-program="two_ways"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+In the second call, the name `kg` never exists. The error happened on the right side, before the assignment.
+:::
+
+::: {.content-visible when-format="typst"}
+On the [website](13-1-handling-exceptions.qmd#visualization), a simulator runs this program step by step.
+
+```python
+def to_bags(text):
+    try:
+        kg = int(text)
+        bags = kg // 60
+    except ValueError:
+        bags = 0
+    return bags
+
+a = to_bags("120")
+b = to_bags("abc")
+```
+
+| Call | Lines that ran | Result |
+|---|---|:-:|
+| `to_bags("120")` | 3, 4, 7 | `2` |
+| `to_bags("abc")` | 3, 5, 6, 7 | `0` |
+
+: {tbl-colwidths="[34,46,20]"}
+
+In the second call, the name `kg` never exists. The error happened on the right side, before the assignment.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+For an error that nobody accepts, write its type.
+
+#### Program A
+
+<!-- check: fresh prints=1\n3\n4 -->
+```python
+try:
+    print(1)
+    int("x")
+    print(2)
+except ValueError:
+    print(3)
+print(4)
+```
+
+#### Program B
+
+<!-- check: fresh prints=LookupError -->
+```python
+lots = [60, 45]
+try:
+    print(lots[2])
+except LookupError:
+    print("LookupError")
+except IndexError:
+    print("IndexError")
+```
+
+#### Program C
+
+<!-- check: fresh prints=A\nC\nB\nC -->
+```python
+def half(text):
+    try:
+        number = int(text)
+    except ValueError:
+        print("B")
+    else:
+        print("A")
+    finally:
+        print("C")
+
+half("8")
+half("x")
+```
+
+#### Program D
+
+<!-- check: fresh prints=105 1 -->
+```python
+total, refused = 0, 0
+for text in ["60", "4O", "45"]:
+    try:
+        total += int(text)
+    except ValueError:
+        refused += 1
+print(total, refused)
+```
+
+#### Program E
+
+<!-- check: fresh error prints=end\nZeroDivisionError: division by zero -->
+```python
+try:
+    print(10 / 0)
+except ValueError:
+    print("no")
+finally:
+    print("end")
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+A line may now give a value, or stop. If you think that it stops, type the **type** of the error, such as `TypeError`.
+
+```{=html}
+<div class="sim" data-program="which_except" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+In "An error that nobody expected", look at the last line of the program. Does it run?
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](13-1-handling-exceptions.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+Make a list of what can go wrong in Serra Coffee, and decide a plan for each case. This comes before the code:
+
+| What happens | The plan | Where |
+|---|---|---|
+| The user types `abc` for a number | Explain, and ask again | `read_number` |
+| The user types `86,5` | Understand it | `to_number` |
+| There is no file yet | It is an empty harvest | `load_harvest` |
+| The file is damaged | Stop, and **change nothing** | `main` |
+| The user presses Ctrl+C | Save the lots that are ready | `main` |
+| The table is open in Excel, and Windows protects it | Say it, because the harvest is already safe | `main` |
+
+: {tbl-colwidths="[36,40,24]"}
+
+### A number that a person types
+
+The conversion is a subject of its own, and soon another file will need it. Create `texts.py`, and move `clean_name` to it too:
+
+```{.python filename="serra-coffee/texts.py"}
+"""Texts that come from people, in a clean form."""
+
+def clean_name(typed: str) -> str:
+    """Return the name with one space between the words, and with capital letters."""
+    return " ".join(typed.split()).title()
+
+def to_number(text: str) -> float:
+    """Return the number of a text, with a point or a comma before the decimals.
+
+    A text that is not a number stops with a ValueError.
+    """
+    return float(text.replace(",", "."))
+```
+
+`to_number` does **not** have a `try`. It does not know what to do with `abc`: to ask again, to skip a line, to stop? Who knows is `read_number`, which talks to the user:
+
+<!-- check: input=eighty|865|86,5 -->
+```python
+from texts import to_number
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = 15_000) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        typed = input(prompt)
+        try:
+            number = to_number(typed)
+        except ValueError:
+            print(f"  {typed!r} is not a number. Write it as in 86.5.")
+            continue
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+print("Accepted:", read_number("Score: ", maximum=100))
+```
+
+```{.text .output}
+Score: eighty
+  'eighty' is not a number. Write it as in 86.5.
+Score: 865
+  The value must be between 0 and 100.
+Score: 86,5
+Accepted: 86.5
+```
+
+In [Section 6.1](6-1-parameters-and-return.qmd), we said that one day you would correct this in **one** place. This is the day. The score, the weight and the correction of a weight are all better now.
+
+Only the conversion is inside the `try`. The `input` is outside, and so is the test of the limits. If one of them had an error, we would want to see it.
+
+```{=html}
+<details class="code-details"><summary>The whole prompts.py</summary>
+```
+
+```{.python filename="serra-coffee/prompts.py"}
+"""The questions to the user."""
+
+from harvest import Harvest
+from lots import has_lot_form, new_lot, repair
+from texts import clean_name, to_number
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = 15_000) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        typed = input(prompt)
+        try:
+            number = to_number(typed)
+        except ValueError:
+            print(f"  {typed!r} is not a number. Write it as in 86.5.")
+            continue
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def read_lot() -> str:
+    """Ask until the user types a valid code, and return it in the standard form.
+
+    Return an empty text if the user only presses Enter.
+    """
+    while True:
+        typed = input("Lot (Enter to finish): ")
+        if typed == "":
+            return ""
+        code = repair(typed)
+        if has_lot_form(code):
+            return code
+        print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
+
+def read_name(prompt: str) -> str:
+    """Ask until the user types a name, and return it in the standard form."""
+    while True:
+        name = clean_name(input(prompt))
+        if name != "":
+            return name
+        print("  The name cannot be empty.")
+
+def add_lots(harvest: Harvest) -> None:
+    """Receive lots until the user presses Enter, and put them in the harvest."""
+    while True:
+        code = read_lot()
+        if code == "":
+            return
+        if code in harvest:
+            print(f"  This lot is already here, from {harvest[code]['producer']}.")
+            harvest[code]["weight_kg"] = read_number("Correct weight in kg: ", minimum=1)
+        else:
+            producer = read_name("Producer: ")
+            score = read_number("Score: ", maximum=100)
+            weight_kg = read_number("Weight in kg: ", minimum=1)
+            harvest[code] = new_lot(producer, score, weight_kg)
+```
+
+```{=html}
+</details>
+```
+
+### A file that may not be there
+
+In `storage.py`, two functions change. `load_harvest` now tries, and does not ask before. And `save_harvest` has to survive a computer that turns off in the middle of the work:
+
+```{=html}
+<details class="code-details"><summary>The whole storage.py</summary>
+```
+
+```{.python filename="serra-coffee/storage.py"}
+"""The harvest in files: JSON for the program, and CSV for a spreadsheet."""
+
+import csv
+import json
+from pathlib import Path
+
+from harvest import Harvest, ranking
+from lots import lot_value
+from pricing import classify
+
+COLUMNS = ["lot", "producer", "score", "weight_kg", "class", "value"]
+
+def save_harvest(harvest: Harvest, file: Path) -> None:
+    """Write the harvest in a JSON file. The old one stays whole until the new one is ready."""
+    text = json.dumps(harvest, ensure_ascii=False, indent=2)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    new = file.with_suffix(".new")
+    new.write_text(text + "\n", encoding="utf-8")
+    new.replace(file)
+
+def load_harvest(file: Path) -> Harvest:
+    """Return the harvest of a JSON file, or an empty one if the file does not exist.
+
+    A file that is not valid JSON stops with a ValueError.
+    """
+    try:
+        text = file.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}
+    return json.loads(text)
+
+def export_table(harvest: Harvest, file: Path) -> None:
+    """Write a CSV for a spreadsheet, from the best score to the worst."""
+    file.parent.mkdir(parents=True, exist_ok=True)
+    with file.open("w", encoding="utf-8-sig", newline="") as target:
+        writer = csv.DictWriter(target, fieldnames=COLUMNS)
+        writer.writeheader()
+        for code in ranking(harvest):
+            lot = harvest[code]
+            writer.writerow({"lot": code, **lot, "class": classify(lot["score"]),
+                             "value": round(lot_value(lot), 2)})
+```
+
+```{=html}
+</details>
+```
+
+These are the new lines of `save_harvest`:
+
+```{.text .output}
+    new = file.with_suffix(".new")
+    new.write_text(text + "\n", encoding="utf-8")
+    new.replace(file)
+```
+
+`write_text` erases the file and then writes. If the computer turns off between the two, the harvest of the whole year is gone. So we write in **another** file, and only when it is ready, `replace` puts it in the place of the old one. The dangerous moment is now very short, and at any time there is one whole file.
+
+### A damaged file is not an empty harvest
+
+`load_harvest` accepts only the `FileNotFoundError`. It would be easy to also write `except ValueError: return {}`, for a file that is not valid JSON. Do not do it. Think about the next step of the program: it would begin with zero lots, receive one, and **save**. The damaged file probably had almost everything, and now it has one lot.
+
+The plan is to stop before the `save_harvest`, and to tell the user. The function that decides this is `main`:
+
+```{.python filename="serra-coffee/main.py"}
+"""Receive the lots of the day, and save them."""
+
+from places import HARVEST, TABLE
+from prompts import add_lots
+from storage import export_table, load_harvest, save_harvest
+
+def main() -> None:
+    """Load the harvest, receive more lots, and save everything, even after Ctrl+C."""
+    try:
+        harvest = load_harvest(HARVEST)
+    except ValueError as error:
+        print(f"The file {HARVEST.name} is damaged: {error}")
+        print("Nothing was changed. Correct the file, or bring back its copy.")
+        return
+    print("Lots in the file:", len(harvest))
+    try:
+        add_lots(harvest)
+    except KeyboardInterrupt:
+        print("\nInterrupted. The lot that was not complete is lost.")
+    finally:
+        save_harvest(harvest, HARVEST)
+        print("Lots saved:", len(harvest))
+    try:
+        export_table(harvest, TABLE)
+    except PermissionError:
+        print(f"Close {TABLE.name} in the spreadsheet, and run the program again.")
+
+if __name__ == "__main__":
+    main()
+```
+
+`json.JSONDecodeError` is a `ValueError`, so `main` does not need to know that the file is JSON. The same is true for bytes that are not UTF-8.
+
+Look at the `finally`. The harvest is saved if the user finishes, if the user presses Ctrl+C, and also if there is a bug in `add_lots` that we do not know yet. In this last case, the traceback still appears, and we can correct the bug. But nobody types nineteen lots again.
+
+Here is the morning of the beginning of this section, with a comma, and with a Ctrl+C in the second lot:
+
+<!-- check: input=sc 27 n 147|helena prado|86,5|660|sc 27 w 32|davi rocha|^C -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run main.py
+```
+
+```{.text .output}
+Lots in the file: 0
+Lot (Enter to finish): sc 27 n 147
+Producer: helena prado
+Score: 86,5
+Weight in kg: 660
+Lot (Enter to finish): sc 27 w 32
+Producer: davi rocha
+Score: ^C
+Interrupted. The lot that was not complete is lost.
+Lots saved: 1
+```
+
+### Damage the file on purpose
+
+Do you trust the plan for the damaged file? Test it. This block keeps the good text, and cuts the file in the middle:
+
+```python
+from places import HARVEST
+
+good = HARVEST.read_text(encoding="utf-8")
+HARVEST.write_text(good[:60], encoding="utf-8")
+```
+
+```{.bash filename="Terminal · serra-coffee"}
+uv run main.py
+```
+
+```{.text .output}
+The file harvest.json is damaged: Unterminated string starting at: line 4 column 5 (char 58)
+Nothing was changed. Correct the file, or bring back its copy.
+```
+
+The message of JSON says the line and the column. A person can open the file there, and correct it. Here, we only bring the good text back:
+
+```python
+HARVEST.write_text(good, encoding="utf-8")
+```
+
+The other programs of the project, such as `show_harvest.py`, still stop with a traceback in this case. They do not save anything, so there is no danger. In the next section, they will have a better message too.
+
+## 5. Tests
+
+### The cases that fail are cases too
+
+For each plan of the table, there is a test. The ones about files use a temporary folder:
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from storage import load_harvest, save_harvest
+from texts import to_number
+
+print(to_number("86,5") == 86.5, to_number(" 660 ") == 660, to_number("-3") == -3)
+
+with TemporaryDirectory() as folder:
+    file = Path(folder) / "harvest.json"
+    print(load_harvest(file) == {})
+
+    save_harvest({"A": {"producer": "José"}}, file)
+    print([found.name for found in Path(folder).glob("*")] == ["harvest.json"])
+
+    file.write_text('{"A": ', encoding="utf-8")
+    try:
+        load_harvest(file)
+        print("It accepted a damaged file")
+    except ValueError:
+        print(file.read_text(encoding="utf-8") == '{"A": ')
+```
+
+```{.text .output}
+True True True
+True
+True
+True
+```
+
+The second test of the folder confirms that the file `.new` does not stay behind. The last one has a new form: the good result is an **exception**. If it does not come, the line after the call shows a message.
+
+### The error that `except` does not see
+
+Test also a value that is valid, and wrong:
+
+```python
+print(to_number("1,200"))
+```
+
+```{.text .output}
+1.2
+```
+
+The report of the cooperative shows weights as `1,200 kg`. If the employee copies this number, the program understands 1.2 kg, which is above the minimum of 1, and **accepts** it. There is no exception, and no message. The producer receives the value of a cup of coffee.
+
+Exceptions find what is impossible. They do not find what is only wrong. For this, the function itself has to refuse, and it is the subject of the next section.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `1`, `3` and `4`. The line `print(2)` comes after the one that failed, so it does not run.
+
+**Program B:** `LookupError`. An `IndexError` is a `LookupError`, and the first `except` that fits is used. The second one can never run.
+
+**Program C:** `A`, `C`, `B` and `C`. The `else` runs in the first call, and the `except` in the second one. The `finally` runs in both.
+
+**Program D:** `105 1`. The text `"4O"` has the letter O. Each iteration has its own `try`, so the loop continues.
+
+**Program E:** `end`, and then the `ZeroDivisionError`. The `except` expects another type. The `finally` runs, and the error continues.
+:::
+
+## 6. Practice and summary
+
+1. Which type would you write in each `except`? (a) `date.fromisoformat(typed)`, with a date from the user; (b) `prices[grade]`; (c) `file.read_text(encoding="utf-8")`, when the file may not exist.
+2. This function "never fails". Say two problems that it can hide, and write it again:
+
+<!-- check: skip -->
+```python
+def load_ages(name):
+    try:
+        text = open(name).read()
+        return [int(line) for line in text.splitlines()]
+    except:
+        return []
+```
+
+3. Write `read_date(prompt)`, which asks until the user types a valid date in the form `2027-07-20`, and returns it.
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** (a) `ValueError`. (b) `KeyError`, although `if grade in prices` is simpler here. (c) `FileNotFoundError`.
+
+**2.** If one line has a typing mistake, **all** the ages disappear. If the encoding is wrong, or the name of a function, we see only an empty list. And the `except:` alone accepts even the Ctrl+C. Only the absent file has an obvious plan:
+
+<!-- check: fresh -->
+```python
+from pathlib import Path
+
+def load_ages(file: Path) -> list[int]:
+    """Return the ages of a file, one in each line. An absent file has none."""
+    try:
+        text = file.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return []
+    return [int(line) for line in text.splitlines()]
+
+print(load_ages(Path("nobody.txt")))
+```
+
+```{.text .output}
+[]
+```
+
+A line that is not a number now stops with a `ValueError`, and who called the function decides what to do.
+
+**3.** The same form of `read_number`:
+
+<!-- check: fresh input=20/07/2027|2027-02-30|2027-07-20 -->
+```python
+from datetime import date
+
+def read_date(prompt: str) -> date:
+    """Ask until the user types a valid date, and return it."""
+    while True:
+        typed = input(prompt)
+        try:
+            return date.fromisoformat(typed)
+        except ValueError:
+            print(f"  {typed!r} is not a date. Write it as in 2027-07-20.")
+
+print(read_date("Closing: ") == date(2027, 7, 20))
+```
+
+```{.text .output}
+Closing: 20/07/2027
+  '20/07/2027' is not a date. Write it as in 2027-07-20.
+Closing: 2027-02-30
+  '2027-02-30' is not a date. Write it as in 2027-07-20.
+Closing: 2027-07-20
+True
+```
+
+The calendar is part of the conversion, so February 30 is refused too.
+:::
+
+You know how to receive an exception. The [last section](13-2-raising-exceptions.qmd) of the chapter is about the other side: when your own function should raise one.
+
+::: {.callout-important}
+## Summary
+- An exception leaves the line where it happened, and goes up until somebody accepts it.
+- After the `except`, the program continues below. It does not return to the line that failed.
+- Write the specific type, and do something useful. An `except` for everything hides bugs.
+- Keep the `try` small. `else` runs if there was no error, and `finally` runs always.
+- The first `except` that fits is used, so the specific types come first.
+- A damaged file is not an empty file. Stop before you save over it.
+- Write in another file, and then replace the old one.
+- An exception finds what is impossible, and not what is only wrong.
+:::

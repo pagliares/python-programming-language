@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 2 · Lesson 2.2 · if, elif and else"
+pagetitle: "Module 2 · Lesson 2.2 · Numbers, Text and Types"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## if, elif and else {.cover}
+## Numbers, Text and Types {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 2 · Lesson 2.2
@@ -33,156 +33,127 @@ The Python Programming Language · Module 2 · Lesson 2.2
 [← Module page](index.html) · [Slides in PDF](slides-2-2.pdf) · [Course website](../../index.html)
 :::
 
-## Knowing is not enough
+## An answer that does not help
 
 ```python
-weight_kg = -50
-print("Weight accepted:", weight_kg > 0)
-print("Bags:", weight_kg / 60)
+print(1000 / 60)
 ```
 
 ```{.text .output}
-Weight accepted: False
-Bags: -0.8333333333333334
+16.666666666666668
 ```
 
-We need lines that run **only in some cases**.
-
-## Two paths
-
-```python
-weight_kg = -50
-if weight_kg > 0:
-    print("Bags:", weight_kg / 60)
-else:
-    print("The weight must be greater than zero.")
-print("End")
-```
-
-```{.text .output}
-The weight must be greater than zero.
-End
-```
-
-One of the two blocks always runs, and never both.
-
-## The spaces decide
-
-:::: {.split}
-::: {.side}
-```python
-weight_kg = -50
-if weight_kg > 0:
-    print("Valid")
-    print("Weighed")
-```
-
-Shows nothing.
-:::
-
-::: {.side}
-```python
-weight_kg = -50
-if weight_kg > 0:
-    print("Valid")
-print("Weighed")
-```
-
-```{.text .output}
-Weighed
-```
-:::
-::::
-
-::: {.note}
-Four spaces after the colon. The indentation says which lines belong to the block.
-:::
-
-## More than two paths {.compact}
-
-![](../../book/figures/2-2-chain.svg){.figure-wide alt="Three tests in sequence. The first one that is true gives the class, and the else takes the remaining cases."}
-
-Python stops at the **first** condition that is true.
-
-## The class of a lot
-
-```python
-score = 86.5
-if score >= 90:
-    grade = "Outstanding"
-elif score >= 85:
-    grade = "Excellent"
-elif score >= 80:
-    grade = "Specialty"
-else:
-    grade = "Commercial"
-print(grade)
-```
-
-```{.text .output}
-Excellent
-```
-
-## A chain, or several questions?
+The person who fills the bags wants to know two things:
 
 :::: {.cards .two}
 ::: {.card}
-### `if`, `elif`, `else`
-The cases exclude each other. **One** block runs.
+### How many full bags?
 :::
 
 ::: {.card}
-### Several `if`s
-Independent questions. **Any number** of blocks can run.
-:::
-
-::: {.card .wide}
-### Example
-A lot has one class, but it can receive a bonus for quality **and** a bonus for being organic.
+### How many kilograms are left?
 :::
 ::::
 
-## Predict before you run
+## Every value has a type
 
-<!-- check: fresh prints=small\nmedium\nend -->
-```python
-n = 3
-if n < 5:
-    print("small")
-if n < 10:
-    print("medium")
-else:
-    print("large")
-print("end")
-```
+| Type | In Python | Examples | Used for |
+|---|---|---|---|
+| Integer | `int` | `750`, `-3` | Counting |
+| Floating point | `float` | `12.5`, `16.0` | Measuring |
+| Text (string) | `str` | `"Helena"`, `"750"` | Names, codes |
 
-::: {.note .fragment}
-`small`, `medium` and `end`. There are two separate questions.
+::: {.note}
+`750`, `750.0` and `"750"` are **three different values**.
 :::
 
-## Every path must run once
+## Full bags and what is left
 
 ```python
-weight_kg = 750
-if weight_kg > 0:
-    print("Bags:", weight_kg / 60)
-else:
-    print("Invalid weight:", wieght_kg)
+print(1000 // 60)
+print(1000 % 60)
 ```
 
 ```{.text .output}
-Bags: 12.5
+16
+40
 ```
 
-::: {.warn}
-The mistake in the last line waits for the first invalid weight. Test each path, and the limits.
+![](../../book/figures/2-2-bags.svg){.figure-wide alt="1000 kilograms make 16 bags of 60 kilograms, and 40 kilograms are left."}
+
+## The type of the result
+
+:::: {.cards .three}
+::: {.card}
+### `/`
+Always gives a `float`: `600 / 60` is `10.0`.
 :::
+
+::: {.card}
+### `+ - * // % **`
+Two integers give an integer.
+:::
+
+::: {.card}
+### With one `float`
+The result is a `float`.
+:::
+::::
+
+::: {.warn}
+Text and number do not mix: `"Bags: " + 16` is a `TypeError`.
+:::
+
+## One operation at a time
+
+```python
+print(1000 - 1000 // 60 * 60)
+```
+
+```{.text .output}
+40
+```
+
+| Step | Expression |
+|---|---|
+| 1 | `1000 - 1000 // 60 * 60` |
+| 2 | `1000 - 16 * 60` |
+| 3 | `1000 - 960` |
+| 4 | `40` |
+
+## Predict before you run {.compact}
+
+<!-- check: prints=4\n4.0\n66\n14 -->
+```python
+print(8 // 2)
+print(8 / 2)
+print("6" + "6")
+print(2 + 3 * 4)
+```
+
+::: {.note .fragment}
+`4`, `4.0`, `66` and `14`.
+:::
+
+## The right operation depends on the problem
+
+```python
+print(round(1000 / 60 * 1850, 2))
+print(1000 // 60 * 1850)
+```
+
+```{.text .output}
+30833.33
+29600
+```
+
+Both run without errors. The second one takes R$ 1,233.33 from the producer.
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 2.2](../../book/2-2-if-elif-else.html)
+### Read [Section 2.2](../../book/2-2-numbers-text-types.html)
 Write your predictions before you run anything.
 :::
 
@@ -192,7 +163,7 @@ Compare each result with your prediction.
 :::
 
 ::: {.item}
-### Use the simulator of the section
-Complete one program without any mistake, and continue with Lesson 2.3.
+### Continue with Lesson 2.3
+The weight appears four times in the program. How do we avoid this?
 :::
 ::::

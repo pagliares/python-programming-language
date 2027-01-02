@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 4 · Lesson 4.1 · Indexing and Slicing"
+pagetitle: "Module 4 · Lesson 4.1 · while and Termination"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Indexing and Slicing {.cover}
+## while and Termination {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 4 · Lesson 4.1
@@ -33,172 +33,154 @@ The Python Programming Language · Module 4 · Lesson 4.1
 [← Module page](index.html) · [Slides in PDF](slides-4-1.pdf) · [Course website](../../index.html)
 :::
 
-## A code with four parts
+## How many times?
 
-`SC-27-N-0147`
+```python
+moisture = 30
+days = 0
+if moisture > 12:
+    moisture -= 3
+    days += 1
+if moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
 
-:::: {.cards .two}
+```{.text .output}
+2 24
+```
+
+The coffee is not dry yet. How many copies of the `if` do we need?
+
+## Repeat while it is true
+
+```python
+moisture = 30
+days = 0
+while moisture > 12:
+    moisture -= 3
+    days += 1
+print(days, moisture)
+```
+
+```{.text .output}
+6 12
+```
+
+At the end of the block, Python **goes back** and tests the condition again.
+
+## The path of a `while` {.compact}
+
+![](../../book/figures/4-1-while.svg){.figure-wide alt="The test moisture > 12. If it is true, the block runs and goes back to the test. If it is false, the program continues after the loop."}
+
+Each execution of the block is an **iteration**.
+
+## Three parts
+
+:::: {.cards .three}
 ::: {.card}
-### `SC`
-The cooperative, Serra Coffee
+### Beginning
+`moisture = 30`
+
+What does the first test see?
 :::
 
 ::: {.card}
-### `27`
-The year of the harvest
+### Condition
+`moisture > 12`
+
+When do we **continue**?
 :::
 
 ::: {.card}
-### `N`
-The process: natural, washed or pulped natural
-:::
+### Update
+`moisture -= 3`
 
-::: {.card}
-### `0147`
-The number of the lot
+What changes each time?
 :::
 ::::
 
-How can a program read only one of the parts?
-
-## Every character has an index {.compact}
-
-![](../../book/figures/4-1-index.svg){.figure-wide alt="The twelve characters of SC-27-N-0147, with the indexes from 0 to 11 above and from -12 to -1 below. The slice from 3 to 5 is marked."}
-
-The first index is **0**, and the last one is `len(code) - 1`, or simply **-1**.
-
-## One character, or a slice
-
-```python
-code = "SC-27-N-0147"
-print(code[6], code[-1])
-print(code[3:5], code[:2], code[-4:])
-```
-
-```{.text .output}
-N 7
-27 SC 0147
-```
-
-`code[a:b]` begins at `a` and stops **before** `b`, like `range`.
-
-## An index complains, and a slice does not
-
-<!-- check: error -->
-```python
-print("SC-27"[8])
-```
-
-```{.text .output}
-IndexError: string index out of range
-```
-
-```python
-print("SC-27"[8:] + "!")
-```
-
-```{.text .output}
-!
-```
-
-::: {.warn}
-An incomplete code does not stop a slice. We must check it ourselves.
+::: {.note}
+The condition is tested only at the top. The block may run zero times, and it always runs to its end.
 :::
 
-## A text never changes
+## Loops that never end
 
-<!-- check: error -->
+:::: {.steps}
+::: {.item}
+### The update is missing
+The moisture is always 30.
+:::
+
+::: {.item}
+### The update goes in the wrong direction
+`moisture += 3`
+:::
+
+::: {.item}
+### The value jumps over the limit
+With `!= 12` and steps of 4: 14, 10, 6, 2… Prefer `>` and `<`.
+:::
+::::
+
+::: {.warn}
+To stop the program: the stop button in Colab, or **Ctrl+C** in a terminal.
+:::
+
+## Ask until the answer is valid {.compact}
+
+<!-- check: input=-50|750 -->
 ```python
-code = "SC-27-V-0147"
-code[6] = "N"
+while True:
+    weight_kg = float(input("Weight in kg: "))
+    if weight_kg > 0:
+        break
+    print("The weight must be greater than zero.")
+print(f"Bags: {weight_kg / 60:.1f}")
 ```
 
 ```{.text .output}
-TypeError: 'str' object does not support item assignment
+Weight in kg: -50
+The weight must be greater than zero.
+Weight in kg: 750
+Bags: 12.5
 ```
 
-Create a new text with the parts of the old one:
-
-```python
-code = code[:6] + "N" + code[7:]
-print(code)
-```
-
-```{.text .output}
-SC-27-N-0147
-```
-
-## Going through the characters
-
-```python
-plain = ""
-for character in "SC-27":
-    if character != "-":
-        plain += character
-print(plain)
-```
-
-```{.text .output}
-SC27
-```
-
-The accumulator of Module 3, which now begins with the empty text.
-
-## Only digits?
-
-```python
-def only_digits(text):
-    for character in text:
-        if character not in "0123456789":
-            return False
-    return True
-
-print(only_digits("0147"), only_digits("O147"))
-```
-
-```{.text .output}
-True False
-```
-
-It is a search for a character that is **not** a digit. One is enough to say no.
-
-## The form of a code {.compact}
-
-```python
-def has_lot_form(code):
-    if len(code) != 12:
-        return False
-    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
-        return False
-    if code[6] not in "NWP":
-        return False
-    return only_digits(code[3:5]) and only_digits(code[8:])
-
-print(has_lot_form("SC-27-N-0147"), has_lot_form("SC-27-N-O147"))
-```
-
-```{.text .output}
-True False
-```
+`break` leaves the loop. Use it when the decision comes in the **middle** of the block.
 
 ## Predict before you run
 
-<!-- check: fresh prints=o ff\nfee -->
+<!-- check: fresh prints=16 -->
 ```python
-word = "coffee"
-print(word[1], word[2:4])
-print(word[-3:])
+x = 1
+while x < 10:
+    x = x * 2
+print(x)
 ```
 
 ::: {.note .fragment}
-`o ff`, and then `fee`. The index 1 is the second letter, and the slice has the indexes 2 and 3.
+`16`. The values are 1, 2, 4, 8 and 16. The test with 8 is true, so the block runs once more.
+:::
+
+## What to test
+
+| Case | Example | Days |
+|---|---|---|
+| No iteration | 12%, already at the limit | 0 |
+| One iteration | 13% | 1 |
+| Exact end | 15%, arrives at 12 | 1 |
+| Many iterations | 30% | 6 |
+
+::: {.note}
+A loop can be right for ten iterations and wrong for zero.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 4.1](../../book/4-1-indexing-and-slicing.html)
+### Read [Section 4.1](../../book/4-1-while-and-termination.html)
 Write your predictions before you run anything.
 :::
 
@@ -209,6 +191,6 @@ Compare each result with your prediction.
 
 ::: {.item}
 ### Use the simulator of the section
-Complete one program without any mistake, and continue with Lesson 4.2.
+Watch the arrow go back to the `while`, and continue with Lesson 4.2.
 :::
 ::::

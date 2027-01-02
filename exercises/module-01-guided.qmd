@@ -1,150 +1,104 @@
 ---
-title: "The Cost of a Road Trip"
+title: "Your Study Plan"
 subtitle: "Module 1 · Guided exercise"
 ---
 
-A group of friends will travel by car and wants to divide the cost. Write a program that asks for the data of the trip and shows how much each person pays. It must work for any trip, and not only for this one.
+How many weeks will you need for this course? It depends on how many modules you do in each week. In this exercise, you receive a program that answers, and you do with it everything that you will do in the next modules: predict, run, change, break, and repair.
 
-**Time:** about 45 minutes. **You need:** a new notebook, or the last cell of the notebook of [Module 1](../modules/module-01/index.qmd).
+You do not need to know how to write the program. You only need to read it with attention.
 
-This is the trip that we will use as an example:
-
-| Data | Value |
-|---|:-:|
-| Distance, one way | 320 km |
-| Consumption of the car | 12.5 km per liter |
-| Price of the fuel | R$ 6.20 per liter |
-| Tolls, going and returning | R$ 48.40 |
-| People in the car | 4 |
-
-: {tbl-colwidths="[60,40]"}
+**Time:** about 20 minutes. **You need:** the [notebook of the module](https://colab.research.google.com/github/pagliares/python-programming-language/blob/main/modules/module-01/notebook.ipynb), in **your copy**, and a sheet of paper.
 
 ## Steps
 
-### 1. Solve it on paper (8 min)
+### 1. Read and predict (4 min)
 
-Do not write any code. With a calculator, find out how many liters the car uses to go **and return**, how much the fuel costs, the total with the tolls, and the part of each person.
+The course has 36 modules, and each one takes 200 minutes, which are 3 hours and 20 minutes. `*` is a multiplication, and `/` is a division. Write on paper the five lines that this program shows:
 
-Write down the intermediate values. They are your first test.
-
-### 2. Write the program with fixed data (10 min)
-
-Create one name for each item of the table. Then write the calculation, one step for each line, and show the results with a simple `print`.
-
-Compare every value with your paper. Do not go on while they are different.
-
-### 3. Ask for the data (8 min)
-
-Exchange the fixed data for questions with `input`. Decide, for each one, whether you need `int` or `float`. Why is the number of people different from the others?
-
-Run the program and type the same data. The results must be the same as in step 2.
-
-### 4. Take care of the presentation (10 min)
-
-Show the results in two aligned columns, with two decimal places for the money and one for the liters. Your output should look like this:
-
-```{.text .output}
-ROAD TRIP
-----------------------------
-Distance (km)          640.0
-Fuel (liters)           51.2
-Fuel (R$)             317.44
-Tolls (R$)             48.40
-Total (R$)            365.84
-----------------------------
-Each person (R$)       91.46
+<!-- check: prints=MY STUDY PLAN\nModules: 36\nModules in each week: 3\nWeeks: 12.0\nHours in each week: 10.0 -->
+```python
+print("MY STUDY PLAN")
+print("Modules:", 36)
+print("Modules in each week:", 3)
+print("Weeks:", 36 / 3)
+print("Hours in each week:", 3 * 200 / 60)
 ```
 
-### 5. Test other trips (9 min)
+### 2. Run and compare (2 min)
 
-Before you run each case, write what you expect:
+Run the cell, and compare **line by line**. If a line is different from yours, write one sentence that says why.
 
-- a trip with only 1 person: what must be equal to what?
-- a trip without tolls;
-- a trip of 0 km;
-- 0 people: what happens, and why?
+### 3. Make it yours (5 min)
+
+Ten hours in a week is a lot. How many modules can you do? Change the program for your own plan. In how many places is the number 3?
+
+Then add a line with the number of days of the week in which you will study.
+
+### 4. Break it, and repair it (5 min)
+
+Make one change at a time. Run the cell, read the **last line** of the message, and undo the change before the next one:
+
+1. Remove the last parenthesis of the program.
+2. Write `prin` in the place of `print`, in the third line.
+3. In the line of the weeks, divide by 0.
+
+In which of the three does the title `MY STUDY PLAN` appear? Write the three types of error in your diary of errors.
+
+### 5. The last test (4 min)
+
+Select **Runtime → Restart session and run all**. Is the result of your plan still there? Now close the tab of the notebook, and open it again from your Google Drive.
 
 ## Before you finish
 
-- The intermediate values were calculated on paper before the code.
-- The names say what the values mean, with their units.
-- Each question converts the answer to the right type.
-- The numbers are rounded only in the output.
-- You know what the program does with 0 people, even if it does not solve the problem yet.
+- The notebook is in **your** Drive, and not only in the page of the course.
+- The plan has your numbers, and it runs without errors after the restart.
+- The diary has three errors, with the cause of each one.
+- You know in which week you will finish.
 
 ::: {.callout-tip collapse="true"}
-## One possible solution
+## Answers
 
-<!-- check: input=320|12.5|6.20|48.40|4 -->
+**Step 1.** The program shows:
+
+```{.text}
+MY STUDY PLAN
+Modules: 36
+Modules in each week: 3
+Weeks: 12.0
+Hours in each week: 10.0
+```
+
+If you wrote `12` and `10`, without the `.0`, this is normal. In Python, a division always gives a number with a decimal part. [Section 2.2](../book/2-2-numbers-text-types.qmd) explains it.
+
+**Step 3.** The number 3 is in three places, and you need to change all of them. This is one plan, with one module in each week:
+
 ```python
-# Data
-distance_km = float(input("Distance, one way (km): "))
-km_per_liter = float(input("Consumption (km per liter): "))
-fuel_price = float(input("Price of the fuel (R$ per liter): "))
-tolls = float(input("Tolls, both ways (R$): "))
-people = int(input("Number of people: "))
-
-# Calculation
-total_km = distance_km * 2
-liters = total_km / km_per_liter
-fuel_cost = liters * fuel_price
-total_cost = fuel_cost + tolls
-cost_per_person = total_cost / people
-
-# Output
-print()
-print("ROAD TRIP")
-print("-" * 28)
-print(f"{'Distance (km)':<18}{total_km:>10.1f}")
-print(f"{'Fuel (liters)':<18}{liters:>10.1f}")
-print(f"{'Fuel (R$)':<18}{fuel_cost:>10.2f}")
-print(f"{'Tolls (R$)':<18}{tolls:>10.2f}")
-print(f"{'Total (R$)':<18}{total_cost:>10.2f}")
-print("-" * 28)
-print(f"{'Each person (R$)':<18}{cost_per_person:>10.2f}")
+print("MY STUDY PLAN")
+print("Modules:", 36)
+print("Modules in each week:", 1)
+print("Weeks:", 36 / 1)
+print("Hours in each week:", 1 * 200 / 60)
+print("Days in each week:", 4)
 ```
 
 ```{.text .output}
-Distance, one way (km): 320
-Consumption (km per liter): 12.5
-Price of the fuel (R$ per liter): 6.20
-Tolls, both ways (R$): 48.40
-Number of people: 4
-
-ROAD TRIP
-----------------------------
-Distance (km)          640.0
-Fuel (liters)           51.2
-Fuel (R$)             317.44
-Tolls (R$)             48.40
-Total (R$)            365.84
-----------------------------
-Each person (R$)       91.46
+MY STUDY PLAN
+Modules: 36
+Modules in each week: 1
+Weeks: 36.0
+Hours in each week: 3.3333333333333335
+Days in each week: 4
 ```
 
-**About the tests.** With one person, the part of each person is equal to the total. Without tolls, the total is equal to the fuel. With 0 km, only the tolls remain. With 0 people, the program stops with a `ZeroDivisionError`. In Module 2, you will learn how to refuse this value and explain the problem to the user.
+The number of hours is correct, but nobody wants to read it in this form. In [Section 2.4](../book/2-4-input-and-output.qmd), you will choose how many decimal places appear. And in [Section 2.3](../book/2-3-names-and-assignment.qmd), you will write the number 1 in only one place.
 
-**About the names.** Yours may be different. Compare the steps, and not the words. If you forgot the return, the total was R$ 207.12, and the values on paper should have shown it.
+**Step 4.** The three errors are:
+
+1. A `SyntaxError`. Nothing appears, not even the title. Python reads the whole program before it begins, and it does not run a program that is badly written.
+2. A `NameError`. The title and the line of the modules appear, because they come before the error.
+3. A `ZeroDivisionError`. The first three lines appear.
+
+The title appears in the last two. They are well written, and the problem is only discovered when Python arrives at the line.
 :::
 
-## If you want to go further
-
-The tank of the car takes 45 liters, and the trip begins with a full tank. Using only the operators of this module, how many full tanks does the trip use, and how many liters go beyond the last full tank?
-
-::: {.callout-tip collapse="true"}
-## Answer
-
-```python
-liters = 51.2
-tank = 45
-print(int(liters // tank), "full tank")
-print(f"{liters % tank:.1f} liters more")
-```
-
-```{.text .output}
-1 full tank
-6.2 liters more
-```
-:::
-
-[Module 1](../modules/module-01/index.qmd) · [Short problems](module-01-problems.qmd) · [Quiz](module-01-quiz.qmd)
+[Module 1](../modules/module-01/index.qmd) · [Quiz](module-01-quiz.qmd)

@@ -1,5 +1,5 @@
 ---
-pagetitle: "Module 5 · Lesson 5.2 · Scope"
+pagetitle: "Module 5 · Lesson 5.2 · String Methods and Formatting"
 filters:
   - ../../resources/slides/item-titles.lua
   - ../../resources/drop-comments.lua
@@ -21,7 +21,7 @@ format:
     html-math-method: plain
 ---
 
-## Scope {.cover}
+## String Methods<br>and Formatting {.cover}
 
 ::: {.subtitle}
 The Python Programming Language · Module 5 · Lesson 5.2
@@ -33,146 +33,154 @@ The Python Programming Language · Module 5 · Lesson 5.2
 [← Module page](index.html) · [Slides in PDF](slides-5-2.pdf) · [Course website](../../index.html)
 :::
 
-## Did Python forget the assignment?
+## Four times the same lot
 
 ```python
-stock = 500
-
-def receive(bags):
-    stock = 0
-    stock += bags
-    print("Inside:", stock)
-
-receive(40)
-print("Outside:", stock)
+print("SC-27-N-0147" == "sc-27-n-0147")
+print("SC-27-N-0147" == " SC-27-N-0147")
+print("SC-27-N-0147" == "SC 27 N 0147")
+print("SC-27-N-0147" == "SC-27-N-147")
 ```
 
 ```{.text .output}
-Inside: 40
-Outside: 500
+False
+False
+False
+False
 ```
 
-There are **two** names here, and both are called `stock`.
+A good program repairs the **form**, and refuses what is really wrong.
 
-## Local and global
+## Methods
 
-:::: {.cards .two}
-::: {.card}
-### Local
-Receives a value inside a function. It is born during the call, and it disappears at the end.
+| Method | Gives | Example | Result |
+|---|---|---|---|
+| `upper()`, `lower()` | Uppercase, lowercase | `"Lot".upper()` | `"LOT"` |
+| `strip()` | No spaces at the ends | `"  7 ".strip()` | `"7"` |
+| `replace(a, b)` | Every `a` becomes `b` | `"1,5".replace(",", ".")` | `"1.5"` |
+| `zfill(n)` | Zeros at the left | `"147".zfill(4)` | `"0147"` |
+| `find(a)` | The first index, or -1 | `"coffee".find("f")` | `2` |
+
+## The most common mistake
+
+:::: {.split}
+::: {.side}
+```python
+code = " SC-27 "
+code.strip()
+print("[" + code + "]")
+```
+
+```{.text .output}
+[ SC-27 ]
+```
 :::
 
-::: {.card}
-### Global
-Receives a value outside any function. The whole program can see it.
+::: {.side}
+```python
+code = " SC-27 "
+code = code.strip()
+print("[" + code + "]")
+```
+
+```{.text .output}
+[SC-27]
+```
 :::
 ::::
 
-Each **call** begins with clean names, so a function does not remember the previous call.
-
-## Where Python looks {.compact}
-
-![](../../book/figures/5-2-scope.svg){.figure-wide alt="The search for a name begins in the local names of the call, continues in the global names of the program, and ends in the built-in names."}
-
-The search goes only from the inside to the outside.
-
-## An assignment creates a local name
-
-<!-- check: error prints=UnboundLocalError: cannot access local variable 'stock' where it is not associated with a value -->
-```python
-stock = 500
-
-def receive(bags):
-    stock = stock + bags
-
-receive(40)
-```
-
-**`UnboundLocalError`**: cannot access local variable `stock` where it is not associated with a value
-
 ::: {.warn}
-One assignment, in any line, makes the name local in the **whole** function.
+A method gives a **new** text. Give the result to a name.
 :::
 
-## Receive, and return
+## One method after another {.compact}
+
+![](../../book/figures/5-2-chain.svg){.figure-wide alt="The typed text goes through strip, upper and replace, and becomes SC-27-N-0147."}
 
 ```python
-def receive(stock, bags):
-    return stock + bags
-
-stock = 500
-stock = receive(stock, 40)
-print(stock)
+typed = " sc 27 n 0147 "
+print(typed.strip().upper().replace(" ", "-"))
 ```
 
 ```{.text .output}
-540
+SC-27-N-0147
 ```
 
-The function calculates, and the program changes its own name, in a line that everybody can see.
-
-## The function that worked yesterday
+## The trap of -1
 
 ```python
-price_per_bag = 1850
-
-def lot_value(weight_kg):
-    return weight_kg / 60 * price_per_bag
-
-print(lot_value(600))
-price_per_bag = 4000
-print(lot_value(600))
+producer = "Helena"
+space = producer.find(" ")
+print(space, producer[:space])
 ```
 
 ```{.text .output}
-18500.0
-40000.0
+-1 Helen
 ```
 
-The same call, with another answer. What can change must be a **parameter**.
+-1 means "not found", and it is also a valid index. Test it **before** you use the position.
 
-## Where should the value come from?
+## Formats
 
-| What the function needs | Where it comes from |
-|---|---|
-| A value that changes from call to call | A parameter |
-| A value that is almost always the same | A parameter with a default |
-| A constant of the whole program | A global name, in uppercase |
-| A total that grows during the day | A parameter, and it goes back with `return` |
+| Format | Effect | Example | Result |
+|---|---|---|---|
+| `:04` | Zeros at the left | `f"{147:04}"` | `0147` |
+| `:-<9` | Filled with `-` | `f"{'LOT':-<9}"` | `LOT------` |
+| `:.1%` | Percentage | `f"{0.125:.1%}"` | `12.5%` |
+| `!r` | With quotation marks | `f"{'LOT '!r}"` | `'LOT '` |
+
+`!r` shows the spaces that nobody can see.
+
+## Repair, validate, use {.compact}
+
+```python
+def repair(typed):
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+print(repair(" sc 27 n 147"), repair("SC/27/N/O147"))
+```
+
+```{.text .output}
+SC-27-N-0147 SC-27-N-0147
+```
+
+Repair only what has a **single possible reading**. If the process is missing, refuse.
 
 ## Predict before you run
 
-<!-- check: fresh prints=8\n4 -->
+<!-- check: fresh prints=Bourbon\nBOURBON -->
 ```python
-def double(x):
-    y = x * 2
-    return y
-
-y = 4
-x = double(y)
-print(x)
-print(y)
+variety = "Bourbon"
+variety.upper()
+print(variety)
+print(variety.upper())
 ```
 
 ::: {.note .fragment}
-`8`, and then `4`. The `y` of the function is another name.
+`Bourbon`, and then `BOURBON`. The second line calculates a new text and loses it.
 :::
 
 ## Now it is your turn
 
 :::: {.steps}
 ::: {.item}
-### Read [Section 5.2](../../book/5-2-scope.html)
+### Read [Section 5.2](../../book/5-2-string-methods-and-formatting.html)
 Write your predictions before you run anything.
 :::
 
 ::: {.item}
 ### Run the notebook
-At the end, restart the session and run everything.
+Compare each result with your prediction.
 :::
 
 ::: {.item}
 ### Use the simulator of the section
-Try "Crossed names", and continue with Lesson 5.3.
+See how a result is lost, and continue with Lesson 5.3.
 :::
 ::::

@@ -1,0 +1,571 @@
+---
+title: "5.2 String Methods and Formatting"
+subtitle: "Chapter 5 · Text and Debugging"
+aliases:
+  - 4-2-string-methods-and-formatting.html
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+The function `has_lot_form` is strict, as it should be. Then the people at the counter began to use it. In one morning, the lot `SC-27-N-0147` was typed in four ways:
+
+```python
+print("SC-27-N-0147" == "sc-27-n-0147")
+print("SC-27-N-0147" == " SC-27-N-0147")
+print("SC-27-N-0147" == "SC 27 N 0147")
+print("SC-27-N-0147" == "SC-27-N-147")
+```
+
+```{.text .output}
+False
+False
+False
+False
+```
+
+Four codes refused, and in all of them any person knows which lot this is. Should the program send the user back to type again, only because of a lowercase letter or of a space that nobody can see?
+
+A good program repairs what is only a question of **form**, and refuses what is really wrong. For this, it needs tools to transform texts, and Python comes with dozens of them.
+
+## 1. Concept
+
+### Methods: functions that belong to a value
+
+```python
+code = "sc-27-n-0147"
+print(code.upper())
+```
+
+```{.text .output}
+SC-27-N-0147
+```
+
+`upper` is a **method**: a function that belongs to a type of value, in this case to the texts. We call it with a dot after the value. Read `code.upper()` as "`code`, give me your version in uppercase letters". The parentheses are necessary, even when there is nothing between them.
+
+These are the ones that you will use most:
+
+| Method | Gives | Example | Result |
+|---|---|---|---|
+| `upper()`, `lower()` | All in uppercase, or in lowercase | `"Lot".upper()` | `"LOT"` |
+| `title()` | Each word with a capital letter | `"ana prado".title()` | `"Ana Prado"` |
+| `strip()` | Without the spaces at the two ends | `"  7 ".strip()` | `"7"` |
+| `replace(a, b)` | With every `a` exchanged for `b` | `"1,5".replace(",", ".")` | `"1.5"` |
+| `zfill(n)` | With zeros at the left, up to `n` characters | `"147".zfill(4)` | `"0147"` |
+| `count(a)` | How many times `a` appears | `"coffee".count("f")` | `2` |
+| `find(a)` | The index of the first `a`, or -1 | `"coffee".find("f")` | `2` |
+
+: {tbl-colwidths="[20,34,28,18]"}
+
+Others answer a question with `True` or `False`:
+
+| Method | Question | Example | Result |
+|---|---|---|:-:|
+| `startswith(a)` | Does it begin with `a`? | `"SC-27".startswith("SC")` | `True` |
+| `endswith(a)` | Does it end with `a`? | `"photo.png".endswith(".jpg")` | `False` |
+| `isdigit()` | Are there only digits? | `"0147".isdigit()` | `True` |
+| `isalpha()` | Are there only letters? | `"N1".isalpha()` | `False` |
+| `isalnum()` | Are there only letters and digits? | `"N1".isalnum()` | `True` |
+
+: {tbl-colwidths="[20,34,32,14]"}
+
+Nobody memorizes them all. It is enough to know that they exist, and to look for the name when you need it. The [official documentation](https://docs.python.org/3/library/stdtypes.html#string-methods) has the complete list.
+
+### A method gives a new text
+
+A text never changes, as we saw in [Section 5.1](5-1-indexing-and-slicing.qmd). So a method cannot change it either. It gives a **new** text, and the old one stays as it was:
+
+```python
+code = " sc-27-n-0147 "
+code.strip()
+print("[" + code + "]")
+```
+
+```{.text .output}
+[ sc-27-n-0147 ]
+```
+
+The second line calculated the clean text, and nobody kept it. This is the most common mistake with strings, and there is no error message. Give the result to a name:
+
+```python
+code = code.strip()
+print("[" + code + "]")
+```
+
+```{.text .output}
+[sc-27-n-0147]
+```
+
+### One method after another
+
+The result of a method is a text, so we can call another method on it. Python goes from left to right:
+
+```python
+typed = " sc 27 n 0147 "
+code = typed.strip().upper().replace(" ", "-")
+print(code)
+```
+
+```{.text .output}
+SC-27-N-0147
+```
+
+@fig-methods shows each step. The order matters: if `replace` came before `strip`, the spaces at the ends would become hyphens too.
+
+![Each method receives the result of the previous one](figures/5-2-chain.svg){#fig-methods fig-alt="Four boxes in sequence. The typed text has spaces at the ends. strip removes them, upper gives SC 27 N 0147, and replace exchanges the spaces for hyphens, which gives SC-27-N-0147."}
+
+Three methods in one line are easy to read. With more than that, use one line for each step, and give a name to each result.
+
+### `find`, and the trap of -1
+
+`find` gives a position, which we can use in a slice. The first name of a producer goes until the first space:
+
+```python
+producer = "Helena Prado"
+space = producer.find(" ")
+print(producer[:space])
+```
+
+```{.text .output}
+Helena
+```
+
+If there is no space, `find` gives -1. Unfortunately, -1 is also a valid index, so the program goes on with a wrong result:
+
+```python
+producer = "Helena"
+space = producer.find(" ")
+print(space, producer[:space])
+```
+
+```{.text .output}
+-1 Helen
+```
+
+After a `find`, always test for -1 before you use the position. If you only want to know whether the piece is there, use `in`.
+
+### Texts in columns, and more
+
+[Section 2.4](2-4-input-and-output.qmd) introduced the formats of the f-strings, such as `:.2f` and `:>8`. After the colon, there are a few more that solve common problems:
+
+| Format | Effect | Example | Result |
+|---|---|---|---|
+| `:04` | A number, with zeros up to 4 digits | `f"{147:04}"` | `0147` |
+| `:^9` | In the center of 9 characters. A symbol before `^` fills the empty places | `f"{'LOT':*^9}"` | `***LOT***` |
+| `:-<9` | At the left, filled with `-` | `f"{'LOT':-<9}"` | `LOT------` |
+| `:.1%` | A percentage, with one decimal place | `f"{0.125:.1%}"` | `12.5%` |
+| `!r` | As in the code, with quotation marks | `f"{'LOT '!r}"` | `'LOT '` |
+
+: {tbl-colwidths="[14,40,26,20]"}
+
+The last one is the best friend of a person who works with texts, because it shows the spaces at the ends:
+
+```python
+code = "SC-27 "
+print(f"The code is {code}.")
+print(f"The code is {code!r}.")
+```
+
+```{.text .output}
+The code is SC-27 .
+The code is 'SC-27 '.
+```
+
+The width can also come from a name, inside another pair of braces:
+
+```python
+width = 14
+print(f"{'Producer':<{width}}|")
+print(f"{'Lot':<{width}}|")
+```
+
+```{.text .output}
+Producer      |
+Lot           |
+```
+
+::: {.callout-note}
+## What about `split`?
+There is a very useful method that cuts a text at a separator. `"SC-27-N-0147".split("-")` gives the four parts. Its result is a **list**, the subject of Module 7, so we leave it for then. If you are curious, a `for` can already go through the parts:
+
+```python
+for part in "SC-27-N-0147".split("-"):
+    print(part, end=" ")
+print()
+```
+
+```{.text .output}
+SC 27 N 0147 
+```
+:::
+
+## 2. Visualization
+
+::: {.content-visible when-format="html"}
+Follow a code while it is repaired. Look at the values with attention, because the spaces and the quotation marks matter.
+
+```{=html}
+<div class="sim" data-program="clean_code"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+The name `typed` never changes. Each method gives a new text, and the name `code` goes from one to the next.
+:::
+
+::: {.content-visible when-format="typst"}
+The table follows a code while it is repaired. On the [website](5-2-string-methods-and-formatting.qmd#visualization), a simulator does the same step by step.
+
+| Line | Value of the name |
+|---|---|
+| `typed = " sc-27-n-147 "` | `' sc-27-n-147 '` |
+| `code = typed.strip()` | `'sc-27-n-147'` |
+| `code = code.upper()` | `'SC-27-N-147'` |
+| `number = code[8:]` | `'147'` |
+| `number = number.zfill(4)` | `'0147'` |
+| `code = code[:8] + number` | `'SC-27-N-0147'` |
+
+: {tbl-colwidths="[52,48]"}
+
+The name `typed` never changes. Each method gives a new text, and the name `code` goes from one to the next.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+#### Program A
+
+<!-- check: fresh prints=Bourbon\nBOURBON -->
+```python
+variety = "Bourbon"
+variety.upper()
+print(variety)
+print(variety.upper())
+```
+
+#### Program B
+
+<!-- check: fresh prints=2\n-1\nFalse -->
+```python
+word = "coffee"
+print(word.find("f"))
+print(word.find("F"))
+print("F" in word)
+```
+
+#### Program C
+
+<!-- check: fresh prints=[a  b]\n[--a--b-] -->
+```python
+text = "  a  b "
+print("[" + text.strip() + "]")
+print("[" + text.replace(" ", "-") + "]")
+```
+
+#### Program D
+
+<!-- check: fresh prints=007|  7|7   -->
+```python
+n = 7
+print(f"{n:03}|{n:>3}|{n:<3}")
+```
+
+#### Program E
+
+<!-- check: fresh prints=True\nFalse\nFalse -->
+```python
+print("2027".isdigit())
+print("20.27".isdigit())
+print("-5".isdigit())
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+Type each value with its quotation marks, and count the spaces.
+
+```{=html}
+<div class="sim" data-program="first_name" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Do not miss the program "A lost result". It has the mistake of the method whose result nobody keeps.
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](5-2-string-methods-and-formatting.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### What may we repair?
+
+Before the code, a decision. Some mistakes have only one possible reading. Others would force the program to guess, and a wrong guess sends the coffee of one producer to another:
+
+| Problem | Example | Decision |
+|---|---|---|
+| Lowercase letters, spaces | ` sc-27-n-0147` | Repair |
+| Other separators, or none | `SC/27/N/0147`, `SC27N0147` | Repair |
+| Zeros missing at the left | `SC-27-N-147` | Repair |
+| The letter O in the number | `SC-27-N-O147` | Repair: a number has no letters |
+| The process is missing | `SC-27-0147` | Refuse: it can be any of the three |
+| Too many digits | `SC-27-N-01470` | Refuse: which one is extra? |
+
+: {tbl-colwidths="[34,34,32]"}
+
+The rule is: **repair only when there is a single possible reading**.
+
+### The function `repair`
+
+People use many separators, so it is not practical to replace them one by one. It is easier to keep only the letters and the digits, and then to write the hyphens again in the correct places:
+
+```python
+def repair(typed):
+    # 1. Only letters and digits, in uppercase
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+
+    # 2. The four parts
+    cooperative = plain[:2]
+    year = plain[2:4]
+    process = plain[4:5]
+    number = plain[5:].replace("O", "0").zfill(4)
+
+    # 3. The standard form
+    return f"{cooperative}-{year}-{process}-{number}"
+
+print(repair(" sc 27 n 147"))
+print(repair("SC/27/N/O147"))
+print(repair("SC-27-0147"))
+```
+
+```{.text .output}
+SC-27-N-0147
+SC-27-N-0147
+SC-27-0-0147
+```
+
+The first two are now correct. In the last one, the process was missing, and the result has a `0` in its place. This is not a problem, because `repair` does not promise a valid code. It only puts the text in the standard form, and `has_lot_form` still decides.
+
+Notice `plain[4:5]`. The index `plain[4]` would be an `IndexError` for a short text, such as `"SC"`. The slice gives an empty text, and the validation refuses it later.
+
+### First repair, and then validate
+
+The two functions now work together, during a whole day. Here, the sentinel is the empty text: the user only presses **Enter** to finish.
+
+<!-- check: fresh input= sc-27-n-147|SC 27 W 0032|SC-27-0147|sc27p8| -->
+```python
+def only_digits(text):
+    for character in text:
+        if character not in "0123456789":
+            return False
+    return True
+
+def has_lot_form(code):
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+def repair(typed):
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0").zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+
+accepted = 0
+repaired = 0
+refused = 0
+while True:
+    typed = input("Lot (Enter to finish): ")
+    if typed == "":
+        break
+    code = repair(typed)
+    if not has_lot_form(code):
+        print(f"  Refused: {typed!r}. Use the form SC-27-N-0147.")
+        refused += 1
+        continue
+    accepted += 1
+    if code != typed:
+        print(f"  Repaired: {code}")
+        repaired += 1
+
+print()
+print(f"{'LOTS OF THE DAY':^24}")
+print("-" * 24)
+print(f"{'Accepted':<12}{accepted:>12}")
+print(f"{'  repaired':<12}{repaired:>12}")
+print(f"{'Refused':<12}{refused:>12}")
+```
+
+```{.text .output}
+Lot (Enter to finish):  sc-27-n-147
+  Repaired: SC-27-N-0147
+Lot (Enter to finish): SC 27 W 0032
+  Repaired: SC-27-W-0032
+Lot (Enter to finish): SC-27-0147
+  Refused: 'SC-27-0147'. Use the form SC-27-N-0147.
+Lot (Enter to finish): sc27p8
+  Repaired: SC-27-P-0008
+Lot (Enter to finish): 
+
+    LOTS OF THE DAY     
+------------------------
+Accepted               3
+  repaired             3
+Refused                1
+```
+
+Three details make this program pleasant to use:
+
+- **The order is repair, validate, use.** If we validated what was typed, almost everything would be refused. If we used `typed` after the validation, the repair would be lost.
+- **The program shows what it changed.** The person can notice a wrong repair.
+- **The message of refusal shows the text with `!r`, and gives an example.** "Invalid code" would not help anybody.
+
+## 5. Tests
+
+### Many entrances, one exit
+
+A function that cleans must give the same result for all the variations:
+
+```python
+expected = "SC-27-N-0147"
+print(repair("SC-27-N-0147") == expected, repair("sc27n147") == expected)
+print(repair("  SC 27 N 147  ") == expected, repair("SC/27/N/O147") == expected)
+```
+
+```{.text .output}
+True True
+True True
+```
+
+The first case is easy to forget: **what is already correct must not change**. From it comes a good test for every function of this kind. If you clean twice, the second time must change nothing:
+
+```python
+once = repair(" sc-27-n-147")
+print(repair(once) == once)
+```
+
+```{.text .output}
+True
+```
+
+### The empty text attacks again
+
+Now try to break it. What if the number is missing?
+
+```python
+print(repair("SC-27-N-"), has_lot_form(repair("SC-27-N-")))
+```
+
+```{.text .output}
+SC-27-N-0000 True
+```
+
+The program has just invented the lot 0000! The number was an empty text, `zfill` completed it with four zeros, and the validation found a perfect code. Each function does its job, and the two together are wrong. We correct it where the information still exists, before the `zfill`:
+
+```python
+def repair(typed):
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+
+print(repair("SC-27-N-"), has_lot_form(repair("SC-27-N-")))
+print(repair("SC-27-N-147"), has_lot_form(repair("SC-27-N-147")))
+```
+
+```{.text .output}
+SC-27-N- False
+SC-27-N-0147 True
+```
+
+This is why we test with the empty text. Correct the program of step 4 in your notebook too.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `Bourbon` and `BOURBON`. The second line calculates a new text and loses it. The name still refers to the old one.
+
+**Program B:** `2`, `-1` and `False`. For Python, `f` and `F` are different characters.
+
+**Program C:** `[a  b]` and `[--a--b-]`. `strip` removes only what is at the ends. `replace` exchanges every space.
+
+**Program D:** `007|  7|7  `. With `:03`, the empty places receive zeros. With `:>3` and `:<3`, they receive spaces.
+
+**Program E:** `True`, `False` and `False`. The point and the minus sign are not digits. `isdigit` is not a test for "is this a number?".
+:::
+
+## 6. Practice and summary
+
+1. In Brazil, people type `1.234,50` for one thousand two hundred thirty-four and a half. Write `to_number(text)`, which gives the `float`.
+2. Show the title `HARVEST 2027` in the center of a line with 30 characters, filled with `=` on both sides.
+3. This function should give the name of a file without its extension. What does it give for `"notes"`? Correct it.
+
+    ```python
+    def base_name(file):
+        return file[:file.find(".")]
+    ```
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** First remove the points, and then exchange the comma. In the other order, both points would disappear:
+
+```python
+def to_number(text):
+    return float(text.strip().replace(".", "").replace(",", "."))
+
+print(to_number("1.234,50"), to_number(" 80 "))
+```
+
+```{.text .output}
+1234.5 80.0
+```
+
+**2.**
+
+```python
+print(f"{' HARVEST 2027 ':=^30}")
+```
+
+```{.text .output}
+======== HARVEST 2027 ========
+```
+
+**3.** It gives `note`. There is no point, `find` gives -1, and the slice loses the last letter:
+
+```python
+def base_name(file):
+    point = file.find(".")
+    if point == -1:
+        return file
+    return file[:point]
+
+print(base_name("notes"), base_name("notes.txt"))
+```
+
+```{.text .output}
+notes notes
+```
+:::
+
+::: {.callout-important}
+## Summary
+- A method is called with a dot: `code.upper()`. It gives a new text, so give the result to a name.
+- `strip`, `upper`, `lower`, `replace` and `zfill` transform. `isdigit`, `startswith` and the others answer.
+- `find` gives -1 when it finds nothing. Test it before you use the position.
+- `!r` shows a text with its quotation marks and reveals the spaces.
+- First repair, then validate, then use. Repair only what has a single possible reading.
+:::

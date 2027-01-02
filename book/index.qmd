@@ -32,72 +32,85 @@ The contents show the status of each chapter:
 
 ### Chapter 1 sections
 
-- [1.1 How Python Runs a Program](1-1-running-a-program.qmd)
-- [1.2 Numbers, Text and Types](1-2-numbers-text-types.qmd)
-- [1.3 Names and Assignment](1-3-names-and-assignment.qmd)
-- [1.4 Input, Conversion and f-Strings](1-4-input-and-output.qmd)
+- [1.1 What Is a Program?](1-1-what-is-a-program.qmd)
+- [1.2 Your First Notebook](1-2-first-notebook.qmd)
+- [1.3 How to Study This Course](1-3-how-to-study.qmd)
+- [1.4 Your Own Computer](1-4-your-own-computer.qmd)
 
 ### Chapter 2 sections
 
-- [2.1 Comparisons and Boolean Logic](2-1-comparisons-and-logic.qmd)
-- [2.2 if, elif and else](2-2-if-elif-else.qmd)
-- [2.3 Ordering Conditions and match](2-3-ordering-and-match.qmd)
-- [2.4 Writing a First Function](2-4-first-function.qmd)
+- [2.1 How Python Runs a Program](2-1-running-a-program.qmd)
+- [2.2 Numbers, Text and Types](2-2-numbers-text-types.qmd)
+- [2.3 Names and Assignment](2-3-names-and-assignment.qmd)
+- [2.4 Input, Conversion and f-Strings](2-4-input-and-output.qmd)
 
 ### Chapter 3 sections
 
-- [3.1 while and Termination](3-1-while-and-termination.qmd)
-- [3.2 for and range](3-2-for-and-range.qmd)
-- [3.3 Counters, Accumulators and Searches](3-3-counters-accumulators-searches.qmd)
-- [3.4 Nested Loops](3-4-nested-loops.qmd)
+- [3.1 Comparisons and Boolean Logic](3-1-comparisons-and-logic.qmd)
+- [3.2 if, elif and else](3-2-if-elif-else.qmd)
+- [3.3 Ordering Conditions and match](3-3-ordering-and-match.qmd)
+- [3.4 Writing a First Function](3-4-first-function.qmd)
 
 ### Chapter 4 sections
 
-- [4.1 Indexing and Slicing](4-1-indexing-and-slicing.qmd)
-- [4.2 String Methods and Formatting](4-2-string-methods-and-formatting.qmd)
-- [4.3 Unicode and Encodings](4-3-unicode-and-encodings.qmd)
-- [4.4 Tracebacks and the Debugger](4-4-tracebacks-and-the-debugger.qmd)
+- [4.1 while and Termination](4-1-while-and-termination.qmd)
+- [4.2 for and range](4-2-for-and-range.qmd)
+- [4.3 Counters, Accumulators and Searches](4-3-counters-accumulators-searches.qmd)
+- [4.4 Nested Loops](4-4-nested-loops.qmd)
 
 ### Chapter 5 sections
 
-- [5.1 Parameters, Defaults and Return Values](5-1-parameters-and-return.qmd)
-- [5.2 Scope](5-2-scope.qmd)
-- [5.3 Decomposition, Docstrings and Type Hints](5-3-decomposition-docstrings-hints.qmd)
-- [5.4 A First Look at Recursion](5-4-recursion.qmd)
+- [5.1 Indexing and Slicing](5-1-indexing-and-slicing.qmd)
+- [5.2 String Methods and Formatting](5-2-string-methods-and-formatting.qmd)
+- [5.3 Unicode and Encodings](5-3-unicode-and-encodings.qmd)
+- [5.4 Tracebacks and the Debugger](5-4-tracebacks-and-the-debugger.qmd)
 
 ### Chapter 6 sections
 
-- [6.1 List Operations and Slicing](6-1-list-operations-and-slicing.qmd)
-- [6.2 Sorting and Tuples](6-2-sorting-and-tuples.qmd)
-- [6.3 Mutability, Aliasing and Copies](6-3-mutability-aliasing-copies.qmd)
-- [6.4 Nested Lists](6-4-nested-lists.qmd)
+- [6.1 Parameters, Defaults and Return Values](6-1-parameters-and-return.qmd)
+- [6.2 Scope](6-2-scope.qmd)
+- [6.3 Decomposition, Docstrings and Type Hints](6-3-decomposition-docstrings-hints.qmd)
+- [6.4 A First Look at Recursion](6-4-recursion.qmd)
 
 ### Chapter 7 sections
 
-- [7.1 Lookup and Counting](7-1-lookup-and-counting.qmd)
-- [7.2 Grouping](7-2-grouping.qmd)
-- [7.3 Nested Data](7-3-nested-data.qmd)
-- [7.4 Set Operations](7-4-set-operations.qmd)
+- [7.1 List Operations and Slicing](7-1-list-operations-and-slicing.qmd)
+- [7.2 Sorting and Tuples](7-2-sorting-and-tuples.qmd)
+- [7.3 Mutability, Aliasing and Copies](7-3-mutability-aliasing-copies.qmd)
 
 ### Chapter 8 sections
 
-- [8.1 enumerate, zip and Comprehensions](8-1-enumerate-zip-comprehensions.qmd)
-- [8.2 Unpacking, `*args` and `**kwargs`](8-2-unpacking-args-kwargs.qmd)
-- [8.3 Functions as Values and lambda](8-3-functions-as-values.qmd)
-- [8.4 Counter, deque and Choosing a Collection](8-4-counter-deque-choosing.qmd)
+- [8.1 Nested Lists](8-1-nested-lists.qmd)
+- [8.2 Lookup and Counting](8-2-lookup-and-counting.qmd)
+- [8.3 Grouping](8-3-grouping.qmd)
 
 ### Chapter 9 sections
 
-- [9.1 Modules and Imports](9-1-modules-and-imports.qmd)
-- [9.2 The Standard Library](9-2-standard-library.qmd)
-- [9.3 Environments and Packages with uv](9-3-environments-and-packages.qmd)
-- [9.4 Git and GitHub](9-4-git-and-github.qmd)
+- [9.1 Nested Data](9-1-nested-data.qmd)
+- [9.2 Set Operations](9-2-set-operations.qmd)
+- [9.3 enumerate, zip and Comprehensions](9-3-enumerate-zip-comprehensions.qmd)
 
 ### Chapter 10 sections
 
-- [10.1 Paths, Text and Binary Files](10-1-paths-and-files.qmd)
-- [10.2 CSV and JSON](10-2-csv-and-json.qmd)
-- [10.3 Handling Exceptions](10-3-handling-exceptions.qmd)
-- [10.4 Raising Your Own Exceptions](10-4-raising-exceptions.qmd)
+- [10.1 Unpacking, `*args` and `**kwargs`](10-1-unpacking-args-kwargs.qmd)
+- [10.2 Functions as Values and lambda](10-2-functions-as-values.qmd)
+- [10.3 Counter, deque and Choosing a Collection](10-3-counter-deque-choosing.qmd)
+
+### Chapter 11 sections
+
+- [11.1 Modules and Imports](11-1-modules-and-imports.qmd)
+- [11.2 The Standard Library](11-2-standard-library.qmd)
+- [11.3 Environments and Packages with uv](11-3-environments-and-packages.qmd)
+
+### Chapter 12 sections
+
+- [12.1 Git and GitHub](12-1-git-and-github.qmd)
+- [12.2 Paths, Text and Binary Files](12-2-paths-and-files.qmd)
+- [12.3 CSV and JSON](12-3-csv-and-json.qmd)
+
+### Chapter 13 sections
+
+- [13.1 Handling Exceptions](13-1-handling-exceptions.qmd)
+- [13.2 Raising Your Own Exceptions](13-2-raising-exceptions.qmd)
 
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

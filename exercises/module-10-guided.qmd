@@ -1,301 +1,237 @@
 ---
-title: "The Bank Statement"
+title: "Ten Days of Weather"
 subtitle: "Module 10 · Guided exercise"
 ---
 
-Your bank lets you download the statement of the month. The file has dates, descriptions and values, in the form that the bank likes, and this month some lines are damaged. Write a small project that reads it, says which lines it refused and why, puts each expense in a category, and saves a summary.
+A small weather station measures the highest temperature and the rain of each day, and an observer writes how the sky was. Write a program that joins the three lists and shows a report.
 
-**Time:** about 45 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd). The data is invented. If you use a real statement later, keep it out of the repository.
+**Time:** about 35 minutes. If you have 10 more, step 5 is optional. **You need:** a new notebook, or the last cell of the notebook of [Module 10](../modules/module-10/index.qmd).
 
-This is the final result:
+The data come in three lists, one value for each day, from day 1 to day 10:
+
+```python
+highs = [27, 29, 31, 30, 24, 22, 23, 26, 28, 30]
+rain_mm = [0, 0, 0, 4, 18, 25, 6, 0, 0, 0]
+skies = ["sunny", "sunny", "cloudy", "rainy", "rainy",
+         "rainy", "cloudy", "cloudy", "sunny", "sunny"]
+```
+
+And this is the report. The last column of the table is the average of the high temperatures of the last three days:
 
 ```{.text .output}
-Entries: 7. Refused: 3.
-  line 6: '31/02/2027' is not a date
-  line 8: '-1O5,20' is not a value
-  line 10: '' is not a value
+Day  High  Rain  Sky      3 days
+  1    27     0  sunny         -
+  2    29     0  sunny         -
+  3    31     0  cloudy     29.0
+  4    30     4  rainy      30.0
+  5    24    18  rainy      28.3
+  6    22    25  rainy      25.3
+  7    23     6  cloudy     23.0
+  8    26     0  cloudy     23.7
+  9    28     0  sunny      25.7
+ 10    30     0  sunny      28.0
 
-food           -435.85
-health          -58.90
-income        3,350.00
-other           -44.00
-transport       -60.00
-Balance       2,751.25
+Days with rain: 4, 5, 6, 7
+Hottest: day 3 (31), day 4 (30), day 10 (30)
+Wettest: day 6 (25), day 5 (18), day 7 (6)
+
+Sky      Days  Average high
+sunny       4          28.5
+cloudy      3          26.7
+rainy       3          25.3
 ```
 
 ## Steps
 
-### 1. The project and its data (5 min)
+### 1. By hand (4 min)
 
-Create a project called `bank-statement`, with the option `--no-package`. Inside it, create the folder `data` with these two files. The first one is the statement:
+Calculate the last column for the days 3 and 4. Which temperature leaves the calculation, and which one enters? Why do the days 1 and 2 have a hyphen?
 
-```{.text filename="bank-statement/data/statement.csv"}
-date;description;value
-01/03/2027;SALARY;3.200,00
-02/03/2027;MARKET CENTRAL;-412,35
-05/03/2027;PHARMACY SANTA RITA;-58,90
-08/03/2027;BAKERY DO ZÉ;-23,50
-31/02/2027;MARKET CENTRAL;-88,10
-10/03/2027;BUS TICKETS;-60,00
-12/03/2027;MARKET CENTRAL;-1O5,20
-15/03/2027;CINEMA;-44,00
-18/03/2027;BAKERY DO ZÉ
-20/03/2027;TRANSFER FROM ANA;150,00
-```
+### 2. From three lists to one (6 min)
 
-The second one says the category of each word:
+Write `days_of(highs, rain_mm, skies)`, which returns a list of records with the fields `day`, `high`, `rain` and `sky`. You need the position of each item, and the items of three lists side by side. If one list is shorter, the program must stop.
 
-```{.json filename="bank-statement/data/rules.json"}
-{
-  "MARKET": "food",
-  "BAKERY": "food",
-  "PHARMACY": "health",
-  "BUS": "transport",
-  "SALARY": "income",
-  "TRANSFER": "income"
-}
-```
+### 3. The days with rain (4 min)
 
-Before you write any code, find the three damaged lines, and calculate by hand the total of the category `food`. Then make a commit.
+Write `rainy_days(days, minimum=1)`, which returns the **numbers** of the days with at least this rain, in mm.
 
-### 2. One date and one value (10 min)
+### 4. The top of any list (8 min)
 
-Create the file `convert.py`, with two functions. Each one returns the converted value, or raises a `ValueError` with the messages of the example above:
+Write `top(days, field, size=3)`, which returns the records with the largest values of a field. If two values are equal, the earliest day comes first. The same function gives the hottest days and the wettest ones.
 
-- `to_day(text)` receives `05/03/2027`, and returns a `date`;
-- `to_value(text)` receives `3.200,00`, and returns `3200.0`. In this bank, the point separates the thousands, and every value has a comma and two decimal places. A text without this form is refused.
+### 5. The average that moves (8 min, optional)
 
-`date(year, month, day)` already refuses a day that does not exist. Use this.
+Write `moving_averages(values, size=3)`, which returns a list with **one item for each value**: the average of the last `size` values, or `None` while there are not enough. Which collection forgets the oldest value by itself?
 
-### 3. The whole statement (10 min)
+Without this step, the table of the report has no last column.
 
-Create the file `statement.py`, with `read_statement(file)`. It returns two lists: the entries, each one a dictionary with `date`, `description` and `value`, and the messages of the refused lines, with the number of each one.
+### 6. The summary of the sky (8 min)
 
-What should happen if the column `value` has another name? Decide before you look at the solution.
+Use the function `group_by` of [Section 10.2](../book/10-2-functions-as-values.qmd). Copy it to your notebook. Then write `sky_summary(days)`, which returns a list of tuples with the sky, the number of days, and the average of the high temperatures. The sky with the most days comes first, and equal numbers of days are in alphabetical order.
 
-### 4. The categories (5 min)
+### 7. The report (7 min)
 
-In the same file, write `category_of(description, rules)`, which returns the category of the first word of the rules that is in the description, or `"other"`. Then write `totals_by_category(entries, rules)`, which returns a dictionary with two decimal places in each value.
-
-### 5. The report (10 min)
-
-In `main.py`, read the two files, show the report, and save the totals in `data/summary.json`. If one of the files does not exist, or if the rules are not valid JSON, show one sentence that helps the user, and no traceback.
-
-### 6. The checks (5 min)
-
-Create `checks.py`, with at least eight comparisons that show `True`. Half of them must be about data that the functions **refuse**. Make the last commit.
+Write `show_report(highs, rain_mm, skies)`. For each line of the table, you need a record and its average, side by side again.
 
 ## Before you finish
 
-- The total of `food` is the one that you calculated by hand.
-- Delete `statement.csv`, and run the program. Is the message good for a person who does not know Python? Then bring the file back.
-- Write `{` in `rules.json`, and run it again.
-- `summary.json` is not in the repository, because the program creates it.
+- The three lists did not change.
+- If you wrote it, `moving_averages` returns as many items as it receives, also for an empty list and for a list with only one value.
+- The numbers of days in the summary add up to 10.
+- With three empty lists, the report has only titles, and there is no error.
 
 ::: {.callout-tip collapse="true"}
 ## One possible solution
 
-**By hand.** The damaged lines are the ones of February 31, of the value with the letter O, and of the bakery without a value. They are the lines 6, 8 and 10 of the file, because the line 1 has the names of the columns. The category `food` has −412.35 and −23.50, so the total is −435.85.
+```python
+from collections import deque
 
-**The conversions:**
+Day = dict[str, int | float | str]    # day, high, rain, sky
 
-```{.python filename="bank-statement/convert.py"}
-"""The dates and the values of the bank, as values of Python."""
+def days_of(highs: list[float], rain_mm: list[float], skies: list[str]) -> list[Day]:
+    """Return one record for each day. The three lists must have the same size."""
+    rows = zip(highs, rain_mm, skies, strict=True)
+    return [{"day": day, "high": high, "rain": rain, "sky": sky}
+            for day, (high, rain, sky) in enumerate(rows, start=1)]
 
-from datetime import date
+def rainy_days(days: list[Day], minimum: float = 1) -> list[int]:
+    """Return the numbers of the days with at least this rain, in mm."""
+    return [day["day"] for day in days if day["rain"] >= minimum]
 
-def to_day(text: str) -> date:
-    """Return the date of a text such as 05/03/2027. Raise ValueError if it is not one."""
-    try:
-        day, month, year = text.split("/")
-        return date(int(year), int(month), int(day))
-    except ValueError:
-        raise ValueError(f"{text!r} is not a date") from None
+def top(days: list[Day], field: str, size: int = 3) -> list[Day]:
+    """Return the days with the largest values of a field. The earliest day comes first."""
+    return sorted(days, key=lambda day: (-day[field], day["day"]))[:size]
 
-def to_value(text: str) -> float:
-    """Return the number of a text such as -3.200,00. Raise ValueError if it is not one."""
-    parts = text.split(",")
-    if len(parts) != 2 or len(parts[1]) != 2:
-        raise ValueError(f"{text!r} is not a value")
-    try:
-        return float(parts[0].replace(".", "") + "." + parts[1])
-    except ValueError:
-        raise ValueError(f"{text!r} is not a value") from None
-```
+def moving_averages(values: list[float], size: int = 3) -> list[float | None]:
+    """Return the average of the last values at each position, or None if there are not enough."""
+    last = deque(maxlen=size)
+    averages = []
+    for value in values:
+        last.append(value)
+        averages.append(sum(last) / size if len(last) == size else None)
+    return averages
 
-Three different problems of a date arrive at the same `except`: a text without two bars, a part that is not a number, and a day that is not in the calendar. All of them are a `ValueError`.
+def group_by(items, key) -> dict:
+    """Return a dictionary from each key to the list of its items."""
+    groups = {}
+    for item in items:
+        group = key(item)
+        if group not in groups:
+            groups[group] = []
+        groups[group].append(item)
+    return groups
 
-**The statement:**
+def sky_summary(days: list[Day]) -> list[tuple[str, int, float]]:
+    """Return the sky, the number of days and the average high, from the most frequent sky."""
+    groups = group_by(days, key=lambda day: day["sky"])
+    rows = [(sky, len(group), sum([day["high"] for day in group]) / len(group))
+            for sky, group in groups.items()]
+    return sorted(rows, key=lambda row: (-row[1], row[0]))
 
-```{.python filename="bank-statement/statement.py"}
-"""The entries of a bank statement, and their categories."""
+def show_report(highs: list[float], rain_mm: list[float], skies: list[str]) -> None:
+    """Show the table of the days, the most important ones, and the summary of the sky."""
+    days = days_of(highs, rain_mm, skies)
+    print("Day  High  Rain  Sky      3 days")
+    for day, average in zip(days, moving_averages(highs)):
+        text = "-" if average is None else f"{average:.1f}"
+        print(f"{day['day']:>3}{day['high']:>6}{day['rain']:>6}  {day['sky']:<8}{text:>7}")
+    print("\nDays with rain:", ", ".join([str(number) for number in rainy_days(days)]))
+    for title, field in [("Hottest", "high"), ("Wettest", "rain")]:
+        texts = [f"day {day['day']} ({day[field]})" for day in top(days, field)]
+        print(f"{title}:", ", ".join(texts))
+    print("\nSky      Days  Average high")
+    for sky, count, average in sky_summary(days):
+        print(f"{sky:<8}{count:>5}{average:>14.1f}")
 
-import csv
-from collections import Counter
-from pathlib import Path
-
-from convert import to_day, to_value
-
-def read_statement(file: Path) -> tuple[list[dict], list[str]]:
-    """Return the valid entries, and a message for each refused line."""
-    entries, refused = [], []
-    with file.open(encoding="utf-8-sig", newline="") as source:
-        reader = csv.DictReader(source, delimiter=";", restval="")
-        for row in reader:
-            try:
-                entries.append({"date": to_day(row["date"]), "description": row["description"],
-                                "value": to_value(row["value"])})
-            except ValueError as error:
-                refused.append(f"line {reader.line_num}: {error}")
-    return entries, refused
-
-def category_of(description: str, rules: dict[str, str]) -> str:
-    """Return the category of the first word of the rules that is in the description."""
-    for word, category in rules.items():
-        if word in description.upper():
-            return category
-    return "other"
-
-def totals_by_category(entries: list[dict], rules: dict[str, str]) -> dict[str, float]:
-    """Return the total of each category, with two decimal places."""
-    totals = Counter()
-    for entry in entries:
-        totals[category_of(entry["description"], rules)] += entry["value"]
-    return {category: round(total, 2) for category, total in sorted(totals.items())}
-```
-
-**The report:**
-
-```{.python filename="bank-statement/main.py"}
-"""Show the summary of a bank statement, and save it."""
-
-import json
-from pathlib import Path
-
-from statement import read_statement, totals_by_category
-
-DATA = Path(__file__).resolve().parent / "data"
-
-def main() -> None:
-    try:
-        entries, refused = read_statement(DATA / "statement.csv")
-        rules = json.loads((DATA / "rules.json").read_text(encoding="utf-8"))
-    except FileNotFoundError as error:
-        print(f"There is no file {Path(error.filename).name}. Put it in the folder data.")
-        return
-    except json.JSONDecodeError as error:
-        print(f"rules.json has a mistake in the line {error.lineno}: {error.msg}.")
-        return
-
-    print(f"Entries: {len(entries)}. Refused: {len(refused)}.")
-    for message in refused:
-        print("  " + message)
-    print()
-    totals = totals_by_category(entries, rules)
-    for category, total in totals.items():
-        print(f"{category:<12}{total:>10,.2f}")
-    print(f"{'Balance':<12}{sum(totals.values()):>10,.2f}")
-
-    text = json.dumps(totals, ensure_ascii=False, indent=2)
-    (DATA / "summary.json").write_text(text + "\n", encoding="utf-8")
-
-if __name__ == "__main__":
-    main()
-```
-
-```{.bash filename="Terminal · bank-statement"}
-uv run main.py
+show_report(highs, rain_mm, skies)
 ```
 
 ```{.text .output}
-Entries: 7. Refused: 3.
-  line 6: '31/02/2027' is not a date
-  line 8: '-1O5,20' is not a value
-  line 10: '' is not a value
+Day  High  Rain  Sky      3 days
+  1    27     0  sunny         -
+  2    29     0  sunny         -
+  3    31     0  cloudy     29.0
+  4    30     4  rainy      30.0
+  5    24    18  rainy      28.3
+  6    22    25  rainy      25.3
+  7    23     6  cloudy     23.0
+  8    26     0  cloudy     23.7
+  9    28     0  sunny      25.7
+ 10    30     0  sunny      28.0
 
-food           -435.85
-health          -58.90
-income        3,350.00
-other           -44.00
-transport       -60.00
-Balance       2,751.25
+Days with rain: 4, 5, 6, 7
+Hottest: day 3 (31), day 4 (30), day 10 (30)
+Wettest: day 6 (25), day 5 (18), day 7 (6)
+
+Sky      Days  Average high
+sunny       4          28.5
+cloudy      3          26.7
+rainy       3          25.3
 ```
 
-An exception can have more than a message. A `FileNotFoundError` has the field `filename`, and a `JSONDecodeError` has `lineno` and `msg`. The documentation of each type says what there is.
+**By hand.** For the day 3, the average of 27, 29 and 31 is 29. For the day 4, the 27 leaves and the 30 enters, and the average of 29, 31 and 30 is 30. The days 1 and 2 do not have three days yet.
 
-**The checks:**
+**The two levels of the `for`.** `enumerate` gives a number and a tuple with three values, so the names are `day, (high, rain, sky)`. The form of the names is the form of the data.
 
-```{.python filename="bank-statement/checks.py"}
-"""Quick checks of the statement. Every line must show True."""
+**The loop of the moving average.** It is not a comprehension, because the deque remembers the previous values. It is a good example of the limit: this loop has a memory. The short form with `if` and `else` chooses between two values, and `None` says "not enough data". A 0 there would be a very cold day.
 
-from datetime import date
+**One name for two questions.** The function `top` receives the name of the field, as `total_by` did in the exercise of Module 9. It could receive a function in the place of the field. When the only difference is which field to read, the name is simpler.
 
-from convert import to_day, to_value
-from statement import category_of, totals_by_category
+**The table.** In the last `zip`, the two lists were created from the same data, so they have the same size.
 
-def refuses(function, text: str) -> bool:
-    """Say whether the function raises a ValueError for this text."""
-    try:
-        function(text)
-    except ValueError:
-        return True
-    return False
+**The tests:**
 
-if __name__ == "__main__":
-    print(to_day("05/03/2027") == date(2027, 3, 5), to_day("29/02/2028") == date(2028, 2, 29))
-    print(refuses(to_day, "29/02/2027"), refuses(to_day, "2027-03-05"), refuses(to_day, ""))
-    print(to_value("3.200,00") == 3200, to_value("-0,50") == -0.5)
-    print(refuses(to_value, "3200"), refuses(to_value, "1O5,20"), refuses(to_value, "1,2,30"))
-    print(category_of("Market Central", {"MARKET": "food"}) == "food", category_of("CINEMA", {}) == "other")
-    print(totals_by_category([], {}) == {})
-```
-
-```{.bash filename="Terminal · bank-statement"}
-uv run checks.py
+```python
+days = days_of(highs, rain_mm, skies)
+print(days[0] == {"day": 1, "high": 27, "rain": 0, "sky": "sunny"}, days_of([], [], []) == [])
+print(rainy_days(days) == [4, 5, 6, 7], rainy_days(days, minimum=18) == [5, 6], rainy_days([]) == [])
+print([day["day"] for day in top(days, "high")] == [3, 4, 10], top(days, "rain", size=1) == [days[5]])
+print(moving_averages([1, 2, 3, 6], size=2) == [None, 1.5, 2.5, 4.5])
+print(moving_averages([]) == [], moving_averages([5]) == [None], moving_averages([5], size=1) == [5])
+print(sum([count for _, count, _ in sky_summary(days)]) == len(days))
 ```
 
 ```{.text .output}
-True True
-True True True
 True True
 True True True
 True True
 True
+True True True
+True
 ```
-
-**And the column with another name?** `row["value"]` raises a `KeyError`, and the solution lets it stop the program. It is not a damaged line. It is another kind of file, and somebody has to look at it.
-
-**What stays out of the repository?** Write `data/summary.json` in the `.gitignore`. With a real statement, write `data/`.
 :::
 
 ## If you want to go further
 
-One statement is a month. Put several of them in a folder `data/months`, and use `glob("*.csv")` to read all of them, in order. Show one line for each month, with its balance. Write `balances(folder)`, which returns a dictionary from the name of each file, without the ending, to its balance.
+The farmers want to know how long the longest dry period was. Write `longest_run(items, test)`, which returns the size of the longest sequence of **neighbors** for which the function `test` returns `True`. For the days without rain, the answer is 3: from the day 1 to the day 3, and again from the day 8 to the day 10. Then use the same function for the days with at least 28 degrees.
 
 ::: {.callout-tip collapse="true"}
 ## Answer
 
+The count grows while the test is true, and returns to zero when it is false:
+
 ```python
-from pathlib import Path
+def longest_run(items, test) -> int:
+    """Return the size of the longest sequence of neighbors that pass the test."""
+    longest = 0
+    current = 0
+    for item in items:
+        current = current + 1 if test(item) else 0
+        longest = max([longest, current])
+    return longest
 
-from statement import read_statement
-
-def balances(folder: Path) -> dict[str, float]:
-    """Return the balance of each statement of the folder, in the order of the names."""
-    result = {}
-    for file in sorted(folder.glob("*.csv")):
-        entries, refused = read_statement(file)
-        result[file.stem] = round(sum([entry["value"] for entry in entries]), 2)
-    return result
-
-print(balances(Path("data")))
+print(longest_run(days, lambda day: day["rain"] == 0))
+print(longest_run(days, lambda day: day["high"] >= 28))
+print(longest_run([], lambda day: True))
 ```
 
 ```{.text .output}
-{'statement': 2751.25}
+3
+3
+0
 ```
 
-`glob` does not promise any order, and this is why there is a `sorted`. If you call the files `2027-03.csv` and `2027-04.csv`, the order of the names is the order of the months.
+The function does not know anything about the weather. It also finds the longest sequence of victories of a team, or of days in which you studied.
 :::
 
 [Module 10](../modules/module-10/index.qmd) · [Short problems](module-10-problems.qmd) · [Quiz](module-10-quiz.qmd)

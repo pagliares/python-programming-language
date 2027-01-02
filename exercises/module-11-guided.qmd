@@ -1,0 +1,223 @@
+---
+title: "A Reading Plan"
+subtitle: "Module 11 · Guided exercise"
+---
+
+You have a book of 250 pages, and you read 40 pages in each session, only from Monday to Friday. On which day will you finish it? Write a small project that answers, with one file for the calendar, one for the report, and a little help from the standard library.
+
+**Time:** about 35 minutes. **You need:** your computer, prepared with the [setup page](../setup.qmd).
+
+This is the result, for a reading that begins on a Thursday:
+
+```{.text .output}
+7 sessions, from 2027-03-04 to 2027-03-12
+
+Thu 04     1 to  40
+Fri 05    41 to  80
+Mon 08    81 to 120
+Tue 09   121 to 160
+Wed 10   161 to 200
+Thu 11   201 to 240
+Fri 12   241 to 250
+```
+
+## Steps
+
+### 1. The project (4 min)
+
+Outside the folders that you already have, create a project called `reading-plan`, with the option `--no-package`. Open it in the editor, and run its `main.py`.
+
+### 2. How many sessions? (4 min)
+
+Create the file `plan.py`. In it, write `sessions_needed(pages, per_session)`, which returns a whole number. Which function of `math` goes up? Test it in the terminal of the editor, or in a file `checks.py`, with 250, with 240 and with 1 page.
+
+### 3. The next day (6 min)
+
+In the same file, write `next_study_day(day)`, which receives a `date` and returns the next day that is not a Saturday or a Sunday. After Friday, March 5, comes Monday, March 8. The method `weekday()` gives 5 for Saturday and 6 for Sunday.
+
+### 4. The plan (9 min)
+
+Write `make_plan(first_day, pages, per_session)`, which returns a list of tuples with the date, the first page and the last page of each session. The last session may be shorter. Which function gives the smaller of two numbers?
+
+### 5. The report (7 min)
+
+Create `report.py`, with `show_plan(plan)`, and change `main.py`, so that it only chooses the three values and connects the two modules. The format `f"{day:%a %d}"` shows `Thu 04`. What does `import plan` show on the screen? It must be nothing.
+
+### 6. A bit of color (5 min)
+
+Add the package `rich`, and make the days green in the report. Then delete the folder `.venv`, and run the program again. What happened?
+
+## Before you finish
+
+- `plan.py` has no `print`, and it does not import `report`.
+- The last page of the plan is the last page of the book.
+- With 240 pages, there are 6 sessions, and none of them is empty.
+- In the `pyproject.toml`, there is only one dependency.
+
+::: {.callout-tip collapse="true"}
+## One possible solution
+
+```{.bash filename="Terminal"}
+uv init reading-plan --no-package
+cd reading-plan
+uv run main.py
+```
+
+**The calendar and the pages:**
+
+```{.python filename="reading-plan/plan.py"}
+"""The calendar of a reading, only from Monday to Friday."""
+
+from datetime import date, timedelta
+from math import ceil
+
+Session = tuple[date, int, int]  # the day, the first page and the last page
+
+def sessions_needed(pages: int, per_session: int) -> int:
+    """Return the number of sessions, as a whole number."""
+    return ceil(pages / per_session)
+
+def next_study_day(day: date) -> date:
+    """Return the next day that is not a Saturday or a Sunday."""
+    day += timedelta(days=1)
+    while day.weekday() >= 5:
+        day += timedelta(days=1)
+    return day
+
+def make_plan(first_day: date, pages: int, per_session: int) -> list[Session]:
+    """Return the sessions, from the first page to the last one."""
+    plan = []
+    day = first_day
+    for n in range(sessions_needed(pages, per_session)):
+        first = n * per_session + 1
+        last = min(first + per_session - 1, pages)
+        plan.append((day, first, last))
+        day = next_study_day(day)
+    return plan
+```
+
+**The checks:**
+
+```{.python filename="reading-plan/checks.py"}
+"""Quick checks of the plan. Every line must show True."""
+
+from datetime import date
+
+from plan import make_plan, next_study_day, sessions_needed
+
+if __name__ == "__main__":
+    print(sessions_needed(250, 40) == 7, sessions_needed(240, 40) == 6, sessions_needed(1, 40) == 1)
+    print(next_study_day(date(2027, 3, 5)) == date(2027, 3, 8))
+    print(next_study_day(date(2027, 3, 8)) == date(2027, 3, 9))
+    plan = make_plan(date(2027, 3, 4), 250, 40)
+    print(len(plan) == 7, plan[0] == (date(2027, 3, 4), 1, 40), plan[-1] == (date(2027, 3, 12), 241, 250))
+    print(make_plan(date(2027, 3, 4), 240, 40)[-1][2] == 240)
+```
+
+```{.bash filename="Terminal · reading-plan"}
+uv run checks.py
+```
+
+```{.text .output}
+True True True
+True
+True
+True True True
+True
+```
+
+**The report:**
+
+```{.python filename="reading-plan/report.py"}
+"""The plan on the screen."""
+
+from plan import Session
+
+def show_plan(plan: list[Session]) -> None:
+    """Show the period, and one line for each session."""
+    print(f"{len(plan)} sessions, from {plan[0][0]} to {plan[-1][0]}")
+    print()
+    for day, first, last in plan:
+        print(f"{day:%a %d}   {first:>3} to {last:>3}")
+```
+
+```{.python filename="reading-plan/main.py"}
+"""Show the plan of a reading."""
+
+from datetime import date
+
+from plan import make_plan
+from report import show_plan
+
+def main() -> None:
+    show_plan(make_plan(date(2027, 3, 4), pages=250, per_session=40))
+
+if __name__ == "__main__":
+    main()
+```
+
+```{.bash filename="Terminal · reading-plan"}
+uv run main.py
+```
+
+```{.text .output}
+7 sessions, from 2027-03-04 to 2027-03-12
+
+Thu 04     1 to  40
+Fri 05    41 to  80
+Mon 08    81 to 120
+Tue 09   121 to 160
+Wed 10   161 to 200
+Thu 11   201 to 240
+Fri 12   241 to 250
+```
+
+**The color.** After `uv add rich`, only `report.py` changes:
+
+```{.text .output}
++from rich import print
++
+ from plan import Session
+...
+-        print(f"{day:%a %d}   {first:>3} to {last:>3}")
++        print(f"[green]{day:%a %d}[/green]   {first:>3} to {last:>3}")
+```
+
+When you delete `.venv`, `uv run` makes it again from `uv.lock`, in a few seconds, and then runs the program. rich may also show the numbers in other colors, because it looks for them by itself.
+
+**Why two modules?** `plan.py` answers a question about dates, and `report.py` decides how the answer looks. Tomorrow, the same plan can go to a file or to a web page, and `plan.py` does not change.
+
+**Why `min`?** In the last session, 241 + 39 would be 280, and the book ends at 250.
+:::
+
+## If you want to go further
+
+Some days are holidays. Change `next_study_day` so that it has one more parameter, `holidays`, a set of dates that is empty if nobody gives it. Remember what you know about default values that can change.
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+```python
+from datetime import date, timedelta
+
+def next_study_day(day: date, holidays: set[date] | None = None) -> date:
+    """Return the next day that is not in the weekend and is not a holiday."""
+    holidays = holidays or set()
+    day += timedelta(days=1)
+    while day.weekday() >= 5 or day in holidays:
+        day += timedelta(days=1)
+    return day
+
+print(next_study_day(date(2027, 3, 5), {date(2027, 3, 8)}))
+print(next_study_day(date(2027, 3, 5)))
+```
+
+```{.text .output}
+2027-03-09
+2027-03-08
+```
+
+The default is `None`, and the set is created inside the function, as in [Section 7.3](../book/7-3-mutability-aliasing-copies.qmd).
+:::
+
+[Module 11](../modules/module-11/index.qmd) · [Short problems](module-11-problems.qmd) · [Quiz](module-11-quiz.qmd)
