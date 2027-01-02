@@ -24,7 +24,7 @@ format:
 ## Functions as Values and lambda {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 8 · Lesson 8.3
+The Python Programming Language · Module 8 · Lesson 8.3
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## The Standard Library {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 9 · Lesson 9.2
+The Python Programming Language · Module 9 · Lesson 9.2
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## List Operations<br>and Slicing {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 6 · Lesson 6.1
+The Python Programming Language · Module 6 · Lesson 6.1
 :::
 
 **Rodrigo Martins Pagliares**

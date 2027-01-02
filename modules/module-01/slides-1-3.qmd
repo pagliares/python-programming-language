@@ -24,7 +24,7 @@ format:
 ## Names and Assignment {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 1 · Lesson 1.3
+The Python Programming Language · Module 1 · Lesson 1.3
 :::
 
 **Rodrigo Martins Pagliares**

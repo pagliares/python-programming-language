@@ -24,7 +24,7 @@ format:
 ## Comparisons and Boolean Logic {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 2 · Lesson 2.1
+The Python Programming Language · Module 2 · Lesson 2.1
 :::
 
 **Rodrigo Martins Pagliares**

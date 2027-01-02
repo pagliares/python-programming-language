@@ -24,7 +24,7 @@ format:
 ## Indexing and Slicing {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 4 · Lesson 4.1
+The Python Programming Language · Module 4 · Lesson 4.1
 :::
 
 **Rodrigo Martins Pagliares**

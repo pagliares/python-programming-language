@@ -24,7 +24,7 @@ format:
 ## Mutability, Aliasing<br>and Copies {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 6 · Lesson 6.3
+The Python Programming Language · Module 6 · Lesson 6.3
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## Unicode and Encodings {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 4 · Lesson 4.3
+The Python Programming Language · Module 4 · Lesson 4.3
 :::
 
 **Rodrigo Martins Pagliares**

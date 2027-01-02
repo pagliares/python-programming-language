@@ -24,7 +24,7 @@ format:
 ## Input, Conversion<br>and f-Strings {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 1 · Lesson 1.4
+The Python Programming Language · Module 1 · Lesson 1.4
 :::
 
 **Rodrigo Martins Pagliares**

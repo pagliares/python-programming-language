@@ -24,7 +24,7 @@ format:
 ## Environments and Packages with uv {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 9 · Lesson 9.3
+The Python Programming Language · Module 9 · Lesson 9.3
 :::
 
 **Rodrigo Martins Pagliares**

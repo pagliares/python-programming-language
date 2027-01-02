@@ -24,7 +24,7 @@ format:
 ## Writing a First Function {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 2 · Lesson 2.4
+The Python Programming Language · Module 2 · Lesson 2.4
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## Scope {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 5 · Lesson 5.2
+The Python Programming Language · Module 5 · Lesson 5.2
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## Counters, Accumulators<br>and Searches {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 3 · Lesson 3.3
+The Python Programming Language · Module 3 · Lesson 3.3
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## Decomposition, Docstrings<br>and Type Hints {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 5 · Lesson 5.3
+The Python Programming Language · Module 5 · Lesson 5.3
 :::
 
 **Rodrigo Martins Pagliares**

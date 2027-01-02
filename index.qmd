@@ -1,5 +1,5 @@
 ---
-title: "Python Programming Language"
+title: "The Python Programming Language"
 subtitle: "[A complete course, from the first program to a deployed application]{.cover-course} [Universidade Federal de Alfenas · [UNIFAL-MG]{.nowrap}]{.cover-institution} [Prof. Rodrigo Martins Pagliares]{.cover-author}"
 toc: false
 title-block-banner: resources/cover/cover-hills.svg

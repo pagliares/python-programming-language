@@ -24,7 +24,7 @@ format:
 ## Unpacking, `*args` and `**kwargs` {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 8 · Lesson 8.2
+The Python Programming Language · Module 8 · Lesson 8.2
 :::
 
 **Rodrigo Martins Pagliares**

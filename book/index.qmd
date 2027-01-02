@@ -1,5 +1,5 @@
 ---
-title: "Python Programming Language"
+title: "The Python Programming Language"
 subtitle: "The Course Book · Prof. Rodrigo Martins Pagliares"
 ---
 

@@ -1,4 +1,4 @@
-# Python Programming Language
+# The Python Programming Language
 
 A complete Python course for self-study, from the first program to a deployed application. The material is in English and is free.
 

@@ -24,7 +24,7 @@ format:
 ## if, elif and else {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 2 · Lesson 2.2
+The Python Programming Language · Module 2 · Lesson 2.2
 :::
 
 **Rodrigo Martins Pagliares**
