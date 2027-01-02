@@ -24,7 +24,7 @@ format:
 ## Raising Your Own Exceptions {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 10 · Lesson 10.4
+The Python Programming Language · Module 10 · Lesson 10.4
 :::
 
 **Rodrigo Martins Pagliares**

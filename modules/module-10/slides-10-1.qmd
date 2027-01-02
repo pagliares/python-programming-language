@@ -24,7 +24,7 @@ format:
 ## Paths, Text and Binary Files {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 10 · Lesson 10.1
+The Python Programming Language · Module 10 · Lesson 10.1
 :::
 
 **Rodrigo Martins Pagliares**

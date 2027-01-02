@@ -24,7 +24,7 @@ format:
 ## Handling Exceptions {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 10 · Lesson 10.3
+The Python Programming Language · Module 10 · Lesson 10.3
 :::
 
 **Rodrigo Martins Pagliares**
