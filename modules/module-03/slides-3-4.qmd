@@ -24,7 +24,7 @@ format:
 ## Nested Loops {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 3 · Lesson 3.4
+The Python Programming Language · Module 3 · Lesson 3.4
 :::
 
 **Rodrigo Martins Pagliares**

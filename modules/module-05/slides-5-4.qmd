@@ -24,7 +24,7 @@ format:
 ## A First Look<br>at Recursion {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 5 · Lesson 5.4
+The Python Programming Language · Module 5 · Lesson 5.4
 :::
 
 **Rodrigo Martins Pagliares**

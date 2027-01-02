@@ -24,7 +24,7 @@ format:
 ## Nested Data {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 7 · Lesson 7.3
+The Python Programming Language · Module 7 · Lesson 7.3
 :::
 
 **Rodrigo Martins Pagliares**

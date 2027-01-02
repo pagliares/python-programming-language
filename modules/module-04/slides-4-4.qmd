@@ -24,7 +24,7 @@ format:
 ## Tracebacks<br>and the Debugger {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 4 · Lesson 4.4
+The Python Programming Language · Module 4 · Lesson 4.4
 :::
 
 **Rodrigo Martins Pagliares**

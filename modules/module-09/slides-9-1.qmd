@@ -24,7 +24,7 @@ format:
 ## Modules and Imports {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 9 · Lesson 9.1
+The Python Programming Language · Module 9 · Lesson 9.1
 :::
 
 **Rodrigo Martins Pagliares**

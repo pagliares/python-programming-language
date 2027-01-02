@@ -24,7 +24,7 @@ format:
 ## Counter, deque and Choosing a Collection {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 8 · Lesson 8.4
+The Python Programming Language · Module 8 · Lesson 8.4
 :::
 
 **Rodrigo Martins Pagliares**

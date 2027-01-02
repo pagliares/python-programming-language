@@ -24,7 +24,7 @@ format:
 ## Parameters, Defaults<br>and Return Values {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 5 · Lesson 5.1
+The Python Programming Language · Module 5 · Lesson 5.1
 :::
 
 **Rodrigo Martins Pagliares**

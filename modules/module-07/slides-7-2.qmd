@@ -24,7 +24,7 @@ format:
 ## Grouping {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 7 · Lesson 7.2
+The Python Programming Language · Module 7 · Lesson 7.2
 :::
 
 **Rodrigo Martins Pagliares**

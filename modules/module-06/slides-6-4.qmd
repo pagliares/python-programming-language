@@ -24,7 +24,7 @@ format:
 ## Nested Lists {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 6 · Lesson 6.4
+The Python Programming Language · Module 6 · Lesson 6.4
 :::
 
 **Rodrigo Martins Pagliares**

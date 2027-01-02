@@ -24,7 +24,7 @@ format:
 ## Lookup and Counting {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 7 · Lesson 7.1
+The Python Programming Language · Module 7 · Lesson 7.1
 :::
 
 **Rodrigo Martins Pagliares**

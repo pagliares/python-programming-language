@@ -24,7 +24,7 @@ format:
 ## Sorting and Tuples {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 6 · Lesson 6.2
+The Python Programming Language · Module 6 · Lesson 6.2
 :::
 
 **Rodrigo Martins Pagliares**

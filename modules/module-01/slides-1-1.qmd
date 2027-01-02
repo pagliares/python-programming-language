@@ -24,7 +24,7 @@ format:
 ## How Python Runs a Program {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 1 · Lesson 1.1
+The Python Programming Language · Module 1 · Lesson 1.1
 :::
 
 **Rodrigo Martins Pagliares**

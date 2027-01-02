@@ -24,7 +24,7 @@ format:
 ## Git and GitHub {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 9 · Lesson 9.4
+The Python Programming Language · Module 9 · Lesson 9.4
 :::
 
 **Rodrigo Martins Pagliares**

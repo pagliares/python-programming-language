@@ -24,7 +24,7 @@ format:
 ## Numbers, Text and Types {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 1 · Lesson 1.2
+The Python Programming Language · Module 1 · Lesson 1.2
 :::
 
 **Rodrigo Martins Pagliares**

@@ -24,7 +24,7 @@ format:
 ## Ordering Conditions<br>and match {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 2 · Lesson 2.3
+The Python Programming Language · Module 2 · Lesson 2.3
 :::
 
 **Rodrigo Martins Pagliares**

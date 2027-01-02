@@ -24,7 +24,7 @@ format:
 ## for and range {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 3 · Lesson 3.2
+The Python Programming Language · Module 3 · Lesson 3.2
 :::
 
 **Rodrigo Martins Pagliares**

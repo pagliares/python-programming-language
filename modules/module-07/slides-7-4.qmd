@@ -24,7 +24,7 @@ format:
 ## Set Operations {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 7 · Lesson 7.4
+The Python Programming Language · Module 7 · Lesson 7.4
 :::
 
 **Rodrigo Martins Pagliares**

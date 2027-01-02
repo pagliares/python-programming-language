@@ -24,7 +24,7 @@ format:
 ## String Methods<br>and Formatting {.cover}
 
 ::: {.subtitle}
-Python Programming Language · Module 4 · Lesson 4.2
+The Python Programming Language · Module 4 · Lesson 4.2
 :::
 
 **Rodrigo Martins Pagliares**

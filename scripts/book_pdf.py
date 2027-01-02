@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STYLE = ROOT / "resources" / "book-pdf"
 SITE = "https://pagliares.github.io/python-programming-language/"
-TITLE = "Python Programming Language"
+TITLE = "The Python Programming Language"
 AUTHOR = "Rodrigo Martins Pagliares"
 COVER_LINES = ["The Course Book", "Universidade Federal de Alfenas (UNIFAL-MG)"]
 NOTE = f"This book is under development. The latest version is at {SITE}book/."
