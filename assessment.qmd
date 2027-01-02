@@ -9,7 +9,7 @@ There are no grades in self-study. The question here is a different one: **are y
 | Instrument | Where | What it shows |
 |---|---|---|
 | Predictions | In each book section | Whether you understand what the code does |
-| Short problems | [Exercises](exercises/index.qmd), with automatic checks in the notebook | Whether you can write the code |
+| Short problems | [Exercises](exercises/index.qmd), with automatic checks | Whether you can write the code |
 | Guided exercise | [Exercises](exercises/index.qmd) | Whether you can combine the ideas in a small program |
 | Quiz | At the end of each module | Whether you remember, without looking |
 | [Project](project/index.qmd) | Four milestones in each part | Whether you can build something of your own |

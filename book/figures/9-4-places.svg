@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 282" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="282" rx="8" fill="#fbfdfd"/>
+<rect x="28" y="110" width="144" height="66" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="100" y="138" text-anchor="middle" fill="#0f2b33"  font-size="16" font-weight="600" xml:space="preserve">Folder</text>
+<text x="100" y="161" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">your files</text>
+<rect x="221" y="110" width="144" height="66" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="293" y="138" text-anchor="middle" fill="#0f2b33"  font-size="16" font-weight="600" xml:space="preserve">Staging area</text>
+<text x="293" y="161" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">the next commit</text>
+<rect x="414" y="110" width="144" height="66" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="486" y="138" text-anchor="middle" fill="#0f2b33"  font-size="16" font-weight="600" xml:space="preserve">History</text>
+<text x="486" y="161" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">the commits</text>
+<rect x="608" y="110" width="144" height="66" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="680" y="138" text-anchor="middle" fill="#0f2b33"  font-size="16" font-weight="600" xml:space="preserve">GitHub</text>
+<text x="680" y="161" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">a copy</text>
+<path d="M110 106C110 60 283 60 283 106" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="196.5" y="58" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">git add</text>
+<path d="M303 106C303 60 476 60 476 106" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="389.5" y="58" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">git commit</text>
+<path d="M496 106C496 60 670 60 670 106" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="583.0" y="58" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">git push</text>
+<path d="M283 180C283 226 110 226 110 180" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="196.5" y="238" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12.5" xml:space="preserve">git restore</text>
+<path d="M476 180C476 226 303 226 303 180" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="389.5" y="238" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12.5" xml:space="preserve">git restore --staged</text>
+<path d="M680 180V262H60V182" fill="none" stroke="#45636a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="640" y="254" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">git pull</text>
+<path d="M583 10V40M583 68V240" stroke="#bdd3d7" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="573" y="30" text-anchor="end" fill="#45636a"  font-size="13" xml:space="preserve">in your computer</text>
+<text x="593" y="30" text-anchor="start" fill="#45636a"  font-size="13" xml:space="preserve">on the internet</text>
+</svg>

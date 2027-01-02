@@ -51,3 +51,11 @@ body.quarto-dark .sim {
   background: var(--sim-paper); border: 1px solid var(--sim-soft); border-radius: 6px; cursor: pointer;
 }
 .sim button.sim-main { color: var(--sim-action-ink); background: var(--sim-action); border-color: var(--sim-action); font-weight: 600; }
+
+/* Git simulator (git.js) */
+.git-places { margin-top: 1rem; overflow-x: auto; }
+.git-places .sim-names { width: 100%; }
+.git-places th { font-family: inherit; font-weight: 600; font-size: 0.9rem; }
+.git-places td.git-changed { background: var(--sim-mark); }
+.sim .git-choice { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.4rem; margin-right: 0.6rem; }
+.sim .git-choice input { width: 1.1rem; height: 1.1rem; }

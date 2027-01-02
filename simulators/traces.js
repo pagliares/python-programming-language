@@ -20356,5 +20356,496 @@ window.TRACES = {
     }
    }
   ]
+ },
+ "import_forms": {
+  "group": "imports",
+  "title": "Two ways to the same function",
+  "code": [
+   "import math",
+   "from math import sqrt",
+   "a = math.sqrt(25)",
+   "b = sqrt(16)",
+   "sqrt = 7",
+   "c = math.sqrt(36)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "math",
+    "whole": "math",
+    "names": {
+     "math": "module math"
+    }
+   },
+   {
+    "line": 2,
+    "imports": "sqrt",
+    "module": "math",
+    "names": {
+     "math": "module math",
+     "sqrt": "function sqrt"
+    }
+   },
+   {
+    "line": 3,
+    "name": "a",
+    "names": {
+     "math": "module math",
+     "sqrt": "function sqrt",
+     "a": "5.0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "b",
+    "names": {
+     "math": "module math",
+     "sqrt": "function sqrt",
+     "a": "5.0",
+     "b": "4.0"
+    }
+   },
+   {
+    "line": 5,
+    "name": "sqrt",
+    "names": {
+     "math": "module math",
+     "sqrt": "7",
+     "a": "5.0",
+     "b": "4.0"
+    }
+   },
+   {
+    "line": 6,
+    "name": "c",
+    "names": {
+     "math": "module math",
+     "sqrt": "7",
+     "a": "5.0",
+     "b": "4.0",
+     "c": "6.0"
+    }
+   }
+  ]
+ },
+ "replaced_pow": {
+  "group": "imports",
+  "title": "The same line, two results",
+  "code": [
+   "a = pow(2, 3)",
+   "from math import pow",
+   "b = pow(2, 3)",
+   "is_equal = a == b",
+   "text = str(a) + \" \" + str(b)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "a",
+    "names": {
+     "a": "8"
+    }
+   },
+   {
+    "line": 2,
+    "imports": "pow",
+    "module": "math",
+    "names": {
+     "a": "8",
+     "pow": "function pow"
+    }
+   },
+   {
+    "line": 3,
+    "name": "b",
+    "names": {
+     "a": "8",
+     "pow": "function pow",
+     "b": "8.0"
+    }
+   },
+   {
+    "line": 4,
+    "name": "is_equal",
+    "names": {
+     "a": "8",
+     "pow": "function pow",
+     "b": "8.0",
+     "is_equal": "True"
+    }
+   },
+   {
+    "line": 5,
+    "name": "text",
+    "names": {
+     "a": "8",
+     "pow": "function pow",
+     "b": "8.0",
+     "is_equal": "True",
+     "text": "'8 8.0'"
+    }
+   }
+  ]
+ },
+ "module_alias": {
+  "group": "imports",
+  "title": "A module with a short name",
+  "code": [
+   "import math as m",
+   "full = m.floor(1000 / 60)",
+   "all_bags = m.ceil(1000 / 60)",
+   "left_kg = 1000 - full * 60",
+   "needs_box = all_bags > full"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "m",
+    "whole": "math",
+    "names": {
+     "m": "module math"
+    }
+   },
+   {
+    "line": 2,
+    "name": "full",
+    "names": {
+     "m": "module math",
+     "full": "16"
+    }
+   },
+   {
+    "line": 3,
+    "name": "all_bags",
+    "names": {
+     "m": "module math",
+     "full": "16",
+     "all_bags": "17"
+    }
+   },
+   {
+    "line": 4,
+    "name": "left_kg",
+    "names": {
+     "m": "module math",
+     "full": "16",
+     "all_bags": "17",
+     "left_kg": "40"
+    }
+   },
+   {
+    "line": 5,
+    "name": "needs_box",
+    "names": {
+     "m": "module math",
+     "full": "16",
+     "all_bags": "17",
+     "left_kg": "40",
+     "needs_box": "True"
+    }
+   }
+  ]
+ },
+ "name_twice": {
+  "group": "imports",
+  "title": "The same name twice",
+  "code": [
+   "from math import ceil",
+   "trips = ceil(10 / 4)",
+   "ceil = trips + 1",
+   "total = trips * ceil"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "ceil",
+    "module": "math",
+    "names": {
+     "ceil": "function ceil"
+    }
+   },
+   {
+    "line": 2,
+    "name": "trips",
+    "names": {
+     "ceil": "function ceil",
+     "trips": "3"
+    }
+   },
+   {
+    "line": 3,
+    "name": "ceil",
+    "names": {
+     "ceil": "4",
+     "trips": "3"
+    }
+   },
+   {
+    "line": 4,
+    "name": "total",
+    "names": {
+     "ceil": "4",
+     "trips": "3",
+     "total": "12"
+    }
+   }
+  ]
+ },
+ "extreme": {
+  "group": "library",
+  "title": "One different value",
+  "code": [
+   "from statistics import mean, median",
+   "scores = [80, 82, 84]",
+   "a = mean(scores)",
+   "scores.append(98)",
+   "b = mean(scores)",
+   "c = median(scores)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "mean, median",
+    "module": "statistics",
+    "names": {}
+   },
+   {
+    "line": 2,
+    "name": "scores",
+    "names": {
+     "scores": "[80, 82, 84]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "a",
+    "names": {
+     "scores": "[80, 82, 84]",
+     "a": "82"
+    }
+   },
+   {
+    "line": 4,
+    "name": "scores",
+    "change": "scores.append(98)",
+    "names": {
+     "scores": "[80, 82, 84, 98]",
+     "a": "82"
+    }
+   },
+   {
+    "line": 5,
+    "name": "b",
+    "names": {
+     "scores": "[80, 82, 84, 98]",
+     "a": "82",
+     "b": "86"
+    }
+   },
+   {
+    "line": 6,
+    "name": "c",
+    "names": {
+     "scores": "[80, 82, 84, 98]",
+     "a": "82",
+     "b": "86",
+     "c": "83.0"
+    }
+   }
+  ]
+ },
+ "days": {
+  "group": "library",
+  "title": "How many days?",
+  "code": [
+   "from datetime import date",
+   "days = (date(2027, 3, 2) - date(2027, 2, 26)).days",
+   "back = (date(2027, 2, 26) - date(2027, 3, 2)).days",
+   "place = date(2027, 2, 26).weekday()",
+   "is_before = date(2027, 2, 26) < date(2027, 3, 2)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "date",
+    "module": "datetime",
+    "names": {}
+   },
+   {
+    "line": 2,
+    "name": "days",
+    "names": {
+     "days": "4"
+    }
+   },
+   {
+    "line": 3,
+    "name": "back",
+    "names": {
+     "days": "4",
+     "back": "-4"
+    }
+   },
+   {
+    "line": 4,
+    "name": "place",
+    "names": {
+     "days": "4",
+     "back": "-4",
+     "place": "4"
+    }
+   },
+   {
+    "line": 5,
+    "name": "is_before",
+    "names": {
+     "days": "4",
+     "back": "-4",
+     "place": "4",
+     "is_before": "True"
+    }
+   }
+  ]
+ },
+ "rounding": {
+  "group": "library",
+  "title": "Up, down and nearest",
+  "code": [
+   "from math import ceil, floor",
+   "bags = 1190 / 100",
+   "a = ceil(bags)",
+   "b = floor(bags)",
+   "c = round(bags)",
+   "d = floor(-2.5)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "ceil, floor",
+    "module": "math",
+    "names": {
+     "ceil": "function ceil",
+     "floor": "function floor"
+    }
+   },
+   {
+    "line": 2,
+    "name": "bags",
+    "names": {
+     "ceil": "function ceil",
+     "floor": "function floor",
+     "bags": "11.9"
+    }
+   },
+   {
+    "line": 3,
+    "name": "a",
+    "names": {
+     "ceil": "function ceil",
+     "floor": "function floor",
+     "bags": "11.9",
+     "a": "12"
+    }
+   },
+   {
+    "line": 4,
+    "name": "b",
+    "names": {
+     "ceil": "function ceil",
+     "floor": "function floor",
+     "bags": "11.9",
+     "a": "12",
+     "b": "11"
+    }
+   },
+   {
+    "line": 5,
+    "name": "c",
+    "names": {
+     "ceil": "function ceil",
+     "floor": "function floor",
+     "bags": "11.9",
+     "a": "12",
+     "b": "11",
+     "c": "12"
+    }
+   },
+   {
+    "line": 6,
+    "name": "d",
+    "names": {
+     "ceil": "function ceil",
+     "floor": "function floor",
+     "bags": "11.9",
+     "a": "12",
+     "b": "11",
+     "c": "12",
+     "d": "-3"
+    }
+   }
+  ]
+ },
+ "modes": {
+  "group": "library",
+  "title": "The most common",
+  "code": [
+   "from statistics import mode, multimode",
+   "classes = [\"N\", \"W\", \"N\"]",
+   "a = mode(classes)",
+   "classes.append(\"W\")",
+   "b = mode(classes)",
+   "c = multimode(classes)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "mode, multimode",
+    "module": "statistics",
+    "names": {}
+   },
+   {
+    "line": 2,
+    "name": "classes",
+    "names": {
+     "classes": "['N', 'W', 'N']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "a",
+    "names": {
+     "classes": "['N', 'W', 'N']",
+     "a": "'N'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "classes",
+    "change": "classes.append(\"W\")",
+    "names": {
+     "classes": "['N', 'W', 'N', 'W']",
+     "a": "'N'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "b",
+    "names": {
+     "classes": "['N', 'W', 'N', 'W']",
+     "a": "'N'",
+     "b": "'N'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "c",
+    "names": {
+     "classes": "['N', 'W', 'N', 'W']",
+     "a": "'N'",
+     "b": "'N'",
+     "c": "['N', 'W']"
+    }
+   }
+  ]
  }
 };

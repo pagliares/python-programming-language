@@ -86,4 +86,11 @@ The contents show the status of each chapter:
 - [8.3 Functions as Values and lambda](8-3-functions-as-values.qmd)
 - [8.4 Counter, deque and Choosing a Collection](8-4-counter-deque-choosing.qmd)
 
+### Chapter 9 sections
+
+- [9.1 Modules and Imports](9-1-modules-and-imports.qmd)
+- [9.2 The Standard Library](9-2-standard-library.qmd)
+- [9.3 Environments and Packages with uv](9-3-environments-and-packages.qmd)
+- [9.4 Git and GitHub](9-4-git-and-github.qmd)
+
 Did you find an error or a confusing explanation? Use the link **Report an issue**, beside each page.

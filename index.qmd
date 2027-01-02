@@ -41,13 +41,13 @@ One example grows through all the modules. **Serra Coffee** is a fictional coope
 ## Where to start
 
 1. Open the [schedule](schedule.qmd) to see the path of the course.
-2. Prepare your [environment](setup.qmd). The first modules need only a browser.
+2. Prepare your [environment](setup.qmd). The first eight modules need only a browser.
 3. Read [how to study each week](study.qmd).
 4. Begin with [Module 1](modules/module-01/index.qmd).
 
 ::: {.callout-note}
 ## Course under construction
-Modules 1 to 8 are available. The other modules show their plan and will be published one by one.
+Modules 1 to 9 are available. The other modules show their plan and will be published one by one.
 :::
 
 ## Organization

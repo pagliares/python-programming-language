@@ -19,22 +19,86 @@ Inside a list, leave a blank line between the directive and the code. Without it
 the page shows the code as normal text.
 
 A block that prints something without showing it is reported as an error.
+
+From Module 9 on, a page may also have files and a terminal:
+
+  ```{.python filename="serra-coffee/pricing.py"}    is saved in a temporary folder, and does not
+                                                     run. The next blocks can import it.
+                                                     The files with a folder continue in the next
+                                                     sections of the book.
+  ```{.bash filename="Terminal · serra-coffee"}      if it has only the line "uv run main.py", the
+                                                     file runs as a program, in that folder.
+                                                     Without a folder, it is the one of the last file.
+
+Any other command of a terminal, such as the ones of git, is not verified here. Two more comments
+exist for these blocks. They come before "input=":
+
+  <!-- check: today=2027-07-20 -->  the date that the program receives from date.today()
+  <!-- check: needs=rich -->        does not run if this package is not installed
 """
 import builtins
 import contextlib
+import importlib.util
 import io
+import json
+import os
 import re
+import subprocess
 import sys
+import tempfile
 import textwrap
 import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOCK = re.compile(
-    r"^(?P<indent>[ ]*)(?:<!-- check: (?P<how>.*?) -->\n\s*)?```python\n(?P<code>.*?)^[ ]*```[ ]*\n"
+    r"^(?P<indent>[ ]*)(?:<!-- check: (?P<how>.*?) -->\n\s*)?```"
+    r"(?:python|\{\.(?P<language>python|bash) filename=\"(?P<file>[^\"]+)\"\})\n(?P<code>.*?)^[ ]*```[ ]*\n"
     r"(?:\s*?^[ ]*```\{\.text \.output\}\n(?P<output>.*?)^[ ]*```[ ]*\n)?",
     flags=re.S | re.M,
 )
+
+# Tracebacks show the folder of the file. The pages have this one in the place of the temporary folder.
+HOME = "/home/ana"
+
+# Runs a file as "python file.py" does, but shows what the user types.
+LAUNCHER = """
+import builtins, datetime, json, runpy, sys
+file, typed, today = json.loads(sys.argv[1])
+answers = iter(typed)
+def fake_input(prompt=""):
+    answer = next(answers)
+    print(f"{prompt}{answer}")
+    return answer
+builtins.input = fake_input
+if today:
+    class date(datetime.date):
+        today = classmethod(lambda cls, text=today: cls.fromisoformat(text))
+    datetime.date = date
+sys.argv = [file]
+sys.path[0] = ""
+sys.modules.pop("random", None)  # a page has a file with this name
+runpy.run_path(file, run_name="__main__")
+if next(answers, None) is not None:
+    print("[the program did not read every input]")
+"""
+
+
+def run_file(file, folder, typed, today):
+    """Returns the screen after running a file of the page as a program, and whether it stopped."""
+    done = subprocess.run([sys.executable, "-B", "-c", LAUNCHER, json.dumps([file, typed, today])],
+                          cwd=folder, capture_output=True, text=True, encoding="utf-8",
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    screen = done.stdout + (done.stderr.strip().splitlines()[-1] if done.returncode else "")
+    return screen.replace(str(folder.resolve().parent), HOME), bool(done.returncode)
+
+
+def forget_modules(home):
+    """Makes the next import read the files of the page again."""
+    for name, module in list(sys.modules.items()):
+        if str(getattr(module, "__file__", None) or "").startswith(str(home)):
+            del sys.modules[name]
+    importlib.invalidate_caches()
 
 
 def run(code, names, typed):
@@ -72,25 +136,80 @@ def summarize(message):
 
 
 def check(file):
+    with tempfile.TemporaryDirectory() as home:
+        before, sys.dont_write_bytecode = list(sys.path), True
+        try:
+            return check_page(file, Path(home).resolve())
+        finally:
+            sys.path[:] = before
+            forget_modules(Path(home).resolve())
+
+
+def project_files(until=None):
+    """Returns the files with a folder in their name, as they are before a section of the book."""
+    order = lambda f: [int(n) for n in f.name.split("-")[:2]]
+    found = {}
+    for section in sorted(ROOT.glob("book/[0-9]*.qmd"), key=order):
+        if until and order(section) >= order(until):
+            break
+        for m in BLOCK.finditer(section.read_text(encoding="utf-8")):
+            if m["language"] == "python" and "/" in m["file"]:
+                found[m["file"]] = m["code"]
+    return found
+
+
+def check_page(file, home):
+    if file.parent.name == "book":
+        for name, code in project_files(until=file).items() if file.name[0].isdigit() else ():
+            (home / name).parent.mkdir(parents=True, exist_ok=True)
+            (home / name).write_text(code, encoding="utf-8")
     text = file.read_text(encoding="utf-8")
-    problems, count, names = [], 0, {"__builtins__": builtins}
+    problems, count, names = [], 0, {"__builtins__": builtins, "__name__": "__main__"}
+    folder = home / "practice"
+    path = list(sys.path)
     for m in BLOCK.finditer(text):
         how, _, hidden = (m["how"] or "").partition("prints=")
         words = re.sub(r"input=.*", "", how).split()
+        settings = dict(word.split("=", 1) for word in words if "=" in word)
+        code = textwrap.dedent(m["code"])
         if "skip" in words:
             continue
+        if m["language"] == "python":
+            target = home / "practice" / m["file"] if "/" not in m["file"] else home / m["file"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            compile(code, m["file"], "exec")
+            target.write_text(code, encoding="utf-8")
+            folder = target.parent
+            sys.path[:] = [str(folder)] + path
+            forget_modules(home)
+            continue
+        if "needs" in settings and not importlib.util.find_spec(settings["needs"]):
+            continue
+        program = None
+        if m["language"] == "bash":
+            program = re.fullmatch(r"uv run (\S+\.py)\s*", code)
+            if not program:
+                continue
+            _, _, place = m["file"].partition(" · ")
+            folder = home / place if place else folder
         count += 1
         if "fresh" in words:
-            names = {"__builtins__": builtins}
+            names = {"__builtins__": builtins, "__name__": "__main__"}
         typed = re.search(r"input=(.*?)(?: error)?\s*$", how)
-        screen, stopped = run(textwrap.dedent(m["code"]), names, typed[1].split("|") if typed else [])
+        typed = typed[1].split("|") if typed else []
+        if program:
+            screen, stopped = run_file(program[1], folder, typed, settings.get("today"))
+        else:
+            screen, stopped = run(code, names, typed)
         if m["output"] is not None:
             # Removes only the indentation of the block: an output may begin with spaces.
             expected = re.sub(rf"^{m['indent']}", "", m["output"], flags=re.M)
         else:
             expected = hidden.replace(r"\n", "\n")
         line = text.count("\n", 0, m.start("code")) + 1
-        if "traceback" in words:
+        if "traceback" in words and program:
+            screen, expected = clean(screen).splitlines()[-1], clean(expected).splitlines()[-1]
+        elif "traceback" in words:
             screen, expected = f"lines {stopped}\n{clean(screen).splitlines()[-1]}", summarize(expected)
         should_fail = bool(re.search(r"\b(error|traceback)\b", how))
         if bool(stopped) != should_fail or clean(screen) != clean(expected):

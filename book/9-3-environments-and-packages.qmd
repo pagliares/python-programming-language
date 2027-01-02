@@ -1,0 +1,383 @@
+---
+title: "9.3 Environments and Packages with uv"
+subtitle: "Chapter 9 · Projects and Version Control"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+The report of the harvest is only plain text. A colleague shows you a program with colored tables, and says: "it is easy, I used `rich`". You write `import rich` in your file, and Python answers:
+
+```{.text .output}
+ModuleNotFoundError: No module named 'rich'
+```
+
+`rich` does not come with Python. Somebody wrote it and shared it. To use it, you must bring it to your computer. This is easy, and it opens a new question: how will **another** person run your program, on another computer, a year from now, with the same result?
+
+## 1. Concept
+
+### Packages and PyPI
+
+A **package**, here, is code that someone prepared for others to install. The public place where people publish them is the [Python Package Index](https://pypi.org/), or PyPI. It has hundreds of thousands of packages: tables, charts, web sites, astronomy, music.
+
+Almost every package needs others. `rich` uses three packages, and you did not ask for them. They are the **dependencies**. Each one also changes with time, and has numbered **versions**.
+
+### The problem of one place for everything
+
+Imagine that all your programs share the same packages. The program of the cooperative needs version 1 of a package. Next month, you begin another project, which needs version 2. You install it, and the first program stops working, although nobody touched it.
+
+The solution is to give each project **its own** packages. A **virtual environment** is a folder with a Python and the packages of one project. It is called `.venv`, and it lives inside the folder of the project. What is installed there does not exist in any other place.
+
+### A project
+
+The tool of this course is [uv](https://docs.astral.sh/uv/). You have already used it to run files. It also creates projects, installs packages, takes care of the environments, and even downloads Python if it is missing.
+
+Create a project in the folder `practice`, to see what it has:
+
+```{.bash filename="Terminal"}
+uv init hello-table --no-package
+cd hello-table
+```
+
+```{.text .output}
+Initialized project `hello-table` at `/home/ana/practice/hello-table`
+```
+
+There is now a folder with these files:
+
+| File | What it is for |
+|---|---|
+| `main.py` | An example of a program, with a function `main` and the `if` of [Section 9.1](9-1-modules-and-imports.qmd) |
+| `pyproject.toml` | The identity of the project: name, version, and which packages it needs |
+| `README.md` | The text that people read first. It is empty |
+| `.python-version` | The version of Python of the project |
+| `.gitignore` | What Git must ignore. See [Section 9.4](9-4-git-and-github.qmd) |
+
+: {tbl-colwidths="[26,74]"}
+
+The names that begin with a dot are hidden in some programs, but the editor shows them. If Git is installed, there is also a folder `.git`. Never change it by hand.
+
+::: {.callout-note}
+## What is `--no-package`?
+It asks for a simple project: some files, in one folder, that you run with `uv run main.py`. Without this option, recent versions of `uv` prepare a project that can be **installed**, with the code inside a folder `src`. It is a good form for a program that you will distribute, and it needs more explanation than a first project deserves.
+:::
+
+This is the `pyproject.toml`. The format is TOML, which is made of names and values:
+
+```{.toml filename="pyproject.toml"}
+[project]
+name = "hello-table"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+```
+
+`dependencies` is an empty list. The project does not need anything yet. The number in `requires-python` is the version of Python that `uv` found in your computer.
+
+### Add a package
+
+```{.bash filename="Terminal · practice/hello-table"}
+uv add rich
+```
+
+```{.text .output}
+Using CPython 3.14.11
+Creating virtual environment at: .venv
+Resolved 5 packages in 218ms
+Installed 4 packages in 4ms
+ + markdown-it-py==4.4.0
+ + mdurl==0.1.2
+ + pygments==2.21.1
+ + rich==15.0.0
+```
+
+This command did four things:
+
+1. It found a set of versions in which all the packages work together.
+2. It wrote `"rich>=15.0.0"` in the `dependencies` of `pyproject.toml`. You asked only for `rich`, so only `rich` is there.
+3. It wrote the **exact** version of each of the four packages in a new file, `uv.lock`.
+4. It created the environment, `.venv`, and installed the packages in it.
+
+Your versions will probably be newer than these. Now the `import` works:
+
+```{.python filename="practice/hello-table/main.py"}
+from rich import print
+
+print("[bold green]Harvest open[/bold green] until Friday")
+```
+
+<!-- check: needs=rich -->
+```{.bash filename="Terminal · practice/hello-table"}
+uv run main.py
+```
+
+```{.text .output}
+Harvest open until Friday
+```
+
+On your screen, the first two words are green and bold. Notice that this `print` is not the one of Python: the import replaced it, for this file only. This time, it was our intention.
+
+### The two files, and the folder
+
+| | `pyproject.toml` | `uv.lock` | `.venv` |
+|---|---|---|---|
+| What it has | What **you** asked for | The exact versions of **everything** | The packages themselves |
+| Who writes it | You and `uv` | Only `uv` | Only `uv` |
+| Goes to another person | Yes | Yes | **No** |
+| If you delete it | You lose a decision | The versions may change | Nothing is lost |
+
+: {tbl-colwidths="[25,25,27,23]"}
+
+The last line is the important idea. The environment is **disposable**. The two files say how to make it again, and `uv run` does this whenever it is necessary. So nobody sends a `.venv` to another person, and nobody repairs one that is broken. Delete it, and run the program again.
+
+### The commands
+
+| Command | What it does |
+|---|---|
+| `uv init name --no-package` | Creates a project |
+| `uv add rich` | Adds a package to the project |
+| `uv remove rich` | Removes it, with the dependencies that nobody else uses |
+| `uv run main.py` | Prepares the environment, if necessary, and runs the file |
+| `uv sync` | Only prepares the environment |
+| `uv tree` | Shows which package needs which |
+| `uv lock --upgrade` | Looks for newer versions, and writes them in `uv.lock` |
+
+: {tbl-colwidths="[38,62]"}
+
+In other materials, you will see `python -m venv`, `pip install` and a file `requirements.txt`. They are the older tools for the same work, and they continue to exist. The ideas are the same: an environment, packages, and a list of what the project needs. In a project of `uv`, do not install with `pip`: the package would be in the environment, but not in the two files.
+
+### Before you add a package
+
+An installed package runs on your computer with **your** permissions. It can read your files. So ask four questions:
+
+1. **Do I need it?** Perhaps the standard library, or ten lines of yours, are enough. Each package is one more thing that can change.
+2. **Is the name correct?** Some people publish malicious packages with names that look like the famous ones. Copy the name from the official page of the project.
+3. **Is it alive?** The page in PyPI shows the date of the last version, and a link to the code.
+4. **May I use it?** The license is on the same page.
+
+These questions matter even more if the suggestion came from an AI assistant. Sometimes an assistant invents a package that does not exist, and someone may publish something bad with that name.
+
+## 2. Visualization
+
+@fig-environment shows two projects in the same computer. Each one has its own environment, with its own version of the same package.
+
+![Two projects, and two environments that do not see each other](figures/9-3-environments.svg){#fig-environment fig-alt="Two folders. The project serra-coffee has pyproject.toml, uv.lock and an environment .venv with rich 15. The project old-report has the same files and an environment with rich 13. Both environments receive their packages from PyPI. An arrow in each project goes from uv.lock to .venv, with the words uv run."}
+
+Follow the arrows. The packages arrive from PyPI. The file `uv.lock` decides which versions enter the environment. If you delete `.venv`, the arrow is followed again, and the same versions return.
+
+## 3. Prediction
+
+### On paper
+
+There is no simulator here: the "program" is the terminal. Write your answers, and then do the experiment A in the project `hello-table`.
+
+#### Situation A
+
+You delete the folder `.venv` with the file manager, and run `uv run main.py`. What happens?
+
+#### Situation B
+
+You add `rich` to the project `hello-table`. Then you create another project, `shop`, and write `import rich` in its `main.py`. What does `uv run main.py` show there?
+
+#### Situation C
+
+After `uv add rich`, how many packages are in `dependencies`, in the `pyproject.toml`? And in the environment?
+
+#### Situation D
+
+You send a project to a friend, by email, without `.venv` and without `uv.lock`. Your friend runs it one year later, and a table has a different appearance. Nobody changed the code. What happened?
+
+#### Situation E
+
+A colleague runs `python main.py`, and not `uv run main.py`. The answer is `ModuleNotFoundError: No module named 'rich'`. But the package is in the `pyproject.toml`. Why does it fail?
+
+## 4. Implementation
+
+### Serra Coffee becomes a project
+
+The folder `serra-coffee` already has the files of the last two sections. `uv init` without a name uses the current folder, and it does not touch the files that exist:
+
+```{.bash filename="Terminal · serra-coffee"}
+uv init --no-package
+uv run checks.py
+```
+
+```{.text .output}
+Initialized project `serra-coffee`
+Using CPython 3.14.11
+Creating virtual environment at: .venv
+True True
+True True
+True
+True True
+True
+True True
+True
+```
+
+Your `main.py` is still yours, and the checks still pass. In the `pyproject.toml`, change the description:
+
+```{.toml filename="serra-coffee/pyproject.toml"}
+description = "Report of the harvest of a fictional coffee cooperative"
+```
+
+### The board at the reception
+
+There is a screen at the reception of the cooperative, and the producers want to see the ranking on it. Here the colors are useful, because people look from a distance. Add the package:
+
+```{.bash filename="Terminal · serra-coffee"}
+uv add rich
+```
+
+And create one more file. It only **shows**. The order comes from `ranking`, and the class from `classify`:
+
+```{.python filename="serra-coffee/board.py"}
+"""The board at the reception: the ranking, in colors."""
+
+from rich.console import Console
+from rich.table import Table
+
+from harvest import Harvest, ranking
+from lots import new_lot
+from pricing import classify
+
+COLORS = {"Outstanding": "green", "Excellent": "cyan", "Specialty": "yellow", "Commercial": "white"}
+
+def board(harvest: Harvest) -> Table:
+    """Return a table with the lots from the best score to the worst."""
+    table = Table(title="Serra Coffee, harvest of 2027")
+    table.add_column("Place", justify="right")
+    table.add_column("Lot")
+    table.add_column("Producer")
+    table.add_column("Score", justify="right")
+    table.add_column("Class")
+    for place, code in enumerate(ranking(harvest), start=1):
+        lot = harvest[code]
+        grade = classify(lot["score"])
+        table.add_row(str(place), code, lot["producer"], f"{lot['score']:.1f}", grade, style=COLORS[grade])
+    return table
+
+if __name__ == "__main__":
+    example = {
+        "SC-27-N-0148": new_lot("Lia Torres", 86.5, 480),
+        "SC-27-P-0201": new_lot("Helena Prado", 91, 300),
+        "SC-27-W-0032": new_lot("Davi Rocha", 78, 1200),
+    }
+    Console().print(board(example))
+```
+
+<!-- check: needs=rich -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run board.py
+```
+
+```{.text .output}
+                Serra Coffee, harvest of 2027
+┏━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Place ┃ Lot          ┃ Producer     ┃ Score ┃ Class       ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━┩
+│     1 │ SC-27-P-0201 │ Helena Prado │  91.0 │ Outstanding │
+│     2 │ SC-27-N-0148 │ Lia Torres   │  86.5 │ Excellent   │
+│     3 │ SC-27-W-0032 │ Davi Rocha   │  78.0 │ Commercial  │
+└───────┴──────────────┴──────────────┴───────┴─────────────┘
+```
+
+Each line has the color of its class. You wrote what the table **has**, and not how to draw it: `rich` calculated the widths, as you did by hand in `table_row`.
+
+`Console` and `Table` are types of the package, and `add_column` and `add_row` are their methods. You learned them as with the standard library: by reading the [documentation](https://rich.readthedocs.io/en/stable/tables.html), and beginning with its example.
+
+### Only one file depends on the package
+
+`main.py` continues with the plain report. This is on purpose. If one day `rich` disappears, or changes, we have to correct **one** file. The rules of the cooperative, in `pricing.py` and `lots.py`, do not know that it exists.
+
+As a rule, the more important a file is, the fewer packages it should need.
+
+### Select the environment in the editor
+
+If the editor underlines `import rich` and says that it does not know it, it is using another Python. Open the **Command Palette** (Ctrl+Shift+P, or ⇧⌘P on macOS), choose **Python: Select Interpreter**, and select the one that has `.venv` in its path.
+
+## 5. Tests
+
+### Can the project be born again?
+
+The test of an environment is to destroy it. Delete the folder `.venv`, and run the program again:
+
+<!-- check: skip -->
+```{.bash filename="Terminal · serra-coffee"}
+uv run checks.py
+```
+
+```{.text .output}
+Using CPython 3.14.11
+Creating virtual environment at: .venv
+Installed 4 packages in 4ms
+True True
+True True
+True
+True True
+True
+True True
+True
+```
+
+In a few seconds, everything is back, with the same versions. If a project does not pass this test, it works only by accident, in your computer.
+
+### Which versions do I have?
+
+```{.bash filename="Terminal · serra-coffee"}
+uv tree
+```
+
+```{.text .output}
+Resolved 5 packages in 1ms
+serra-coffee v0.1.0
+└── rich v15.0.0
+    ├── markdown-it-py v4.4.0
+    │   └── mdurl v0.1.2
+    └── pygments v2.21.1
+```
+
+The tree says who asked for each package. You asked for `rich`. `rich` asked for `markdown-it-py`, which asked for `mdurl`.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Situation A:** `uv` creates the environment again, with the versions of `uv.lock`, and the program runs. You see one or two more lines before the result.
+
+**Situation B:** `ModuleNotFoundError: No module named 'rich'`. Each project has its own environment, and `shop` did not ask for the package.
+
+**Situation C:** one in `dependencies`, because you asked for only one. Four in the environment, with the three that `rich` needs. The five of the message "Resolved 5 packages" include your own project.
+
+**Situation D:** without `uv.lock`, the exact versions were lost. `"rich>=15.0.0"` accepts any newer version, so the friend received the one of that day. Send the `uv.lock` too.
+
+**Situation E:** `python` is the Python of the computer, and not the one of the environment. `uv run` uses the right one, and prepares it before.
+:::
+
+## 6. Practice and summary
+
+1. In the project `hello-table`, remove `rich`. Look at the `pyproject.toml` and at the message. How many packages left? Why?
+2. What should you send to a friend, so that the friend can run your project? Choose from: `main.py`, `.venv`, `pyproject.toml`, `uv.lock`, `README.md`, `__pycache__`.
+3. An assistant suggests: "install the package `python-dates-easy` to add 30 days to a date". Which questions do you ask, and what do you do?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** `uv remove rich` removes the four packages. The other three were there only because of `rich`, and nobody else uses them. The list `dependencies` is empty again. Now `main.py` stops with a `ModuleNotFoundError`, because it still has the import.
+
+**2.** `main.py`, `pyproject.toml`, `uv.lock` and `README.md`. The environment is made again in the other computer. `__pycache__` is a folder where Python keeps a prepared copy of your modules, and it is also made again. The next section shows how to send only the right files, always.
+
+**3.** First: do I need it? No. `timedelta(days=30)`, of the standard library, already does this. The other questions are not even necessary. If you were still in doubt, you would look for the package in PyPI, and see whether it exists, who maintains it, and when it was last changed.
+:::
+
+You can now make a project again from its files. But who protects the files? The [last section](9-4-git-and-github.qmd) of this chapter answers.
+
+::: {.callout-important}
+## Summary
+- A package is code from other people. PyPI is the place where it is published.
+- Each project has its own virtual environment, in the folder `.venv`.
+- `uv init` creates a project, `uv add` brings a package, and `uv run` runs a file with the right environment.
+- `pyproject.toml` has what you asked for. `uv.lock` has the exact version of everything. Keep and share both.
+- The environment is disposable. Never share it, and do not repair it: delete it.
+- Before you add a package, ask whether you need it, and check its name.
+:::

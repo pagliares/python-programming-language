@@ -35,7 +35,7 @@
 
   // What a value is, from the way in which Python writes it.
   function kindOf(value) {
-    const named = /^(Counter|deque|function)\b/.exec(value);
+    const named = /^(Counter|deque|function|module)\b/.exec(value);
     if (named) return named[1];
     if (/^\[/.test(value)) return "list";
     if (value === "set()") return "set";
@@ -165,6 +165,7 @@
       return `Line ${step.line}: ${step.jump} ${step.jump === "break" ? "leaves" : "goes back to the top of"} the loop of line ${step.loop}.`;
     }
     if (step.defines) return `Line ${step.line}: Python stored the function ${step.defines}. Its block did not run.`;
+    if (step.whole) return `Line ${step.line}: ${step.imports} is now the name of the whole module ${step.whole}.`;
     if (step.imports) return `Line ${step.line}: Python brought ${step.imports} from the module ${step.module}.`;
     if (step.collects) {
       const call = step.first ? `Line ${step.caller} calls ${step.param}. ` : "";

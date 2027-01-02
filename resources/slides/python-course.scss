@@ -107,6 +107,12 @@ $presentation-h2-font-size: 1.65em;
 .reveal .slides section pre.output { border-left: 6px solid $link-color; background: $panel; }
 .reveal .slides section :not(pre) > code { color: #ffd98a; background: none; font-family: "DejaVu Sans Mono", Consolas, Menlo, monospace; font-size: 0.9em; }
 
+// The name of the file, or of the terminal, above the code.
+.reveal .slides section .code-with-filename { margin: 0 0 18px;
+  .code-with-filename-file { background: $panel; border: 0; border-radius: 0; padding: 4px 24px;
+    pre { background: none; padding: 0; margin: 0; line-height: 1.4; font-size: 18px; color: $ink-soft; strong { font-weight: 400; color: $ink-soft; } } }
+  div.sourceCode { margin: 0; } }
+
 // ---- Diagrams drawn for a light background --------------------------------
 .reveal .figure-wide { display: block; box-sizing: border-box; width: 100%; max-height: 430px !important; padding: 14px 24px; background: #fbfdfd; }
 

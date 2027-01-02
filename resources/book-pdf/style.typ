@@ -18,6 +18,10 @@
 #show table: set par(justify: false)
 #show raw: set text(hyphenate: false)
 
+// The name of a file above its code.
+#let code-name(t) = block(above: 1.4em, below: 0.5em, sticky: true,
+  text(size: 0.85em, weight: "bold", fill: accent, font: "DejaVu Sans Mono", t))
+
 // Quarto's title block is empty here, but it would add a blank page before the cover.
 #show place.where(scope: "parent"): none
 

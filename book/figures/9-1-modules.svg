@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 384" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45636a"/></marker></defs>
+<rect width="780" height="384" rx="8" fill="#fbfdfd"/>
+<path d="M340 76L255 108" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M440 76L525 108" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M255 164L340 196" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M525 164L440 196" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M175 164L175 284" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M605 164L605 284" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M340 252L255 284" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M300 314L476 314" fill="none" stroke="#45636a" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="305" y="24" width="170" height="52" rx="4" fill="#fff3d3" stroke="#b87a08" stroke-width="1.5"/>
+<text x="390" y="46" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">main.py</text>
+<text x="390" y="66" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">the order</text>
+<rect x="130" y="112" width="170" height="52" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="215" y="134" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">prompts.py</text>
+<text x="215" y="154" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">the questions</text>
+<rect x="480" y="112" width="170" height="52" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="565" y="134" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">report.py</text>
+<text x="565" y="154" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">the tables</text>
+<rect x="305" y="200" width="170" height="52" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="390" y="222" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">harvest.py</text>
+<text x="390" y="242" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">many lots</text>
+<rect x="130" y="288" width="170" height="52" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="215" y="310" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">lots.py</text>
+<text x="215" y="330" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">one lot</text>
+<rect x="480" y="288" width="170" height="52" rx="4" fill="#e3eff1" stroke="#0f5c6b" stroke-width="1.5"/>
+<text x="565" y="310" text-anchor="middle" fill="#0f2b33" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="14" xml:space="preserve">pricing.py</text>
+<text x="565" y="330" text-anchor="middle" fill="#45636a"  font-size="13" xml:space="preserve">classes and prices</text>
+<text x="390" y="366" text-anchor="middle" fill="#45636a"  font-size="14" xml:space="preserve">An arrow means "imports"</text>
+</svg>

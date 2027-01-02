@@ -8,7 +8,7 @@
 | 6 | Lists and Tuples | [In progress]{.status .status-draft} |
 | 7 | Dictionaries and Sets | [In progress]{.status .status-draft} |
 | 8 | Idiomatic Python | [In progress]{.status .status-draft} |
-| 9 | Projects and Version Control | [Coming soon]{.status .status-soon} |
+| 9 | Projects and Version Control | [In progress]{.status .status-draft} |
 | 10 | Files and Exceptions | [Coming soon]{.status .status-soon} |
 | 11 | Automated Testing | [Coming soon]{.status .status-soon} |
 | 12 | Classes and Objects | [Coming soon]{.status .status-soon} |
