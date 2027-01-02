@@ -29,12 +29,18 @@ From Module 9 on, a page may also have files and a terminal:
   ```{.bash filename="Terminal · serra-coffee"}      if it has only the line "uv run main.py", the
                                                      file runs as a program, in that folder.
                                                      Without a folder, it is the one of the last file.
+  ```{.text filename="bags.txt"}                     a file of data: .csv, .json or .txt. It is saved too.
+                                                     A name without a folder is in the folder practice.
 
 Any other command of a terminal, such as the ones of git, is not verified here. Two more comments
 exist for these blocks. They come before "input=":
 
   <!-- check: today=2027-07-20 -->  the date that the program receives from date.today()
   <!-- check: needs=rich -->        does not run if this package is not installed
+
+In "input=", ^C is the user who presses Ctrl+C. One more comment exists for the files of data:
+
+  <!-- check: file -->              the programs above created this file, and the page shows its content
 """
 import builtins
 import contextlib
@@ -53,10 +59,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BLOCK = re.compile(
     r"^(?P<indent>[ ]*)(?:<!-- check: (?P<how>.*?) -->\n\s*)?```"
-    r"(?:python|\{\.(?P<language>python|bash) filename=\"(?P<file>[^\"]+)\"\})\n(?P<code>.*?)^[ ]*```[ ]*\n"
+    r"(?:python|\{\.(?P<language>python|bash|text|json) filename=\"(?P<file>[^\"]+)\"\})\n(?P<code>.*?)^[ ]*```[ ]*\n"
     r"(?:\s*?^[ ]*```\{\.text \.output\}\n(?P<output>.*?)^[ ]*```[ ]*\n)?",
     flags=re.S | re.M,
 )
+
+DATA = (".csv", ".json", ".txt")  # the files of data that a page may have
 
 # Tracebacks show the folder of the file. The pages have this one in the place of the temporary folder.
 HOME = "/home/ana"
@@ -68,7 +76,9 @@ file, typed, today = json.loads(sys.argv[1])
 answers = iter(typed)
 def fake_input(prompt=""):
     answer = next(answers)
-    print(f"{prompt}{answer}")
+    print(f"{prompt}{answer}", end="" if answer == "^C" else "\\n")
+    if answer == "^C":
+        raise KeyboardInterrupt
     return answer
 builtins.input = fake_input
 if today:
@@ -118,6 +128,7 @@ def run(code, names, typed):
         except Exception as error:
             stopped = [f.lineno for f in traceback.extract_tb(error.__traceback__) if f.filename == "<page>"]
             stopped = stopped or [error.lineno]  # a syntax error has no traceback in the page
+            error.__notes__ = []  # recent versions add a line after the message of some errors
             print(traceback.format_exception(error)[-1].strip())
     if next(answers, None) is not None:
         screen.write("[the program did not read every input]\n")
@@ -137,12 +148,18 @@ def summarize(message):
 
 def check(file):
     with tempfile.TemporaryDirectory() as home:
-        before, sys.dont_write_bytecode = list(sys.path), True
+        before, place, sys.dont_write_bytecode = list(sys.path), os.getcwd(), True
         try:
             return check_page(file, Path(home).resolve())
         finally:
             sys.path[:] = before
+            os.chdir(place)
             forget_modules(Path(home).resolve())
+
+
+def is_data(block):
+    """Says whether a block is a file of data that the reader creates, and not a result."""
+    return block["language"] in ("text", "json") and block["file"].endswith(DATA) and block["how"] != "file"
 
 
 def project_files(until=None):
@@ -153,7 +170,7 @@ def project_files(until=None):
         if until and order(section) >= order(until):
             break
         for m in BLOCK.finditer(section.read_text(encoding="utf-8")):
-            if m["language"] == "python" and "/" in m["file"]:
+            if "/" in (m["file"] or "") and (m["language"] == "python" or is_data(m)):
                 found[m["file"]] = m["code"]
     return found
 
@@ -166,6 +183,7 @@ def check_page(file, home):
     text = file.read_text(encoding="utf-8")
     problems, count, names = [], 0, {"__builtins__": builtins, "__name__": "__main__"}
     folder = home / "practice"
+    folder.mkdir(exist_ok=True)
     path = list(sys.path)
     for m in BLOCK.finditer(text):
         how, _, hidden = (m["how"] or "").partition("prints=")
@@ -174,11 +192,22 @@ def check_page(file, home):
         code = textwrap.dedent(m["code"])
         if "skip" in words:
             continue
-        if m["language"] == "python":
+        if m["language"] in ("python", "text", "json"):
             target = home / "practice" / m["file"] if "/" not in m["file"] else home / m["file"]
+            if words == ["file"]:
+                count += 1
+                found = target.read_text(encoding="utf-8-sig") if target.exists() else "[there is no such file]"
+                if clean(found) != clean(code):
+                    line = text.count("\n", 0, m.start("code")) + 1
+                    problems.append(f"{file.relative_to(ROOT)}:{line}\n--- expected\n{clean(code)}\n--- in the file\n{clean(found)}\n")
+                continue
+            if m["language"] != "python" and not is_data(m):
+                continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            compile(code, m["file"], "exec")
             target.write_text(code, encoding="utf-8")
+            if m["language"] != "python":
+                continue
+            compile(code, m["file"], "exec")
             folder = target.parent
             sys.path[:] = [str(folder)] + path
             forget_modules(home)
@@ -200,7 +229,9 @@ def check_page(file, home):
         if program:
             screen, stopped = run_file(program[1], folder, typed, settings.get("today"))
         else:
+            os.chdir(folder)
             screen, stopped = run(code, names, typed)
+            screen = screen.replace(str(home), HOME)
         if m["output"] is not None:
             # Removes only the indentation of the block: an output may begin with spaces.
             expected = re.sub(rf"^{m['indent']}", "", m["output"], flags=re.M)

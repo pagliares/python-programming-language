@@ -1,6 +1,7 @@
 /* Trace simulator: shows the names of a program after each line, the answer of each
  * test, the iterations of each loop, the names of each call that did not end, and which
- * names are the same list or dictionary. A line that gives values to several names has one
+ * names are the same list or dictionary. With try and raise, it shows where an error begins,
+ * the calls that it ends, and which except accepts it. A line that gives values to several names has one
  * step for each name.
  * Load traces.js first (created by scripts/build_traces.py).
  *
@@ -23,7 +24,8 @@
   // 'Python' and "Python" are the same text; 10.0 and 10 are not the same value.
   function normalize(typed) {
     // The name of a Counter or of a deque, and the size limit of a deque, are optional.
-    const t = typed.trim().replace(/^(?:Counter|deque)\((.*?)(?:,\s*maxlen=\d+)?\)$/, "$1");
+    // A path may be typed as a text, and on Windows it has another name.
+    const t = typed.trim().replace(/^(?:Pure)?(?:Posix|Windows)?Path\((.*)\)$/, "$1").replace(/^(?:Counter|deque)\((.*?)(?:,\s*maxlen=\d+)?\)$/, "$1");
     // In a list, a tuple, a dictionary or a set, the spaces outside the texts do not matter.
     if (/^[[({]/.test(t)) {
       return t.replace(/'([^']*)'|"([^"]*)"|\s+/g, (piece, a, b) => (/^\s/.test(piece) ? "" : `'${a ?? b}'`))
@@ -35,7 +37,7 @@
 
   // What a value is, from the way in which Python writes it.
   function kindOf(value) {
-    const named = /^(Counter|deque|function|module)\b/.exec(value);
+    const named = /^(Counter|deque|function|module|Path)\b/.exec(value);
     if (named) return named[1];
     if (/^\[/.test(value)) return "list";
     if (value === "set()") return "set";
@@ -48,10 +50,10 @@
 
   // The value that a step produces: of the name assigned, or of the test. A for that
   // has no more values gives "end".
-  const result = (step) => (step.test ? step.value : step.over ? "end" : step.returns || step.names[step.name]);
+  const result = (step) => (step.raises || (step.test || step.expects) ? step.raises || step.value : step.over ? "end" : step.returns || step.names[step.name]);
 
   // Whether the step has no value to predict: a jump, a definition, or a call whose result is lost.
-  const isSilent = (step) => Boolean(step.jump || step.lost || step.defines || step.imports);
+  const isSilent = (step) => Boolean(step.jump || step.lost || step.defines || step.imports || step.explicit || step.leaves || step.stops);
 
   // Whether the step is the line of a for, in an iteration or at its end.
   const isFor = (step) => Boolean(step.last) && !step.test;
@@ -72,6 +74,17 @@
   function hint(typed, step) {
     const t = normalize(typed);
     const expected = result(step);
+    const isError = /^\w+(Error|Exception|Iteration)$/.test(t);
+    if (step.raises) {
+      return isError ? "The line stops, but the type is another one. What did Python receive that it cannot use?"
+        : "Python cannot finish this line. Write the type of the error, such as TypeError.";
+    }
+    if (isError) return "This line works, and there is no error here.";
+    if (step.expects) {
+      if (!/^(True|False)$/.test(t)) return "The answer is True or False, without quotation marks.";
+      return `An except accepts its own type, and the more specific ones. Is a ${step.error} also a ${step.expects}?`;
+    }
+    if (/^'\{/.test(expected)) return "The value is one text, in the form of JSON. Inside it, the texts have double quotation marks, and true has no capital letter.";
     if (step.groups) {
       if (step.over) return "The loop has nothing more to give, so type end. If a zip has lists of different sizes, the shortest one decides.";
       if (/^["']?end["']?$/i.test(t)) return "There is still an iteration.";
@@ -113,6 +126,7 @@
     }
     const kind = kindOf(expected);
     if (kind === "function") return "The value is a function. Write only its name, without parentheses and without quotation marks.";
+    if (kind === "Path") return "The value is a path. Write it as a text, with / between the parts.";
     if (kind === "Counter" && !/^\{/.test(t)) return "Write the pairs of the Counter between curly brackets, as in {'N': 2}.";
     if (kind === "Counter") return "Count again. Each different item is a key, and its value is how many there are.";
     if (kind === "deque" && !/^\[/.test(t)) return "Write the items of the deque between square brackets, as in [7, 8].";
@@ -161,6 +175,16 @@
   }
 
   function told(step) {
+    if (step.raises) {
+      const text = step.message ? ` Its message is: ${step.message}.` : "";
+      return step.explicit ? `Line ${step.line}: raise creates a ${step.raises}. The next line does not run.${text}`
+        : `Line ${step.line}: Python cannot finish this line, and raises a ${step.raises}.${text}${step.name ? ` Nothing was assigned to ${step.name}.` : ""}`;
+    }
+    if (step.leaves) return `The call of ${step.leaves} ended without a result. The ${step.error} goes to line ${step.line}, which made the call.`;
+    if (step.stops) return `Nobody accepted the ${step.stops}, so the program stops and shows the traceback.`;
+    if (step.expects) {
+      return `Line ${step.line}: this except expects ${step.expects}, and the error is a ${step.error}. ${step.value === "True" ? "Python enters the block." : "Python goes on looking."}`;
+    }
     if (step.jump) {
       return `Line ${step.line}: ${step.jump} ${step.jump === "break" ? "leaves" : "goes back to the top of"} the loop of line ${step.loop}.`;
     }
@@ -203,7 +227,7 @@
     const ran = new Set();
     const calls = [];
     steps.forEach((step, i) => {
-      if (steps[i - 1] && steps[i - 1].returns) {
+      if (steps[i - 1] && (steps[i - 1].returns || steps[i - 1].leaves)) {
         const ended = calls.pop();
         if (calls.length && calls[calls.length - 1].line === ended.line) {
           for (let line = ended.line; line < ended.end; line++) ran.delete(line);
@@ -305,9 +329,10 @@
       const step = steps[done - 1];
       const now = step ? step.line - 1 : -1;
       const visited = linesThatRan(steps.slice(0, done));
-      // A line above the current one that did not run was skipped. An else has no
-      // step of its own: it was used if the line after it ran.
-      const skipped = (i) => lines[i].trim() && !visited.has(i) && !(lines[i].trim() === "else:" && visited.has(i + 1))
+      // A line above the current one that did not run was skipped. An else, a try and a finally
+      // have no step of their own: they were used if the line after them ran.
+      const hasNoStep = (i) => /^(else|try|finally):$/.test(lines[i].trim());
+      const skipped = (i) => lines[i].trim() && !visited.has(i) && !(hasNoStep(i) && visited.has(i + 1))
         && (i < now || done === steps.length);
       code.replaceChildren(...lines.map((text, i) => {
         const li = make("li", i === now ? "sim-now" : skipped(i) ? "sim-skipped" : "");
@@ -320,12 +345,24 @@
       names.replaceChildren(...tablesOf(step));
 
       const next = steps[done];
+      // In a program with errors, every question must allow for one.
+      const orError = steps.some((s) => s.raises) ? " If the line stops with an error, type its type." : "";
       if (!next) {
         message.textContent = !predict ? `${told(step)} End of the program.`
           : mistakes ? `End of the program. You missed ${mistakes} of ${steps.filter((s) => !isSilent(s)).length} steps. Restart and try again.`
           : "End of the program, without any mistake. Well done!";
       } else if (predict && next.jump) {
         message.textContent = `Line ${next.line}: ${next.jump}. There is no value here. Watch where Python goes.`;
+      } else if (predict && next.explicit) {
+        message.textContent = `Line ${next.line}: a raise. There is no value here. Watch where the error goes.`;
+      } else if (predict && next.leaves) {
+        message.textContent = `The function ${next.leaves} has no except for this ${next.error}. Watch where it goes.`;
+      } else if (predict && next.stops) {
+        message.textContent = `There is no other except for this ${next.stops}. Watch what happens to the program.`;
+      } else if (predict && next.expects) {
+        message.textContent = `Line ${next.line}: does this except accept the ${next.error}? Type True or False.`;
+      } else if (predict && next.raises) {
+        message.textContent = `Line ${next.line}: ${next.name ? `which value will ${next.name} receive?` : "which value does it return?"}${orError}`;
       } else if (predict && next.lost) {
         message.textContent = `Line ${next.line}: a call without a name to receive its result. Watch what changes.`;
       } else if (predict && next.imports) {
@@ -336,14 +373,14 @@
         message.textContent = `${next.first ? `Line ${next.caller} calls ${next.param}. ` : ""}Line ${next.line}: which value will ${next.name} receive?`;
       } else if (predict && next.returns) {
         message.textContent = next.implicit ? `The block of ${next.function} ended. Which value does the call give?`
-          : `Line ${next.line}: which value does ${next.function} return?`;
+          : `Line ${next.line}: which value does it return?${orError}`;
       } else if (predict && next.change) {
         message.textContent = `Line ${next.line}: ${next.change}. What will ${next.name} be after this line?`;
       } else if (predict && isFor(next)) {
         message.textContent = `Line ${next.line}: which value will ${next.name || next.over} receive? If there are no more values, type end.`;
       } else if (predict) {
         message.textContent = next.test ? `Line ${next.line}: is ${next.test} True or False?`
-          : `Line ${next.line}: which value will ${next.name} receive?`;
+          : `Line ${next.line}: which value will ${next.name} receive?${orError}`;
       } else {
         message.textContent = step ? told(step)
           : "No line has been executed yet.";

@@ -1,0 +1,921 @@
+---
+title: "10.4 Raising Your Own Exceptions"
+subtitle: "Chapter 10 · Files and Exceptions"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+Every Friday, the scale at the entry of Serra Coffee sends a file with the deliveries of the week. Nobody types them, so nobody sees them. In the last file, there was a score of `865`, without the comma. What does our program do with it?
+
+<!-- check: skip -->
+```python
+print(classify(865))
+```
+
+```{.text .output}
+Outstanding
+```
+
+It pays the highest price. The question "is this score possible?" is only in `read_number`, which talks to people. A file does not pass through there.
+
+The rule should be in the function that **creates** a lot, so that no lot can exist without it. But what does this function do when the data is impossible? It cannot ask again, because it does not know whether there is a person. It needs a way to say: "I refuse, and this is the reason".
+
+## 1. Concept
+
+### `raise`
+
+You already know who speaks like this. `int("abc")` does not return 0, and does not print anything. It raises a `ValueError`. Your functions can do the same:
+
+```python
+def to_bags(weight_kg):
+    """Return the number of full bags. Raise ValueError if the weight is negative."""
+    if weight_kg < 0:
+        raise ValueError(f"the weight cannot be negative: {weight_kg}")
+    return int(weight_kg // 60)
+
+print(to_bags(660))
+```
+
+```{.text .output}
+11
+```
+
+<!-- check: error -->
+```python
+print(to_bags(-50))
+```
+
+```{.text .output}
+ValueError: the weight cannot be negative: -50
+```
+
+`raise` stops the function at this line. There is no result, and nothing after it runs. From here, everything is as in the [last section](10-3-handling-exceptions.qmd): the exception goes up, until somebody accepts it.
+
+### Why not another way?
+
+Compare `raise` with what people write before they know it:
+
+| When the data is impossible, the function... | The problem |
+|---|---|
+| prints a message | The program continues, and who called does not know that something failed |
+| returns `-1`, or `0` | It looks like a good answer, and enters in a sum |
+| returns `None` | Somebody has to remember to test it. If not, the error appears later, in another place |
+| does nothing | The worst one. You saw the bill at the beginning of this section |
+| **raises an exception** | It cannot be ignored by accident |
+
+: {tbl-colwidths="[42,58]"}
+
+This does not make `None` wrong. Use it when the absence is a **normal** answer: a search that finds nothing, a lot without a note. Raise an exception when the function **cannot do** what its name promises.
+
+### A good message
+
+Who reads the message does not have your code in front of them. Say what arrived, and what you expected:
+
+| Poor | Good |
+|---|---|
+| `ValueError("error")` | `ValueError("the score must be between 0 and 100, and not 865")` |
+| `ValueError("invalid code")` | `ValueError("'SC27' is not a code such as SC-27-N-0147")` |
+
+: {tbl-colwidths="[32,68]"}
+
+And write in the docstring which exceptions the function raises. They are part of what it does, as the value that it returns.
+
+### Who raises, and who accepts
+
+In a program with several functions, each one has its part:
+
+- **Raise** in the function that knows the **rule**.
+- **Accept** in the function that knows the **plan**: the one that can ask again, skip a line, or finish the program with a good message.
+- The functions between the two **do nothing**. The exception goes through them.
+
+```python
+def value_of(weight_kg, price):
+    return to_bags(weight_kg) * price
+
+for weight_kg in [660, -50, 1200]:
+    try:
+        print(value_of(weight_kg, 1850))
+    except ValueError as error:
+        print("Refused,", error)
+```
+
+```{.text .output}
+20350
+Refused, the weight cannot be negative: -50
+37000
+```
+
+`value_of` has no `try`, and no `if`. This is how exceptions keep the code simple: the rule is in one place, the plan is in another, and the way between them is clean.
+
+### A type of your own
+
+`ValueError` is a good choice for most cases. But it has a limit. Who writes `except ValueError` also accepts the ones that came from `int`, from `float` and from a bug. Sometimes you need to say: "I accept only the rules of the cooperative". For this, create a type:
+
+```python
+class LotError(ValueError):
+    """The data of a lot breaks a rule of the cooperative."""
+```
+
+This is the whole code. `class` creates a new type, and the name between parentheses is its family: a `LotError` **is** a `ValueError`, a more specific one. The docstring is enough for the body. You will learn what else a class can have in Module 12.
+
+```python
+try:
+    raise LotError("the producer has no name")
+except ValueError as error:
+    print(type(error).__name__, "-", error)
+```
+
+```{.text .output}
+LotError - the producer has no name
+```
+
+By convention, the name ends with `Error`. Choose the family by asking who should accept it without knowing it. If your type is only for your program, and is not a wrong value, use `Exception` itself.
+
+Do not create one for each message. A program of this size needs one or two. Create a type when somebody will write an `except` **for it**.
+
+### Translate an exception: `raise ... from`
+
+The function `load_harvest` can fail in several ways: invalid JSON, wrong bytes, an absent field. Who calls it does not want to know all of them. It wants to know that the file cannot be used. So the function accepts the details, and raises one exception that makes sense for who is outside:
+
+```python
+import json
+
+class StorageError(Exception):
+    """A file of the program cannot be used."""
+
+def load(text):
+    try:
+        return json.loads(text)
+    except ValueError as error:
+        raise StorageError(f"the harvest is damaged: {error}") from error
+
+try:
+    load("{")
+except StorageError as error:
+    print(error)
+    print("It began with a", type(error.__cause__).__name__)
+```
+
+```{.text .output}
+the harvest is damaged: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+It began with a JSONDecodeError
+```
+
+`from error` keeps the original. If nobody accepts the new exception, the traceback shows the two, with this sentence between them: *The above exception was the direct cause of the following exception*. Write `from None` when the original would only confuse the reader.
+
+There is one more form. Inside an `except`, `raise` alone sends **the same** exception on its way. Use it when you need to do something, such as to write in a journal, but the decision belongs to another function.
+
+::: {.callout-note}
+## And `assert`?
+You will see `assert weight_kg > 0` in programs of other people. It also stops with an exception, but Python can be told to ignore all the `assert` lines. Use `raise` to refuse data. In Module 11, `assert` will have its right place: the tests.
+:::
+
+## 2. Visualization
+
+@fig-climb shows the program of `value_of`, when the weight is −50. Each function that does not accept the exception ends immediately, without a result.
+
+![The exception goes up until it finds who has a plan](figures/10-4-climb.svg){#fig-climb fig-alt="Three boxes, one above the other. At the top, the program, with the except: it knows the plan. In the middle, value_of, which has nothing about this error. At the bottom, to_bags, with the raise: it knows the rule. At the left, the calls go down. At the right, the exception goes up, from to_bags through value_of to the program."}
+
+::: {.content-visible when-format="html"}
+In the simulator, the first call works, and the second one is refused. Look at the boxes of the calls when the exception leaves the function.
+
+```{=html}
+<div class="sim" data-program="refuse"><noscript>The simulator needs JavaScript.</noscript></div>
+```
+
+`bad` never exists. The line of the call did not finish, so nothing was assigned.
+:::
+
+::: {.content-visible when-format="typst"}
+On the [website](10-4-raising-exceptions.qmd#visualization), a simulator runs this program step by step.
+
+```python
+def to_bags(kg):
+    if kg < 0:
+        raise ValueError("negative")
+    return kg // 60
+
+good = to_bags(180)
+try:
+    bad = to_bags(-5)
+except ValueError as error:
+    message = str(error)
+```
+
+| Call | Lines of the function | What arrives at the call |
+|---|:-:|---|
+| `to_bags(180)` | 2, 4 | The value `3` |
+| `to_bags(-5)` | 2, 3 | The exception, which the line 9 accepts |
+
+: {tbl-colwidths="[28,28,44]"}
+
+`bad` never exists. The line of the call did not finish, so nothing was assigned.
+:::
+
+## 3. Prediction
+
+### First, on paper
+
+For an error that nobody accepts, write its type.
+
+#### Program A
+
+<!-- check: fresh prints=1\nstop\n3 -->
+```python
+def check(n):
+    if n > 2:
+        raise ValueError("stop")
+    return n
+
+try:
+    print(check(1))
+    print(check(3))
+    print(check(2))
+except ValueError as error:
+    print(error)
+print(3)
+```
+
+#### Program B
+
+<!-- check: fresh prints=rule -->
+```python
+class RuleError(ValueError):
+    """A rule was broken."""
+
+try:
+    raise RuleError("rule")
+except ValueError as error:
+    print(error)
+```
+
+#### Program C
+
+<!-- check: fresh error prints=ValueError: general -->
+```python
+class RuleError(ValueError):
+    """A rule was broken."""
+
+try:
+    raise ValueError("general")
+except RuleError as error:
+    print(error)
+```
+
+#### Program D
+
+<!-- check: fresh prints=None -->
+```python
+def check_score(score):
+    if score > 100:
+        return ValueError("too high")
+
+result = check_score(90)
+print(result)
+```
+
+#### Program E
+
+<!-- check: fresh prints=[60] 60 -->
+```python
+def add(yard, kg):
+    yard.append(kg)
+    if kg <= 0:
+        raise ValueError("no weight")
+
+yard = [60]
+try:
+    add(yard, 0)
+except ValueError:
+    yard.pop()
+print(yard, sum(yard))
+```
+
+### Then, in the simulator
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="sim" data-program="through" data-predict="yes" data-choose="yes"><noscript>The simulator needs JavaScript.</noscript></div>
+<link rel="stylesheet" href="../simulators/trace.css">
+<script src="../simulators/traces.js"></script>
+<script src="../simulators/trace.js"></script>
+```
+
+Compare "Refuse before the change" with Program E. In which one can the list be wrong for a moment?
+:::
+
+::: {.content-visible when-format="typst"}
+This step is interactive. Open [this section on the website](10-4-raising-exceptions.qmd#then-in-the-simulator) and try to complete one program without any mistake.
+:::
+
+## 4. Implementation
+
+### No impossible lot
+
+The rule goes to `lots.py`, in the function that creates every lot. Two more functions join it. `valid_code` puts together the repair and the test of a code. And `with_changes`, from [Section 8.2](8-2-unpacking-args-kwargs.qmd), finally has a better way to refuse than to print a message:
+
+```{.python filename="serra-coffee/lots.py"}
+"""One lot: its code and its record."""
+
+from pricing import classify, delivery_value, fee_of, price_of
+
+Lot = dict[str, str | float]  # producer, score, weight_kg
+MAX_KG = 15_000
+
+class LotError(ValueError):
+    """The data of a lot breaks a rule of the cooperative."""
+
+def only_digits(text: str) -> bool:
+    """Say whether every character is a digit from 0 to 9."""
+    return all([character in "0123456789" for character in text])
+
+def has_lot_form(code: str) -> bool:
+    """Say whether the code has the form SC-27-N-0147."""
+    if len(code) != 12:
+        return False
+    if code[:3] != "SC-" or code[5] != "-" or code[7] != "-":
+        return False
+    if code[6] not in "NWP":
+        return False
+    return only_digits(code[3:5]) and only_digits(code[8:])
+
+def repair(typed: str) -> str:
+    """Return the code in the standard form. The result may still be invalid."""
+    plain = ""
+    for character in typed.upper():
+        if character.isalnum():
+            plain += character
+    number = plain[5:].replace("O", "0")
+    if number != "":
+        number = number.zfill(4)
+    return f"{plain[:2]}-{plain[2:4]}-{plain[4:5]}-{number}"
+
+def valid_code(typed: str) -> str:
+    """Return the code in the standard form. Raise LotError if it is not a code."""
+    code = repair(typed)
+    if not has_lot_form(code):
+        raise LotError(f"{typed!r} is not a code such as SC-27-N-0147")
+    return code
+
+def new_lot(producer: str, score: float, weight_kg: float) -> Lot:
+    """Return the record of a lot. Raise LotError if a value is impossible."""
+    if producer == "":
+        raise LotError("the producer has no name")
+    if not 0 <= score <= 100:
+        raise LotError(f"the score must be between 0 and 100, and not {score}")
+    if not 0 < weight_kg <= MAX_KG:
+        raise LotError(f"the weight must be between 0 and {MAX_KG:,} kg, and not {weight_kg}")
+    return {"producer": producer, "score": score, "weight_kg": weight_kg}
+
+def with_changes(lot: Lot, **changes: str | float) -> Lot:
+    """Return a copy of the lot with other values. Raise LotError if one is not possible."""
+    unknown = changes.keys() - lot.keys()
+    if unknown:
+        raise LotError(f"unknown fields: {', '.join(sorted(unknown))}")
+    return new_lot(**{**lot, **changes})
+
+def lot_value(lot: Lot) -> float:
+    """Return the value of a lot in R$, without the fee of the cooperative."""
+    grade = classify(lot["score"])
+    return delivery_value(lot["weight_kg"], price_of(grade), fee_of(grade))
+```
+
+`with_changes` ends with `new_lot`. So a corrected lot passes through the same rules as a new one, and we did not write them twice.
+
+### The number that was only wrong
+
+In the last section, `to_number("1,200")` gave 1.2, without any message. In a weight or a score, nobody writes three decimal places, so three digits after the mark are probably thousands. The function is not sure, and a function that is not sure should refuse:
+
+```{.python filename="serra-coffee/texts.py"}
+"""Texts that come from people, in a clean form."""
+
+def clean_name(typed: str) -> str:
+    """Return the name with one space between the words, and with capital letters."""
+    return " ".join(typed.split()).title()
+
+def to_number(text: str) -> float:
+    """Return the number of a text, with a point or a comma before the decimals.
+
+    Raise ValueError if it is not a number, or if the mark may be one of thousands.
+    """
+    plain = text.strip().replace(",", ".")
+    if "." in plain and len(plain.split(".")[-1]) > 2:
+        raise ValueError(f"{text!r} has more than two decimal places. Write thousands without a mark")
+    try:
+        return float(plain)
+    except ValueError:
+        raise ValueError(f"{text!r} is not a number") from None
+```
+
+The last line changes the message of Python for one that a user understands. The type continues the same. With `from None`, the original, which says the same thing in the words of a programmer, does not appear.
+
+### One exception for the files
+
+`storage.py` translates everything that can be wrong in the file into a `StorageError`. It also builds each lot again with `new_lot`. If somebody opened the file in the editor and wrote a score of 865, the program will know:
+
+```{=html}
+<details class="code-details"><summary>The whole storage.py</summary>
+```
+
+```{.python filename="serra-coffee/storage.py"}
+"""The harvest in files: JSON for the program, and CSV for a spreadsheet."""
+
+import csv
+import json
+from pathlib import Path
+
+from harvest import Harvest, ranking
+from lots import lot_value, new_lot, valid_code
+from pricing import classify
+
+COLUMNS = ["lot", "producer", "score", "weight_kg", "class", "value"]
+
+class StorageError(Exception):
+    """A file of the program cannot be used."""
+
+def save_harvest(harvest: Harvest, file: Path) -> None:
+    """Write the harvest in a JSON file. The old one stays whole until the new one is ready."""
+    text = json.dumps(harvest, ensure_ascii=False, indent=2)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    new = file.with_suffix(".new")
+    new.write_text(text + "\n", encoding="utf-8")
+    new.replace(file)
+
+def load_harvest(file: Path) -> Harvest:
+    """Return the harvest of a JSON file, or an empty one if the file does not exist.
+
+    Raise StorageError if the file is damaged, or if it has an impossible lot.
+    """
+    try:
+        data = json.loads(file.read_text(encoding="utf-8"))
+        return {valid_code(code): new_lot(**lot) for code, lot in data.items()}
+    except FileNotFoundError:
+        return {}
+    except (ValueError, TypeError, AttributeError) as error:
+        raise StorageError(f"{file.name} is damaged: {error}") from error
+
+def export_table(harvest: Harvest, file: Path) -> None:
+    """Write a CSV for a spreadsheet, from the best score to the worst."""
+    file.parent.mkdir(parents=True, exist_ok=True)
+    with file.open("w", encoding="utf-8-sig", newline="") as target:
+        writer = csv.DictWriter(target, fieldnames=COLUMNS)
+        writer.writeheader()
+        for code in ranking(harvest):
+            lot = harvest[code]
+            writer.writerow({"lot": code, **lot, "class": classify(lot["score"]),
+                             "value": round(lot_value(lot), 2)})
+```
+
+```{=html}
+</details>
+```
+
+```{.text .output}
+    try:
+        data = json.loads(file.read_text(encoding="utf-8"))
+        return {valid_code(code): new_lot(**lot) for code, lot in data.items()}
+    except FileNotFoundError:
+        return {}
+    except (ValueError, TypeError, AttributeError) as error:
+        raise StorageError(f"{file.name} is damaged: {error}") from error
+```
+
+The list of types is not a guess. `ValueError` is invalid JSON, wrong bytes, or a `LotError`. `TypeError` is a field that is missing or unknown, because `new_lot(**lot)` needs exactly three, or a text in the place of a number. `AttributeError` is a file with valid JSON that is not a dictionary, and has no `items`.
+
+In `main.py` and in `show_harvest.py`, the plan is the same: show the message, and stop.
+
+```{.python filename="serra-coffee/main.py"}
+"""Receive the lots of the day, and save them."""
+
+from places import HARVEST, TABLE
+from prompts import add_lots
+from storage import StorageError, export_table, load_harvest, save_harvest
+
+def main() -> None:
+    """Load the harvest, receive more lots, and save everything, even after Ctrl+C."""
+    try:
+        harvest = load_harvest(HARVEST)
+    except StorageError as error:
+        print(error)
+        print("Nothing was changed. Correct the file, or bring back its copy.")
+        return
+    print("Lots in the file:", len(harvest))
+    try:
+        add_lots(harvest)
+    except KeyboardInterrupt:
+        print("\nInterrupted. The lot that was not complete is lost.")
+    finally:
+        save_harvest(harvest, HARVEST)
+        print("Lots saved:", len(harvest))
+    try:
+        export_table(harvest, TABLE)
+    except PermissionError:
+        print(f"Close {TABLE.name} in the spreadsheet, and run the program again.")
+
+if __name__ == "__main__":
+    main()
+```
+
+```{=html}
+<details class="code-details"><summary>The whole show_harvest.py and prompts.py</summary>
+```
+
+```{.python filename="serra-coffee/show_harvest.py"}
+"""Show the report of the harvest that is in the file."""
+
+from datetime import date
+
+from places import HARVEST
+from report import show_classes, show_ranking, show_summary
+from season import show_closing
+from storage import StorageError, load_harvest
+
+def main() -> None:
+    """Show the ranking, the classes, the summaries and the closing."""
+    try:
+        harvest = load_harvest(HARVEST)
+    except StorageError as error:
+        print(error)
+        return
+    show_ranking(harvest)
+    print()
+    show_classes(harvest)
+    print()
+    show_summary(harvest, "BY PRODUCER", key=lambda code: harvest[code]["producer"])
+    print()
+    show_summary(harvest, "BY PROCESS", key=lambda code: code[6])
+    print()
+    show_closing(harvest, date.today())
+
+if __name__ == "__main__":
+    main()
+```
+
+```{.python filename="serra-coffee/prompts.py"}
+"""The questions to the user."""
+
+from harvest import Harvest
+from lots import MAX_KG, LotError, new_lot, valid_code, with_changes
+from texts import clean_name, to_number
+
+def read_number(prompt: str, minimum: float = 0, maximum: float = MAX_KG) -> float:
+    """Ask until the user types a number between the two limits, and return it."""
+    while True:
+        try:
+            number = to_number(input(prompt))
+        except ValueError as error:
+            print(f"  {error}.")
+            continue
+        if minimum <= number <= maximum:
+            return number
+        print(f"  The value must be between {minimum:,} and {maximum:,}.")
+
+def read_lot() -> str:
+    """Ask until the user types a valid code, and return it in the standard form.
+
+    Return an empty text if the user only presses Enter.
+    """
+    while True:
+        typed = input("Lot (Enter to finish): ")
+        if typed == "":
+            return ""
+        try:
+            return valid_code(typed)
+        except LotError as error:
+            print(f"  Refused: {error}.")
+
+def read_name(prompt: str) -> str:
+    """Ask until the user types a name, and return it in the standard form."""
+    while True:
+        name = clean_name(input(prompt))
+        if name != "":
+            return name
+        print("  The name cannot be empty.")
+
+def add_lots(harvest: Harvest) -> None:
+    """Receive lots until the user presses Enter, and put them in the harvest."""
+    while True:
+        code = read_lot()
+        if code == "":
+            return
+        if code in harvest:
+            print(f"  This lot is already here, from {harvest[code]['producer']}.")
+            weight_kg = read_number("Correct weight in kg: ", minimum=1)
+            harvest[code] = with_changes(harvest[code], weight_kg=weight_kg)
+        else:
+            producer = read_name("Producer: ")
+            score = read_number("Score: ", maximum=100)
+            weight_kg = read_number("Weight in kg: ", minimum=1)
+            harvest[code] = new_lot(producer, score, weight_kg)
+```
+
+```{=html}
+</details>
+```
+
+In `prompts.py`, the questions now show the message of the exception, and not one of their own. The rule and its explanation are together, in one place.
+
+### The file of the scale
+
+This is the file of a Friday. It uses `;` and decimal commas, as in [Section 10.2](10-2-csv-and-json.qmd). Create it in the folder `data`, and find the problems before the program does:
+
+```{.text filename="serra-coffee/data/deliveries.csv"}
+lot;producer;score;weight_kg
+SC-27-N-0147;helena prado;86,5;660
+SC-27-W-0032;josé conceição;78;1150,5
+SC-27-P-0201;lia torres;865;300
+SC-27-X-0009;davi rocha;81;540
+sc27n148;davi rocha;83;1.200
+SC-27-N-0150;;84;480
+SC-27-N-0151;ana prado;88
+```
+
+Add its address to `places.py`:
+
+```{.python filename="serra-coffee/places.py"}
+"""Where the program keeps its files."""
+
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data"
+JOURNAL = DATA / "journal.txt"
+HARVEST = DATA / "harvest.json"
+TABLE = DATA / "harvest.csv"
+DELIVERIES = DATA / "deliveries.csv"
+```
+
+What is the plan for a bad line? If the program stopped at the first one, the other producers would not be paid because of a mistake that is not theirs. If it skipped the bad lines in silence, somebody would lose a delivery. So it accepts the good ones, and returns the **list of the refused ones**, with the number of the line and the reason:
+
+```{.python filename="serra-coffee/deliveries.py"}
+"""Receive the file of the scale, and put its lots in the harvest."""
+
+import csv
+from pathlib import Path
+
+from harvest import Harvest
+from lots import LotError, new_lot, valid_code
+from places import DELIVERIES, HARVEST
+from storage import StorageError, load_harvest, save_harvest
+from texts import clean_name, to_number
+
+def read_deliveries(file: Path) -> tuple[Harvest, list[str]]:
+    """Return the valid lots of the file, and a message for each refused line."""
+    lots, refused = {}, []
+    with file.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source, delimiter=";", restval="")
+        for row in reader:
+            try:
+                code = valid_code(row["lot"])
+                if code in lots:
+                    raise LotError(f"{code} appears twice")
+                lots[code] = new_lot(clean_name(row["producer"]), to_number(row["score"]),
+                                     to_number(row["weight_kg"]))
+            except ValueError as error:
+                refused.append(f"line {reader.line_num}: {error}")
+    return lots, refused
+
+def main() -> None:
+    """Add the new lots to the harvest. A lot that is already there does not change."""
+    try:
+        harvest = load_harvest(HARVEST)
+        lots, refused = read_deliveries(DELIVERIES)
+    except StorageError as error:
+        print(error)
+        return
+    except FileNotFoundError:
+        print(f"There is no file {DELIVERIES.name} in the folder {DELIVERIES.parent.name}.")
+        return
+    new = {code: lot for code, lot in lots.items() if code not in harvest}
+    save_harvest({**harvest, **new}, HARVEST)
+    print(f"New: {len(new)}. Already in the harvest: {len(lots) - len(new)}. Refused: {len(refused)}.")
+    for message in refused:
+        print("  " + message)
+
+if __name__ == "__main__":
+    main()
+```
+
+```{.bash filename="Terminal · serra-coffee"}
+uv run deliveries.py
+```
+
+```{.text .output}
+New: 2. Already in the harvest: 0. Refused: 5.
+  line 4: the score must be between 0 and 100, and not 865.0
+  line 5: 'SC-27-X-0009' is not a code such as SC-27-N-0147
+  line 6: '1.200' has more than two decimal places. Write thousands without a mark
+  line 7: the producer has no name
+  line 8: '' is not a number
+```
+
+The person at the scale receives this list, corrects five lines, and sends the file again. Nobody needs to take the good ones out:
+
+```{.bash filename="Terminal · serra-coffee"}
+uv run deliveries.py
+```
+
+```{.text .output}
+New: 0. Already in the harvest: 2. Refused: 5.
+  line 4: the score must be between 0 and 100, and not 865.0
+  line 5: 'SC-27-X-0009' is not a code such as SC-27-N-0147
+  line 6: '1.200' has more than two decimal places. Write thousands without a mark
+  line 7: the producer has no name
+  line 8: '' is not a number
+```
+
+Three details of `read_deliveries` deserve attention:
+
+- **One `except ValueError`** receives the `LotError` of the rules and the `ValueError` of the numbers. This is the advantage of choosing the right family.
+- **`restval=""`** is for the last line, which has only three fields. Without it, `DictReader` puts `None` in the place of the missing one, and `None` has no `strip`.
+- **A wrong column is not a bad line.** If the file has `weight` in the place of `weight_kg`, `row["weight_kg"]` raises a `KeyError`, and we do not accept it. All the lines would be refused for the same reason, so it is better to stop.
+
+### The state of the project
+
+Serra Coffee now keeps its records, and refuses what is impossible, from any door. The `README.md` needs the new commands:
+
+````{.markdown filename="serra-coffee/README.md"}
+## How to run
+
+Install [uv](https://docs.astral.sh/uv/). Then, in this folder:
+
+```
+uv run main.py           # receives the lots, and saves them
+uv run deliveries.py     # receives the file data/deliveries.csv of the scale
+uv run show_harvest.py   # shows the report
+uv run journal.py        # writes in the journal
+uv run checks.py         # verifies the rules
+```
+
+The records are in the folder `data`, which is not in the repository. Keep a copy of it.
+````
+
+Read the `git diff`, run the checks of the next step, and make a commit for each subject.
+
+## 5. Tests
+
+### How do you test a refusal?
+
+The expected result is an exception, so a comparison with `==` is not enough. This small function returns `True` if the call was refused:
+
+```{.python filename="serra-coffee/checks.py"}
+"""Quick checks of the rules. Every line must show True."""
+
+from harvest import group_by, ranking
+from lots import LotError, has_lot_form, lot_value, new_lot, repair, valid_code, with_changes
+from pricing import classify, delivery_value
+from texts import to_number
+
+def refuses(error_type: type, function, *arguments, **named) -> bool:
+    """Say whether the call raises an exception of this type."""
+    try:
+        function(*arguments, **named)
+    except error_type:
+        return True
+    return False
+
+if __name__ == "__main__":
+    print(classify(90) == "Outstanding", classify(89.9) == "Excellent")
+    print(classify(80) == "Specialty", classify(79.9) == "Commercial")
+    print(delivery_value(600, 1000, fee_percent=2) == 9800)
+    print(repair("sc 27 n 147") == "SC-27-N-0147", has_lot_form("SC-27-N-0147"))
+    print(lot_value(new_lot("Lia Torres", 90, 60)) == 3920)
+
+    small = {"B": new_lot("Lia Torres", 80, 60), "A": new_lot("Davi Rocha", 80, 60)}
+    print(ranking(small) == ["A", "B"], ranking({}) == [])
+    print(group_by([1, 2, 3], key=lambda n: n % 2) == {1: [1, 3], 0: [2]})
+
+    print(new_lot("Lia Torres", 0, 15_000)["score"] == 0, new_lot("Lia Torres", 100, 1)["score"] == 100)
+    print(refuses(LotError, new_lot, "Lia Torres", 100.1, 60), refuses(LotError, new_lot, "Lia Torres", -1, 60))
+    print(refuses(LotError, new_lot, "Lia Torres", 80, 0), refuses(LotError, new_lot, "", 80, 60))
+    print(valid_code("sc27n147") == "SC-27-N-0147", refuses(LotError, valid_code, "SC-27-X-0009"))
+    print(with_changes(small["A"], weight_kg=90)["weight_kg"] == 90, small["A"]["weight_kg"] == 60)
+    print(refuses(LotError, with_changes, small["A"], wieght_kg=90))
+    print(to_number("86,5") == 86.5, refuses(ValueError, to_number, "1,200"), refuses(ValueError, to_number, ""))
+```
+
+```{.bash filename="Terminal · serra-coffee"}
+uv run checks.py
+```
+
+```{.text .output}
+True True
+True True
+True
+True True
+True
+True True
+True
+True True
+True True
+True True
+True True
+True True
+True
+True True True
+```
+
+Notice the first line of the new group. It tests the values **at** the limits that must be accepted: a score of 0, a score of 100, and the largest weight. A function that refuses everything would pass all the other lines.
+
+### Files that are wrong in different ways
+
+Each of these texts is a file that somebody could leave in the folder `data`:
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from checks import refuses
+from storage import StorageError, load_harvest
+
+LOT = '{"SC-27-N-0147": {"producer": "Lia", "score": %s, "weight_kg": 60}}'
+with TemporaryDirectory() as folder:
+    file = Path(folder) / "harvest.json"
+    print(load_harvest(file) == {})
+
+    file.write_text(LOT % "90", encoding="utf-8")
+    print(len(load_harvest(file)) == 1)
+
+    for text in ["", "{", "[]", LOT % "865", LOT % '"90"', '{"SC-27-N-0147": {"score": 90}}']:
+        file.write_text(text, encoding="utf-8")
+        print(refuses(StorageError, load_harvest, file), end=" ")
+    print()
+```
+
+```{.text .output}
+True
+True
+True True True True True True 
+```
+
+`LOT % "90"` puts the text in the place of `%s`. It is an old form of what an f-string does, and it is useful here, because the text already has many braces.
+
+### Check your predictions
+
+::: {.callout-note collapse="true"}
+## Answers
+**Program A:** `1`, `stop` and `3`. The `check(2)` does not run, because the exception already left the `try`. The `3` is the last line of the program.
+
+**Program B:** `rule`. A `RuleError` is a `ValueError`.
+
+**Program C:** a `ValueError`. The family goes in only one direction: not every `ValueError` is a `RuleError`.
+
+**Program D:** `None`. There are two mistakes in this function. For 90, it ends without a `return`. And for 101, it would **return** an exception, as if it were a common value, and nothing would stop. To refuse, use `raise`.
+
+**Program E:** `[60] 60`. The function changed the list before it tested the value, and who called had to undo it. Test first, and change after: then there is nothing to undo.
+:::
+
+## 6. Practice and summary
+
+1. Return `None`, or raise an exception? (a) `find_lot(harvest, producer)`, when this producer has no lots; (b) `payment_date(closing, days)`, when `days` is negative; (c) `best_score(lots)`, when the list is empty.
+2. Write `to_percent(part, total)`, which returns the percentage with one decimal place. It refuses a total that is not positive, and a part outside the interval from 0 to the total. The messages say the values.
+3. In `deliveries.py`, a colleague exchanges `except ValueError` for `except Exception`, "to be safer". The next file has the column `weight` in the place of `weight_kg`. What does the program show, before and after the change?
+
+::: {.callout-tip collapse="true"}
+## Answers
+**1.** (a) `None`, or an empty list. To find nothing is a normal answer. (b) An exception: the day does not make sense, and a date in the past would be paid. (c) Both can be defended. An empty harvest is normal on the first day, so `None` is possible, but then every caller must test it. Write your choice in the docstring.
+
+**2.** The test comes first, and the calculation after:
+
+<!-- check: fresh -->
+```python
+def to_percent(part: float, total: float) -> float:
+    """Return the percentage of the part, with one decimal place.
+
+    Raise ValueError if the total is not positive, or if the part is not between 0 and the total.
+    """
+    if total <= 0:
+        raise ValueError(f"the total must be positive, and not {total}")
+    if not 0 <= part <= total:
+        raise ValueError(f"the part must be between 0 and {total}, and not {part}")
+    return round(part / total * 100, 1)
+
+print(to_percent(1, 3), to_percent(5, 5))
+for part, total in [(1, 0), (6, 5)]:
+    try:
+        print(to_percent(part, total))
+    except ValueError as error:
+        print(error)
+```
+
+```{.text .output}
+33.3 100.0
+the total must be positive, and not 0
+the part must be between 0 and 5, and not 6
+```
+
+**3.** Before, the program stops with `KeyError: 'weight_kg'`, and the traceback shows the line. In one minute, somebody corrects the name of the column. After, all the lines are refused, each one with the message `'weight_kg'`. It seems that the scale sent a week of bad data.
+:::
+
+You have completed the tenth chapter. Do the [short problems](../exercises/module-10-problems.qmd), then the [guided exercise](../exercises/module-10-guided.qmd), and finish with the [quiz](../exercises/module-10-quiz.qmd). After them, close the [known limit of your own project](../project/part-1.qmd#after-module-10-close-the-known-limit).
+
+::: {.callout-important}
+## Summary
+- `raise` stops the function, and says why. Use it when the function cannot do what its name promises.
+- `None` is for an absence that is normal.
+- Raise where the rule is, and accept where the plan is. The functions in the middle do nothing.
+- The message says what arrived, and what was expected.
+- A type of your own needs two lines. Create it when somebody will write an `except` for it.
+- `raise ... from error` translates an exception, and keeps its cause.
+- With many lines of data, accept the good ones, and return a list of the refused ones with their reasons.
+- Test first, and change after. And test also what must be accepted.
+:::

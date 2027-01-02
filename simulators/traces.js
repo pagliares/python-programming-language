@@ -5328,47 +5328,72 @@ window.TRACES = {
   ]
  },
  "bytes": {
-  "group": "unicode",
+  "group": "paths",
   "title": "Characters and bytes",
   "code": [
-   "word = \"S\u00e3o\"",
-   "characters = len(word)",
-   "size = len(word.encode(\"utf-8\"))",
-   "extra = size - characters"
+   "name = \"Jos\u00e9\"",
+   "data = name.encode(\"utf-8\")",
+   "a = len(name)",
+   "b = len(data)",
+   "last = data[-1]",
+   "is_same = data.decode(\"utf-8\") == name"
   ],
   "steps": [
    {
     "line": 1,
-    "name": "word",
+    "name": "name",
     "names": {
-     "word": "'S\u00e3o'"
+     "name": "'Jos\u00e9'"
     }
    },
    {
     "line": 2,
-    "name": "characters",
+    "name": "data",
     "names": {
-     "word": "'S\u00e3o'",
-     "characters": "3"
+     "name": "'Jos\u00e9'",
+     "data": "b'Jos\\xc3\\xa9'"
     }
    },
    {
     "line": 3,
-    "name": "size",
+    "name": "a",
     "names": {
-     "word": "'S\u00e3o'",
-     "characters": "3",
-     "size": "4"
+     "name": "'Jos\u00e9'",
+     "data": "b'Jos\\xc3\\xa9'",
+     "a": "4"
     }
    },
    {
     "line": 4,
-    "name": "extra",
+    "name": "b",
     "names": {
-     "word": "'S\u00e3o'",
-     "characters": "3",
-     "size": "4",
-     "extra": "1"
+     "name": "'Jos\u00e9'",
+     "data": "b'Jos\\xc3\\xa9'",
+     "a": "4",
+     "b": "5"
+    }
+   },
+   {
+    "line": 5,
+    "name": "last",
+    "names": {
+     "name": "'Jos\u00e9'",
+     "data": "b'Jos\\xc3\\xa9'",
+     "a": "4",
+     "b": "5",
+     "last": "169"
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_same",
+    "names": {
+     "name": "'Jos\u00e9'",
+     "data": "b'Jos\\xc3\\xa9'",
+     "a": "4",
+     "b": "5",
+     "last": "169",
+     "is_same": "True"
     }
    }
   ]
@@ -11998,115 +12023,358 @@ window.TRACES = {
   ]
  },
  "parts": {
-  "group": "lists",
-  "title": "Cut and join",
+  "group": "paths",
+  "title": "The parts of a path",
   "code": [
-   "code = \"SC-27-N\"",
-   "parts = code.split(\"-\")",
-   "year = parts[1]",
-   "parts[2] = \"W\"",
-   "code = \"/\".join(parts)"
+   "from pathlib import Path",
+   "file = Path(\"data\") / \"lots.csv\"",
+   "name = file.name",
+   "base = file.stem",
+   "folder = file.parent",
+   "copy = file.with_suffix(\".txt\")"
   ],
   "steps": [
    {
     "line": 1,
-    "name": "code",
-    "names": {
-     "code": "'SC-27-N'"
-    }
+    "imports": "Path",
+    "module": "pathlib",
+    "names": {}
    },
    {
     "line": 2,
-    "name": "parts",
+    "name": "file",
     "names": {
-     "code": "'SC-27-N'",
-     "parts": "['SC', '27', 'N']"
+     "file": "Path('data/lots.csv')"
     }
    },
    {
     "line": 3,
-    "name": "year",
+    "name": "name",
     "names": {
-     "code": "'SC-27-N'",
-     "parts": "['SC', '27', 'N']",
-     "year": "'27'"
+     "file": "Path('data/lots.csv')",
+     "name": "'lots.csv'"
     }
    },
    {
     "line": 4,
-    "name": "parts",
-    "change": "parts[2] = \"W\"",
+    "name": "base",
     "names": {
-     "code": "'SC-27-N'",
-     "parts": "['SC', '27', 'W']",
-     "year": "'27'"
+     "file": "Path('data/lots.csv')",
+     "name": "'lots.csv'",
+     "base": "'lots'"
     }
    },
    {
     "line": 5,
-    "name": "code",
+    "name": "folder",
     "names": {
-     "code": "'SC/27/W'",
-     "parts": "['SC', '27', 'W']",
-     "year": "'27'"
+     "file": "Path('data/lots.csv')",
+     "name": "'lots.csv'",
+     "base": "'lots'",
+     "folder": "Path('data')"
+    }
+   },
+   {
+    "line": 6,
+    "name": "copy",
+    "names": {
+     "file": "Path('data/lots.csv')",
+     "name": "'lots.csv'",
+     "base": "'lots'",
+     "folder": "Path('data')",
+     "copy": "Path('data/lots.txt')"
     }
    }
   ]
  },
  "two_ways": {
-  "group": "sorting",
-  "title": "A new list, or the same one",
+  "group": "errors",
+  "title": "With an error, and without",
   "code": [
-   "scores = [86, 79, 91]",
-   "ranking = sorted(scores)",
-   "best = ranking[-1]",
-   "scores.sort(reverse=True)",
-   "worst = scores[-1]"
+   "def to_bags(text):",
+   "    try:",
+   "        kg = int(text)",
+   "        bags = kg // 60",
+   "    except ValueError:",
+   "        bags = 0",
+   "    return bags",
+   "",
+   "a = to_bags(\"120\")",
+   "b = to_bags(\"abc\")"
   ],
   "steps": [
    {
     "line": 1,
-    "name": "scores",
-    "names": {
-     "scores": "[86, 79, 91]"
-    }
+    "defines": "to_bags",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
    },
    {
-    "line": 2,
-    "name": "ranking",
+    "line": 1,
+    "name": "text",
+    "param": "to_bags",
+    "caller": 9,
+    "first": true,
+    "end": 7,
     "names": {
-     "scores": "[86, 79, 91]",
-     "ranking": "[79, 86, 91]"
-    }
+     "text": "'120'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 1,
+      "names": {
+       "text": "'120'"
+      }
+     }
+    ]
    },
    {
     "line": 3,
-    "name": "best",
+    "name": "kg",
     "names": {
-     "scores": "[86, 79, 91]",
-     "ranking": "[79, 86, 91]",
-     "best": "91"
-    }
+     "text": "'120'",
+     "kg": "120"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 3,
+      "names": {
+       "text": "'120'",
+       "kg": "120"
+      }
+     }
+    ]
    },
    {
     "line": 4,
-    "name": "scores",
-    "change": "scores.sort(reverse=True)",
+    "name": "bags",
     "names": {
-     "scores": "[91, 86, 79]",
-     "ranking": "[79, 86, 91]",
-     "best": "91"
-    }
+     "text": "'120'",
+     "kg": "120",
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 4,
+      "names": {
+       "text": "'120'",
+       "kg": "120",
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "returns": "2",
+    "function": "to_bags",
+    "names": {
+     "text": "'120'",
+     "kg": "120",
+     "bags": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 7,
+      "names": {
+       "text": "'120'",
+       "kg": "120",
+       "bags": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "name": "a",
+    "names": {
+     "a": "2"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 9,
+      "names": {
+       "a": "2"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "text",
+    "param": "to_bags",
+    "caller": 10,
+    "first": true,
+    "end": 7,
+    "names": {
+     "text": "'abc'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "a": "2"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 1,
+      "names": {
+       "text": "'abc'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "raises": "ValueError",
+    "message": "invalid literal for int() with base 10: 'abc'",
+    "name": "kg",
+    "names": {
+     "text": "'abc'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "a": "2"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 3,
+      "names": {
+       "text": "'abc'"
+      }
+     }
+    ]
    },
    {
     "line": 5,
-    "name": "worst",
+    "expects": "ValueError",
+    "value": "True",
+    "error": "ValueError",
     "names": {
-     "scores": "[91, 86, 79]",
-     "ranking": "[79, 86, 91]",
-     "best": "91",
-     "worst": "79"
-    }
+     "text": "'abc'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "a": "2"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 3,
+      "names": {
+       "text": "'abc'"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "bags",
+    "names": {
+     "text": "'abc'",
+     "bags": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "a": "2"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 6,
+      "names": {
+       "text": "'abc'",
+       "bags": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "returns": "0",
+    "function": "to_bags",
+    "names": {
+     "text": "'abc'",
+     "bags": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "a": "2"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 7,
+      "names": {
+       "text": "'abc'",
+       "bags": "0"
+      }
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "name": "b",
+    "names": {
+     "a": "2",
+     "b": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "a": "2",
+       "b": "0"
+      }
+     }
+    ]
    }
   ]
  },
@@ -20845,6 +21113,1848 @@ window.TRACES = {
      "b": "'N'",
      "c": "['N', 'W']"
     }
+   }
+  ]
+ },
+ "join": {
+  "group": "paths",
+  "title": "What is joined?",
+  "code": [
+   "from pathlib import Path",
+   "home = Path(\"coffee\")",
+   "report = home / \"2027\" / \"july.txt\"",
+   "ending = report.suffix",
+   "year = report.parent.name",
+   "is_same = report == Path(\"coffee/2027/july.txt\")"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "Path",
+    "module": "pathlib",
+    "names": {}
+   },
+   {
+    "line": 2,
+    "name": "home",
+    "names": {
+     "home": "Path('coffee')"
+    }
+   },
+   {
+    "line": 3,
+    "name": "report",
+    "names": {
+     "home": "Path('coffee')",
+     "report": "Path('coffee/2027/july.txt')"
+    }
+   },
+   {
+    "line": 4,
+    "name": "ending",
+    "names": {
+     "home": "Path('coffee')",
+     "report": "Path('coffee/2027/july.txt')",
+     "ending": "'.txt'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "year",
+    "names": {
+     "home": "Path('coffee')",
+     "report": "Path('coffee/2027/july.txt')",
+     "ending": "'.txt'",
+     "year": "'2027'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_same",
+    "names": {
+     "home": "Path('coffee')",
+     "report": "Path('coffee/2027/july.txt')",
+     "ending": "'.txt'",
+     "year": "'2027'",
+     "is_same": "True"
+    }
+   }
+  ]
+ },
+ "lines": {
+  "group": "paths",
+  "title": "What is in a line?",
+  "code": [
+   "text = \"N-7\\nW-2\\n\"",
+   "pieces = text.split(\"\\n\")",
+   "lines = text.splitlines()",
+   "size = len(text)",
+   "first = lines[0]"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "text",
+    "names": {
+     "text": "'N-7\\nW-2\\n'"
+    }
+   },
+   {
+    "line": 2,
+    "name": "pieces",
+    "names": {
+     "text": "'N-7\\nW-2\\n'",
+     "pieces": "['N-7', 'W-2', '']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "lines",
+    "names": {
+     "text": "'N-7\\nW-2\\n'",
+     "pieces": "['N-7', 'W-2', '']",
+     "lines": "['N-7', 'W-2']"
+    }
+   },
+   {
+    "line": 4,
+    "name": "size",
+    "names": {
+     "text": "'N-7\\nW-2\\n'",
+     "pieces": "['N-7', 'W-2', '']",
+     "lines": "['N-7', 'W-2']",
+     "size": "8"
+    }
+   },
+   {
+    "line": 5,
+    "name": "first",
+    "names": {
+     "text": "'N-7\\nW-2\\n'",
+     "pieces": "['N-7', 'W-2', '']",
+     "lines": "['N-7', 'W-2']",
+     "size": "8",
+     "first": "'N-7'"
+    }
+   }
+  ]
+ },
+ "there_and_back": {
+  "group": "formats",
+  "title": "To JSON, and back",
+  "code": [
+   "import json",
+   "lot = {\"kg\": 60, \"paid\": True}",
+   "text = json.dumps(lot)",
+   "size = len(lot)",
+   "copy = json.loads(text)",
+   "is_equal = copy == lot",
+   "is_same = copy is lot"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "json",
+    "whole": "json",
+    "names": {
+     "json": "module json"
+    }
+   },
+   {
+    "line": 2,
+    "name": "lot",
+    "names": {
+     "json": "module json",
+     "lot": "{'kg': 60, 'paid': True}"
+    }
+   },
+   {
+    "line": 3,
+    "name": "text",
+    "names": {
+     "json": "module json",
+     "lot": "{'kg': 60, 'paid': True}",
+     "text": "'{\"kg\": 60, \"paid\": true}'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "size",
+    "names": {
+     "json": "module json",
+     "lot": "{'kg': 60, 'paid': True}",
+     "text": "'{\"kg\": 60, \"paid\": true}'",
+     "size": "2"
+    }
+   },
+   {
+    "line": 5,
+    "name": "copy",
+    "names": {
+     "json": "module json",
+     "lot": "{'kg': 60, 'paid': True}",
+     "text": "'{\"kg\": 60, \"paid\": true}'",
+     "size": "2",
+     "copy": "{'kg': 60, 'paid': True}"
+    }
+   },
+   {
+    "line": 6,
+    "name": "is_equal",
+    "names": {
+     "json": "module json",
+     "lot": "{'kg': 60, 'paid': True}",
+     "text": "'{\"kg\": 60, \"paid\": true}'",
+     "size": "2",
+     "copy": "{'kg': 60, 'paid': True}",
+     "is_equal": "True"
+    }
+   },
+   {
+    "line": 7,
+    "name": "is_same",
+    "names": {
+     "json": "module json",
+     "lot": "{'kg': 60, 'paid': True}",
+     "text": "'{\"kg\": 60, \"paid\": true}'",
+     "size": "2",
+     "copy": "{'kg': 60, 'paid': True}",
+     "is_equal": "True",
+     "is_same": "False"
+    }
+   }
+  ]
+ },
+ "csv_rows": {
+  "group": "formats",
+  "title": "Only texts",
+  "code": [
+   "import csv",
+   "lines = [\"code,bags\", \"N-7,10\", \"W-2,5\"]",
+   "rows = list(csv.DictReader(lines))",
+   "first = rows[0][\"bags\"]",
+   "wrong = first + rows[1][\"bags\"]",
+   "right = int(first) + int(rows[1][\"bags\"])"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "csv",
+    "whole": "csv",
+    "names": {
+     "csv": "module csv"
+    }
+   },
+   {
+    "line": 2,
+    "name": "lines",
+    "names": {
+     "csv": "module csv",
+     "lines": "['code,bags', 'N-7,10', 'W-2,5']"
+    }
+   },
+   {
+    "line": 3,
+    "name": "rows",
+    "names": {
+     "csv": "module csv",
+     "lines": "['code,bags', 'N-7,10', 'W-2,5']",
+     "rows": "[{'code': 'N-7', 'bags': '10'}, {'code': 'W-2', 'bags': '5'}]"
+    }
+   },
+   {
+    "line": 4,
+    "name": "first",
+    "names": {
+     "csv": "module csv",
+     "lines": "['code,bags', 'N-7,10', 'W-2,5']",
+     "rows": "[{'code': 'N-7', 'bags': '10'}, {'code': 'W-2', 'bags': '5'}]",
+     "first": "'10'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "wrong",
+    "names": {
+     "csv": "module csv",
+     "lines": "['code,bags', 'N-7,10', 'W-2,5']",
+     "rows": "[{'code': 'N-7', 'bags': '10'}, {'code': 'W-2', 'bags': '5'}]",
+     "first": "'10'",
+     "wrong": "'105'"
+    }
+   },
+   {
+    "line": 6,
+    "name": "right",
+    "names": {
+     "csv": "module csv",
+     "lines": "['code,bags', 'N-7,10', 'W-2,5']",
+     "rows": "[{'code': 'N-7', 'bags': '10'}, {'code': 'W-2', 'bags': '5'}]",
+     "first": "'10'",
+     "wrong": "'105'",
+     "right": "15"
+    }
+   }
+  ]
+ },
+ "changed_types": {
+  "group": "formats",
+  "title": "What changes on the way?",
+  "code": [
+   "import json",
+   "pair = json.loads(json.dumps((7, 8)))",
+   "keys = json.loads(json.dumps({7: \"N\"}))",
+   "nothing = json.loads(\"null\")",
+   "number = json.loads(\"60.0\")",
+   "text = json.loads('\"60\"')"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "json",
+    "whole": "json",
+    "names": {
+     "json": "module json"
+    }
+   },
+   {
+    "line": 2,
+    "name": "pair",
+    "names": {
+     "json": "module json",
+     "pair": "[7, 8]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "keys",
+    "names": {
+     "json": "module json",
+     "pair": "[7, 8]",
+     "keys": "{'7': 'N'}"
+    }
+   },
+   {
+    "line": 4,
+    "name": "nothing",
+    "names": {
+     "json": "module json",
+     "pair": "[7, 8]",
+     "keys": "{'7': 'N'}",
+     "nothing": "None"
+    }
+   },
+   {
+    "line": 5,
+    "name": "number",
+    "names": {
+     "json": "module json",
+     "pair": "[7, 8]",
+     "keys": "{'7': 'N'}",
+     "nothing": "None",
+     "number": "60.0"
+    }
+   },
+   {
+    "line": 6,
+    "name": "text",
+    "names": {
+     "json": "module json",
+     "pair": "[7, 8]",
+     "keys": "{'7': 'N'}",
+     "nothing": "None",
+     "number": "60.0",
+     "text": "'60'"
+    }
+   }
+  ]
+ },
+ "commas": {
+  "group": "formats",
+  "title": "A comma inside a value",
+  "code": [
+   "import csv",
+   "line = '7,\"Minas, Brazil\"'",
+   "parts = line.split(\",\")",
+   "row = list(csv.reader([line]))[0]",
+   "a = len(parts)",
+   "b = len(row)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "imports": "csv",
+    "whole": "csv",
+    "names": {
+     "csv": "module csv"
+    }
+   },
+   {
+    "line": 2,
+    "name": "line",
+    "names": {
+     "csv": "module csv",
+     "line": "'7,\"Minas, Brazil\"'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "parts",
+    "names": {
+     "csv": "module csv",
+     "line": "'7,\"Minas, Brazil\"'",
+     "parts": "['7', '\"Minas', ' Brazil\"']"
+    }
+   },
+   {
+    "line": 4,
+    "name": "row",
+    "names": {
+     "csv": "module csv",
+     "line": "'7,\"Minas, Brazil\"'",
+     "parts": "['7', '\"Minas', ' Brazil\"']",
+     "row": "['7', 'Minas, Brazil']"
+    }
+   },
+   {
+    "line": 5,
+    "name": "a",
+    "names": {
+     "csv": "module csv",
+     "line": "'7,\"Minas, Brazil\"'",
+     "parts": "['7', '\"Minas', ' Brazil\"']",
+     "row": "['7', 'Minas, Brazil']",
+     "a": "3"
+    }
+   },
+   {
+    "line": 6,
+    "name": "b",
+    "names": {
+     "csv": "module csv",
+     "line": "'7,\"Minas, Brazil\"'",
+     "parts": "['7', '\"Minas', ' Brazil\"']",
+     "row": "['7', 'Minas, Brazil']",
+     "a": "3",
+     "b": "2"
+    }
+   }
+  ]
+ },
+ "which_except": {
+  "group": "errors",
+  "title": "Which except?",
+  "code": [
+   "stock = {\"N\": 5}",
+   "try:",
+   "    bags = stock[\"W\"]",
+   "    half = bags / 2",
+   "except ZeroDivisionError:",
+   "    bags = -1",
+   "except KeyError:",
+   "    bags = 0",
+   "total = bags + 1"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "stock",
+    "names": {
+     "stock": "{'N': 5}"
+    }
+   },
+   {
+    "line": 3,
+    "raises": "KeyError",
+    "message": "'W'",
+    "name": "bags",
+    "names": {
+     "stock": "{'N': 5}"
+    }
+   },
+   {
+    "line": 5,
+    "expects": "ZeroDivisionError",
+    "value": "False",
+    "error": "KeyError",
+    "names": {
+     "stock": "{'N': 5}"
+    }
+   },
+   {
+    "line": 7,
+    "expects": "KeyError",
+    "value": "True",
+    "error": "KeyError",
+    "names": {
+     "stock": "{'N': 5}"
+    }
+   },
+   {
+    "line": 8,
+    "name": "bags",
+    "names": {
+     "stock": "{'N': 5}",
+     "bags": "0"
+    }
+   },
+   {
+    "line": 9,
+    "name": "total",
+    "names": {
+     "stock": "{'N': 5}",
+     "bags": "0",
+     "total": "1"
+    }
+   }
+  ]
+ },
+ "else_finally": {
+  "group": "errors",
+  "title": "else and finally",
+  "code": [
+   "steps = []",
+   "for text in [\"8\", \"x\"]:",
+   "    try:",
+   "        n = int(text)",
+   "    except ValueError:",
+   "        steps.append(\"no\")",
+   "    else:",
+   "        steps.append(\"yes\")",
+   "    finally:",
+   "        steps.append(\"end\")"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "steps",
+    "names": {
+     "steps": "[]"
+    }
+   },
+   {
+    "line": 2,
+    "name": "text",
+    "iteration": 1,
+    "last": 10,
+    "items": true,
+    "names": {
+     "steps": "[]",
+     "text": "'8'"
+    }
+   },
+   {
+    "line": 4,
+    "name": "n",
+    "names": {
+     "steps": "[]",
+     "text": "'8'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 8,
+    "name": "steps",
+    "change": "steps.append(\"yes\")",
+    "names": {
+     "steps": "['yes']",
+     "text": "'8'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 10,
+    "name": "steps",
+    "change": "steps.append(\"end\")",
+    "names": {
+     "steps": "['yes', 'end']",
+     "text": "'8'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 2,
+    "name": "text",
+    "iteration": 2,
+    "last": 10,
+    "items": true,
+    "names": {
+     "steps": "['yes', 'end']",
+     "text": "'x'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 4,
+    "raises": "ValueError",
+    "message": "invalid literal for int() with base 10: 'x'",
+    "name": "n",
+    "names": {
+     "steps": "['yes', 'end']",
+     "text": "'x'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 5,
+    "expects": "ValueError",
+    "value": "True",
+    "error": "ValueError",
+    "names": {
+     "steps": "['yes', 'end']",
+     "text": "'x'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 6,
+    "name": "steps",
+    "change": "steps.append(\"no\")",
+    "names": {
+     "steps": "['yes', 'end', 'no']",
+     "text": "'x'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 10,
+    "name": "steps",
+    "change": "steps.append(\"end\")",
+    "names": {
+     "steps": "['yes', 'end', 'no', 'end']",
+     "text": "'x'",
+     "n": "8"
+    }
+   },
+   {
+    "line": 2,
+    "over": "text",
+    "iteration": 3,
+    "last": 10,
+    "items": true,
+    "names": {
+     "steps": "['yes', 'end', 'no', 'end']",
+     "text": "'x'",
+     "n": "8"
+    }
+   }
+  ]
+ },
+ "sum_valid": {
+  "group": "errors",
+  "title": "Only the good ones",
+  "code": [
+   "total = 0",
+   "refused = []",
+   "for text in [\"60\", \"4O\", \"45\"]:",
+   "    try:",
+   "        total += int(text)",
+   "    except ValueError:",
+   "        refused.append(text)",
+   "size = len(refused)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "total",
+    "names": {
+     "total": "0"
+    }
+   },
+   {
+    "line": 2,
+    "name": "refused",
+    "names": {
+     "total": "0",
+     "refused": "[]"
+    }
+   },
+   {
+    "line": 3,
+    "name": "text",
+    "iteration": 1,
+    "last": 7,
+    "items": true,
+    "names": {
+     "total": "0",
+     "refused": "[]",
+     "text": "'60'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "total",
+    "names": {
+     "total": "60",
+     "refused": "[]",
+     "text": "'60'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "text",
+    "iteration": 2,
+    "last": 7,
+    "items": true,
+    "names": {
+     "total": "60",
+     "refused": "[]",
+     "text": "'4O'"
+    }
+   },
+   {
+    "line": 5,
+    "raises": "ValueError",
+    "message": "invalid literal for int() with base 10: '4O'",
+    "name": "total",
+    "names": {
+     "total": "60",
+     "refused": "[]",
+     "text": "'4O'"
+    }
+   },
+   {
+    "line": 6,
+    "expects": "ValueError",
+    "value": "True",
+    "error": "ValueError",
+    "names": {
+     "total": "60",
+     "refused": "[]",
+     "text": "'4O'"
+    }
+   },
+   {
+    "line": 7,
+    "name": "refused",
+    "change": "refused.append(text)",
+    "names": {
+     "total": "60",
+     "refused": "['4O']",
+     "text": "'4O'"
+    }
+   },
+   {
+    "line": 3,
+    "name": "text",
+    "iteration": 3,
+    "last": 7,
+    "items": true,
+    "names": {
+     "total": "60",
+     "refused": "['4O']",
+     "text": "'45'"
+    }
+   },
+   {
+    "line": 5,
+    "name": "total",
+    "names": {
+     "total": "105",
+     "refused": "['4O']",
+     "text": "'45'"
+    }
+   },
+   {
+    "line": 3,
+    "over": "text",
+    "iteration": 4,
+    "last": 7,
+    "items": true,
+    "names": {
+     "total": "105",
+     "refused": "['4O']",
+     "text": "'45'"
+    }
+   },
+   {
+    "line": 8,
+    "name": "size",
+    "names": {
+     "total": "105",
+     "refused": "['4O']",
+     "text": "'45'",
+     "size": "1"
+    }
+   }
+  ]
+ },
+ "not_expected": {
+  "group": "errors",
+  "title": "An error that nobody expected",
+  "code": [
+   "lots = [60, 45]",
+   "try:",
+   "    kg = lots[2]",
+   "except ValueError:",
+   "    kg = 0",
+   "total = sum(lots)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "name": "lots",
+    "names": {
+     "lots": "[60, 45]"
+    }
+   },
+   {
+    "line": 3,
+    "raises": "IndexError",
+    "message": "list index out of range",
+    "name": "kg",
+    "names": {
+     "lots": "[60, 45]"
+    }
+   },
+   {
+    "line": 4,
+    "expects": "ValueError",
+    "value": "False",
+    "error": "IndexError",
+    "names": {
+     "lots": "[60, 45]"
+    }
+   },
+   {
+    "line": 3,
+    "stops": "IndexError",
+    "names": {
+     "lots": "[60, 45]"
+    }
+   }
+  ]
+ },
+ "refuse": {
+  "group": "raising",
+  "title": "A function that refuses",
+  "code": [
+   "def to_bags(kg):",
+   "    if kg < 0:",
+   "        raise ValueError(\"negative\")",
+   "    return kg // 60",
+   "",
+   "good = to_bags(180)",
+   "try:",
+   "    bad = to_bags(-5)",
+   "except ValueError as error:",
+   "    message = str(error)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "to_bags",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "to_bags",
+    "caller": 6,
+    "first": true,
+    "end": 4,
+    "names": {
+     "kg": "180"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 1,
+      "names": {
+       "kg": "180"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "kg < 0",
+    "value": "False",
+    "names": {
+     "kg": "180"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 2,
+      "names": {
+       "kg": "180"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "returns": "3",
+    "function": "to_bags",
+    "names": {
+     "kg": "180"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     },
+     {
+      "title": "to_bags",
+      "line": 4,
+      "names": {
+       "kg": "180"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "good",
+    "names": {
+     "good": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {
+       "good": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "to_bags",
+    "caller": 8,
+    "first": true,
+    "end": 4,
+    "names": {
+     "kg": "-5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "good": "3"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 1,
+      "names": {
+       "kg": "-5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "kg < 0",
+    "value": "True",
+    "names": {
+     "kg": "-5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "good": "3"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 2,
+      "names": {
+       "kg": "-5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "raises": "ValueError",
+    "message": "negative",
+    "explicit": true,
+    "names": {
+     "kg": "-5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "good": "3"
+      }
+     },
+     {
+      "title": "to_bags",
+      "line": 3,
+      "names": {
+       "kg": "-5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "leaves": "to_bags",
+    "error": "ValueError",
+    "names": {
+     "good": "3"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "good": "3"
+      }
+     }
+    ]
+   },
+   {
+    "line": 9,
+    "expects": "ValueError",
+    "value": "True",
+    "error": "ValueError",
+    "names": {
+     "good": "3",
+     "error": "ValueError('negative')"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "good": "3",
+       "error": "ValueError('negative')"
+      }
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "name": "message",
+    "names": {
+     "good": "3",
+     "error": "ValueError('negative')",
+     "message": "'negative'"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "good": "3",
+       "error": "ValueError('negative')",
+       "message": "'negative'"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "through": {
+  "group": "raising",
+  "title": "Through two functions",
+  "code": [
+   "def check(score):",
+   "    if score > 100:",
+   "        raise ValueError(\"too high\")",
+   "    return score",
+   "",
+   "def double(score):",
+   "    good = check(score)",
+   "    return good * 2",
+   "",
+   "try:",
+   "    result = double(865)",
+   "except ValueError:",
+   "    result = None"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "check",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "defines": "double",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 6,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "name": "score",
+    "param": "double",
+    "caller": 11,
+    "first": true,
+    "end": 8,
+    "names": {
+     "score": "865"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 6,
+      "names": {
+       "score": "865"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "score",
+    "param": "check",
+    "caller": 7,
+    "first": true,
+    "end": 4,
+    "names": {
+     "score": "865"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 7,
+      "names": {
+       "score": "865"
+      }
+     },
+     {
+      "title": "check",
+      "line": 1,
+      "names": {
+       "score": "865"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "score > 100",
+    "value": "True",
+    "names": {
+     "score": "865"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 7,
+      "names": {
+       "score": "865"
+      }
+     },
+     {
+      "title": "check",
+      "line": 2,
+      "names": {
+       "score": "865"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "raises": "ValueError",
+    "message": "too high",
+    "explicit": true,
+    "names": {
+     "score": "865"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 7,
+      "names": {
+       "score": "865"
+      }
+     },
+     {
+      "title": "check",
+      "line": 3,
+      "names": {
+       "score": "865"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "leaves": "check",
+    "error": "ValueError",
+    "names": {
+     "score": "865"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     },
+     {
+      "title": "double",
+      "line": 7,
+      "names": {
+       "score": "865"
+      }
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "leaves": "double",
+    "error": "ValueError",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 12,
+    "expects": "ValueError",
+    "value": "True",
+    "error": "ValueError",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 13,
+    "name": "result",
+    "names": {
+     "result": "None"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 13,
+      "names": {
+       "result": "None"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "parent": {
+  "group": "raising",
+  "title": "The general type",
+  "code": [
+   "def choose(items, place):",
+   "    if place < 0:",
+   "        raise ValueError(\"negative\")",
+   "    return items[place]",
+   "",
+   "try:",
+   "    lot = choose([7, 8], 5)",
+   "except ValueError:",
+   "    lot = -1",
+   "except LookupError:",
+   "    lot = 0"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "choose",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "items",
+    "param": "choose",
+    "caller": 7,
+    "first": true,
+    "end": 4,
+    "names": {
+     "items": "[7, 8]"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "choose",
+      "line": 1,
+      "names": {
+       "items": "[7, 8]"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "place",
+    "param": "choose",
+    "caller": 7,
+    "end": 4,
+    "names": {
+     "items": "[7, 8]",
+     "place": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "choose",
+      "line": 1,
+      "names": {
+       "items": "[7, 8]",
+       "place": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "place < 0",
+    "value": "False",
+    "names": {
+     "items": "[7, 8]",
+     "place": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "choose",
+      "line": 2,
+      "names": {
+       "items": "[7, 8]",
+       "place": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "raises": "IndexError",
+    "message": "list index out of range",
+    "names": {
+     "items": "[7, 8]",
+     "place": "5"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     },
+     {
+      "title": "choose",
+      "line": 4,
+      "names": {
+       "items": "[7, 8]",
+       "place": "5"
+      }
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "leaves": "choose",
+    "error": "IndexError",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "expects": "ValueError",
+    "value": "False",
+    "error": "IndexError",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "expects": "LookupError",
+    "value": "True",
+    "error": "IndexError",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "name": "lot",
+    "names": {
+     "lot": "0"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 11,
+      "names": {
+       "lot": "0"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "before_change": {
+  "group": "raising",
+  "title": "Refuse before the change",
+  "code": [
+   "def remove(stock, kg):",
+   "    if kg > stock[0]:",
+   "        raise ValueError(\"not enough\")",
+   "    stock[0] -= kg",
+   "    return stock[0]",
+   "",
+   "yard = [60]",
+   "left = remove(yard, 45)",
+   "try:",
+   "    left = remove(yard, 30)",
+   "except ValueError:",
+   "    yard.append(0)"
+  ],
+  "steps": [
+   {
+    "line": 1,
+    "defines": "remove",
+    "names": {},
+    "frames": [
+     {
+      "title": "Program",
+      "line": 1,
+      "names": {}
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "name": "yard",
+    "names": {
+     "yard": "[60]"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 7,
+      "names": {
+       "yard": "[60]"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "stock",
+    "param": "remove",
+    "caller": 8,
+    "first": true,
+    "end": 5,
+    "names": {
+     "stock": "[60]"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "yard": "[60]"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 1,
+      "names": {
+       "stock": "[60]"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "remove",
+    "caller": 8,
+    "end": 5,
+    "names": {
+     "stock": "[60]",
+     "kg": "45"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "yard": "[60]"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 1,
+      "names": {
+       "stock": "[60]",
+       "kg": "45"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "kg > stock[0]",
+    "value": "False",
+    "names": {
+     "stock": "[60]",
+     "kg": "45"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "yard": "[60]"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 2,
+      "names": {
+       "stock": "[60]",
+       "kg": "45"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "name": "stock",
+    "change": "stock[0] -= kg",
+    "names": {
+     "stock": "[15]",
+     "kg": "45"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "yard": "[15]"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 4,
+      "names": {
+       "stock": "[15]",
+       "kg": "45"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "returns": "15",
+    "function": "remove",
+    "names": {
+     "stock": "[15]",
+     "kg": "45"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "yard": "[15]"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 5,
+      "names": {
+       "stock": "[15]",
+       "kg": "45"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "name": "left",
+    "also": [
+     "yard"
+    ],
+    "names": {
+     "yard": "[15]",
+     "left": "15"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 8,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "stock",
+    "param": "remove",
+    "caller": 10,
+    "first": true,
+    "end": 5,
+    "names": {
+     "stock": "[15]"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 1,
+      "names": {
+       "stock": "[15]"
+      }
+     }
+    ]
+   },
+   {
+    "line": 1,
+    "name": "kg",
+    "param": "remove",
+    "caller": 10,
+    "end": 5,
+    "names": {
+     "stock": "[15]",
+     "kg": "30"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 1,
+      "names": {
+       "stock": "[15]",
+       "kg": "30"
+      }
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "test": "kg > stock[0]",
+    "value": "True",
+    "names": {
+     "stock": "[15]",
+     "kg": "30"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 2,
+      "names": {
+       "stock": "[15]",
+       "kg": "30"
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "raises": "ValueError",
+    "message": "not enough",
+    "explicit": true,
+    "names": {
+     "stock": "[15]",
+     "kg": "30"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     },
+     {
+      "title": "remove",
+      "line": 3,
+      "names": {
+       "stock": "[15]",
+       "kg": "30"
+      }
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "leaves": "remove",
+    "error": "ValueError",
+    "names": {
+     "yard": "[15]",
+     "left": "15"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "expects": "ValueError",
+    "value": "True",
+    "error": "ValueError",
+    "names": {
+     "yard": "[15]",
+     "left": "15"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 10,
+      "names": {
+       "yard": "[15]",
+       "left": "15"
+      }
+     }
+    ]
+   },
+   {
+    "line": 12,
+    "name": "yard",
+    "change": "yard.append(0)",
+    "names": {
+     "yard": "[15, 0]",
+     "left": "15"
+    },
+    "frames": [
+     {
+      "title": "Program",
+      "line": 12,
+      "names": {
+       "yard": "[15, 0]",
+       "left": "15"
+      }
+     }
+    ]
    }
   ]
  }

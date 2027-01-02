@@ -25,7 +25,7 @@ There are more than 200 modules. These are the ones that you will meet first:
 | Dates and times | `datetime` | `date.today()` |
 | `Counter` and `deque` | `collections` | `Counter(grades)` |
 | Files and folders | `pathlib` | `Path("harvest.csv").exists()` |
-| Files with tables, or with nested data | `csv`, `json` | Module 10 |
+| Files with tables, or with nested data | `csv`, `json` | [Section 10.2](10-2-csv-and-json.qmd) |
 | Databases in a file | `sqlite3` | Module 19 |
 
 : {tbl-colwidths="[42,22,36]"}

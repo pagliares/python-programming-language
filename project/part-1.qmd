@@ -5,7 +5,7 @@ subtitle: "A command-line application that keeps records"
 
 During Part I, you will build one program of your own, about a subject that you choose. It begins small, in Module 5, and it grows until version 1.0, in Module 15.
 
-This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). After Module 9, there is a short task: [from the notebook to a repository](#after-module-9-from-the-notebook-to-a-repository). The details of the other milestones will be published with their modules.
+This page has the general statement and the details of [Milestone 1](#milestone-1-subject-chosen-first-functions-working) and [Milestone 2](#milestone-2-records-in-collections-with-a-summary-report). After Module 9, there is a short task: [from the notebook to a repository](#after-module-9-from-the-notebook-to-a-repository), and after Module 10 there is another: [close the known limit](#after-module-10-close-the-known-limit). The details of the other milestones will be published with their modules.
 
 ## What you will build
 
@@ -327,8 +327,22 @@ You are ready when these four sentences are true:
 
 An AI assistant may help you to divide the files. Make a commit before you ask, and confirm in the `git diff` that no function changed inside.
 
+## After Module 10: close the known limit
+
+**When:** after Module 10. **Time:** about 40 minutes. Since Milestone 1, a letter in the place of a number stops your program. Now you can correct this, and at the same time make the program more honest. Make a commit after each step.
+
+1. In the function that asks for a number, accept the `ValueError`, and ask again. Keep only the conversion inside the `try`. If you wrote one function for all the questions, as Milestone 1 asked, there is only one place to change.
+2. Decide what the program does with `7,5`. To understand it is better than to refuse it.
+3. In the function that **creates** a record, raise an exception when a value is not possible. The rules already exist, in the functions that validate. Here, they become an obligation for everybody, and not only for who types.
+4. In `checks.py`, add a test for each refusal, and for each value at a limit that must be accepted. The function `refuses` of [Section 10.4](../book/10-4-raising-exceptions.qmd#how-do-you-test-a-refusal) helps.
+5. Take the line out of the known limits, in the `README.md`.
+
+Then look for the word `except` in your project. Next to each one, there must be a specific type, and a plan.
+
+The records are still lost when the program ends. To save and load them is part of Milestone 3. If you want to begin, write only the two functions, one that saves and one that loads, and test the round trip in a temporary folder.
+
 ## Keep your work
 
 Save the notebook in your Google Drive, with the name `project-milestone-1`. Begin the next milestone in a **copy**, with another name, such as `project-milestone-2`. If something goes wrong, you can always return, and at the end you will see how far you came. From Module 9, [Git does this work for you](../book/9-4-git-and-github.qmd): each commit is a version that you can return to, and the copies are not necessary.
 
-[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd) · [Module 8](../modules/module-08/index.qmd) · [Module 9](../modules/module-09/index.qmd)
+[Project](index.qmd) · [Module 5](../modules/module-05/index.qmd) · [Module 8](../modules/module-08/index.qmd) · [Module 9](../modules/module-09/index.qmd) · [Module 10](../modules/module-10/index.qmd)

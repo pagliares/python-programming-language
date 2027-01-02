@@ -1,0 +1,429 @@
+---
+title: "Short problems · Module 10"
+subtitle: "Module 10 · Files and Exceptions"
+---
+
+Ten small tasks about the four lessons of [Module 10](../modules/module-10/index.qmd). They are in the order of the lessons.
+
+**Time:** about 1 hour. **You need:** your computer, prepared with the [setup page](../setup.qmd), and the [practice folder](../modules/module-10/practice.zip). Extract the file, and open the folder `module-10-practice` in the editor. As in Module 9, a program checks your answers. Run it for one problem, or for all of them:
+
+```{.bash filename="Terminal · module-10-practice"}
+uv run check.py 1
+uv run check.py
+```
+
+Create each file **in this folder**, beside `check.py`, with the exact names that the statement asks for. In all the problems, `file` is a `Path`, and the texts are in UTF-8. The checker creates its own files in a temporary folder, so it does not disturb yours.
+
+## 1. Where does the copy go?
+
+In the file `copies.py`, write `copy_place(file)`, which returns the path of the copy of a file. The copy is in a folder called `backup`, inside the folder of the original. It has the same name, with the ending `.bak`. For `data/lots.csv`, the answer is the path `data/backup/lots.bak`. The function does not create anything.
+
+Create: `copies.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="copies.py"}
+def copy_place(file):
+    return file.parent / "backup" / f"{file.stem}.bak"
+```
+
+```python
+from pathlib import Path
+
+from copies import copy_place
+
+print(copy_place(Path("data/lots.csv")) == Path("data/backup/lots.bak"))
+print(copy_place(Path("notes.txt")) == Path("backup/notes.bak"))
+```
+
+```{.text .output}
+True
+True
+```
+
+There is no `import` in the file. The operations come from the path that the function receives.
+:::
+
+## 2. The longest line
+
+In the file `lines.py`, write `longest_line(file)`, which returns the longest line of a text, without the `\n`. If two lines have the same size, it returns the first one. For an empty file, it returns an empty text.
+
+Create: `lines.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="lines.py"}
+def longest_line(file):
+    longest = ""
+    with file.open(encoding="utf-8") as source:
+        for line in source:
+            line = line.rstrip("\n")
+            if len(line) > len(longest):
+                longest = line
+    return longest
+```
+
+```python
+from pathlib import Path
+
+from lines import longest_line
+
+poem = Path("poem.txt")
+poem.write_text("Café\nCoffee\nQahwah\nTea\n", encoding="utf-8")
+print(longest_line(poem))
+```
+
+```{.text .output}
+Coffee
+```
+
+With `max(file.read_text(encoding="utf-8").splitlines(), key=len, default="")`, it is one line. Without the `default`, an empty file stops with a `ValueError`.
+:::
+
+## 3. One more note
+
+In the file `notes.py`, write `add_note(file, text)`, which adds one line to the end of the file. If the file, or its folder, does not exist, the function creates it. Spaces at the two sides of the text do not enter.
+
+Create: `notes.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="notes.py"}
+def add_note(file, text):
+    file.parent.mkdir(parents=True, exist_ok=True)
+    with file.open("a", encoding="utf-8") as notes:
+        notes.write(text.strip() + "\n")
+```
+
+```python
+from pathlib import Path
+
+from notes import add_note
+
+diary = Path("2027/july/diary.txt")
+add_note(diary, "  The harvest began ")
+add_note(diary, "Rain")
+print(diary.read_text(encoding="utf-8"))
+```
+
+```{.text .output}
+The harvest began
+Rain
+
+```
+
+The mode `"a"` creates the file, but not the folder. And without the `"\n"`, all the notes would be in one line.
+:::
+
+## 4. What is this file?
+
+People change the names of files, but the first bytes do not lie. In the file `kinds.py`, write `kind_of(file)`, which returns `"png"`, `"pdf"`, `"zip"` or `"unknown"`. A PNG begins with the bytes `b"\x89PNG"`, a PDF with `b"%PDF"`, and a ZIP with `b"PK\x03\x04"`. Read only what you need.
+
+Create: `kinds.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="kinds.py"}
+SIGNATURES = {b"\x89PNG": "png", b"%PDF": "pdf", b"PK\x03\x04": "zip"}
+
+def kind_of(file):
+    with file.open("rb") as source:
+        return SIGNATURES.get(source.read(4), "unknown")
+```
+
+```python
+from pathlib import Path
+
+from kinds import kind_of
+
+strange = Path("holiday.txt")
+strange.write_bytes(b"%PDF-1.7 and the rest")
+print(kind_of(strange))
+```
+
+```{.text .output}
+pdf
+```
+
+Bytes can be the keys of a dictionary, as texts can. Try the function with the files of your computer: a `.docx` is a `zip`.
+:::
+
+## 5. Sales by city
+
+The file `sales.csv`, which is in the folder, has the sales of a week:
+
+```{.text filename="sales.csv"}
+customer,city,bags
+Café Central,Alfenas,12
+"Prado, Helena",Machado,5
+Empório Sul,Alfenas,8
+"Torres e Filhos, Ltda",Poço Fundo,20
+Bar do Zé,Machado,3
+```
+
+In the file `sales.py`, write `bags_by_city(file)`, which returns a dictionary from each city to its total of bags, as a whole number.
+
+Create: `sales.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="sales.py"}
+import csv
+from collections import Counter
+
+def bags_by_city(file):
+    totals = Counter()
+    with file.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            totals[row["city"]] += int(row["bags"])
+    return dict(totals)
+```
+
+```python
+from pathlib import Path
+
+from sales import bags_by_city
+
+print(bags_by_city(Path("sales.csv")))
+```
+
+```{.text .output}
+{'Alfenas': 20, 'Machado': 8, 'Poço Fundo': 20}
+```
+
+With `split(",")`, the city of Helena Prado would be `Helena"`. And without `int`, the line with `+=` stops with a `TypeError`.
+:::
+
+## 6. The preferences of a program
+
+A program has these usual preferences: `{"language": "en", "size": 12, "dark": False}`. In the file `preferences.py`, write:
+
+- `save_preferences(preferences, file)`, which writes the dictionary as JSON;
+- `load_preferences(file)`, which returns the dictionary of the file. A preference that is not in the file has its usual value, and if the file does not exist, all of them do.
+
+Create: `preferences.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="preferences.py"}
+import json
+
+USUAL = {"language": "en", "size": 12, "dark": False}
+
+def save_preferences(preferences, file):
+    file.write_text(json.dumps(preferences, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def load_preferences(file):
+    if not file.exists():
+        return USUAL.copy()
+    return {**USUAL, **json.loads(file.read_text(encoding="utf-8"))}
+```
+
+```python
+from pathlib import Path
+
+from preferences import load_preferences, save_preferences
+
+mine = Path("preferences.json")
+print(load_preferences(mine))
+save_preferences({"language": "pt"}, mine)
+print(load_preferences(mine))
+```
+
+```{.text .output}
+{'language': 'en', 'size': 12, 'dark': False}
+{'language': 'pt', 'size': 12, 'dark': False}
+```
+
+`USUAL.copy()` matters. If the function returned `USUAL`, a change in the result would change the usual values of the whole program, as in [Section 6.3](../book/6-3-mutability-aliasing-copies.qmd).
+:::
+
+## 7. A whole number, or nothing
+
+In the file `convert.py`, write `to_int(text, default=None)`, which returns the whole number of a text. If the text is not a whole number, it returns the default. If the argument is not a text or a number, such as a list, the error must **appear**, because this is a bug of who called.
+
+Create: `convert.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="convert.py"}
+def to_int(text, default=None):
+    try:
+        return int(text)
+    except ValueError:
+        return default
+```
+
+```python
+from convert import to_int
+
+print(to_int(" 42 "), to_int("4x"), to_int("", default=0))
+```
+
+```{.text .output}
+42 None 0
+```
+
+`int([7])` raises a `TypeError`, which passes by this `except`. With `except Exception`, the bug would be hidden.
+:::
+
+## 8. The average of a file
+
+A sensor writes one temperature in each line, and sometimes it writes `error`, or nothing. In the file `sensor.py`, write `average_of(file)`, which returns a tuple with the average of the good lines and the number of the ignored ones. If there is no good line, the average is `None`. If the file does not exist, the `FileNotFoundError` must go to who called.
+
+Create: `sensor.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="sensor.py"}
+from statistics import mean
+
+def average_of(file):
+    values, ignored = [], 0
+    with file.open(encoding="utf-8") as source:
+        for line in source:
+            try:
+                values.append(float(line))
+            except ValueError:
+                ignored += 1
+    return (mean(values) if values else None), ignored
+```
+
+```python
+from pathlib import Path
+
+from sensor import average_of
+
+day = Path("day.txt")
+day.write_text("20.5\nerror\n21.5\n\n", encoding="utf-8")
+print(average_of(day))
+```
+
+```{.text .output}
+(21.0, 2)
+```
+
+The `try` is **inside** the loop, around one line. Outside it, the first `error` would end the reading. `float` ignores the `\n`, so there is no `strip`.
+:::
+
+## 9. The transfer that loses money
+
+The file `transfer.py`, which is in the folder, moves money between two accounts. When the second account does not exist, the money leaves the first one, and arrives nowhere:
+
+<!-- check: skip -->
+```python
+def transfer(accounts, source, target, value):
+    """Move a value from one account to another."""
+    try:
+        accounts[source] -= value
+        accounts[target] += value
+    except:
+        print("Something went wrong")
+```
+
+Correct it. The function raises a `KeyError` if one of the accounts does not exist, and a `ValueError` if the value is not positive, or if it is larger than what the first account has. When it refuses, **no account changes**. It does not show anything on the screen.
+
+Change: `transfer.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="transfer.py"}
+def transfer(accounts, source, target, value):
+    """Move a value from one account to another.
+
+    Raise KeyError if an account does not exist, and ValueError if the value is not possible.
+    """
+    for name in (source, target):
+        if name not in accounts:
+            raise KeyError(name)
+    if not 0 < value <= accounts[source]:
+        raise ValueError(f"the value must be between 0 and {accounts[source]}, and not {value}")
+    accounts[source] -= value
+    accounts[target] += value
+```
+
+```python
+from transfer import transfer
+
+accounts = {"Ana": 100, "Rui": 20}
+transfer(accounts, "Ana", "Rui", 30)
+print(accounts)
+try:
+    transfer(accounts, "Ana", "Lia", 30)
+except KeyError as error:
+    print("There is no account", error)
+print(accounts)
+```
+
+```{.text .output}
+{'Ana': 70, 'Rui': 50}
+There is no account 'Lia'
+{'Ana': 70, 'Rui': 50}
+```
+
+All the tests come first, and the two changes come last. After the tests, nothing can fail between one change and the other.
+:::
+
+## 10. A recipe that cannot be used
+
+A recipe is a JSON file such as `{"name": "Coffee cake", "portions": 8}`. In the file `recipes.py`, create the type `RecipeError`, of the family `Exception`, and write `load_recipe(file)`, which returns the dictionary. It raises a `RecipeError` in three cases: the file does not exist, it is not valid JSON, or the field `name` or `portions` is missing. The message has the name of the file.
+
+Create: `recipes.py`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{.python filename="recipes.py"}
+import json
+
+class RecipeError(Exception):
+    """The file of a recipe cannot be used."""
+
+def load_recipe(file):
+    try:
+        recipe = json.loads(file.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        raise RecipeError(f"there is no file {file.name}") from error
+    except ValueError as error:
+        raise RecipeError(f"{file.name} is not valid JSON: {error}") from error
+    for field in ("name", "portions"):
+        if field not in recipe:
+            raise RecipeError(f"{file.name} has no field {field}")
+    return recipe
+```
+
+```python
+from pathlib import Path
+
+from recipes import RecipeError, load_recipe
+
+cake = Path("cake.json")
+for text in ['{"name": "Coffee cake", "portions": 8}', '{"name": "Coffee cake"}', "{name}"]:
+    cake.write_text(text, encoding="utf-8")
+    try:
+        print(load_recipe(cake))
+    except RecipeError as error:
+        print(error)
+```
+
+```{.text .output}
+{'name': 'Coffee cake', 'portions': 8}
+cake.json has no field portions
+cake.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+```
+
+Who calls `load_recipe` needs only one `except`, and its message explains which of the three cases it was.
+:::
+
+## When you finish
+
+Did you solve at least eight without opening the solution? Then go on to the [guided exercise](module-10-guided.qmd). If not, the number of each problem tells you what to review: problems 1 to 4 practice [Section 10.1](../book/10-1-paths-and-files.qmd), problems 5 and 6 practice [Section 10.2](../book/10-2-csv-and-json.qmd), problems 7 and 8 practice [Section 10.3](../book/10-3-handling-exceptions.qmd), and problems 9 and 10 practice [Section 10.4](../book/10-4-raising-exceptions.qmd).

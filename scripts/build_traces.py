@@ -6,7 +6,7 @@ Usage:  python3 scripts/build_traces.py           writes simulators/traces.js
 The steps come from Python itself, so the simulator cannot disagree with it.
 Programs may use only assignments, if/elif/else, while, for, break, continue, calls whose result
 is lost, functions, "import module", "from module import name", and instructions that change a list, a dictionary or a
-set, such as lots.append(60), lots[0] = 60 and del lots[0]. A set may have only small whole numbers:
+set, such as lots.append(60), lots[0] = 60 and del lots[0], and try, with except, else and finally, and raise. A set may have only small whole numbers:
 with texts, the order on the screen would be different each time. A name may receive a function of
 the program, but not a lambda. PROGRAMS has one group for each section of the book, and the list of a
 simulator shows only the programs of its group.
@@ -16,7 +16,7 @@ import inspect
 import json
 import sys
 from itertools import count
-from pathlib import Path
+from pathlib import Path, PurePath
 
 TARGET = Path(__file__).resolve().parent.parent / "simulators" / "traces.js"
 
@@ -1180,6 +1180,181 @@ classes.append("W")
 b = mode(classes)
 c = multimode(classes)
 """),
+}, "paths": {
+    "parts": ("The parts of a path", """\
+from pathlib import Path
+file = Path("data") / "lots.csv"
+name = file.name
+base = file.stem
+folder = file.parent
+copy = file.with_suffix(".txt")
+"""),
+    "join": ("What is joined?", """\
+from pathlib import Path
+home = Path("coffee")
+report = home / "2027" / "july.txt"
+ending = report.suffix
+year = report.parent.name
+is_same = report == Path("coffee/2027/july.txt")
+"""),
+    "lines": ("What is in a line?", """\
+text = "N-7\\nW-2\\n"
+pieces = text.split("\\n")
+lines = text.splitlines()
+size = len(text)
+first = lines[0]
+"""),
+    "bytes": ("Characters and bytes", """\
+name = "José"
+data = name.encode("utf-8")
+a = len(name)
+b = len(data)
+last = data[-1]
+is_same = data.decode("utf-8") == name
+"""),
+}, "formats": {
+    "there_and_back": ("To JSON, and back", """\
+import json
+lot = {"kg": 60, "paid": True}
+text = json.dumps(lot)
+size = len(lot)
+copy = json.loads(text)
+is_equal = copy == lot
+is_same = copy is lot
+"""),
+    "csv_rows": ("Only texts", """\
+import csv
+lines = ["code,bags", "N-7,10", "W-2,5"]
+rows = list(csv.DictReader(lines))
+first = rows[0]["bags"]
+wrong = first + rows[1]["bags"]
+right = int(first) + int(rows[1]["bags"])
+"""),
+    "changed_types": ("What changes on the way?", """\
+import json
+pair = json.loads(json.dumps((7, 8)))
+keys = json.loads(json.dumps({7: "N"}))
+nothing = json.loads("null")
+number = json.loads("60.0")
+text = json.loads('"60"')
+"""),
+    "commas": ("A comma inside a value", """\
+import csv
+line = '7,"Minas, Brazil"'
+parts = line.split(",")
+row = list(csv.reader([line]))[0]
+a = len(parts)
+b = len(row)
+"""),
+}, "errors": {
+    "two_ways": ("With an error, and without", """\
+def to_bags(text):
+    try:
+        kg = int(text)
+        bags = kg // 60
+    except ValueError:
+        bags = 0
+    return bags
+
+a = to_bags("120")
+b = to_bags("abc")
+"""),
+    "which_except": ("Which except?", """\
+stock = {"N": 5}
+try:
+    bags = stock["W"]
+    half = bags / 2
+except ZeroDivisionError:
+    bags = -1
+except KeyError:
+    bags = 0
+total = bags + 1
+"""),
+    "else_finally": ("else and finally", """\
+steps = []
+for text in ["8", "x"]:
+    try:
+        n = int(text)
+    except ValueError:
+        steps.append("no")
+    else:
+        steps.append("yes")
+    finally:
+        steps.append("end")
+"""),
+    "sum_valid": ("Only the good ones", """\
+total = 0
+refused = []
+for text in ["60", "4O", "45"]:
+    try:
+        total += int(text)
+    except ValueError:
+        refused.append(text)
+size = len(refused)
+"""),
+    "not_expected": ("An error that nobody expected", """\
+lots = [60, 45]
+try:
+    kg = lots[2]
+except ValueError:
+    kg = 0
+total = sum(lots)
+"""),
+}, "raising": {
+    "refuse": ("A function that refuses", """\
+def to_bags(kg):
+    if kg < 0:
+        raise ValueError("negative")
+    return kg // 60
+
+good = to_bags(180)
+try:
+    bad = to_bags(-5)
+except ValueError as error:
+    message = str(error)
+"""),
+    "through": ("Through two functions", """\
+def check(score):
+    if score > 100:
+        raise ValueError("too high")
+    return score
+
+def double(score):
+    good = check(score)
+    return good * 2
+
+try:
+    result = double(865)
+except ValueError:
+    result = None
+"""),
+    "parent": ("The general type", """\
+def choose(items, place):
+    if place < 0:
+        raise ValueError("negative")
+    return items[place]
+
+try:
+    lot = choose([7, 8], 5)
+except ValueError:
+    lot = -1
+except LookupError:
+    lot = 0
+"""),
+    "before_change": ("Refuse before the change", """\
+def remove(stock, kg):
+    if kg > stock[0]:
+        raise ValueError("not enough")
+    stock[0] -= kg
+    return stock[0]
+
+yard = [60]
+left = remove(yard, 45)
+try:
+    left = remove(yard, 30)
+except ValueError:
+    yard.append(0)
+"""),
 }}
 
 # In these groups, the simulator shows which names and items are the same list or dictionary.
@@ -1214,6 +1389,12 @@ def trace(code, show_lists=False):
     that was divided. "star" marks a name that receives what is left. "collects" has the * or the ** of a
     parameter. An import has the names that it brought in "imports", and the module in "module".
     When the whole module comes, it is in "whole", and "imports" has its name in the program.
+
+    A line that stops with an error has its type in "raises" and its text in "message", with "name" if the
+    line would give a value to a name, and "explicit" in a raise. Each except that Python tries has the
+    type that it expects in "expects", the error in "error", and whether it accepts it in "value". A call
+    that ends because of an error has the function in "leaves", and the line that called. If nobody
+    accepts the error, the last step has it in "stops".
     """
     program = ast.parse(code)
     names, steps, loops = {}, [], []
@@ -1227,6 +1408,8 @@ def trace(code, show_lists=False):
     class Return(Exception):
         """A result on its way to the call."""
 
+    shown_errors = []  # the errors that already have a step
+
     def show(names):
         """Returns the names and their values, without the functions and classes in their own names."""
         shown = {}
@@ -1238,6 +1421,8 @@ def trace(code, show_lists=False):
                     shown[name] = f"function {value.__name__}"
             elif inspect.isbuiltin(value) or inspect.ismodule(value):
                 shown[name] = f"{'module' if inspect.ismodule(value) else 'function'} {value.__name__}"
+            elif isinstance(value, PurePath):
+                shown[name] = f"Path({value.as_posix()!r})"
             elif name != "__builtins__" and not inspect.isclass(value):
                 shown[name] = repr(value)
         return shown
@@ -1335,6 +1520,10 @@ def trace(code, show_lists=False):
             except Return as end:
                 result = end.args[0]
                 record(frame["line"], returns=repr(result), function=node.name)
+            except Exception as error:
+                frames.pop()
+                record(frames[-1]["line"], leaves=node.name, error=type(error).__name__)
+                raise
             frames.pop()
             return result
 
@@ -1389,63 +1578,119 @@ def trace(code, show_lists=False):
                 return
         record(loop, over=first, iteration=iteration + 1, last=loop.end_lineno, **items)
 
+    def run_try(statement):
+        """Runs a try. The lines of the else and of the finally have no step of their own, as in an if."""
+        try:
+            try:
+                run(statement.body)
+            except (Jump, Return):
+                raise
+            except Exception as error:
+                for handler in statement.handlers:
+                    accepts = isinstance(error, evaluate(handler.type))
+                    if accepts and handler.name:
+                        frames[-1]["names"][handler.name] = error
+                    record(handler, expects=ast.get_source_segment(code, handler.type), value=repr(accepts),
+                           error=type(error).__name__)
+                    if accepts:
+                        run(handler.body)
+                        if handler.name:
+                            del frames[-1]["names"][handler.name]  # Python does the same
+                        break
+                else:
+                    raise
+            else:
+                run(statement.orelse)
+        finally:
+            run(statement.finalbody)
+
     def run(statements):
         for statement in statements:
             frames[-1]["line"] = statement.lineno
-            if isinstance(statement, ast.FunctionDef) and len(frames) == 1:
-                define(statement)
-            elif isinstance(statement, ast.Return) and statement.value:
-                raise Return(evaluate(statement.value))
-            elif isinstance(statement, ast.If):
-                answer = bool(evaluate(statement.test))
-                record(statement, test=ast.get_source_segment(code, statement.test), value=repr(answer))
-                run(statement.body if answer else statement.orelse)
-            elif isinstance(statement, ast.While) and not statement.orelse:
-                run_while(statement)
-            elif isinstance(statement, ast.For) and not statement.orelse:
-                run_for(statement)
-            elif isinstance(statement, (ast.Break, ast.Continue)):
-                jump = "break" if isinstance(statement, ast.Break) else "continue"
-                record(statement, jump=jump, loop=loops[-1])
-                raise Jump(jump)
-            elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
-                before = show(frames[-1]["names"])
-                value = evaluate(statement.value)
-                if isinstance(statement.value.func, ast.Name):
-                    # A function of the program. Its own steps already showed the changes.
-                    record(statement, lost=repr(value), **({"effect": True} if changed(before) else {}))
-                elif not record_change(statement, before):
-                    record(statement, lost=repr(value))
-            elif isinstance(statement, ast.ImportFrom) and len(frames) == 1:
-                execute(ast.Module([statement], []), "exec")
-                record(statement, imports=", ".join(n.name for n in statement.names), module=statement.module)
-            elif isinstance(statement, ast.Import) and len(frames) == 1:
-                execute(ast.Module([statement], []), "exec")
-                record(statement, imports=statement.names[0].asname or statement.names[0].name,
-                       whole=statement.names[0].name)
-            elif isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Tuple):
-                record_unpacking(statement, evaluate(statement.value))
-            elif isinstance(statement, (ast.Assign, ast.AugAssign)):
-                target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
-                before = show(frames[-1]["names"])
-                execute(ast.Module([statement], []), "exec")
-                if isinstance(target, ast.Name):
-                    also = changed(before, ignore=target.id)
-                    record(statement, name=target.id, **({"also": also} if also else {}))
-                elif not record_change(statement, before):
-                    sys.exit(f"Line {statement.lineno} changes nothing:\n{code}")
-            elif isinstance(statement, ast.Delete):
-                before = show(frames[-1]["names"])
-                execute(ast.Module([statement], []), "exec")
-                if not record_change(statement, before):
-                    sys.exit(f"The simulator can delete only an item, in line {statement.lineno}:\n{code}")
-            else:
-                sys.exit(f"The simulator does not support line {statement.lineno}: {ast.unparse(statement)}")
+            try:
+                run_one(statement)
+            except (Jump, Return):
+                raise
+            except Exception as error:
+                if not any(error is known for known in shown_errors):
+                    shown_errors.append(error)
+                    targets = getattr(statement, "targets", None) or [getattr(statement, "target", None)]
+                    record(statement, raises=type(error).__name__, message=str(error),
+                           **({"name": targets[0].id} if isinstance(targets[0], ast.Name) else {}),
+                           **({"explicit": True} if isinstance(statement, ast.Raise) else {}))
+                raise
 
-    run(program.body)
+    def run_one(statement):
+        if isinstance(statement, ast.FunctionDef) and len(frames) == 1:
+            define(statement)
+        elif isinstance(statement, ast.Return) and statement.value:
+            raise Return(evaluate(statement.value))
+        elif isinstance(statement, ast.Raise):
+            raise evaluate(statement.exc)
+        elif isinstance(statement, ast.Try):
+            run_try(statement)
+        elif isinstance(statement, ast.If):
+            answer = bool(evaluate(statement.test))
+            record(statement, test=ast.get_source_segment(code, statement.test), value=repr(answer))
+            run(statement.body if answer else statement.orelse)
+        elif isinstance(statement, ast.While) and not statement.orelse:
+            run_while(statement)
+        elif isinstance(statement, ast.For) and not statement.orelse:
+            run_for(statement)
+        elif isinstance(statement, (ast.Break, ast.Continue)):
+            jump = "break" if isinstance(statement, ast.Break) else "continue"
+            record(statement, jump=jump, loop=loops[-1])
+            raise Jump(jump)
+        elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
+            before = show(frames[-1]["names"])
+            value = evaluate(statement.value)
+            if isinstance(statement.value.func, ast.Name):
+                # A function of the program. Its own steps already showed the changes.
+                record(statement, lost=repr(value), **({"effect": True} if changed(before) else {}))
+            elif not record_change(statement, before):
+                record(statement, lost=repr(value))
+        elif isinstance(statement, ast.ImportFrom) and len(frames) == 1:
+            execute(ast.Module([statement], []), "exec")
+            record(statement, imports=", ".join(n.name for n in statement.names), module=statement.module)
+        elif isinstance(statement, ast.Import) and len(frames) == 1:
+            execute(ast.Module([statement], []), "exec")
+            record(statement, imports=statement.names[0].asname or statement.names[0].name,
+                   whole=statement.names[0].name)
+        elif isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Tuple):
+            record_unpacking(statement, evaluate(statement.value))
+        elif isinstance(statement, (ast.Assign, ast.AugAssign)):
+            target = statement.target if isinstance(statement, ast.AugAssign) else statement.targets[0]
+            before = show(frames[-1]["names"])
+            execute(ast.Module([statement], []), "exec")
+            if isinstance(target, ast.Name):
+                also = changed(before, ignore=target.id)
+                record(statement, name=target.id, **({"also": also} if also else {}))
+            elif not record_change(statement, before):
+                sys.exit(f"Line {statement.lineno} changes nothing:\n{code}")
+        elif isinstance(statement, ast.Delete):
+            before = show(frames[-1]["names"])
+            execute(ast.Module([statement], []), "exec")
+            if not record_change(statement, before):
+                sys.exit(f"The simulator can delete only an item, in line {statement.lineno}:\n{code}")
+        else:
+            sys.exit(f"The simulator does not support line {statement.lineno}: {ast.unparse(statement)}")
+
+    stopped = None
+    try:
+        run(program.body)
+    except Exception as error:
+        stopped = type(error).__name__
+        record(frames[-1]["line"], stops=stopped)
     # The same program, without the simulator, must end with the same values.
     real = {}
-    exec(code, real)
+    try:
+        exec(code, real)
+    except Exception as error:
+        if type(error).__name__ != stopped:
+            raise
+        stopped = None
+    if stopped:
+        sys.exit(f"The simulator stops, and Python does not:\n{code}")
     if show(real) != show(names):
         sys.exit(f"The simulator and Python disagree:\n{code}")
     return steps
